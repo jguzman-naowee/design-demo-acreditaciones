@@ -1,0 +1,72 @@
+{
+  "fecha": "2026-12-07",
+  "escala": 0.5,
+  "items": {
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Faccredited&marco=1 @1280x800": {
+      "img": "47993c26a9f0.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Faccredited&marco=1 @1440x900": {
+      "img": "740aaedb162d.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fcard-batches&marco=1 @1280x800": {
+      "img": "6b6240270f7b.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fcard-batches&marco=1 @1440x900": {
+      "img": "34f097b41691.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fenabled&marco=1 @1280x800": {
+      "img": "09efde7efe9d.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fenabled&marco=1 @1440x900": {
+      "img": "8db1dc145199.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fevent-accredited&marco=1 @1280x800": {
+      "img": "9dd09c8763fe.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fevent-accredited&marco=1 @1440x900": {
+      "img": "5d5b135a57cc.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fhistory&marco=1 @1280x800": {
+      "img": "57b3af205b12.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fhistory&marco=1 @1440x900": {
+      "img": "46ff8eabd0ca.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fparametrization%2Faccess-permissions&marco=1 @1280x800": {
+      "img": "f625fbae73de.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fparametrization%2Faccess-permissions&marco=1 @1440x900": {
+      "img": "dc22cd7e53c7.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fparametrization%2Faccredited-types&marco=1 @1280x800": {
+      "img": "3529988d79d8.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fparametrization%2Faccredited-types&marco=1 @1440x900": {
+      "img": "66d719801368.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fvalidation%2Faccess-control&marco=1 @1280x800": {
+      "img": "79479da1f0f4.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fvalidation%2Faccess-control&marco=1 @1440x900": {
+      "img": "64fd5516afb1.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fvalidation%2Fvalidate&marco=1 @1280x800": {
+      "img": "afa1a7499130.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?ruta=%2Fvalidation%2Fvalidate&marco=1 @1440x900": {
+      "img": "20c29896aab9.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?vista=hoy&marco=1 @1280x800": {
+      "img": "1f2889de2688.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?vista=hoy&marco=1 @1440x900": {
+      "img": "8aa4ac275ca1.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?vista=todos&marco=1 @1280x800": {
+      "img": "49edb61f5f0c.jpg"
+    },
+    "../mobile/apps/acreditaciones/index.html?vista=todos&marco=1 @1440x900": {
+      "img": "7686254b3865.jpg"
+    }
+  }
+}

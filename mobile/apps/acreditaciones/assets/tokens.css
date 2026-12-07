@@ -1,0 +1,18 @@
+/* Traductor de la demo a foundations (--naotech-*): alias propios y tres ajustes a los defaults del SDK
+   (pesos 400/500/600, título de página en 20 px, sin espaciado entre letras). Sin valores literales. */
+
+/* En body porque ahí declara foundations las rampas del tema. */
+body {
+  --ish-bg: var(--naotech-app-background);
+  --ish-text: var(--naotech-app-color-900);
+  --ish-text2: var(--naotech-app-color-700);
+  --ish-border: var(--naotech-app-color-200);
+  --ish-ease: var(--naotech-animation-standard);
+  --ish-dur: var(--naotech-duration-base);
+  /* Títulos de página (.nwt-h5-*): 20 px, interlineado propio y sin espaciado negativo entre letras. */
+  --naotech-heading5-font-size: var(--naotech-sizing-20);
+  --naotech-heading5-line-height: var(--naotech-sizing-28);
+  --naotech-heading5-letter-spacing: normal;
+  /* Escala de pesos de la demo: regular, medium y semibold; el bold del SDK (700) se lee muy pesado. */
+  --naotech-font-weight-bold: var(--naotech-font-weight-semibold);
+}

@@ -1,0 +1,1 @@
+import{r as e,h as a,a as t}from"./p-BxVpwSiF.js";const r=class{constructor(a){e(this,a)}nwtTheme;render(){return a(t,{key:"e6fadf4a4bc11888ed6a37328278fbd16df5b16d",class:"nwt-datatable__header",role:"row"},a("slot",{key:"45f0d469bf054700e921acee0a46701f60310e7d"}))}};export{r as nwt_datatable_header}

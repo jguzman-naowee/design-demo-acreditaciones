@@ -1,0 +1,3 @@
+sdk-frontend-foundations 4.7.0 (copia de marco/motor/vendor + dist/icons.css + fonts/google-sans como google-sans.css)
+sdk-stencil-components 4.8.0 (develop-daniel @ 13638f8, build local dist/nwt)
+# sdk-frontend-web 3.13.0 (esbuild bundle de dist/es; lo importa el Stencil compilado)

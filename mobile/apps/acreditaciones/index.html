@@ -11,11 +11,20 @@ document.write('<base href="'+(window.__BASE__||'')+'/">');
 // Demo de un solo evento: se fija «Juegos Intercolegiados 2026» y la entrada cae directo en el Resumen (no hay selector de evento).
 (function(){
   try{localStorage.setItem('naowee.acreditaciones.active-event',JSON.stringify({code:'c1a2b3d4-0000-4000-8000-000000000010',name:'Juegos Intercolegiados 2026',phaseCode:'fase-elim-1',phaseName:'Fase Eliminatoria'}));}catch(e){}
+  // El marco abre pantallas con ?ruta=/<modulo>/<pantalla> (solo arma inicio + query); acá se traduce a la ruta real.
   var rel=location.pathname.slice(window.__BASE__.length)||'/';
-  if(rel==='/'||rel==='/index.html')history.replaceState(null,'',window.__BASE__+'/delivery/summary'+location.search+location.hash);
+  if(rel==='/'||rel==='/index.html'){
+    var q=new URLSearchParams(location.search),r=q.get('ruta');q.delete('ruta');
+    var ok=/^\/(parametrization|delivery|validation|profile)(\/[a-z-]+)+$/.test(r||'');
+    history.replaceState(null,'',window.__BASE__+(ok?r:'/delivery/summary')+(q.toString()?'?'+q:'')+location.hash);
+  }
 })();
 </script>
-<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/components.css"><link rel="stylesheet" href="assets/icons.css">
-<link rel="stylesheet" href="assets/sidebar.css"><link rel="stylesheet" href="assets/google-sans.css"><link rel="stylesheet" href="assets/sidebar-real.css"><link rel="stylesheet" href="assets/app.css"><link rel="stylesheet" href="assets/shell.css"><link rel="stylesheet" href="assets/resumen.css">
+<script type="importmap">{"imports":{"@naowee-tech/sdk-frontend-web":"assets/vendor/sdk-frontend-web/index.js"}}</script>
+<!-- SDK: foundations (estilos y tokens) + Stencil (componentes nwt-*); el bundle compilado de React usa las mismas clases -->
+<link rel="stylesheet" href="assets/vendor/foundations/styles.css"><link rel="stylesheet" href="assets/vendor/foundations/google-sans.css"><link rel="stylesheet" href="assets/vendor/foundations/components.css"><link rel="stylesheet" href="assets/vendor/foundations/icons.css">
+<script type="module" src="assets/vendor/stencil/nwt.esm.js"></script>
+<link rel="stylesheet" href="assets/sidebar.css"><link rel="stylesheet" href="assets/sidebar-real.css"><link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/sdk-ajustes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/shell.css"><link rel="stylesheet" href="assets/resumen.css">
 <style>html,body{margin:0;min-height:100%}body{display:flex;min-height:100vh}#sidebar{flex:none;display:flex}#sidebar .ns-sidebar{height:auto;min-height:100vh}#root{flex:1;min-width:0}</style>
 </head><body><div id="sidebar"></div><div id="root"></div><script type="module" src="assets/app.js"></script><script src="assets/shell.js"></script><script src="assets/resumen.js"></script></body></html>

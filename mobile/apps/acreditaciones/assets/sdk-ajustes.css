@@ -1,0 +1,40 @@
+/* Parches locales al SDK (Stencil 4.8.0 + foundations 4.7.0). Cada regla nombra su hueco en
+   MIGRACION-SDK.md; se borra cuando el SDK lo resuelva. */
+
+/* Hueco 3: host display:contents; sin caja los recorridos y casos del marco no lo encuentran. */
+nwt-button { display: inline-flex !important; }
+
+/* Hueco 15: nwt-sidebar pide el icono «menu», que foundations 4.7.0 no trae; usa el glifo de drawer. */
+.naotech-icon-menu:before { font-family: -naotech-icons; content: '\e90a'; }
+
+/* F1: foundations 4.7.0 no estiliza la fila con que nwt-tabs mide los anchos; sin esto se ve duplicada. */
+.nwt-tabs__sizer { position: absolute; display: flex; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; white-space: nowrap; }
+
+/* F2: títulos y rótulos móviles de nwt-datatable en mayúsculas fijas, sin hook; la demo no usa mayúsculas en tablas. */
+.nwt-datatable__title, .nwt-datatable__cell[data-label]::before, .nwt-table__mobile-label { text-transform: none; letter-spacing: normal; }
+
+/* Hueco 7: en modo tarjeta (móvil) nwt-datatable-cell no pinta su «label»; se muestra desde data-label. */
+.nwt-datatable--cards .nwt-datatable__cell[data-label]::before { content: attr(data-label); display: block; margin-bottom: var(--naotech-sizing-2); font-size: var(--naotech-caption-font-size); font-weight: var(--naotech-font-weight-semibold); color: var(--naotech-app-color-700); }
+
+/* Hueco 6: la tabla mide max-content y una celda larga la saca de la card; llena el ancho y solo
+   crece (con scroll) si las columnas de verdad no caben. */
+.nwt-datatable.nwt-datatable:not(.nwt-datatable--native) .nwt-datatable__table > table { width: 100%; min-width: min-content; }
+
+/* F8: foundations 4.7.0 no trae los glifos `check` ni `minus` que pinta nwt-checkbox; sin ellos
+   «marcada» e «indeterminada» se ven iguales. Se dibujan con borde, solo dentro de la casilla. */
+.nwt-checkbox__control .naotech-icon-check:before, .nwt-checkbox__control .naotech-icon-minus:before { content: ''; position: absolute; inset: 0; margin: auto; box-sizing: border-box; }
+.nwt-checkbox__control .naotech-icon-check:before { width: 35%; height: 65%; border: solid var(--naotech-icon-color); border-width: 0 2px 2px 0; transform: translateY(-10%) rotate(45deg); }
+.nwt-checkbox__control .naotech-icon-minus:before { width: 60%; height: 2px; background: var(--naotech-icon-color); }
+
+/* F11: nwt-banner-information y la fila de nwt-card-information no se adaptan a anchos chicos:
+   la banda se recorta y lo que va en el slot tapa el nombre (perfil del deportista en la nominal). */
+@container (max-width: 640px) {
+  .nwt-card-information__profile { flex-wrap: wrap; }
+  .nwt-banner-information { padding: var(--naotech-sizing-16); }
+  .nwt-banner-information__grid { flex-wrap: wrap; gap: var(--naotech-sizing-16); }
+  .nwt-banner-information__item { flex: 1 1 40%; }
+  .nwt-banner-information__divider { display: none; }
+}
+
+/* Foundations 4.7.0: el texto de .nwt-button se parte en dos líneas en filas flex angostas; no se encoge ni envuelve. */
+.nwt-button { flex-shrink: 0; white-space: nowrap; }

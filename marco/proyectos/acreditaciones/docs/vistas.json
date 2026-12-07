@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../motor/schema/docs/vistas.schema.json",
+  "grupos": [
+    { "id": "resumen", "titulo": "Resumen de avance" },
+    { "id": "parametrizacion", "titulo": "Parametrización" },
+    { "id": "entrega", "titulo": "Entrega de acreditaciones" },
+    { "id": "validacion", "titulo": "Validación" }
+  ],
+  "vistas": {
+    "resumen-hoy": {
+      "grupo": "resumen",
+      "titulo": "Resumen · con los datos de hoy",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "hoy",
+      "para": "Ver el avance con los datos que ya existen (opción A).",
+      "contiene": ["Tarjetas de totales", "Barra apilada por rol", "Tabla por deporte con su avance de entrega y detalle por rol", "Bloque aparte para los roles sin deporte"],
+      "acciones": ["Filtrar por fase, delegación y rol (con y sin deporte)", "Limpiar filtros", "Buscar deporte", "Paginar", "Desplegar un deporte", "Descargar informe (CSV)"],
+      "estados": ["Entregadas", "Generadas sin entregar", "Por subsanar"],
+      "hu": ["HU-AC-01", "HU-AC-04", "HU-AC-05", "HU-AC-06"]
+    },
+    "resumen-todos": {
+      "grupo": "resumen",
+      "titulo": "Resumen · con todos los datos",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "todos",
+      "para": "Ver el recorrido del inscrito al carné entregado, con cupo (opción B).",
+      "contiene": ["Tarjetas de totales", "Tabla por deporte: cupo, inscritos, por subsanar, listos sin acreditar, generadas, impresas y entregadas", "Cifras ilustrativas"],
+      "acciones": ["Filtrar por fase, delegación y rol", "Limpiar filtros", "Buscar deporte", "Paginar", "Desplegar un deporte", "Descargar informe (CSV)"],
+      "estados": ["Entregadas", "Impresas", "Generadas sin imprimir", "Listos sin acreditar", "Por subsanar"],
+      "hu": ["HU-AC-02", "HU-AC-03", "HU-AC-04", "HU-AC-05", "HU-AC-06"]
+    },
+    "permisos": {
+      "grupo": "parametrizacion",
+      "titulo": "Permisos de acceso",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "permisos",
+      "para": "Crea los permisos de acceso para el evento.",
+      "contiene": ["Encabezado «Catálogo de permisos de acceso»", "Buscador", "Lista de permisos con su estado"],
+      "acciones": ["Agregar permiso", "Editar un permiso", "Activar o inactivar"],
+      "estados": ["Cargando permisos", "No pudimos cargar los permisos", "Sin permisos", "Con permisos"]
+    },
+    "tipos": {
+      "grupo": "parametrizacion",
+      "titulo": "Tipos de acreditados",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "tipos",
+      "para": "Gestiona los parámetros de las acreditaciones.",
+      "contiene": ["Encabezado «Gestión de acreditaciones» (el menú dice «Tipos de acreditados»)", "Buscador", "Tabla de tipos con vencimiento y validaciones"],
+      "acciones": ["Agregar tipo de acreditado", "Editar un tipo", "Activar o inactivar"],
+      "estados": ["Cargando parametrizaciones", "No pudimos cargar los tipos de acreditado", "Con tipos"]
+    },
+    "gestion": {
+      "grupo": "entrega",
+      "titulo": "Gestión de acreditables",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "gestion",
+      "para": "Gestionar las personas habilitadas para acreditarse.",
+      "contiene": ["Encabezado «Lista de habilitados»", "Buscador de usuario", "Aviso de datos de ejemplo: el servicio no existe todavía"],
+      "acciones": ["Nuevo acreditado", "Acreditar las personas elegidas"],
+      "estados": ["Cargando habilitados", "Con habilitados"]
+    },
+    "lista": {
+      "grupo": "entrega",
+      "titulo": "Lista de acreditados",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "lista",
+      "para": "Los acreditados con carnet generado, con el lote al que pertenecen.",
+      "contiene": ["Buscador por nombre o documento", "Tabla con lote, tipo, nombre, documento, entrega y estado", "Detalle de cada acreditado con datos de ejemplo"],
+      "acciones": ["Buscar", "Abrir el detalle"],
+      "estados": ["Cargando acreditados", "No pudimos cargar los acreditados", "Solo consulta: el usuario no puede generar ni entregar carnets", "Con acreditados"]
+    },
+    "evento": {
+      "grupo": "entrega",
+      "titulo": "Acreditados del evento",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "evento",
+      "para": "Las acreditaciones emitidas, leídas del módulo de acreditación.",
+      "contiene": ["Buscador", "Tabla con nombre, documento, tipo, delegación, permisos, usos, fecha de emisión, entrega y estado"],
+      "acciones": ["Acreditar persona", "Buscar"],
+      "estados": ["Cargando acreditados", "No pudimos cargar los acreditados", "Con acreditados"]
+    },
+    "lotes": {
+      "grupo": "entrega",
+      "titulo": "Lotes de acreditaciones",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "lotes",
+      "para": "Los PDFs de carnets que el backend generó para el evento.",
+      "contiene": ["Encabezado «Lotes de carnets»", "Filtro por tipo", "Tabla con lote, tipo, carnets, archivos, fecha de generación y estado, los más recientes primero"],
+      "acciones": ["Filtrar por tipo", "Abrir o descargar un lote"],
+      "estados": ["Cargando los lotes", "No pudimos cargar los lotes de carnets", "Aún no hay lotes de carnets", "Con lotes"]
+    },
+    "historial": {
+      "grupo": "entrega",
+      "titulo": "Historial de movimientos",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "historial",
+      "para": "Consultar los movimientos de cada acreditación.",
+      "contiene": ["Encabezado «Lista de acreditados» (el menú dice «Historial de movimientos»)", "Buscador por nombre o documento", "Aviso de datos de ejemplo: el servicio no existe todavía"],
+      "acciones": ["Buscar", "Abrir el historial de una acreditación"],
+      "estados": ["Cargando movimientos", "Con movimientos"]
+    },
+    "validar": {
+      "grupo": "validacion",
+      "titulo": "Validar acceso",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "validar",
+      "para": "Lee el carnet en la puerta y consume el permiso.",
+      "contiene": ["Lectura del carnet: código del QR y observación opcional", "Lecturas registradas: fecha, acreditación, permiso, resultado y observación", "El backend solo registra las validaciones concedidas"],
+      "acciones": ["Leer el carnet"],
+      "estados": ["Cargando las lecturas", "No pudimos cargar las lecturas", "Aún no hay lecturas", "Solo consulta: el usuario puede ver las lecturas, pero no validar", "Con lecturas"]
+    },
+    "accesos": {
+      "grupo": "validacion",
+      "titulo": "Lista de accesos",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "accesos",
+      "para": "Consultar los accesos al evento.",
+      "contiene": ["Encabezado «Lista de accesos al evento»", "Detalle de cada acreditado", "Aviso de datos de ejemplo: el servicio no existe todavía"],
+      "acciones": ["Abrir el detalle de un acceso"],
+      "estados": ["Cargando accesos", "Con accesos"]
+    }
+  }
+}

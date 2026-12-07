@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../motor/schema/docs/tecnica.schema.json",
+  "titulo": "Base técnica",
+  "sub": "Qué hace falta para llevar el Resumen a producción y cómo está armada la demo.",
+  "alcance": {
+    "entra": [
+      "Resumen con dos opciones en evaluación: A (datos de hoy) y B (todos los datos).",
+      "Filtros por fase, delegación y rol, detalle por deporte e informe CSV.",
+      "Las 9 pantallas del módulo compilado, navegables como contexto."
+    ],
+    "no_entra": [
+      "Elegir entre A y B: lo decide negocio (PROD-97 en «Esperando aprobación»).",
+      "Mensajes de carga y de error del Resumen, y el recorrido guiado.",
+      "Qué cambia para los Juegos Nacionales (PROD-92)."
+    ]
+  },
+  "secciones": [
+    {
+      "id": "fuentes",
+      "titulo": "De dónde salen las cifras",
+      "tabla": {
+        "cols": ["Opción", "Servicio", "Estado"],
+        "filas": [
+          ["A · datos de hoy", "accreditation-ms: GET /accreditations con sport_codes, department_codes, role_codes y status; se lee meta.total", "Se puede construir ya"],
+          ["B · todos los datos", "Servicio agregado nuevo que cruce competition-rules-ms, orc y doc-ms", "Ofrecido por backend; no existe"]
+        ]
+      },
+      "fuente": "PROD-97"
+    },
+    {
+      "id": "demo",
+      "titulo": "Cómo está armada la demo",
+      "lista": [
+        "Bundle compilado de suite-mf-accreditations con un gateway simulado en el navegador: no llama a ningún servicio.",
+        "El Resumen es JS plano sobre los tokens de foundations; el menú y el encabezado son nwt-sidebar y nwt-toolbar de Stencil.",
+        "SDK vendorizado: foundations 4.7.0, Stencil 4.8.0 y sdk-frontend-web 3.13.0 (ver MIGRACION-SDK.md).",
+        "El marco abre cada pantalla con ?ruta=; la app la traduce a su ruta real. ?vista=hoy|todos elige la opción del Resumen.",
+        "Sesión simulada con todos los permisos; el permiso real del módulo es accreditation:manage."
+      ]
+    }
+  ],
+  "decisiones": [
+    { "id": "DT-01", "titulo": "Un solo evento", "texto": "La demo fija Juegos Intercolegiados 2026 y entra directo al Resumen: no hay selector de evento." },
+    { "id": "DT-02", "titulo": "Sin roles en la demo", "texto": "Ninguna fuente define roles de usuario para Acreditaciones; los responsables de PROD-97 (delegación, Naowee) se muestran como carriles del flujo." }
+  ],
+  "abiertos": [
+    { "titulo": "Elegir A o B", "texto": "B necesita el servicio agregado." },
+    { "titulo": "Cifras de B", "texto": "Los indicadores y la tabla no cuadran entre sí: son ilustrativas." },
+    { "titulo": "Recargar en una pantalla del módulo da 404", "texto": "El servidor no devuelve index.html en rutas profundas; entrar con ?ruta= sí funciona." },
+    { "titulo": "app.js editado a mano", "texto": "Un build nuevo del micro lo sobrescribe; falta dejar el repo compilable sin permisos de GitHub Packages." }
+  ]
+}

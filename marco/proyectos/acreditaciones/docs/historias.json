@@ -1,0 +1,104 @@
+{
+  "$schema": "../../../motor/schema/docs/historias.schema.json",
+  "origen": {
+    "fuente": "jira",
+    "detalle": "PROD-97 (épica PROD-98 · Acreditaciones JIN), en «Esperando aprobación»: falta elegir la opción A o la B. Los criterios salen del ticket; los de comportamiento, del Resumen de la demo.",
+    "sincronizado": "2026-12-07"
+  },
+  "grupos": [
+    { "id": "resumen", "titulo": "Resumen de avance" }
+  ],
+  "historias": [
+    {
+      "id": "HU-AC-01",
+      "grupo": "resumen",
+      "titulo": "Ver el avance con los datos de hoy (opción A)",
+      "texto": "Ver cuántas acreditaciones hay generadas y entregadas por deporte, rol y delegación, con los datos que ya existen en la plataforma.",
+      "criterios": [
+        "Muestra generadas y entregadas por deporte, rol y delegación.",
+        "Los estados son Entregadas, Generadas sin entregar y Por subsanar.",
+        "Se construye con lo que ya existe: el total de acreditaciones filtrado por deporte, delegación, rol y estado.",
+        "Por confirmar: hoy no hay dato de «Por subsanar» y las entregadas reales son 0; las cifras de la demo son de ejemplo."
+      ],
+      "jira": "PROD-97",
+      "recorrido": false,
+      "vistas": ["resumen-hoy"],
+      "pantallas": ["hoy"]
+    },
+    {
+      "id": "HU-AC-02",
+      "grupo": "resumen",
+      "titulo": "Ver el recorrido del inscrito al carné entregado (opción B)",
+      "texto": "Ver en qué paso va cada persona, desde el cupo hasta el carné entregado, para saber dónde se frena cada deporte.",
+      "criterios": [
+        "El recorrido es Cupo, Inscritos, Por subsanar, Listos sin acreditar, Generadas, Impresas y Entregadas.",
+        "Solo cuentan las acreditaciones activas; las inactivas no suman.",
+        "Necesita un servicio que reúna reglas de competencia, inscripción y documentos: no existe todavía.",
+        "Por confirmar: las cifras de la demo son ilustrativas y los indicadores no cuadran con la tabla."
+      ],
+      "jira": "PROD-97",
+      "recorrido": false,
+      "vistas": ["resumen-todos"],
+      "pantallas": ["todos"]
+    },
+    {
+      "id": "HU-AC-03",
+      "grupo": "resumen",
+      "titulo": "Saber quién destraba cada pendiente",
+      "texto": "Separar los pendientes por responsable para que cada uno sepa qué le toca.",
+      "criterios": [
+        "«Por subsanar» le toca a la delegación: a la persona le falta documentación.",
+        "«Listos sin acreditar» le toca a Naowee: la documentación está aprobada y falta emitir la acreditación."
+      ],
+      "jira": "PROD-97",
+      "recorrido": false,
+      "vistas": ["resumen-todos"],
+      "pantallas": ["todos"]
+    },
+    {
+      "id": "HU-AC-04",
+      "grupo": "resumen",
+      "titulo": "Filtrar por fase, delegación y rol",
+      "texto": "Acotar el Resumen a una fase, una delegación o un rol sin salir de la pantalla.",
+      "criterios": [
+        "Arranca en el total y se recalcula al elegir un rol.",
+        "El rol se elige entre roles con deporte y roles sin deporte.",
+        ["dado que se filtra por Regional Atletismo", "cuando la tabla se actualiza", "entonces la unidad pasa de deporte a prueba"],
+        "«Limpiar filtros» vuelve al total."
+      ],
+      "jira": "PROD-97",
+      "recorrido": false,
+      "vistas": ["resumen-hoy", "resumen-todos"],
+      "pantallas": ["hoy", "todos"]
+    },
+    {
+      "id": "HU-AC-05",
+      "grupo": "resumen",
+      "titulo": "Ver el detalle de un deporte",
+      "texto": "Abrir un deporte para ver su avance por rol.",
+      "criterios": [
+        "La tabla lista los deportes y cada uno se despliega con su detalle por rol.",
+        "Se puede buscar y paginar.",
+        "Misión y personal Naowee no tienen deporte: van en un bloque aparte."
+      ],
+      "jira": "PROD-97",
+      "recorrido": false,
+      "vistas": ["resumen-hoy", "resumen-todos"],
+      "pantallas": ["hoy", "todos"]
+    },
+    {
+      "id": "HU-AC-06",
+      "grupo": "resumen",
+      "titulo": "Descargar el informe",
+      "texto": "Llevarse el Resumen a una hoja de cálculo con los filtros aplicados.",
+      "criterios": [
+        "Descarga un CSV separado por «;» que abre bien en Excel.",
+        "El nombre dice la vista: resumen-acreditaciones-datos-de-hoy.csv o resumen-acreditaciones-todos-los-datos.csv."
+      ],
+      "jira": "PROD-97",
+      "recorrido": false,
+      "vistas": ["resumen-hoy", "resumen-todos"],
+      "pantallas": ["hoy", "todos"]
+    }
+  ]
+}
