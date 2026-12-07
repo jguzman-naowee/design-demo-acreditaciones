@@ -6,7 +6,7 @@
   const base = window.__BASE__ || '';
   const ROUTE = '/delivery/summary';
   const rel = () => location.pathname.slice(base.length) || '/';
-  const T = (n, fb) => `var(--naotech-color-${n}-700,${fb})`;
+  const V = (n) => `var(--naotech-${n})`;
 
   // Datos de prueba tomados de la hoja de cálculo: cupos, acreditaciones generadas, por subsanar (Ministerio) e impresas y laminadas.
   // `cupo: null` = la hoja no trae cupo para ese deporte.
@@ -23,15 +23,15 @@
   // Roles con deporte: los que en la inscripción vinculan un deporte. Sin deporte: el resto, que se acredita por evento.
   // `count: null` = todavía sin dato en la demo (no se inventa una cifra).
   const CON = [
-    { code: 'ATHLETE', label: 'Deportista', icon: 'thunder', count: 800, color: T('blue', '#1f78d1') },
-    { code: 'SUPPORT', label: 'Personal de apoyo', icon: 'helper', count: 140, color: T('teal', '#0d9488') }
+    { code: 'ATHLETE', label: 'Deportista', icon: 'thunder', count: 800, color: V('color-blue-700') },
+    { code: 'SUPPORT', label: 'Personal de apoyo', icon: 'helper', count: 140, color: V('color-teal-700') }
   ];
   const SIN = [
-    { code: 'MISSION', cupo: 90, label: 'Personal de misión', count: 83, color: T('orange', '#d74009'), icon: 'avatar', theme: '', hint: '34 funciones: Jefe de Misión, Prensa, Coordinador de Jueces…' },
-    { code: 'NAOWEE', cupo: 5, label: 'Personal Naowee', count: 4, color: T('purple', '#7c3aed'), icon: 'star', theme: 'informative', hint: 'Coordinador Naowee y Personal de apoyo Naowee' },
-    { code: 'LOGISTICS', cupo: 45, label: 'Personal logístico', count: 40, color: T('yellow', '#b7791f'), icon: 'delivery', theme: 'warning', hint: 'Transporte, montaje y apoyo en sedes' },
-    { code: 'VOLUNTEERS', cupo: 40, label: 'Voluntarios', count: 36, color: T('green', '#1f8923'), icon: 'donation', theme: 'positive', hint: 'Apoyo en escenarios y acreditación' },
-    { code: 'MEDICAL', cupo: 25, label: 'Personal médico', count: 20, color: T('red', '#c0392b'), icon: 'favorite', theme: 'informative', hint: 'Médicos y paramédicos de las sedes' }
+    { code: 'MISSION', cupo: 90, label: 'Personal de misión', count: 83, color: V('color-orange-700'), icon: 'avatar', theme: '', hint: '34 funciones: Jefe de Misión, Prensa, Coordinador de Jueces…' },
+    { code: 'NAOWEE', cupo: 5, label: 'Personal Naowee', count: 4, color: V('color-purple-700'), icon: 'star', theme: 'informative', hint: 'Coordinador Naowee y Personal de apoyo Naowee' },
+    { code: 'LOGISTICS', cupo: 45, label: 'Personal logístico', count: 40, color: V('color-yellow-700'), icon: 'delivery', theme: 'warning', hint: 'Transporte, montaje y apoyo en sedes' },
+    { code: 'VOLUNTEERS', cupo: 40, label: 'Voluntarios', count: 36, color: V('color-green-700'), icon: 'donation', theme: 'positive', hint: 'Apoyo en escenarios y acreditación' },
+    { code: 'MEDICAL', cupo: 25, label: 'Personal médico', count: 20, color: V('color-red-700'), icon: 'favorite', theme: 'informative', hint: 'Médicos y paramédicos de las sedes' }
   ];
 
   // Vista B «Con todos los datos» (artefacto de Jorge, opción B): cifras ilustrativas; los totales por rol son los reales.
@@ -48,22 +48,23 @@
   // Los tres roles sin deporte que se añadieron en la vista de hoy (logístico, voluntarios, médico) entran con cifras de prueba;
   // el total sigue en 4.904, así que Deportista y Personal de apoyo bajan en proporción.
   const FAM_B = [
-    { code: 'ATHLETE', label: 'Deportista', count: 3486, color: T('blue', '#1f78d1') },
-    { code: 'SUPPORT', label: 'Personal de apoyo', count: 617, color: T('teal', '#0d9488') },
-    { code: 'MISSION', label: 'Personal de misión', count: 364, color: T('orange', '#d74009') },
-    { code: 'NAOWEE', label: 'Personal Naowee', count: 18, color: T('purple', '#7c3aed') },
-    { code: 'LOGISTICS', label: 'Personal logístico', count: 175, color: T('yellow', '#b7791f') },
-    { code: 'VOLUNTEERS', label: 'Voluntarios', count: 157, color: T('green', '#1f8923') },
-    { code: 'MEDICAL', label: 'Personal médico', count: 87, color: T('red', '#c0392b') }
+    { code: 'ATHLETE', label: 'Deportista', count: 3486, color: V('color-blue-700') },
+    { code: 'SUPPORT', label: 'Personal de apoyo', count: 617, color: V('color-teal-700') },
+    { code: 'MISSION', label: 'Personal de misión', count: 364, color: V('color-orange-700') },
+    { code: 'NAOWEE', label: 'Personal Naowee', count: 18, color: V('color-purple-700') },
+    { code: 'LOGISTICS', label: 'Personal logístico', count: 175, color: V('color-yellow-700') },
+    { code: 'VOLUNTEERS', label: 'Voluntarios', count: 157, color: V('color-green-700') },
+    { code: 'MEDICAL', label: 'Personal médico', count: 87, color: V('color-red-700') }
   ];
 
   const TOTAL_B = 4904;
   // Cupos de prueba de los roles sin deporte en la escala de la vista B (misma proporción cupo/generadas que en la vista de hoy).
   const CUPO_B = { MISSION: 395, NAOWEE: 23, LOGISTICS: 197, VOLUNTEERS: 174, MEDICAL: 109 };
-  const CB = { delivered: T('green', '#1f9d63'), printed: 'var(--naotech-color-blue-900,#2a3bb0)', generated: 'var(--naotech-color-blue-300,#8b97ec)', ready: 'var(--naotech-color-teal-500,#5cc8b0)', toFix: 'var(--naotech-color-yellow-500,#f2b544)' };
+  // «Listos» usa teal-700: foundations no trae teal-500 (sdk-mejoras: series de gráfica).
+  const CB = { delivered: V('positive-color-700'), printed: V('informative-color-900'), generated: V('informative-color-300'), ready: V('color-teal-700'), toFix: V('warning-color-500') };
   // Vista de hoy: solo los estados que ya existen (la barra de entrega y el detalle de cada deporte).
   // Colores de las tarjetas: Generadas (naranja, en un tono más claro para que la barra no pese), Por subsanar (amarillo) y Entregadas (azul).
-  const CA = { gen: 'var(--naotech-color-orange-300,#ffbf75)', sub: T('yellow', '#fbd100'), ent: T('blue', '#1f78d1') };
+  const CA = { gen: V('caution-color-300'), sub: V('warning-color-700'), ent: V('informative-color-700') };
   const LEGEND_A = [['Entregadas', CA.ent], ['Generadas sin entregar', CA.gen], ['Por subsanar', CA.sub]];
   const LEGEND_B = [['Entregadas', CB.delivered], ['Impresas', CB.printed], ['Generadas sin imprimir', CB.generated], ['Listos sin acreditar', CB.ready], ['Por subsanar', CB.toFix]];
 
@@ -81,17 +82,19 @@
   const DELEGS = [['all', 'Todas las delegaciones', 1], ['ant', 'Antioquia', 0.11], ['atl', 'Atlántico', 0.06], ['bog', 'Bogotá D.C.', 0.13], ['val', 'Valle del Cauca', 0.09], ['san', 'Santander', 0.05]];
   const FASES = ['Nacionales', 'Regional Conjunto', 'Regional Atletismo'];
   const TOTAL = 1123;
-  const C_PEND = 'var(--naotech-color-gray-300,#d0d4e6)', C_ENT = T('green', '#1f8923');
 
-  // La vista (hoy / todos) la elige el marco con ResumenVista.set; se recuerda en localStorage y también acepta ?vista=todos.
+  // La vista la elige el marco con ResumenVista.set (se guarda en localStorage); ?vista=hoy|todos manda sobre lo guardado.
   const VKEY = 'naowee.vistas.acreditaciones';
-  const vistaInicial = () => { try { return /[?&]vista=todos/.test(location.search) || localStorage.getItem(VKEY) === 'todos' ? 'todos' : 'hoy'; } catch (e) { return 'hoy'; } };
+  const vistaInicial = () => {
+    const q = new URLSearchParams(location.search).get('vista');
+    if (q === 'hoy' || q === 'todos') return q;
+    try { return localStorage.getItem(VKEY) === 'todos' ? 'todos' : 'hoy'; } catch (e) { return 'hoy'; }
+  };
   const st = { vista: vistaInicial(), fase: 'Nacionales', deleg: 'all', family: 'all', fn: 'Todas', menu: false, supOpen: false, q: '', page: 1, anim: 'all', fx: '', pop: new Set(), open: new Set(['Taekwondo']) };
   const PAGE = 5;
   const fmt = (v) => Number(v).toLocaleString('es-CO');
   const pct = (v) => Math.round(v) + ' %';
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const badge = (theme, txt) => `<span class="nwt-badge" role="status" nwt-theme="${theme}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${txt}</div></div></span>`;
   const stat = (icon, theme, label, value, hint) =>
     `<div class="nwt-stat-card"${theme ? ` nwt-theme="${theme}"` : ''}><div class="nwt-stat-card__content"><span class="nwt-stat-card__label">${label}</span><span class="nwt-stat-card__value">${value}</span><span class="nwt-stat-card__hint">${hint}</span></div><div class="nwt-stat-card__icon"><div class="nwt-icon"><i class="naotech-icon-${icon}"></i></div></div></div>`;
   const card = (cls, inner) => `<div class="nwt-card ${cls}" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__header"></div><div class="nwt-card__content">${inner}</div></div></div>`;
@@ -189,7 +192,7 @@
     const body = pageRows.map((r) => {
       const open = st.open.has(r.sport);
       const wd = (w) => `style="width:${w}%"`;
-      const tog = `<button type="button" class="nws-summary__toggle" data-open="${esc(r.sport)}" aria-expanded="${open}"><div class="nwt-icon nws-summary__chevron"><i class="naotech-icon-chevron-right"></i></div><span class="nwt-text-font-medium">${esc(r.sport)}</span></button>`;
+      const tog = `<button type="button" class="nws-summary__toggle" data-open="${esc(r.sport)}" aria-expanded="${open}"><div class="nwt-icon nws-summary__chevron"><i class="naotech-icon-chevron-right"></i></div><span class="nwt-body-font-medium">${esc(r.sport)}</span></button>`;
       if (B) {
         const share = (v) => (r.ins ? (v / r.ins) * 100 : 0);
         const parts = [['Entregadas', r.e, CB.delivered], ['Impresas sin entregar', r.p - r.e, CB.printed], ['Generadas sin imprimir', r.g - r.p, CB.generated], ['Listos sin acreditar', r.rd, CB.ready], ['Por subsanar', r.sub, CB.toFix]];
@@ -251,7 +254,7 @@
         stat('copy', '', 'Generadas', fmt(G), sportFamily ? `+ ${fmt(SUB)} por subsanar · ${fmt(G + SUB)} en total` : 'Acreditaciones activas') +
         stat('edit', 'warning', 'Por subsanar', fmt(sportFamily ? SUB : 0), 'Por parte del Ministerio') +
         stat('history', 'informative', 'Entregadas', fmt(sportFamily ? E : 0), sportFamily ? `${pc(E, G)} % de las generadas` : 'Tienen fecha de entrega registrada') + `</div>`)) +
-      card('rsa-rolcard', `<div class="rsa-rolhead"><span class="nwt-text-font-medium">Generadas por rol</span></div>` +
+      card('rsa-rolcard', `<div class="rsa-rolhead"><span class="nwt-body-font-medium">Generadas por rol</span></div>` +
         (() => {
           let acc = 0;
           const seg = bar.map((b, i) => { const w = (b.count / TOT) * 100, c = acc + w / 2; acc += w; const p = b.count / TOT < 0.005 ? '< 1 %' : pct(w); return { b, w, c, p, i }; });
@@ -263,7 +266,7 @@
           `</div>`;
         })()) +
       (sportFamily ? (
-      `<div class="nws-summary__table-head"><span class="nwt-text-font-medium">Avance por ${UNIT().uno}</span>` +
+      `<div class="nws-summary__table-head"><span class="nwt-body-font-medium">Avance por ${UNIT().uno}</span>` +
         `<ul class="rsa-leg rsa-leg--top" aria-label="Leyenda">${(B ? LEGEND_B : LEGEND_A).map((l) => `<li>${dot(l[1])}${l[0]}</li>`).join('')}</ul>` +
       `</div>` +
       card('nws-summary__table', `<div class="rsa-headtools">` + (sportFamily ? `<label class="rsa-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" data-q placeholder="Buscar ${UNIT().uno}" aria-label="Buscar ${UNIT().uno}" value="${esc(st.q)}"></label>` : '') +
