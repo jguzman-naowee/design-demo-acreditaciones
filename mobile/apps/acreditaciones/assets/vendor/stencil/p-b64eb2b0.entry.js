@@ -1,0 +1,1 @@
+import{r as e,h as o,a}from"./p-BxVpwSiF.js";const s=class{constructor(o){e(this,o)}nwtTheme;render(){return o(a,{key:"e7f5a80914fc02c7749189947b4b9fe012a2194a",class:"nwt-logo-naowee"})}};export{s as nwt_logo_naowee}

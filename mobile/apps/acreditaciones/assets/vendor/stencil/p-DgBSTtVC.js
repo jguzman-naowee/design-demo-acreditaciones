@@ -1,0 +1,1 @@
+function o(o,t){if(void 0!==o.key)return o.key;const{value:n}=o;return"string"==typeof n||"number"==typeof n||"boolean"==typeof n?String(n):`option-${t}`}export{o}

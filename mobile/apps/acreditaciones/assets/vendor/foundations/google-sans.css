@@ -1,0 +1,37 @@
+/* sdk-frontend-foundations 4.7.0 · fonts/google-sans.scss con rutas relativas: no editar a mano.
+   Cargarlo después de styles.css elige Google Sans como fuente base de la demo. */
+@font-face {
+  font-family: -naotech-sdk-google-sans;
+  font-style: normal;
+  font-weight: 100 400;
+  src: url('fonts/google-sans/GoogleSans-Regular.ttf')
+    format('truetype');
+}
+
+@font-face {
+  font-family: -naotech-sdk-google-sans;
+  font-style: normal;
+  font-weight: 500;
+  src: url('fonts/google-sans/GoogleSans-Medium.ttf')
+    format('truetype');
+}
+
+@font-face {
+  font-family: -naotech-sdk-google-sans;
+  font-style: normal;
+  font-weight: 600;
+  src: url('fonts/google-sans/GoogleSans-SemiBold.ttf')
+    format('truetype');
+}
+
+@font-face {
+  font-family: -naotech-sdk-google-sans;
+  font-style: normal;
+  font-weight: 700 900;
+  src: url('fonts/google-sans/GoogleSans-Bold.ttf')
+    format('truetype');
+}
+
+:root {
+  --naotech-sdk-font-family-base: -naotech-sdk-google-sans;
+}

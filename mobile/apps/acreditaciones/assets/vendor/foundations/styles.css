@@ -1,3 +1,4 @@
+/* sdk-frontend-foundations 4.7.0 · copiado por scripts/sync-foundations.mjs: no editar a mano */
 :root {
   --naotech-color-default-050: #fff3e6;
   --naotech-color-default-100: #ffedc7;
@@ -20,17 +21,18 @@
   --naotech-color-dark-default-700: #ffa366;
   --naotech-color-dark-default-800: #ffb780;
   --naotech-color-dark-default-900: #ffc894;
-  --naotech-color-dark-default-backdrop: rgb(255, 163, 102, 0.2);
-  --naotech-color-blue-050: #ecfbff;
-  --naotech-color-blue-100: #eef5ff;
-  --naotech-color-blue-200: #b8d4f2;
-  --naotech-color-blue-300: #64d5fc;
-  --naotech-color-blue-400: #1eb8f2;
-  --naotech-color-blue-500: #1e91ff;
-  --naotech-color-blue-600: #0675ff;
-  --naotech-color-blue-700: #1f78d1;
-  --naotech-color-blue-800: #084ec5;
-  --naotech-color-blue-900: #0d459b;
+  --naotech-color-dark-default-backdrop: rgba(255, 163, 102, 0.2);
+  --naotech-color-blue-050: #f0fdff;
+  --naotech-color-blue-100: #cef4ff;
+  --naotech-color-blue-200: #ace7ff;
+  --naotech-color-blue-300: #89d6ff;
+  --naotech-color-blue-400: #67c2ff;
+  --naotech-color-blue-500: #45a8ff;
+  --naotech-color-blue-600: #228bff;
+  --naotech-color-blue-700: #006aff;
+  --naotech-color-blue-800: #004edd;
+  --naotech-color-blue-900: #0037ba;
+  --naotech-color-blue-backdrop: rgba(0, 106, 255, 0.2);
   --naotech-color-dark-blue-050: #002b5b;
   --naotech-color-dark-blue-100: #005ab3;
   --naotech-color-dark-blue-200: #006ee6;
@@ -41,6 +43,7 @@
   --naotech-color-dark-blue-700: #a7e3ff;
   --naotech-color-dark-blue-800: #ceefff;
   --naotech-color-dark-blue-900: #e9f8ff;
+  --naotech-color-dark-blue-backdrop: rgba(167, 227, 255, 0.2);
   --naotech-color-indigo-050: #edf3ff;
   --naotech-color-indigo-100: #e9f1ff;
   --naotech-color-indigo-200: #dee9ff;
@@ -50,7 +53,8 @@
   --naotech-color-indigo-600: #5c70fa;
   --naotech-color-indigo-700: #434ce4;
   --naotech-color-indigo-800: #353ac5;
-  --naotech-color-indigo-900: #002b5b;
+  --naotech-color-indigo-900: #2b2fa1;
+  --naotech-color-indigo-backdrop: rgba(67, 76, 228, 0.2);
   --naotech-color-dark-indigo-050: #1e1f34;
   --naotech-color-dark-indigo-100: #21254a;
   --naotech-color-dark-indigo-200: #202546;
@@ -61,9 +65,10 @@
   --naotech-color-dark-indigo-700: #6382fd;
   --naotech-color-dark-indigo-800: #7d99fc;
   --naotech-color-dark-indigo-900: #94aeff;
+  --naotech-color-dark-indigo-backdrop: rgba(99, 130, 253, 0.2);
   --naotech-color-green-050: #f0fdf0;
-  --naotech-color-green-100: #e6f4e7;
-  --naotech-color-green-200: #b7dfb9;
+  --naotech-color-green-100: #defade;
+  --naotech-color-green-200: #bdf5be;
   --naotech-color-green-300: #8bea8d;
   --naotech-color-green-400: #50d853;
   --naotech-color-green-500: #28bf2d;
@@ -71,6 +76,7 @@
   --naotech-color-green-700: #1f8923;
   --naotech-color-green-800: #17641a;
   --naotech-color-green-900: #124515;
+  --naotech-color-green-backdrop: rgba(31, 137, 35, 0.2);
   --naotech-color-dark-green-050: #0f2411;
   --naotech-color-dark-green-100: #17211b;
   --naotech-color-dark-green-200: #1d2f1f;
@@ -81,6 +87,7 @@
   --naotech-color-dark-green-700: #6cd56e;
   --naotech-color-dark-green-800: #85e587;
   --naotech-color-dark-green-900: #a0eea2;
+  --naotech-color-dark-green-backdrop: rgba(108, 213, 110, 0.2);
   --naotech-color-yellow-050: #feffe7;
   --naotech-color-yellow-100: #fffbd9;
   --naotech-color-yellow-200: #fff7b9;
@@ -91,6 +98,7 @@
   --naotech-color-yellow-700: #fbd100;
   --naotech-color-yellow-800: #f9c200;
   --naotech-color-yellow-900: #f5b800;
+  --naotech-color-yellow-backdrop: rgba(251, 209, 0, 0.2);
   --naotech-color-dark-yellow-050: #292419;
   --naotech-color-dark-yellow-100: #332615;
   --naotech-color-dark-yellow-200: #3d341a;
@@ -101,6 +109,7 @@
   --naotech-color-dark-yellow-700: #fae76b;
   --naotech-color-dark-yellow-800: #fcee92;
   --naotech-color-dark-yellow-900: #fff5a8;
+  --naotech-color-dark-yellow-backdrop: rgba(250, 231, 107, 0.2);
   --naotech-color-orange-050: #fff3e6;
   --naotech-color-orange-100: #ffedc7;
   --naotech-color-orange-200: #ffdaa3;
@@ -111,6 +120,7 @@
   --naotech-color-orange-700: #d74009;
   --naotech-color-orange-800: #b83100;
   --naotech-color-orange-900: #942700;
+  --naotech-color-orange-backdrop: rgba(215, 64, 9, 0.2);
   --naotech-color-dark-orange-050: #281a15;
   --naotech-color-dark-orange-100: #381510;
   --naotech-color-dark-orange-200: #452717;
@@ -121,16 +131,18 @@
   --naotech-color-dark-orange-700: #ffa366;
   --naotech-color-dark-orange-800: #ffb780;
   --naotech-color-dark-orange-900: #ffc894;
+  --naotech-color-dark-orange-backdrop: rgba(255, 163, 102, 0.2);
   --naotech-color-red-050: #fff0ee;
   --naotech-color-red-100: #ffe5e9;
-  --naotech-color-red-200: #ffc4bb;
+  --naotech-color-red-200: #fecdd4;
   --naotech-color-red-300: #fcabb6;
   --naotech-color-red-400: #fe8091;
   --naotech-color-red-500: #fb5067;
   --naotech-color-red-600: #ed314a;
-  --naotech-color-red-700: #d92d20;
+  --naotech-color-red-700: #da1630;
   --naotech-color-red-800: #c4031d;
   --naotech-color-red-900: #9e0015;
+  --naotech-color-red-backdrop: rgba(218, 22, 48, 0.2);
   --naotech-color-dark-red-050: #2b171d;
   --naotech-color-dark-red-100: #3b161d;
   --naotech-color-dark-red-200: #3d1a22;
@@ -141,16 +153,18 @@
   --naotech-color-dark-red-700: #fe94a3;
   --naotech-color-dark-red-800: #ffa8b4;
   --naotech-color-dark-red-900: #ffb8c1;
+  --naotech-color-dark-red-backdrop: rgba(254, 148, 163, 0.2);
   --naotech-color-gray-050: #fafbff;
-  --naotech-color-gray-100: #f5f6fa;
+  --naotech-color-gray-100: #f4f5f9;
   --naotech-color-gray-200: #e7e9f3;
   --naotech-color-gray-300: #d0d4e6;
-  --naotech-color-gray-400: #b4b9d4;
-  --naotech-color-gray-500: #9ca0b8;
+  --naotech-color-gray-400: #b5b9d4;
+  --naotech-color-gray-500: #9c9ebf;
   --naotech-color-gray-600: #8788ab;
   --naotech-color-gray-700: #646587;
   --naotech-color-gray-800: #434565;
   --naotech-color-gray-900: #282834;
+  --naotech-color-gray-backdrop: rgba(100, 101, 135, 0.2);
   --naotech-color-dark-gray-050: #181820;
   --naotech-color-dark-gray-100: #1e1e29;
   --naotech-color-dark-gray-200: #20202c;
@@ -161,6 +175,7 @@
   --naotech-color-dark-gray-700: #a3a3bd;
   --naotech-color-dark-gray-800: #c8c8da;
   --naotech-color-dark-gray-900: #dedfed;
+  --naotech-color-dark-gray-backdrop: rgba(163, 163, 189, 0.2);
   --naotech-color-turquoise-100: #dbfbff;
   --naotech-color-turquoise-200: #007b89;
   --naotech-color-turquoise-300: #22575d;
@@ -221,11 +236,22 @@
   --naotech-sizing-48: 3rem;
   --naotech-sizing-56: 3.5rem;
   --naotech-sizing-64: 4rem;
+  --naotech-target-size-min: var(--naotech-sizing-24);
 }
 :root {
-  --naotech-font-family-base: 'Inter';
-  --naotech-font-family:
-    var(--naotech-font-family-base), -apple-system, BlinkMacSystemFont,
+  --naotech-radius-xs: 0.125rem;
+  --naotech-radius-sm: 0.25rem;
+  --naotech-radius-md: 0.375rem;
+  --naotech-radius-lg: 0.5rem;
+  --naotech-radius-xl: 0.75rem;
+  --naotech-radius-xxl: 1.25rem;
+  --naotech-radius-pill: 9999px;
+  --naotech-radius-circle: 50%;
+}
+:root {
+  --naotech-sdk-font-family-base: -naotech-sdk-inter;
+  --naotech-sdk-font-family:
+    var(--naotech-sdk-font-family-base), -apple-system, BlinkMacSystemFont,
     sans-serif;
   --naotech-font-weight-thin: 100;
   --naotech-font-weight-extralight: 200;
@@ -237,69 +263,102 @@
   --naotech-font-weight-extrabold: 800;
   --naotech-font-weight-black: 900;
   --naotech-heading1-font-size: var(--naotech-sizing-40);
-  --naotech-heading1-letter-spacing: 4%;
+  --naotech-heading1-letter-spacing: 0.04em;
   --naotech-heading1-line-height: var(--naotech-sizing-48);
   --naotech-heading1-font-weight: var(--naotech-font-weight-extrabold);
   --naotech-heading2-font-size: var(--naotech-sizing-36);
-  --naotech-heading2-letter-spacing: 4%;
+  --naotech-heading2-letter-spacing: 0.04em;
   --naotech-heading2-line-height: var(--naotech-sizing-40);
   --naotech-heading2-font-weight: var(--naotech-font-weight-extrabold);
   --naotech-heading3-font-size: var(--naotech-sizing-32);
-  --naotech-heading3-letter-spacing: 3%;
+  --naotech-heading3-letter-spacing: 0.03em;
   --naotech-heading3-line-height: var(--naotech-sizing-36);
   --naotech-heading3-font-weight: var(--naotech-font-weight-extrabold);
   --naotech-heading4-font-size: var(--naotech-sizing-28);
-  --naotech-heading4-letter-spacing: 3%;
+  --naotech-heading4-letter-spacing: 0.03em;
   --naotech-heading4-line-height: var(--naotech-sizing-32);
   --naotech-heading4-font-weight: var(--naotech-font-weight-bold);
   --naotech-heading5-font-size: var(--naotech-sizing-24);
-  --naotech-heading5-letter-spacing: 2%;
+  --naotech-heading5-letter-spacing: 0.02em;
   --naotech-heading5-line-height: var(--naotech-sizing-28);
   --naotech-heading5-font-weight: var(--naotech-font-weight-bold);
   --naotech-heading6-font-size: var(--naotech-sizing-20);
-  --naotech-heading6-letter-spacing: 2%;
+  --naotech-heading6-letter-spacing: 0.02em;
   --naotech-heading6-line-height: var(--naotech-sizing-24);
   --naotech-heading6-font-weight: var(--naotech-font-weight-bold);
   --naotech-subtitle-font-size: var(--naotech-sizing-18);
-  --naotech-subtitle-letter-spacing: 2%;
+  --naotech-subtitle-letter-spacing: 0.02em;
   --naotech-subtitle-line-height: var(--naotech-sizing-20);
   --naotech-subtitle-font-weight: var(--naotech-font-weight-semibold);
   --naotech-body-font-size: var(--naotech-sizing-16);
-  --naotech-body-letter-spacing: 1%;
+  --naotech-body-letter-spacing: 0.01em;
   --naotech-body-line-height: var(--naotech-sizing-18);
   --naotech-body-font-weight: var(--naotech-font-weight-medium);
   --naotech-smalltext-font-size: var(--naotech-sizing-14);
-  --naotech-smalltext-letter-spacing: 1%;
+  --naotech-smalltext-letter-spacing: 0.01em;
   --naotech-smalltext-line-height: var(--naotech-sizing-16);
   --naotech-smalltext-font-weight: var(--naotech-font-weight-regular);
   --naotech-caption-font-size: var(--naotech-sizing-12);
-  --naotech-caption-letter-spacing: 1%;
+  --naotech-caption-letter-spacing: 0.01em;
   --naotech-caption-line-height: var(--naotech-sizing-14);
   --naotech-caption-font-weight: var(--naotech-font-weight-regular);
   --naotech-overline-font-size: var(--naotech-sizing-10);
-  --naotech-overline-letter-spacing: -1%;
+  --naotech-overline-letter-spacing: -0.01em;
   --naotech-overline-line-height: var(--naotech-sizing-12);
   --naotech-overline-font-weight: var(--naotech-font-weight-regular);
+  --naotech-app-letter-spacing: 0.01em;
 }
 :root {
-  --naotech-shadow-small: 0 1px 4px rgba(0, 0, 0, 0.08);
-  --naotech-shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.12);
-  --naotech-shadow-large: 0 20px 60px rgba(0, 0, 0, 0.25);
-  --naotech-shadow-card:
-    0 0 2px rgba(145, 158, 171, 0.2), 0 12px 24px -4px rgba(145, 158, 171, 0.12);
-  --naotech-shadow-tooltip: 0 24px 48px -12px rgba(15, 17, 35, 0.35);
+  --naotech-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --naotech-shadow-2: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --naotech-shadow-4: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --naotech-shadow-6: 0 3px 12px rgba(0, 0, 0, 0.11);
+  --naotech-shadow-8: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --naotech-shadow-16: 0 10px 32px rgba(0, 0, 0, 0.18);
+  --naotech-shadow-24: 0 20px 60px rgba(0, 0, 0, 0.25);
+  --naotech-shadow-16-up: 0 -10px 32px rgba(0, 0, 0, 0.18);
+  --naotech-shadow-small: var(--naotech-shadow-2);
+  --naotech-shadow-medium: var(--naotech-shadow-8);
+  --naotech-shadow-large: var(--naotech-shadow-24);
+}
+body[app-theme='dark'] {
+  --naotech-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.14);
+  --naotech-shadow-2: 0 1px 4px rgba(0, 0, 0, 0.18);
+  --naotech-shadow-4: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --naotech-shadow-6: 0 3px 12px rgba(0, 0, 0, 0.24);
+  --naotech-shadow-8: 0 4px 16px rgba(0, 0, 0, 0.26);
+  --naotech-shadow-16: 0 10px 32px rgba(0, 0, 0, 0.38);
+  --naotech-shadow-24: 0 20px 60px rgba(0, 0, 0, 0.5);
+  --naotech-shadow-16-up: 0 -10px 32px rgba(0, 0, 0, 0.38);
+}
+:root {
+  --naotech-focus-ring-width: 2px;
+  --naotech-focus-ring-offset: 2px;
+}
+:root {
+  --naotech-z-toolbar: 40;
+  --naotech-z-menu: 80;
+  --naotech-z-drawer: 160;
+  --naotech-z-dialog: 240;
+  --naotech-z-snackbar: 320;
 }
 body {
   --naotech-animation-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --naotech-animation-deceleration: cubic-bezier(0, 0, 0.2, 1);
   --naotech-animation-acceleration: cubic-bezier(0.4, 0, 1, 1);
   --naotech-animation-sharp: cubic-bezier(0.4, 0, 0.6, 1);
+  --naotech-duration-fast: 160ms;
+  --naotech-duration-base: 240ms;
+  --naotech-duration-slow: 320ms;
+  --naotech-duration-pulse: 1400ms;
+  --naotech-duration-spin: 800ms;
+  --naotech-motion-distance: var(--naotech-sizing-16);
+  --naotech-motion-scale: 0.92;
 }
 body {
   --naotech-app-background: var(--naotech-color-white-alpha-100);
   --naotech-app-font-color: var(--naotech-color-gray-900);
   --naotech-app-link-color: var(--naotech-color-link-light);
-  --naotech-theme-font-color: var(--naotech-color-white-alpha-100);
   --naotech-primary-color-disabled: var(--naotech-color-gray-300);
   --naotech-primary-color-disabled-loading: var(--naotech-color-white-alpha-30);
   --naotech-primary-color-text-normal: var(--naotech-color-white-alpha-100);
@@ -429,6 +488,13 @@ body {
   --naotech-primary-shadow-600: 0 0 0 2px var(--naotech-color-default-600);
   --naotech-primary-shadow-700: 0 0 0 2px var(--naotech-color-default-700);
   --naotech-primary-backdrop: var(--naotech-color-default-backdrop);
+  --naotech-primary-font-color: var(--naotech-color-white-alpha-100);
+  --naotech-primary-subtle-text: var(--naotech-color-default-900);
+  --naotech-primary-focus-ring: var(--naotech-color-default-700);
+  --naotech-primary-focus-shadow:
+    0 0 0 2px var(--naotech-primary-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-default-700) 15%, transparent);
   --naotech-secondary-color-050: var(--naotech-color-indigo-050);
   --naotech-secondary-color-100: var(--naotech-color-indigo-100);
   --naotech-secondary-color-200: var(--naotech-color-indigo-200);
@@ -487,6 +553,13 @@ body {
   --naotech-secondary-shadow-600: 0 0 0 2px var(--naotech-color-indigo-600);
   --naotech-secondary-shadow-700: 0 0 0 2px var(--naotech-color-indigo-700);
   --naotech-secondary-backdrop: var(--naotech-color-indigo-backdrop);
+  --naotech-secondary-font-color: var(--naotech-color-white-alpha-100);
+  --naotech-secondary-subtle-text: var(--naotech-color-indigo-900);
+  --naotech-secondary-focus-ring: var(--naotech-color-indigo-700);
+  --naotech-secondary-focus-shadow:
+    0 0 0 2px var(--naotech-secondary-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-indigo-700) 15%, transparent);
   --naotech-informative-color-050: var(--naotech-color-blue-050);
   --naotech-informative-color-100: var(--naotech-color-blue-100);
   --naotech-informative-color-200: var(--naotech-color-blue-200);
@@ -545,6 +618,12 @@ body {
   --naotech-informative-shadow-600: 0 0 0 2px var(--naotech-color-blue-600);
   --naotech-informative-shadow-700: 0 0 0 2px var(--naotech-color-blue-700);
   --naotech-informative-backdrop: var(--naotech-color-blue-backdrop);
+  --naotech-informative-font-color: var(--naotech-color-white-alpha-100);
+  --naotech-informative-subtle-text: var(--naotech-color-blue-900);
+  --naotech-informative-focus-ring: var(--naotech-color-blue-700);
+  --naotech-informative-focus-shadow:
+    0 0 0 2px var(--naotech-informative-focus-ring),
+    0 0 0 5px color-mix(in srgb, var(--naotech-color-blue-700) 15%, transparent);
   --naotech-positive-color-050: var(--naotech-color-green-050);
   --naotech-positive-color-100: var(--naotech-color-green-100);
   --naotech-positive-color-200: var(--naotech-color-green-200);
@@ -603,6 +682,13 @@ body {
   --naotech-positive-shadow-600: 0 0 0 2px var(--naotech-color-green-600);
   --naotech-positive-shadow-700: 0 0 0 2px var(--naotech-color-green-700);
   --naotech-positive-backdrop: var(--naotech-color-green-backdrop);
+  --naotech-positive-font-color: var(--naotech-color-white-alpha-100);
+  --naotech-positive-subtle-text: var(--naotech-color-green-900);
+  --naotech-positive-focus-ring: var(--naotech-color-green-700);
+  --naotech-positive-focus-shadow:
+    0 0 0 2px var(--naotech-positive-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-green-700) 15%, transparent);
   --naotech-warning-color-050: var(--naotech-color-yellow-050);
   --naotech-warning-color-100: var(--naotech-color-yellow-100);
   --naotech-warning-color-200: var(--naotech-color-yellow-200);
@@ -661,6 +747,13 @@ body {
   --naotech-warning-shadow-600: 0 0 0 2px var(--naotech-color-yellow-600);
   --naotech-warning-shadow-700: 0 0 0 2px var(--naotech-color-yellow-700);
   --naotech-warning-backdrop: var(--naotech-color-yellow-backdrop);
+  --naotech-warning-font-color: var(--naotech-color-black-alpha-100);
+  --naotech-warning-subtle-text: var(--naotech-color-yellow-900);
+  --naotech-warning-focus-ring: var(--naotech-color-yellow-700);
+  --naotech-warning-focus-shadow:
+    0 0 0 2px var(--naotech-warning-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-yellow-700) 15%, transparent);
   --naotech-caution-color-050: var(--naotech-color-orange-050);
   --naotech-caution-color-100: var(--naotech-color-orange-100);
   --naotech-caution-color-200: var(--naotech-color-orange-200);
@@ -719,6 +812,13 @@ body {
   --naotech-caution-shadow-600: 0 0 0 2px var(--naotech-color-orange-600);
   --naotech-caution-shadow-700: 0 0 0 2px var(--naotech-color-orange-700);
   --naotech-caution-backdrop: var(--naotech-color-orange-backdrop);
+  --naotech-caution-font-color: var(--naotech-color-white-alpha-100);
+  --naotech-caution-subtle-text: var(--naotech-color-orange-900);
+  --naotech-caution-focus-ring: var(--naotech-color-orange-700);
+  --naotech-caution-focus-shadow:
+    0 0 0 2px var(--naotech-caution-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-orange-700) 15%, transparent);
   --naotech-negative-color-050: var(--naotech-color-red-050);
   --naotech-negative-color-100: var(--naotech-color-red-100);
   --naotech-negative-color-200: var(--naotech-color-red-200);
@@ -777,6 +877,12 @@ body {
   --naotech-negative-shadow-600: 0 0 0 2px var(--naotech-color-red-600);
   --naotech-negative-shadow-700: 0 0 0 2px var(--naotech-color-red-700);
   --naotech-negative-backdrop: var(--naotech-color-red-backdrop);
+  --naotech-negative-font-color: var(--naotech-color-white-alpha-100);
+  --naotech-negative-subtle-text: var(--naotech-color-red-900);
+  --naotech-negative-focus-ring: var(--naotech-color-red-700);
+  --naotech-negative-focus-shadow:
+    0 0 0 2px var(--naotech-negative-focus-ring),
+    0 0 0 5px color-mix(in srgb, var(--naotech-color-red-700) 15%, transparent);
   --naotech-neutral-color-050: var(--naotech-color-gray-050);
   --naotech-neutral-color-100: var(--naotech-color-gray-100);
   --naotech-neutral-color-200: var(--naotech-color-gray-200);
@@ -835,6 +941,16 @@ body {
   --naotech-neutral-shadow-600: 0 0 0 2px var(--naotech-color-gray-600);
   --naotech-neutral-shadow-700: 0 0 0 2px var(--naotech-color-gray-700);
   --naotech-neutral-backdrop: var(--naotech-color-gray-backdrop);
+  --naotech-neutral-font-color: var(--naotech-color-white-alpha-100);
+  --naotech-neutral-subtle-text: var(--naotech-color-gray-900);
+  --naotech-neutral-focus-ring: var(--naotech-color-gray-700);
+  --naotech-neutral-focus-shadow:
+    0 0 0 2px var(--naotech-neutral-focus-ring),
+    0 0 0 5px color-mix(in srgb, var(--naotech-color-gray-700) 15%, transparent);
+  --naotech-warning-focus-ring: var(--naotech-color-gray-900);
+  --naotech-warning-subtle-text: var(--naotech-color-gray-900);
+  --naotech-theme-font-color: var(--naotech-primary-font-color);
+  --naotech-theme-focus-ring: var(--naotech-primary-focus-ring);
   --naotech-theme-color-050: var(--naotech-primary-color-050);
   --naotech-theme-color-100: var(--naotech-primary-color-100);
   --naotech-theme-color-200: var(--naotech-primary-color-200);
@@ -846,16 +962,17 @@ body {
   --naotech-theme-color-800: var(--naotech-primary-color-800);
   --naotech-theme-color-900: var(--naotech-primary-color-900);
   --naotech-theme-backdrop: var(--naotech-primary-backdrop);
+  --naotech-primary-color-text-normal: var(--naotech-primary-font-color);
   --naotech-primary-color-normal: var(--naotech-primary-color-700);
   --naotech-primary-color-hover: var(--naotech-primary-color-800);
   --naotech-primary-color-active: var(--naotech-primary-color-900);
   --naotech-primary-color-loading: var(--naotech-primary-color-900);
-  --naotech-secondary-color-text-normal: var(--naotech-primary-color-700);
+  --naotech-secondary-color-text-normal: var(--naotech-primary-subtle-text);
   --naotech-secondary-color-normal: var(--naotech-primary-color-100);
   --naotech-secondary-color-hover: var(--naotech-primary-color-200);
   --naotech-secondary-color-active: var(--naotech-primary-color-300);
   --naotech-secondary-color-loading: var(--naotech-primary-color-300);
-  --naotech-tertiary-color-text-normal: var(--naotech-primary-color-700);
+  --naotech-tertiary-color-text-normal: var(--naotech-primary-subtle-text);
   --naotech-tertiary-color-hover: var(--naotech-primary-color-100);
   --naotech-tertiary-color-active: var(--naotech-primary-color-200);
   --naotech-tertiary-color-loading: var(--naotech-primary-color-200);
@@ -899,6 +1016,84 @@ body {
   --naotech-theme-border-4-700: 4px solid var(--naotech-primary-color-700);
   --naotech-theme-border-4-800: 4px solid var(--naotech-primary-color-800);
   --naotech-theme-border-4-900: 4px solid var(--naotech-primary-color-900);
+  --naotech-theme-focus-shadow: var(--naotech-primary-focus-shadow);
+  --naotech-theme-shadow-200: 0 0 0 3px
+    color-mix(in srgb, var(--naotech-primary-color-700) 15%, transparent);
+  --naotech-theme-shadow-300: 0 0 0 2px var(--naotech-primary-color-300);
+  --naotech-theme-shadow-400: 0 0 0 2px var(--naotech-primary-color-400);
+  --naotech-theme-shadow-500: 0 0 0 2px var(--naotech-primary-color-500);
+  --naotech-theme-shadow-600: 0 0 0 2px var(--naotech-primary-color-600);
+  --naotech-theme-shadow-700: 0 0 0 2px var(--naotech-primary-color-700);
+}
+body *[nwt-theme='primary'] {
+  --naotech-theme-font-color: var(--naotech-primary-font-color);
+  --naotech-theme-focus-ring: var(--naotech-primary-focus-ring);
+  --naotech-theme-color-050: var(--naotech-primary-color-050);
+  --naotech-theme-color-100: var(--naotech-primary-color-100);
+  --naotech-theme-color-200: var(--naotech-primary-color-200);
+  --naotech-theme-color-300: var(--naotech-primary-color-300);
+  --naotech-theme-color-400: var(--naotech-primary-color-400);
+  --naotech-theme-color-500: var(--naotech-primary-color-500);
+  --naotech-theme-color-600: var(--naotech-primary-color-600);
+  --naotech-theme-color-700: var(--naotech-primary-color-700);
+  --naotech-theme-color-800: var(--naotech-primary-color-800);
+  --naotech-theme-color-900: var(--naotech-primary-color-900);
+  --naotech-theme-backdrop: var(--naotech-primary-backdrop);
+  --naotech-primary-color-text-normal: var(--naotech-primary-font-color);
+  --naotech-primary-color-normal: var(--naotech-primary-color-700);
+  --naotech-primary-color-hover: var(--naotech-primary-color-800);
+  --naotech-primary-color-active: var(--naotech-primary-color-900);
+  --naotech-primary-color-loading: var(--naotech-primary-color-900);
+  --naotech-secondary-color-text-normal: var(--naotech-primary-subtle-text);
+  --naotech-secondary-color-normal: var(--naotech-primary-color-100);
+  --naotech-secondary-color-hover: var(--naotech-primary-color-200);
+  --naotech-secondary-color-active: var(--naotech-primary-color-300);
+  --naotech-secondary-color-loading: var(--naotech-primary-color-300);
+  --naotech-tertiary-color-text-normal: var(--naotech-primary-subtle-text);
+  --naotech-tertiary-color-hover: var(--naotech-primary-color-100);
+  --naotech-tertiary-color-active: var(--naotech-primary-color-200);
+  --naotech-tertiary-color-loading: var(--naotech-primary-color-200);
+  --naotech-theme-border-1-050: 1px solid var(--naotech-primary-color-050);
+  --naotech-theme-border-1-100: 1px solid var(--naotech-primary-color-100);
+  --naotech-theme-border-1-200: 1px solid var(--naotech-primary-color-200);
+  --naotech-theme-border-1-300: 1px solid var(--naotech-primary-color-300);
+  --naotech-theme-border-1-400: 1px solid var(--naotech-primary-color-400);
+  --naotech-theme-border-1-500: 1px solid var(--naotech-primary-color-500);
+  --naotech-theme-border-1-600: 1px solid var(--naotech-primary-color-600);
+  --naotech-theme-border-1-700: 1px solid var(--naotech-primary-color-700);
+  --naotech-theme-border-1-800: 1px solid var(--naotech-primary-color-800);
+  --naotech-theme-border-1-900: 1px solid var(--naotech-primary-color-900);
+  --naotech-theme-border-2-050: 2px solid var(--naotech-primary-color-050);
+  --naotech-theme-border-2-100: 2px solid var(--naotech-primary-color-100);
+  --naotech-theme-border-2-200: 2px solid var(--naotech-primary-color-200);
+  --naotech-theme-border-2-300: 2px solid var(--naotech-primary-color-300);
+  --naotech-theme-border-2-400: 2px solid var(--naotech-primary-color-400);
+  --naotech-theme-border-2-500: 2px solid var(--naotech-primary-color-500);
+  --naotech-theme-border-2-600: 2px solid var(--naotech-primary-color-600);
+  --naotech-theme-border-2-700: 2px solid var(--naotech-primary-color-700);
+  --naotech-theme-border-2-800: 2px solid var(--naotech-primary-color-800);
+  --naotech-theme-border-2-900: 2px solid var(--naotech-primary-color-900);
+  --naotech-theme-border-3-050: 3px solid var(--naotech-primary-color-050);
+  --naotech-theme-border-3-100: 3px solid var(--naotech-primary-color-100);
+  --naotech-theme-border-3-200: 3px solid var(--naotech-primary-color-200);
+  --naotech-theme-border-3-300: 3px solid var(--naotech-primary-color-300);
+  --naotech-theme-border-3-400: 3px solid var(--naotech-primary-color-400);
+  --naotech-theme-border-3-500: 3px solid var(--naotech-primary-color-500);
+  --naotech-theme-border-3-600: 3px solid var(--naotech-primary-color-600);
+  --naotech-theme-border-3-700: 3px solid var(--naotech-primary-color-700);
+  --naotech-theme-border-3-800: 3px solid var(--naotech-primary-color-800);
+  --naotech-theme-border-3-900: 3px solid var(--naotech-primary-color-900);
+  --naotech-theme-border-4-050: 4px solid var(--naotech-primary-color-050);
+  --naotech-theme-border-4-100: 4px solid var(--naotech-primary-color-100);
+  --naotech-theme-border-4-200: 4px solid var(--naotech-primary-color-200);
+  --naotech-theme-border-4-300: 4px solid var(--naotech-primary-color-300);
+  --naotech-theme-border-4-400: 4px solid var(--naotech-primary-color-400);
+  --naotech-theme-border-4-500: 4px solid var(--naotech-primary-color-500);
+  --naotech-theme-border-4-600: 4px solid var(--naotech-primary-color-600);
+  --naotech-theme-border-4-700: 4px solid var(--naotech-primary-color-700);
+  --naotech-theme-border-4-800: 4px solid var(--naotech-primary-color-800);
+  --naotech-theme-border-4-900: 4px solid var(--naotech-primary-color-900);
+  --naotech-theme-focus-shadow: var(--naotech-primary-focus-shadow);
   --naotech-theme-shadow-200: 0 0 0 3px
     color-mix(in srgb, var(--naotech-primary-color-700) 15%, transparent);
   --naotech-theme-shadow-300: 0 0 0 2px var(--naotech-primary-color-300);
@@ -908,6 +1103,8 @@ body {
   --naotech-theme-shadow-700: 0 0 0 2px var(--naotech-primary-color-700);
 }
 body *[nwt-theme='secondary'] {
+  --naotech-theme-font-color: var(--naotech-secondary-font-color);
+  --naotech-theme-focus-ring: var(--naotech-secondary-focus-ring);
   --naotech-theme-color-050: var(--naotech-secondary-color-050);
   --naotech-theme-color-100: var(--naotech-secondary-color-100);
   --naotech-theme-color-200: var(--naotech-secondary-color-200);
@@ -919,16 +1116,17 @@ body *[nwt-theme='secondary'] {
   --naotech-theme-color-800: var(--naotech-secondary-color-800);
   --naotech-theme-color-900: var(--naotech-secondary-color-900);
   --naotech-theme-backdrop: var(--naotech-secondary-backdrop);
+  --naotech-primary-color-text-normal: var(--naotech-secondary-font-color);
   --naotech-primary-color-normal: var(--naotech-secondary-color-700);
   --naotech-primary-color-hover: var(--naotech-secondary-color-800);
   --naotech-primary-color-active: var(--naotech-secondary-color-900);
   --naotech-primary-color-loading: var(--naotech-secondary-color-900);
-  --naotech-secondary-color-text-normal: var(--naotech-secondary-color-700);
+  --naotech-secondary-color-text-normal: var(--naotech-secondary-subtle-text);
   --naotech-secondary-color-normal: var(--naotech-secondary-color-100);
   --naotech-secondary-color-hover: var(--naotech-secondary-color-200);
   --naotech-secondary-color-active: var(--naotech-secondary-color-300);
   --naotech-secondary-color-loading: var(--naotech-secondary-color-300);
-  --naotech-tertiary-color-text-normal: var(--naotech-secondary-color-700);
+  --naotech-tertiary-color-text-normal: var(--naotech-secondary-subtle-text);
   --naotech-tertiary-color-hover: var(--naotech-secondary-color-100);
   --naotech-tertiary-color-active: var(--naotech-secondary-color-200);
   --naotech-tertiary-color-loading: var(--naotech-secondary-color-200);
@@ -972,6 +1170,7 @@ body *[nwt-theme='secondary'] {
   --naotech-theme-border-4-700: 4px solid var(--naotech-secondary-color-700);
   --naotech-theme-border-4-800: 4px solid var(--naotech-secondary-color-800);
   --naotech-theme-border-4-900: 4px solid var(--naotech-secondary-color-900);
+  --naotech-theme-focus-shadow: var(--naotech-secondary-focus-shadow);
   --naotech-theme-shadow-200: 0 0 0 3px
     color-mix(in srgb, var(--naotech-secondary-color-700) 15%, transparent);
   --naotech-theme-shadow-300: 0 0 0 2px var(--naotech-secondary-color-300);
@@ -981,6 +1180,8 @@ body *[nwt-theme='secondary'] {
   --naotech-theme-shadow-700: 0 0 0 2px var(--naotech-secondary-color-700);
 }
 body *[nwt-theme='informative'] {
+  --naotech-theme-font-color: var(--naotech-informative-font-color);
+  --naotech-theme-focus-ring: var(--naotech-informative-focus-ring);
   --naotech-theme-color-050: var(--naotech-informative-color-050);
   --naotech-theme-color-100: var(--naotech-informative-color-100);
   --naotech-theme-color-200: var(--naotech-informative-color-200);
@@ -992,16 +1193,17 @@ body *[nwt-theme='informative'] {
   --naotech-theme-color-800: var(--naotech-informative-color-800);
   --naotech-theme-color-900: var(--naotech-informative-color-900);
   --naotech-theme-backdrop: var(--naotech-informative-backdrop);
+  --naotech-primary-color-text-normal: var(--naotech-informative-font-color);
   --naotech-primary-color-normal: var(--naotech-informative-color-700);
   --naotech-primary-color-hover: var(--naotech-informative-color-800);
   --naotech-primary-color-active: var(--naotech-informative-color-900);
   --naotech-primary-color-loading: var(--naotech-informative-color-900);
-  --naotech-secondary-color-text-normal: var(--naotech-informative-color-700);
+  --naotech-secondary-color-text-normal: var(--naotech-informative-subtle-text);
   --naotech-secondary-color-normal: var(--naotech-informative-color-100);
   --naotech-secondary-color-hover: var(--naotech-informative-color-200);
   --naotech-secondary-color-active: var(--naotech-informative-color-300);
   --naotech-secondary-color-loading: var(--naotech-informative-color-300);
-  --naotech-tertiary-color-text-normal: var(--naotech-informative-color-700);
+  --naotech-tertiary-color-text-normal: var(--naotech-informative-subtle-text);
   --naotech-tertiary-color-hover: var(--naotech-informative-color-100);
   --naotech-tertiary-color-active: var(--naotech-informative-color-200);
   --naotech-tertiary-color-loading: var(--naotech-informative-color-200);
@@ -1045,6 +1247,7 @@ body *[nwt-theme='informative'] {
   --naotech-theme-border-4-700: 4px solid var(--naotech-informative-color-700);
   --naotech-theme-border-4-800: 4px solid var(--naotech-informative-color-800);
   --naotech-theme-border-4-900: 4px solid var(--naotech-informative-color-900);
+  --naotech-theme-focus-shadow: var(--naotech-informative-focus-shadow);
   --naotech-theme-shadow-200: 0 0 0 3px
     color-mix(in srgb, var(--naotech-informative-color-700) 15%, transparent);
   --naotech-theme-shadow-300: 0 0 0 2px var(--naotech-informative-color-300);
@@ -1054,6 +1257,8 @@ body *[nwt-theme='informative'] {
   --naotech-theme-shadow-700: 0 0 0 2px var(--naotech-informative-color-700);
 }
 body *[nwt-theme='positive'] {
+  --naotech-theme-font-color: var(--naotech-positive-font-color);
+  --naotech-theme-focus-ring: var(--naotech-positive-focus-ring);
   --naotech-theme-color-050: var(--naotech-positive-color-050);
   --naotech-theme-color-100: var(--naotech-positive-color-100);
   --naotech-theme-color-200: var(--naotech-positive-color-200);
@@ -1065,16 +1270,17 @@ body *[nwt-theme='positive'] {
   --naotech-theme-color-800: var(--naotech-positive-color-800);
   --naotech-theme-color-900: var(--naotech-positive-color-900);
   --naotech-theme-backdrop: var(--naotech-positive-backdrop);
+  --naotech-primary-color-text-normal: var(--naotech-positive-font-color);
   --naotech-primary-color-normal: var(--naotech-positive-color-700);
   --naotech-primary-color-hover: var(--naotech-positive-color-800);
   --naotech-primary-color-active: var(--naotech-positive-color-900);
   --naotech-primary-color-loading: var(--naotech-positive-color-900);
-  --naotech-secondary-color-text-normal: var(--naotech-positive-color-700);
+  --naotech-secondary-color-text-normal: var(--naotech-positive-subtle-text);
   --naotech-secondary-color-normal: var(--naotech-positive-color-100);
   --naotech-secondary-color-hover: var(--naotech-positive-color-200);
   --naotech-secondary-color-active: var(--naotech-positive-color-300);
   --naotech-secondary-color-loading: var(--naotech-positive-color-300);
-  --naotech-tertiary-color-text-normal: var(--naotech-positive-color-700);
+  --naotech-tertiary-color-text-normal: var(--naotech-positive-subtle-text);
   --naotech-tertiary-color-hover: var(--naotech-positive-color-100);
   --naotech-tertiary-color-active: var(--naotech-positive-color-200);
   --naotech-tertiary-color-loading: var(--naotech-positive-color-200);
@@ -1118,6 +1324,7 @@ body *[nwt-theme='positive'] {
   --naotech-theme-border-4-700: 4px solid var(--naotech-positive-color-700);
   --naotech-theme-border-4-800: 4px solid var(--naotech-positive-color-800);
   --naotech-theme-border-4-900: 4px solid var(--naotech-positive-color-900);
+  --naotech-theme-focus-shadow: var(--naotech-positive-focus-shadow);
   --naotech-theme-shadow-200: 0 0 0 3px
     color-mix(in srgb, var(--naotech-positive-color-700) 15%, transparent);
   --naotech-theme-shadow-300: 0 0 0 2px var(--naotech-positive-color-300);
@@ -1127,7 +1334,8 @@ body *[nwt-theme='positive'] {
   --naotech-theme-shadow-700: 0 0 0 2px var(--naotech-positive-color-700);
 }
 body *[nwt-theme='warning'] {
-  --naotech-theme-font-color: var(--naotech-color-black-alpha-100);
+  --naotech-theme-font-color: var(--naotech-warning-font-color);
+  --naotech-theme-focus-ring: var(--naotech-warning-focus-ring);
   --naotech-theme-color-050: var(--naotech-warning-color-050);
   --naotech-theme-color-100: var(--naotech-warning-color-100);
   --naotech-theme-color-200: var(--naotech-warning-color-200);
@@ -1139,16 +1347,17 @@ body *[nwt-theme='warning'] {
   --naotech-theme-color-800: var(--naotech-warning-color-800);
   --naotech-theme-color-900: var(--naotech-warning-color-900);
   --naotech-theme-backdrop: var(--naotech-warning-backdrop);
+  --naotech-primary-color-text-normal: var(--naotech-warning-font-color);
   --naotech-primary-color-normal: var(--naotech-warning-color-700);
   --naotech-primary-color-hover: var(--naotech-warning-color-800);
   --naotech-primary-color-active: var(--naotech-warning-color-900);
   --naotech-primary-color-loading: var(--naotech-warning-color-900);
-  --naotech-secondary-color-text-normal: var(--naotech-warning-color-700);
+  --naotech-secondary-color-text-normal: var(--naotech-warning-subtle-text);
   --naotech-secondary-color-normal: var(--naotech-warning-color-100);
   --naotech-secondary-color-hover: var(--naotech-warning-color-200);
   --naotech-secondary-color-active: var(--naotech-warning-color-300);
   --naotech-secondary-color-loading: var(--naotech-warning-color-300);
-  --naotech-tertiary-color-text-normal: var(--naotech-warning-color-700);
+  --naotech-tertiary-color-text-normal: var(--naotech-warning-subtle-text);
   --naotech-tertiary-color-hover: var(--naotech-warning-color-100);
   --naotech-tertiary-color-active: var(--naotech-warning-color-200);
   --naotech-tertiary-color-loading: var(--naotech-warning-color-200);
@@ -1192,6 +1401,7 @@ body *[nwt-theme='warning'] {
   --naotech-theme-border-4-700: 4px solid var(--naotech-warning-color-700);
   --naotech-theme-border-4-800: 4px solid var(--naotech-warning-color-800);
   --naotech-theme-border-4-900: 4px solid var(--naotech-warning-color-900);
+  --naotech-theme-focus-shadow: var(--naotech-warning-focus-shadow);
   --naotech-theme-shadow-200: 0 0 0 3px
     color-mix(in srgb, var(--naotech-warning-color-700) 15%, transparent);
   --naotech-theme-shadow-300: 0 0 0 2px var(--naotech-warning-color-300);
@@ -1201,6 +1411,8 @@ body *[nwt-theme='warning'] {
   --naotech-theme-shadow-700: 0 0 0 2px var(--naotech-warning-color-700);
 }
 body *[nwt-theme='caution'] {
+  --naotech-theme-font-color: var(--naotech-caution-font-color);
+  --naotech-theme-focus-ring: var(--naotech-caution-focus-ring);
   --naotech-theme-color-050: var(--naotech-caution-color-050);
   --naotech-theme-color-100: var(--naotech-caution-color-100);
   --naotech-theme-color-200: var(--naotech-caution-color-200);
@@ -1212,16 +1424,17 @@ body *[nwt-theme='caution'] {
   --naotech-theme-color-800: var(--naotech-caution-color-800);
   --naotech-theme-color-900: var(--naotech-caution-color-900);
   --naotech-theme-backdrop: var(--naotech-caution-backdrop);
+  --naotech-primary-color-text-normal: var(--naotech-caution-font-color);
   --naotech-primary-color-normal: var(--naotech-caution-color-700);
   --naotech-primary-color-hover: var(--naotech-caution-color-800);
   --naotech-primary-color-active: var(--naotech-caution-color-900);
   --naotech-primary-color-loading: var(--naotech-caution-color-900);
-  --naotech-secondary-color-text-normal: var(--naotech-caution-color-700);
+  --naotech-secondary-color-text-normal: var(--naotech-caution-subtle-text);
   --naotech-secondary-color-normal: var(--naotech-caution-color-100);
   --naotech-secondary-color-hover: var(--naotech-caution-color-200);
   --naotech-secondary-color-active: var(--naotech-caution-color-300);
   --naotech-secondary-color-loading: var(--naotech-caution-color-300);
-  --naotech-tertiary-color-text-normal: var(--naotech-caution-color-700);
+  --naotech-tertiary-color-text-normal: var(--naotech-caution-subtle-text);
   --naotech-tertiary-color-hover: var(--naotech-caution-color-100);
   --naotech-tertiary-color-active: var(--naotech-caution-color-200);
   --naotech-tertiary-color-loading: var(--naotech-caution-color-200);
@@ -1265,6 +1478,7 @@ body *[nwt-theme='caution'] {
   --naotech-theme-border-4-700: 4px solid var(--naotech-caution-color-700);
   --naotech-theme-border-4-800: 4px solid var(--naotech-caution-color-800);
   --naotech-theme-border-4-900: 4px solid var(--naotech-caution-color-900);
+  --naotech-theme-focus-shadow: var(--naotech-caution-focus-shadow);
   --naotech-theme-shadow-200: 0 0 0 3px
     color-mix(in srgb, var(--naotech-caution-color-700) 15%, transparent);
   --naotech-theme-shadow-300: 0 0 0 2px var(--naotech-caution-color-300);
@@ -1274,6 +1488,8 @@ body *[nwt-theme='caution'] {
   --naotech-theme-shadow-700: 0 0 0 2px var(--naotech-caution-color-700);
 }
 body *[nwt-theme='negative'] {
+  --naotech-theme-font-color: var(--naotech-negative-font-color);
+  --naotech-theme-focus-ring: var(--naotech-negative-focus-ring);
   --naotech-theme-color-050: var(--naotech-negative-color-050);
   --naotech-theme-color-100: var(--naotech-negative-color-100);
   --naotech-theme-color-200: var(--naotech-negative-color-200);
@@ -1285,16 +1501,17 @@ body *[nwt-theme='negative'] {
   --naotech-theme-color-800: var(--naotech-negative-color-800);
   --naotech-theme-color-900: var(--naotech-negative-color-900);
   --naotech-theme-backdrop: var(--naotech-negative-backdrop);
+  --naotech-primary-color-text-normal: var(--naotech-negative-font-color);
   --naotech-primary-color-normal: var(--naotech-negative-color-700);
   --naotech-primary-color-hover: var(--naotech-negative-color-800);
   --naotech-primary-color-active: var(--naotech-negative-color-900);
   --naotech-primary-color-loading: var(--naotech-negative-color-900);
-  --naotech-secondary-color-text-normal: var(--naotech-negative-color-700);
+  --naotech-secondary-color-text-normal: var(--naotech-negative-subtle-text);
   --naotech-secondary-color-normal: var(--naotech-negative-color-100);
   --naotech-secondary-color-hover: var(--naotech-negative-color-200);
   --naotech-secondary-color-active: var(--naotech-negative-color-300);
   --naotech-secondary-color-loading: var(--naotech-negative-color-300);
-  --naotech-tertiary-color-text-normal: var(--naotech-negative-color-700);
+  --naotech-tertiary-color-text-normal: var(--naotech-negative-subtle-text);
   --naotech-tertiary-color-hover: var(--naotech-negative-color-100);
   --naotech-tertiary-color-active: var(--naotech-negative-color-200);
   --naotech-tertiary-color-loading: var(--naotech-negative-color-200);
@@ -1338,6 +1555,7 @@ body *[nwt-theme='negative'] {
   --naotech-theme-border-4-700: 4px solid var(--naotech-negative-color-700);
   --naotech-theme-border-4-800: 4px solid var(--naotech-negative-color-800);
   --naotech-theme-border-4-900: 4px solid var(--naotech-negative-color-900);
+  --naotech-theme-focus-shadow: var(--naotech-negative-focus-shadow);
   --naotech-theme-shadow-200: 0 0 0 3px
     color-mix(in srgb, var(--naotech-negative-color-700) 15%, transparent);
   --naotech-theme-shadow-300: 0 0 0 2px var(--naotech-negative-color-300);
@@ -1347,6 +1565,8 @@ body *[nwt-theme='negative'] {
   --naotech-theme-shadow-700: 0 0 0 2px var(--naotech-negative-color-700);
 }
 body *[nwt-theme='neutral'] {
+  --naotech-theme-font-color: var(--naotech-neutral-font-color);
+  --naotech-theme-focus-ring: var(--naotech-neutral-focus-ring);
   --naotech-theme-color-050: var(--naotech-neutral-color-050);
   --naotech-theme-color-100: var(--naotech-neutral-color-100);
   --naotech-theme-color-200: var(--naotech-neutral-color-200);
@@ -1358,16 +1578,17 @@ body *[nwt-theme='neutral'] {
   --naotech-theme-color-800: var(--naotech-neutral-color-800);
   --naotech-theme-color-900: var(--naotech-neutral-color-900);
   --naotech-theme-backdrop: var(--naotech-neutral-backdrop);
+  --naotech-primary-color-text-normal: var(--naotech-neutral-font-color);
   --naotech-primary-color-normal: var(--naotech-neutral-color-700);
   --naotech-primary-color-hover: var(--naotech-neutral-color-800);
   --naotech-primary-color-active: var(--naotech-neutral-color-900);
   --naotech-primary-color-loading: var(--naotech-neutral-color-900);
-  --naotech-secondary-color-text-normal: var(--naotech-neutral-color-700);
+  --naotech-secondary-color-text-normal: var(--naotech-neutral-subtle-text);
   --naotech-secondary-color-normal: var(--naotech-neutral-color-100);
   --naotech-secondary-color-hover: var(--naotech-neutral-color-200);
   --naotech-secondary-color-active: var(--naotech-neutral-color-300);
   --naotech-secondary-color-loading: var(--naotech-neutral-color-300);
-  --naotech-tertiary-color-text-normal: var(--naotech-neutral-color-700);
+  --naotech-tertiary-color-text-normal: var(--naotech-neutral-subtle-text);
   --naotech-tertiary-color-hover: var(--naotech-neutral-color-100);
   --naotech-tertiary-color-active: var(--naotech-neutral-color-200);
   --naotech-tertiary-color-loading: var(--naotech-neutral-color-200);
@@ -1411,6 +1632,7 @@ body *[nwt-theme='neutral'] {
   --naotech-theme-border-4-700: 4px solid var(--naotech-neutral-color-700);
   --naotech-theme-border-4-800: 4px solid var(--naotech-neutral-color-800);
   --naotech-theme-border-4-900: 4px solid var(--naotech-neutral-color-900);
+  --naotech-theme-focus-shadow: var(--naotech-neutral-focus-shadow);
   --naotech-theme-shadow-200: 0 0 0 3px
     color-mix(in srgb, var(--naotech-neutral-color-700) 15%, transparent);
   --naotech-theme-shadow-300: 0 0 0 2px var(--naotech-neutral-color-300);
@@ -1423,7 +1645,6 @@ body[app-theme='dark'] {
   --naotech-app-background: var(--naotech-color-gray-900);
   --naotech-app-font-color: var(--naotech-color-white-alpha-100);
   --naotech-app-link-color: var(--naotech-color-link-dark);
-  --naotech-theme-font-color: var(--naotech-color-black-alpha-100);
   --naotech-primary-color-disabled: var(--naotech-color-dark-gray-300);
   --naotech-primary-color-disabled-loading: var(--naotech-color-black-alpha-30);
   --naotech-primary-color-text-normal: var(--naotech-color-black-alpha-100);
@@ -1557,6 +1778,13 @@ body[app-theme='dark'] {
   --naotech-primary-shadow-600: 0 0 0 2px var(--naotech-color-dark-default-600);
   --naotech-primary-shadow-700: 0 0 0 2px var(--naotech-color-dark-default-700);
   --naotech-primary-backdrop: var(--naotech-color-dark-default-backdrop);
+  --naotech-primary-font-color: var(--naotech-color-black-alpha-100);
+  --naotech-primary-subtle-text: var(--naotech-color-dark-default-900);
+  --naotech-primary-focus-ring: var(--naotech-color-dark-default-700);
+  --naotech-primary-focus-shadow:
+    0 0 0 2px var(--naotech-primary-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-dark-default-700) 15%, transparent);
   --naotech-secondary-color-050: var(--naotech-color-dark-indigo-050);
   --naotech-secondary-color-100: var(--naotech-color-dark-indigo-100);
   --naotech-secondary-color-200: var(--naotech-color-dark-indigo-200);
@@ -1655,6 +1883,13 @@ body[app-theme='dark'] {
   --naotech-secondary-shadow-600: 0 0 0 2px var(--naotech-color-dark-indigo-600);
   --naotech-secondary-shadow-700: 0 0 0 2px var(--naotech-color-dark-indigo-700);
   --naotech-secondary-backdrop: var(--naotech-color-dark-indigo-backdrop);
+  --naotech-secondary-font-color: var(--naotech-color-black-alpha-100);
+  --naotech-secondary-subtle-text: var(--naotech-color-dark-indigo-900);
+  --naotech-secondary-focus-ring: var(--naotech-color-dark-indigo-700);
+  --naotech-secondary-focus-shadow:
+    0 0 0 2px var(--naotech-secondary-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-dark-indigo-700) 15%, transparent);
   --naotech-informative-color-050: var(--naotech-color-dark-blue-050);
   --naotech-informative-color-100: var(--naotech-color-dark-blue-100);
   --naotech-informative-color-200: var(--naotech-color-dark-blue-200);
@@ -1753,6 +1988,13 @@ body[app-theme='dark'] {
   --naotech-informative-shadow-600: 0 0 0 2px var(--naotech-color-dark-blue-600);
   --naotech-informative-shadow-700: 0 0 0 2px var(--naotech-color-dark-blue-700);
   --naotech-informative-backdrop: var(--naotech-color-dark-blue-backdrop);
+  --naotech-informative-font-color: var(--naotech-color-black-alpha-100);
+  --naotech-informative-subtle-text: var(--naotech-color-dark-blue-900);
+  --naotech-informative-focus-ring: var(--naotech-color-dark-blue-700);
+  --naotech-informative-focus-shadow:
+    0 0 0 2px var(--naotech-informative-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-dark-blue-700) 15%, transparent);
   --naotech-positive-color-050: var(--naotech-color-dark-green-050);
   --naotech-positive-color-100: var(--naotech-color-dark-green-100);
   --naotech-positive-color-200: var(--naotech-color-dark-green-200);
@@ -1811,6 +2053,13 @@ body[app-theme='dark'] {
   --naotech-positive-shadow-600: 0 0 0 2px var(--naotech-color-dark-green-600);
   --naotech-positive-shadow-700: 0 0 0 2px var(--naotech-color-dark-green-700);
   --naotech-positive-backdrop: var(--naotech-color-dark-green-backdrop);
+  --naotech-positive-font-color: var(--naotech-color-black-alpha-100);
+  --naotech-positive-subtle-text: var(--naotech-color-dark-green-900);
+  --naotech-positive-focus-ring: var(--naotech-color-dark-green-700);
+  --naotech-positive-focus-shadow:
+    0 0 0 2px var(--naotech-positive-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-dark-green-700) 15%, transparent);
   --naotech-warning-color-050: var(--naotech-color-dark-yellow-050);
   --naotech-warning-color-100: var(--naotech-color-dark-yellow-100);
   --naotech-warning-color-200: var(--naotech-color-dark-yellow-200);
@@ -1869,6 +2118,13 @@ body[app-theme='dark'] {
   --naotech-warning-shadow-600: 0 0 0 2px var(--naotech-color-dark-yellow-600);
   --naotech-warning-shadow-700: 0 0 0 2px var(--naotech-color-dark-yellow-700);
   --naotech-warning-backdrop: var(--naotech-color-dark-yellow-backdrop);
+  --naotech-warning-font-color: var(--naotech-color-black-alpha-100);
+  --naotech-warning-subtle-text: var(--naotech-color-dark-yellow-900);
+  --naotech-warning-focus-ring: var(--naotech-color-dark-yellow-700);
+  --naotech-warning-focus-shadow:
+    0 0 0 2px var(--naotech-warning-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-dark-yellow-700) 15%, transparent);
   --naotech-caution-color-050: var(--naotech-color-dark-orange-050);
   --naotech-caution-color-100: var(--naotech-color-dark-orange-100);
   --naotech-caution-color-200: var(--naotech-color-dark-orange-200);
@@ -1927,6 +2183,13 @@ body[app-theme='dark'] {
   --naotech-caution-shadow-600: 0 0 0 2px var(--naotech-color-dark-orange-600);
   --naotech-caution-shadow-700: 0 0 0 2px var(--naotech-color-dark-orange-700);
   --naotech-caution-backdrop: var(--naotech-color-dark-orange-backdrop);
+  --naotech-caution-font-color: var(--naotech-color-black-alpha-100);
+  --naotech-caution-subtle-text: var(--naotech-color-dark-orange-900);
+  --naotech-caution-focus-ring: var(--naotech-color-dark-orange-700);
+  --naotech-caution-focus-shadow:
+    0 0 0 2px var(--naotech-caution-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-dark-orange-700) 15%, transparent);
   --naotech-negative-color-050: var(--naotech-color-dark-red-050);
   --naotech-negative-color-100: var(--naotech-color-dark-red-100);
   --naotech-negative-color-200: var(--naotech-color-dark-red-200);
@@ -1985,6 +2248,13 @@ body[app-theme='dark'] {
   --naotech-negative-shadow-600: 0 0 0 2px var(--naotech-color-dark-red-600);
   --naotech-negative-shadow-700: 0 0 0 2px var(--naotech-color-dark-red-700);
   --naotech-negative-backdrop: var(--naotech-color-dark-red-backdrop);
+  --naotech-negative-font-color: var(--naotech-color-black-alpha-100);
+  --naotech-negative-subtle-text: var(--naotech-color-dark-red-900);
+  --naotech-negative-focus-ring: var(--naotech-color-dark-red-700);
+  --naotech-negative-focus-shadow:
+    0 0 0 2px var(--naotech-negative-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-dark-red-700) 15%, transparent);
   --naotech-neutral-color-050: var(--naotech-color-dark-gray-050);
   --naotech-neutral-color-100: var(--naotech-color-dark-gray-100);
   --naotech-neutral-color-200: var(--naotech-color-dark-gray-200);
@@ -2043,6 +2313,17 @@ body[app-theme='dark'] {
   --naotech-neutral-shadow-600: 0 0 0 2px var(--naotech-color-dark-gray-600);
   --naotech-neutral-shadow-700: 0 0 0 2px var(--naotech-color-dark-gray-700);
   --naotech-neutral-backdrop: var(--naotech-color-dark-gray-backdrop);
+  --naotech-neutral-font-color: var(--naotech-color-black-alpha-100);
+  --naotech-neutral-subtle-text: var(--naotech-color-dark-gray-900);
+  --naotech-neutral-focus-ring: var(--naotech-color-dark-gray-700);
+  --naotech-neutral-focus-shadow:
+    0 0 0 2px var(--naotech-neutral-focus-ring),
+    0 0 0 5px
+      color-mix(in srgb, var(--naotech-color-dark-gray-700) 15%, transparent);
+  --naotech-secondary-font-color: var(--naotech-color-dark-gray-050);
+  --naotech-warning-focus-ring: var(--naotech-color-dark-gray-900);
+  --naotech-warning-subtle-text: var(--naotech-color-dark-gray-900);
+  --naotech-informative-subtle-text: var(--naotech-color-white-alpha-100);
 }
 body *[naotech-container='fill'] {
   --naotech-primary-color-normal: var(--naotech-color-white-alpha-100);
@@ -2075,6 +2356,7 @@ body *[naotech-container='fill'] {
   --naotech-tertiary-color-text-disabled: var(--naotech-color-white-alpha-20);
   background: var(--naotech-primary-color-700);
 }
+body *[naotech-container='fill'] *[nwt-theme='primary'],
 body *[naotech-container='fill'] *[nwt-theme='secondary'],
 body *[naotech-container='fill'] *[nwt-theme='informative'],
 body *[naotech-container='fill'] *[nwt-theme='positive'],
@@ -2111,31 +2393,71 @@ body *[naotech-container='fill'] *[nwt-theme='neutral'] {
   --naotech-tertiary-color-text-normal: var(--naotech-color-white-alpha-100);
   --naotech-tertiary-color-text-disabled: var(--naotech-color-white-alpha-20);
 }
-body {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  margin: 0rem;
-  padding: 0rem;
-  letter-spacing: 2%;
+html[nwt-pref-scale='125'] {
+  font-size: 125%;
 }
-body,
-button,
-input,
-textarea,
-select {
-  font-family: var(--naotech-font-family);
+html[nwt-pref-scale='150'] {
+  font-size: 150%;
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin: 0;
+html[nwt-pref-scale='175'] {
+  font-size: 175%;
 }
-p {
-  margin: 0;
+html[nwt-pref-spacing='wide'] {
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
+  --naotech-heading1-line-height: calc(var(--naotech-heading1-font-size) * 1.5);
+  --naotech-heading2-line-height: calc(var(--naotech-heading2-font-size) * 1.5);
+  --naotech-heading3-line-height: calc(var(--naotech-heading3-font-size) * 1.5);
+  --naotech-heading4-line-height: calc(var(--naotech-heading4-font-size) * 1.5);
+  --naotech-heading5-line-height: calc(var(--naotech-heading5-font-size) * 1.5);
+  --naotech-heading6-line-height: calc(var(--naotech-heading6-font-size) * 1.5);
+  --naotech-subtitle-line-height: calc(var(--naotech-subtitle-font-size) * 1.5);
+  --naotech-body-line-height: calc(var(--naotech-body-font-size) * 1.5);
+  --naotech-smalltext-line-height: calc(
+    var(--naotech-smalltext-font-size) * 1.5
+  );
+  --naotech-caption-line-height: calc(var(--naotech-caption-font-size) * 1.5);
+  --naotech-overline-line-height: calc(var(--naotech-overline-font-size) * 1.5);
+}
+html[nwt-pref-spacing='wide'] p {
+  margin-block-end: 2em;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([nwt-pref-motion='full']) *,
+  html:not([nwt-pref-motion='full']) *::before,
+  html:not([nwt-pref-motion='full']) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[nwt-pref-motion='reduced'] *,
+html[nwt-pref-motion='reduced'] *::before,
+html[nwt-pref-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html[nwt-pref-stimulus='reduced'] {
+  filter: saturate(0.6);
+  --naotech-shadow-1: none;
+  --naotech-shadow-2: none;
+  --naotech-shadow-4: none;
+  --naotech-shadow-6: none;
+  --naotech-shadow-8: none;
+  --naotech-shadow-16: none;
+  --naotech-shadow-24: none;
+  --naotech-shadow-16-up: none;
+}
+html[nwt-pref-stimulus='reduced'] .nwt-button--shadow-glow {
+  --pvt-button-shadow: none;
+}
+html[nwt-pref-stimulus='reduced'] .nwt-modal__backdrop,
+html[nwt-pref-stimulus='reduced'] .nwt-view-indicator {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .naotech-grid {
   --naotech-grid-columns: 12;
@@ -2318,6 +2640,214 @@ p {
 }
 .naotech-grid--11 > .naotech-col--12 {
   grid-column: span 11 / span 11;
+}
+[nwt-motion] {
+  --pvt-motion-duration: var(--naotech-duration-base);
+  --pvt-motion-easing: var(--naotech-animation-standard);
+  --pvt-motion-distance: var(--naotech-motion-distance);
+  --pvt-motion-scale: var(--naotech-motion-scale);
+}
+[nwt-motion-duration='fast'] {
+  --pvt-motion-duration: var(--naotech-duration-fast);
+}
+[nwt-motion-duration='base'] {
+  --pvt-motion-duration: var(--naotech-duration-base);
+}
+[nwt-motion-duration='slow'] {
+  --pvt-motion-duration: var(--naotech-duration-slow);
+}
+[nwt-motion-easing='standard'] {
+  --pvt-motion-easing: var(--naotech-animation-standard);
+}
+[nwt-motion-easing='deceleration'] {
+  --pvt-motion-easing: var(--naotech-animation-deceleration);
+}
+[nwt-motion-easing='acceleration'] {
+  --pvt-motion-easing: var(--naotech-animation-acceleration);
+}
+[nwt-motion-easing='sharp'] {
+  --pvt-motion-easing: var(--naotech-animation-sharp);
+}
+[nwt-motion='fade'],
+[nwt-motion='scale'],
+[nwt-motion='slide'] {
+  animation-duration: var(--pvt-motion-duration);
+  animation-timing-function: var(--pvt-motion-easing);
+  animation-fill-mode: both;
+}
+[nwt-motion='none'] {
+  animation: none;
+}
+[nwt-motion='fade'][nwt-motion-intent='enter'] {
+  animation-name: naotech-motion-fade-enter;
+}
+[nwt-motion='fade'][nwt-motion-intent='exit'] {
+  animation-name: naotech-motion-fade-exit;
+}
+[nwt-motion='scale'][nwt-motion-intent='enter'] {
+  animation-name: naotech-motion-scale-enter;
+}
+[nwt-motion='scale'][nwt-motion-intent='exit'] {
+  animation-name: naotech-motion-scale-exit;
+}
+[nwt-motion='fade'][nwt-motion-intent='toggle'] {
+  animation-name: naotech-motion-fade-enter;
+}
+[nwt-motion='scale'][nwt-motion-intent='toggle'] {
+  animation-name: naotech-motion-scale-enter;
+}
+[nwt-motion='slide']:not([nwt-motion-direction]) {
+  animation-name: naotech-motion-fade-enter;
+}
+[nwt-motion='slide'][nwt-motion-direction='up'][nwt-motion-intent='enter'],
+[nwt-motion='slide'][nwt-motion-direction='up'][nwt-motion-intent='toggle'] {
+  animation-name: naotech-motion-slide-up-enter;
+}
+[nwt-motion='slide'][nwt-motion-direction='up'][nwt-motion-intent='exit'] {
+  animation-name: naotech-motion-slide-up-exit;
+}
+[nwt-motion='slide'][nwt-motion-direction='down'][nwt-motion-intent='enter'],
+[nwt-motion='slide'][nwt-motion-direction='down'][nwt-motion-intent='toggle'] {
+  animation-name: naotech-motion-slide-down-enter;
+}
+[nwt-motion='slide'][nwt-motion-direction='down'][nwt-motion-intent='exit'] {
+  animation-name: naotech-motion-slide-down-exit;
+}
+[nwt-motion='slide'][nwt-motion-direction='left'],
+[nwt-motion='slide'][nwt-motion-direction='right'] {
+  --pvt-motion-shift: var(--pvt-motion-distance);
+}
+[nwt-motion='slide'][nwt-motion-direction='right'] {
+  --pvt-motion-shift: calc(-1 * var(--pvt-motion-distance));
+}
+[dir='rtl'] [nwt-motion='slide'][nwt-motion-direction='left'] {
+  --pvt-motion-shift: calc(-1 * var(--pvt-motion-distance));
+}
+[dir='rtl'] [nwt-motion='slide'][nwt-motion-direction='right'] {
+  --pvt-motion-shift: var(--pvt-motion-distance);
+}
+[nwt-motion='slide'][nwt-motion-direction='left'][nwt-motion-intent='enter'],
+[nwt-motion='slide'][nwt-motion-direction='left'][nwt-motion-intent='toggle'],
+[nwt-motion='slide'][nwt-motion-direction='right'][nwt-motion-intent='enter'],
+[nwt-motion='slide'][nwt-motion-direction='right'][nwt-motion-intent='toggle'] {
+  animation-name: naotech-motion-slide-x-enter;
+}
+[nwt-motion='slide'][nwt-motion-direction='left'][nwt-motion-intent='exit'],
+[nwt-motion='slide'][nwt-motion-direction='right'][nwt-motion-intent='exit'] {
+  animation-name: naotech-motion-slide-x-exit;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --naotech-motion-distance: 0px;
+    --naotech-motion-scale: 1;
+  }
+}
+@keyframes naotech-motion-fade-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes naotech-motion-fade-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes naotech-motion-scale-enter {
+  from {
+    opacity: 0;
+    scale: var(--pvt-motion-scale, var(--naotech-motion-scale));
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes naotech-motion-scale-exit {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: var(--pvt-motion-scale, var(--naotech-motion-scale));
+  }
+}
+@keyframes naotech-motion-slide-up-enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--pvt-motion-distance, var(--naotech-motion-distance));
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+@keyframes naotech-motion-slide-up-exit {
+  from {
+    opacity: 1;
+    translate: 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 var(--pvt-motion-distance, var(--naotech-motion-distance));
+  }
+}
+@keyframes naotech-motion-slide-down-enter {
+  from {
+    opacity: 0;
+    translate: 0
+      calc(-1 * var(--pvt-motion-distance, var(--naotech-motion-distance)));
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+@keyframes naotech-motion-slide-down-exit {
+  from {
+    opacity: 1;
+    translate: 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0
+      calc(-1 * var(--pvt-motion-distance, var(--naotech-motion-distance)));
+  }
+}
+@keyframes naotech-motion-slide-x-enter {
+  from {
+    opacity: 0;
+    translate: var(--pvt-motion-shift, var(--naotech-motion-distance)) 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+@keyframes naotech-motion-slide-x-exit {
+  from {
+    opacity: 1;
+    translate: 0;
+  }
+  to {
+    opacity: 0;
+    translate: var(--pvt-motion-shift, var(--naotech-motion-distance)) 0;
+  }
+}
+@keyframes naotech-skeleton-pulse {
+  0%,
+  100% {
+    background: var(--naotech-app-color-200);
+  }
+  50% {
+    background: var(--naotech-app-color-300);
+  }
 }
 h1 {
   font-size: var(--naotech-heading1-font-size);
@@ -3439,4 +3969,74 @@ p.nwt-truncate {
   .nwt-width-xl {
     width: 100% !important;
   }
+}
+body {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: 0rem;
+  padding: 0rem;
+  letter-spacing: var(--naotech-app-letter-spacing, 0em);
+}
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--naotech-sdk-font-family);
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+p {
+  margin: 0;
 } /*# sourceMappingURL=styles.css.map */
+
+/* Fuentes (inter e iconos) con rutas relativas */
+@font-face {
+  font-family: -naotech-sdk-inter;
+  font-style: normal;
+  font-weight: 100 300;
+  src: url('fonts/inter/Inter-Light.ttf')
+    format('truetype');
+}
+@font-face {
+  font-family: -naotech-sdk-inter;
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/inter/Inter-Regular.ttf')
+    format('truetype');
+}
+@font-face {
+  font-family: -naotech-sdk-inter;
+  font-style: normal;
+  font-weight: 500;
+  src: url('fonts/inter/Inter-Medium.ttf')
+    format('truetype');
+}
+@font-face {
+  font-family: -naotech-sdk-inter;
+  font-style: normal;
+  font-weight: 600;
+  src: url('fonts/inter/Inter-SemiBold.ttf')
+    format('truetype');
+}
+@font-face {
+  font-family: -naotech-sdk-inter;
+  font-style: normal;
+  font-weight: 700 900;
+  src: url('fonts/inter/Inter-Bold.ttf')
+    format('truetype');
+}
+@font-face {
+  font-family: -naotech-icons;
+  src: url('fonts/icons/naotech-icons.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}

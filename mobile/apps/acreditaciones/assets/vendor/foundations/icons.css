@@ -1,13 +1,4 @@
-﻿@font-face {
-  font-family: -naotech-icons;
-  src:
-    url('fonts/icons.woff') format('woff'),
-    url('fonts/icons.ttf')
-      format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: block;
-}
+/* sdk-frontend-foundations 4.7.0 · icons.css; la @font-face ya viene en styles.css */
 [class^='nwt-icon'],
 [class*=' nwt-icon'] {
   font-style: normal;
@@ -442,4 +433,13 @@
 }
 .naotech-icon-tablet:before {
   content: '';
+}
+.naotech-icon-moon:before {
+  content: '';
+}
+.naotech-icon-sun:before {
+  content: '';
+}
+.naotech-icon-accessibility:before {
+  content: '';
 } /*# sourceMappingURL=icons.css.map */

@@ -1,0 +1,18 @@
+/* Traductor de la demo a foundations (--naotech-*): único archivo con alias propios. Sin valores literales. */
+
+:root {
+  /* Medidas del marco: el sidebar y el toolbar del SDK miden lo mismo (17.125rem, rail 4rem, 5.5rem). */
+  --ish-w: 274px;
+  --ish-wc: 4rem;
+  --ish-h: var(--naotech-toolbar-height, 5.5rem);
+}
+
+/* En body porque ahí declara foundations las rampas del tema. */
+body {
+  --ish-bg: var(--naotech-app-background);
+  --ish-text: var(--naotech-app-color-900);
+  --ish-text2: var(--naotech-app-color-700);
+  --ish-border: var(--naotech-app-color-200);
+  --ish-ease: var(--naotech-animation-standard);
+  --ish-dur: var(--naotech-duration-base);
+}

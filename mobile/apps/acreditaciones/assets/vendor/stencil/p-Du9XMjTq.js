@@ -1,0 +1,1 @@
+const n=new Set(["uploading","validating","confirming"]);function t(t){return n.has(t)}function i(n,t){const i=[];return n.length>0&&i.push(n.join(", ")),t>0&&i.push(`máx ${t} MB`),i.join(" · ")}export{t as i,i as u}
