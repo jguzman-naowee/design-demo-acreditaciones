@@ -1,27 +1,28 @@
 /* Marco de la demo: nwt-sidebar y nwt-toolbar del SDK. Aquí solo lo que el SDK no cubre (fijarlos y correr el contenido). */
 #sidebar { display: none !important; }
-html.con-shell body { display: block; min-height: 100vh; background: var(--ish-bg); }
-html.con-shell #root { position: relative; margin-left: var(--ish-w); padding-top: var(--ish-h); padding-bottom: 76px; box-sizing: border-box; min-height: 100vh; transition: margin-left var(--ish-dur) var(--ish-ease); }
-html.con-shell.shell-colapsado #root { margin-left: var(--ish-wc); }
-html.con-shell:not(.shell-listo) #root, html.con-shell:not(.shell-listo) .ish-top, html.con-shell:not(.shell-listo) .ish-side { transition: none; }
-
-/* El nwt-sidebar es relativo y de alto 100%; el marco lo fija al borde. */
-.ish-side { position: fixed; top: 0; bottom: 0; inset-inline-start: 0; height: auto; z-index: var(--naotech-z-menu); }
+html.con-shell body { display: flex; min-height: 100vh; background: var(--ish-bg); }
+/* El SDK decide el ancho del sidebar y del toolbar; acá solo el flujo: menú fijo a la altura, contenido al lado. */
+.ish-side { position: sticky; top: 0; align-self: flex-start; flex: none; height: 100vh; z-index: var(--naotech-z-menu); }
 .ish-side .ish-img { height: var(--naotech-sizing-48); width: auto; display: block; }
 .ish-side .ish-sep { width: 1px; height: var(--naotech-sizing-32); background: var(--ish-border); }
-/* Sin ícono no hay qué mostrar en el riel; y el SDK no deja ocultar el cierre de sesión. */
-.ish-side.nwt-sidebar--collapsed .nwt-sidebar__menu__item:not(:has(.nwt-sidebar__menu__icon)) { display: none; }
+.ish-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+@media (max-width: 1023px) { .ish-main { min-width: calc(100vw - var(--naotech-sizing-64)); } }
+.ish-top { position: sticky; top: 0; flex: none; z-index: var(--naotech-z-toolbar); }
+html.con-shell #root { flex: 1; min-width: 0; padding-bottom: var(--naotech-sizing-32); box-sizing: border-box; }
+/* El SDK no deja ocultar el cierre de sesión. */
 .ish-side .nwt-sidebar__footer { display: none; }
-
-/* Toolbar fijo a la derecha del sidebar. */
-.ish-top { position: fixed; top: 0; right: 0; left: var(--ish-w); z-index: var(--naotech-z-toolbar); transition: left var(--ish-dur) var(--ish-ease); }
-html.shell-colapsado .ish-top { left: var(--ish-wc); }
 .ish-actions { display: flex; align-items: center; gap: var(--naotech-sizing-16); }
 
 /* Chip fijo del usuario de la demo (no hay componente de usuario con estilos en foundations 4.7.0). */
 .ish-chip { display: flex; align-items: center; gap: var(--naotech-sizing-10); padding: var(--naotech-sizing-6) var(--naotech-sizing-16) var(--naotech-sizing-6) var(--naotech-sizing-6); border: var(--naotech-app-border-1-200); border-radius: var(--naotech-radius-pill); background: var(--ish-bg); cursor: default; }
 .ish-info { display: flex; flex-direction: column; min-width: 0; }
-.ish-name { font-size: var(--naotech-sizing-14); font-weight: var(--naotech-font-weight-bold); color: var(--ish-text); white-space: nowrap; }
+.ish-name { font-size: var(--naotech-sizing-14); font-weight: var(--naotech-font-weight-semibold); color: var(--ish-text); white-space: nowrap; }
 .ish-role { font-size: var(--naotech-sizing-12); color: var(--ish-text2); white-space: nowrap; }
 
-@media (prefers-reduced-motion: reduce) { html.con-shell #root, .ish-top, .ish-side { transition: none; } }
+
+/* Sin punto en los badges (el módulo pide vignette en los estados). */
+.nwt-badge--vignette .nwt-badge__content::before { content: none; }
+/* Literales 700 del CSS compilado del módulo. */
+.nws-summary__metric-value, .nws-summary__total .nwt-datatable__cell span { font-weight: var(--naotech-font-weight-semibold); }
+/* Negritas del navegador (b, strong, th = 700): misma escala que el resto. */
+html.con-shell :is(b, strong, th) { font-weight: var(--naotech-font-weight-semibold); }

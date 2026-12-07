@@ -13,7 +13,7 @@ Sirve el repo entero: el marco en `/` y la app en `/mobile/apps/acreditaciones/`
 ## Qué muestra
 
 - **Resumen de acreditaciones**, con las dos vistas del artefacto de Jorge: «datos de hoy» (`?vista=hoy`) y «todos los datos» (`?vista=todos`).
-- Las demás pantallas del módulo (permisos, tipos, gestión, lista, evento, lotes, historial, validar, accesos) son el módulo React real compilado. El marco las abre desde el panel → Vistas con `?ruta=/<módulo>/<pantalla>`; en el menú solo navega Resumen.
+- Las demás pantallas del módulo (permisos, tipos, gestión, lista, evento, lotes, historial, validar, accesos) son el módulo React real compilado. Se llega a todas desde el menú y desde el panel → Vistas (`?ruta=/<módulo>/<pantalla>`).
 
 ## Cómo está armado
 
@@ -40,5 +40,6 @@ Sobrescribe `assets/app.js` y `app.css`; `shell.*` y `resumen.*` no se tocan.
 
 ## Pendiente
 
-- Documentación por fases (historias, vistas, flujos, casos): los planes están en `planes/` (local, no se sube).
+- Documentación en `marco/proyectos/acreditaciones/` (`docs/`, `casos/`, `CHANGELOG.md`): Fase 1 = Resumen (PROD-97), Fase 2 = módulo como contexto. Falta elegir A o B y las capturas (`npm run capturas`).
+- Recargar una pantalla del módulo da 404 (el servidor no devuelve `index.html` en rutas profundas); entrar con `?ruta=` funciona.
 - Roles: sin fuente en nao-docs; el proyecto va sin roles.

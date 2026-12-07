@@ -14,9 +14,18 @@ Rama `feat/marco-stencil`, 7-dic-2026. La demo pasó del marco viejo (`web/`, `m
 
 Todo vendorizado en `mobile/apps/acreditaciones/assets/vendor/` (copia de `design-demo-inscripcion-numerica/shared/vendor`, ver su `VERSIONES.txt`): foundations 4.7.0, Stencil 4.8.0, sdk-frontend-web 3.13.0. Va dentro de la app porque ella resuelve sus rutas con `<base href>` dinámico y sirve igual suelta, en el marco y en Pages.
 
-Orden en `index.html`: import map → foundations → Stencil → `sidebar*.css` y `app.css` (del bundle React) → `tokens.css` → `shell.css` → `resumen.css`. El import map es lo que hidrata los componentes (hueco 1 de inscripciones).
+Orden en `index.html`: import map → foundations → Stencil → `sidebar*.css` y `app.css` (del bundle React) → `sdk-ajustes.css` → `tokens.css` → `shell.css` → `resumen.css`. El import map es lo que hidrata los componentes (hueco 1 de inscripciones).
+
+`assets/sdk-ajustes.css` son los parches locales al SDK, copiados de inscripciones (misma versión de Stencil y foundations): sin ellos faltan el glifo `menu` del sidebar y varios arreglos del datatable.
 
 `assets/tokens.css` es el traductor: alias `--ish-*` a `--naotech-*`, sin literales.
+
+## Ajustes de la demo sobre el SDK
+
+- **Pesos:** `tokens.css` pasa `--naotech-font-weight-bold` a semibold y `shell.css` hace lo mismo con `b`, `strong` y `th`: la escala es 400 / 500 / 600.
+- **Títulos de página:** `.nwt-h5-*` en 20 px, interlineado 28 y sin espaciado entre letras (el SDK trae 24 px y +0.02em).
+- **Botones:** `sdk-ajustes.css` evita que el texto se parta; `shell.js` pasa `nwtTheme="negative"` a `primary` en los botones que no son destructivos (el módulo lo usa en 17 acciones principales).
+- **Badges:** sin punto (`.nwt-badge--vignette`); los puntos de las leyendas del Resumen son claves de color, no badges.
 
 ## Cambio que conviene mirar
 

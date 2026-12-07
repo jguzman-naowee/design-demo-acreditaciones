@@ -192,7 +192,7 @@
     const body = pageRows.map((r) => {
       const open = st.open.has(r.sport);
       const wd = (w) => `style="width:${w}%"`;
-      const tog = `<button type="button" class="nws-summary__toggle" data-open="${esc(r.sport)}" aria-expanded="${open}"><div class="nwt-icon nws-summary__chevron"><i class="naotech-icon-chevron-right"></i></div><span class="nwt-body-font-medium">${esc(r.sport)}</span></button>`;
+      const tog = `<button type="button" class="nws-summary__toggle" data-open="${esc(r.sport)}" aria-expanded="${open}"><div class="nwt-icon nws-summary__chevron"><i class="naotech-icon-chevron-right"></i></div><span class="nwt-subtitle-font-semibold">${esc(r.sport)}</span></button>`;
       if (B) {
         const share = (v) => (r.ins ? (v / r.ins) * 100 : 0);
         const parts = [['Entregadas', r.e, CB.delivered], ['Impresas sin entregar', r.p - r.e, CB.printed], ['Generadas sin imprimir', r.g - r.p, CB.generated], ['Listos sin acreditar', r.rd, CB.ready], ['Por subsanar', r.sub, CB.toFix]];
@@ -237,10 +237,10 @@
 
     host.innerHTML =
       `<section class="nws-delivery nws-summary"><div class="nws-delivery__content">` +
-      `<div class="nws-delivery__header rsa-head"><div class="nws-delivery__description"><span class="nwt-h5-font-bold">Resumen de acreditaciones</span>` +
+      `<div class="nws-delivery__header rsa-head"><div class="nws-delivery__description"><span class="nwt-h5-font-semibold">Resumen de acreditaciones</span>` +
         `<div class="rsa-evline"><small class="nwt-smalltext-font-regular">Juegos Intercolegiados Nacionales 2026</small>` +
-        `<span class="nwt-badge" role="status" nwt-theme="positive" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">● Activo</div></div></span></div></div>` +
-        `<button type="button" class="rsa-dl" data-dl><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Descargar informe</span></button></div>` +
+        `<span class="nwt-badge" role="status" nwt-theme="positive" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">Activo</div></div></span></div></div>` +
+        `<button type="button" class="nwt-button rsa-dl" data-dl nwt-theme="primary" nwt-variant="quiet" nwt-size="medium"><span class="nwt-button__content"><div class="nwt-icon nwt-button__icon"><i class="naotech-icon-download"></i></div>Descargar informe</span></button></div>` +
       card('rsa-filtros', filtros()) +
       (B ? (() => { const k = famCount / TOTAL_B, ins = Math.round(5258 * k), imp = Math.round(4217 * k); return `<div class="nws-summary__stats rsa-stats rsa-stats--6">` +
         (CUPO_B[st.family] ? stat('bookmark', 'informative', 'Cupos', fmt(Math.round(CUPO_B[st.family] * delegF)), 'Cupos asignados al rol') : stat('user', '', 'Inscritos', fmt(ins), 'Personas activas en los grupos de las delegaciones')) +
@@ -254,7 +254,7 @@
         stat('copy', '', 'Generadas', fmt(G), sportFamily ? `+ ${fmt(SUB)} por subsanar · ${fmt(G + SUB)} en total` : 'Acreditaciones activas') +
         stat('edit', 'warning', 'Por subsanar', fmt(sportFamily ? SUB : 0), 'Por parte del Ministerio') +
         stat('history', 'informative', 'Entregadas', fmt(sportFamily ? E : 0), sportFamily ? `${pc(E, G)} % de las generadas` : 'Tienen fecha de entrega registrada') + `</div>`)) +
-      card('rsa-rolcard', `<div class="rsa-rolhead"><span class="nwt-body-font-medium">Generadas por rol</span></div>` +
+      card('rsa-rolcard', `<div class="rsa-rolhead"><span class="nwt-subtitle-font-semibold">Generadas por rol</span></div>` +
         (() => {
           let acc = 0;
           const seg = bar.map((b, i) => { const w = (b.count / TOT) * 100, c = acc + w / 2; acc += w; const p = b.count / TOT < 0.005 ? '< 1 %' : pct(w); return { b, w, c, p, i }; });
@@ -266,7 +266,7 @@
           `</div>`;
         })()) +
       (sportFamily ? (
-      `<div class="nws-summary__table-head"><span class="nwt-body-font-medium">Avance por ${UNIT().uno}</span>` +
+      `<div class="nws-summary__table-head"><span class="nwt-subtitle-font-semibold">Avance por ${UNIT().uno}</span>` +
         `<ul class="rsa-leg rsa-leg--top" aria-label="Leyenda">${(B ? LEGEND_B : LEGEND_A).map((l) => `<li>${dot(l[1])}${l[0]}</li>`).join('')}</ul>` +
       `</div>` +
       card('nws-summary__table', `<div class="rsa-headtools">` + (sportFamily ? `<label class="rsa-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" data-q placeholder="Buscar ${UNIT().uno}" aria-label="Buscar ${UNIT().uno}" value="${esc(st.q)}"></label>` : '') +
@@ -282,7 +282,7 @@
   };
 
   const host = document.createElement('div'); host.id = 'resumen-a'; host.hidden = true;
-  document.body.appendChild(host);
+  (document.querySelector('.ish-main') || document.body).appendChild(host);
   let wasOn = false;
   const sync = () => {
     const on = rel() === ROUTE;
