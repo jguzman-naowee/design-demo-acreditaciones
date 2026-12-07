@@ -1,2 +1,5 @@
 node_modules
 .DS_Store
+
+# Planes de documentación (locales, no se suben)
+planes/
