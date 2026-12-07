@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../motor/schema/docs/trabajos.schema.json",
+  "titulo": "Para qué existe",
+  "sub": "El Resumen de acreditaciones contado en lo que tiene que lograr.",
+  "fondo": {
+    "titulo": "Dejar de depender de una planilla que se desactualiza",
+    "texto": "Hoy el seguimiento de acreditaciones se lleva en una planilla que no coincide con la base (Baloncesto Juvenil: 167 en la planilla frente a 157 generadas reales) y no deja ver en qué paso se frena cada deporte ni quién debe destrabarlo.",
+    "fuente": "PROD-97 · Resumen de acreditaciones"
+  },
+  "trabajos": [
+    {
+      "id": "T1",
+      "titulo": "Ver el avance del evento en tiempo real",
+      "cuando": "se acercan los Juegos y hay que saber cuántos carnés faltan",
+      "quiero": "ver el avance por delegación, deporte y estado en una sola pantalla",
+      "para": "dejar de reconstruirlo a mano en una planilla",
+      "bien": "Las cifras coinciden con la base y se pueden acotar por fase, delegación y rol.",
+      "fuente": "PROD-97",
+      "hu": ["HU-AC-01", "HU-AC-02", "HU-AC-04", "HU-AC-05"],
+      "vistas": ["resumen-hoy", "resumen-todos"]
+    },
+    {
+      "id": "T2",
+      "titulo": "Saber quién tiene que destrabar cada pendiente",
+      "cuando": "un deporte va atrasado",
+      "quiero": "ver si le falta documentación o si falta emitir la acreditación",
+      "para": "pedirle a la delegación o a Naowee lo que le toca a cada uno",
+      "bien": "«Por subsanar» apunta a la delegación y «Listos sin acreditar» a Naowee.",
+      "fuente": "PROD-97",
+      "hu": ["HU-AC-03"],
+      "vistas": ["resumen-todos"]
+    },
+    {
+      "id": "T3",
+      "titulo": "Compartir el avance fuera de la plataforma",
+      "cuando": "hay que reportar el estado a quien no entra a la plataforma",
+      "quiero": "descargar el Resumen con los filtros aplicados",
+      "para": "llevarlo a una hoja de cálculo o a un informe",
+      "bien": "El archivo abre bien en Excel y dice de qué vista salió.",
+      "fuente": "PROD-97",
+      "hu": ["HU-AC-06"],
+      "vistas": ["resumen-hoy", "resumen-todos"]
+    }
+  ]
+}
