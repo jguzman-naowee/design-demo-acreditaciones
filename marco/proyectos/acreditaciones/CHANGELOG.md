@@ -2,20 +2,20 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
-## Sin publicar
+## v0.2.0 · 2026-12-07
 
 ### Demo
 
-- `CH-013` **Arreglo**: Las previas de cada pantalla del módulo muestran su pantalla y no el Resumen · **Dónde:** proyecto.json · pantallas · 2026-12-07
-- `CH-009` **Ajuste**: Resumen y menú afinados con el SDK: botón de descarga, títulos y parches documentados en MIGRACION-SDK.md · **Dónde:** Resumen · 2026-12-07
-- `CH-008` **Nuevo**: El menú navega a todas las pantallas del módulo, cada una con su ícono · **Dónde:** Menú lateral · 2026-12-07
+- `CH-013` **Arreglo**: Las previas de cada pantalla del módulo muestran su pantalla y no el Resumen · **Dónde:** proyecto.json · pantallas · 2026-12-07 · código en GitHub: [9019b5e](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/9019b5e)
+- `CH-009` **Ajuste**: Resumen y menú afinados con el SDK: botón de descarga, títulos y parches documentados en MIGRACION-SDK.md · **Dónde:** Resumen · 2026-12-07 · código en GitHub: [3d88212](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/3d88212)
+- `CH-008` **Nuevo**: El menú navega a todas las pantallas del módulo, cada una con su ícono · **Dónde:** Menú lateral · 2026-12-07 · código en GitHub: [3d88212](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/3d88212)
 
 ### Documentación
 
-- `CH-014` **Nuevo**: Demo → SDK App: cómo pasa el Resumen al micro de acreditaciones y qué se queda en la demo · **Dónde:** Documentación · Demo → SDK App · 2026-12-07
-- `CH-012` **Nuevo**: Casos guiados del Resumen y del módulo · **Dónde:** Documentación › Historias y Casos · 2026-12-07
-- `CH-011` **Nuevo**: Documentación: superficie y flujo de las 9 pantallas del módulo, como contexto · **Dónde:** Documentación › Fase 2 · 2026-12-07
-- `CH-010` **Nuevo**: Documentación: para qué existe, historias de PROD-97, superficie, flujo del avance, datos y base técnica · **Dónde:** Documentación › Fase 1 · **Documentado en:** HU-AC-01, HU-AC-02, HU-AC-03, HU-AC-04, HU-AC-05, HU-AC-06 · 2026-12-07
+- `CH-014` **Nuevo**: Demo → SDK App: cómo pasa el Resumen al micro de acreditaciones y qué se queda en la demo · **Dónde:** Documentación · Demo → SDK App · 2026-12-07 · código en GitHub: [9019b5e](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/9019b5e)
+- `CH-012` **Nuevo**: Casos guiados del Resumen y del módulo · **Dónde:** Documentación › Historias y Casos · 2026-12-07 · código en GitHub: [9019b5e](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/9019b5e)
+- `CH-011` **Nuevo**: Documentación: superficie y flujo de las 9 pantallas del módulo, como contexto · **Dónde:** Documentación › Fase 2 · 2026-12-07 · código en GitHub: [9019b5e](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/9019b5e)
+- `CH-010` **Nuevo**: Documentación: para qué existe, historias de PROD-97, superficie, flujo del avance, datos y base técnica · **Dónde:** Documentación › Fase 1 · **Documentado en:** HU-AC-01, HU-AC-02, HU-AC-03, HU-AC-04, HU-AC-05, HU-AC-06 · 2026-12-07 · código en GitHub: [9019b5e](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/9019b5e)
 
 ## v0.1.0 · 2026-12-07
 

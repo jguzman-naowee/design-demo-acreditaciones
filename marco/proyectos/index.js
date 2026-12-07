@@ -210,70 +210,96 @@ window.PROYECTOS = [
       ]
     },
     "cambios": {
-      "pendiente": [
-        {
-          "id": "CH-008",
-          "tipo": "nuevo",
-          "texto": "El menú navega a todas las pantallas del módulo, cada una con su ícono",
-          "donde": "Menú lateral",
-          "fecha": "2026-12-07"
-        },
-        {
-          "id": "CH-009",
-          "tipo": "ajuste",
-          "texto": "Resumen y menú afinados con el SDK: botón de descarga, títulos y parches documentados en MIGRACION-SDK.md",
-          "donde": "Resumen",
-          "fecha": "2026-12-07"
-        },
-        {
-          "id": "CH-010",
-          "tipo": "nuevo",
-          "texto": "Documentación: para qué existe, historias de PROD-97, superficie, flujo del avance, datos y base técnica",
-          "ambito": "documentacion",
-          "donde": "Documentación › Fase 1",
-          "hu": [
-            "HU-AC-01",
-            "HU-AC-02",
-            "HU-AC-03",
-            "HU-AC-04",
-            "HU-AC-05",
-            "HU-AC-06"
-          ],
-          "fecha": "2026-12-07"
-        },
-        {
-          "id": "CH-011",
-          "tipo": "nuevo",
-          "texto": "Documentación: superficie y flujo de las 9 pantallas del módulo, como contexto",
-          "ambito": "documentacion",
-          "donde": "Documentación › Fase 2",
-          "fecha": "2026-12-07"
-        },
-        {
-          "id": "CH-012",
-          "tipo": "nuevo",
-          "texto": "Casos guiados del Resumen y del módulo",
-          "ambito": "documentacion",
-          "donde": "Documentación › Historias y Casos",
-          "fecha": "2026-12-07"
-        },
-        {
-          "id": "CH-013",
-          "tipo": "arreglo",
-          "texto": "Las previas de cada pantalla del módulo muestran su pantalla y no el Resumen",
-          "donde": "proyecto.json · pantallas",
-          "fecha": "2026-12-07"
-        },
-        {
-          "id": "CH-014",
-          "tipo": "nuevo",
-          "texto": "Demo → SDK App: cómo pasa el Resumen al micro de acreditaciones y qué se queda en la demo",
-          "ambito": "documentacion",
-          "donde": "Documentación · Demo → SDK App",
-          "fecha": "2026-12-07"
-        }
-      ],
+      "pendiente": [],
       "versiones": [
+        {
+          "version": "0.2.0",
+          "fecha": "2026-12-07",
+          "cambios": [
+            {
+              "id": "CH-008",
+              "tipo": "nuevo",
+              "texto": "El menú navega a todas las pantallas del módulo, cada una con su ícono",
+              "donde": "Menú lateral",
+              "fecha": "2026-12-07",
+              "commits": [
+                "3d88212"
+              ]
+            },
+            {
+              "id": "CH-009",
+              "tipo": "ajuste",
+              "texto": "Resumen y menú afinados con el SDK: botón de descarga, títulos y parches documentados en MIGRACION-SDK.md",
+              "donde": "Resumen",
+              "fecha": "2026-12-07",
+              "commits": [
+                "3d88212"
+              ]
+            },
+            {
+              "id": "CH-010",
+              "tipo": "nuevo",
+              "texto": "Documentación: para qué existe, historias de PROD-97, superficie, flujo del avance, datos y base técnica",
+              "ambito": "documentacion",
+              "donde": "Documentación › Fase 1",
+              "hu": [
+                "HU-AC-01",
+                "HU-AC-02",
+                "HU-AC-03",
+                "HU-AC-04",
+                "HU-AC-05",
+                "HU-AC-06"
+              ],
+              "fecha": "2026-12-07",
+              "commits": [
+                "9019b5e"
+              ]
+            },
+            {
+              "id": "CH-011",
+              "tipo": "nuevo",
+              "texto": "Documentación: superficie y flujo de las 9 pantallas del módulo, como contexto",
+              "ambito": "documentacion",
+              "donde": "Documentación › Fase 2",
+              "fecha": "2026-12-07",
+              "commits": [
+                "9019b5e"
+              ]
+            },
+            {
+              "id": "CH-012",
+              "tipo": "nuevo",
+              "texto": "Casos guiados del Resumen y del módulo",
+              "ambito": "documentacion",
+              "donde": "Documentación › Historias y Casos",
+              "fecha": "2026-12-07",
+              "commits": [
+                "9019b5e"
+              ]
+            },
+            {
+              "id": "CH-013",
+              "tipo": "arreglo",
+              "texto": "Las previas de cada pantalla del módulo muestran su pantalla y no el Resumen",
+              "donde": "proyecto.json · pantallas",
+              "fecha": "2026-12-07",
+              "commits": [
+                "9019b5e"
+              ]
+            },
+            {
+              "id": "CH-014",
+              "tipo": "nuevo",
+              "texto": "Demo → SDK App: cómo pasa el Resumen al micro de acreditaciones y qué se queda en la demo",
+              "ambito": "documentacion",
+              "donde": "Documentación · Demo → SDK App",
+              "fecha": "2026-12-07",
+              "commits": [
+                "9019b5e"
+              ]
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "fecha": "2026-12-07",
