@@ -136,7 +136,7 @@ html.con-shell .rsa-stats--6 .nwt-stat-card__icon .nwt-icon{transform:scale(.8)}
 .rsa-d__bar span[data-tip]:hover{filter:brightness(1.12)}
 .rsa-d__roles{display:flex;flex-direction:column}
 .rsa-d__rhead,.rsa-d__rrow{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:var(--naotech-sizing-16);align-items:center}
-.rsa-d__rhead span:nth-child(n+2),.rsa-d__rrow>span:nth-child(n+2){text-align:right}
+.rsa-d__rhead span:nth-child(n+2),.rsa-d__rrow>span:nth-child(n+2){text-align:center}
 .rsa-d__rhead{padding:var(--naotech-sizing-12) var(--naotech-sizing-18);border-radius:var(--naotech-radius-xl);background:var(--naotech-app-color-100);font-size:var(--naotech-sizing-12);font-weight:var(--naotech-font-weight-medium);letter-spacing:.3px;text-transform:uppercase;color:var(--naotech-app-color-600)}
 .rsa-d__rrow{padding:var(--naotech-sizing-14) var(--naotech-sizing-18);border-left:var(--naotech-app-border-3-300);border-bottom:1px solid var(--naotech-app-color-200);font-size:var(--naotech-sizing-14);color:var(--naotech-app-color-900)}
 .rsa-d__rrow:last-child{border-bottom:0}
