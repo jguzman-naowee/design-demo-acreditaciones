@@ -73,7 +73,7 @@
       if (S.rol || rolInicial(a)) q.set("rol", S.rol);
       if (S.esc) q.set("esc", S.esc);
       if (S.pant) q.set("pant", S.pant);
-      if (S.caso) q.set("caso", S.caso);
+      /* El caso en curso no se guarda en la URL: al recargar volvía a abrir el panel en Historias y a correr el primer paso. Un enlace con ?caso= sí lo abre. */
     }
     if (S.f) q.set("f", S.f);
     if (S.d) q.set("d", S.d);
