@@ -1881,3 +1881,37 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 .ish-conf-ico--negative{background-color:var(--naotech-negative-color-700)!important}
 /* Registrar desactivado deja pasar el clic al pie para que el doble clic (autorrelleno de demo) llegue. */
 .ish-modal [data-crear]:disabled{pointer-events:none}
+
+/* ── Alineación con sdk-frontend-foundations: modales, menús y pop-ups, avisos, tablas, campos y filtros ──
+   Radios, sombras, bordes y colores salen de tokens del SDK (sin px ni hex sueltos). Va al final para ganar a las reglas anteriores. */
+/* Modales (nwt-modal): tarjeta radius-xxl con sombra large; botones e inputs radius-xl */
+.ish-modal .nwt-modal__content{border-radius:var(--naotech-radius-xxl);box-shadow:var(--naotech-shadow-large)}
+.ish-modal .ish-conf{border-radius:var(--naotech-radius-xxl)}
+.ish-modal__footer .nwt-button{border-radius:var(--naotech-button-radius,var(--naotech-radius-xl))}
+.ish-modal .nwt-input-box__control{border-radius:var(--naotech-input-box-radius,var(--naotech-radius-xl))}
+.ish-modal .ish-ev,.ish-modal .ish-vp{border-radius:var(--naotech-radius-xl)}
+.ish-modal .nwt-text-field__input::placeholder{color:var(--naotech-app-color-500)}
+.ish-modal .ish-err{color:var(--naotech-negative-color-700)}
+.ish-modal--ancho .nws-access-permission-modal__footer{background:var(--naotech-app-background)}
+/* Menús y pop-ups (acciones, filtros): como nwt-dropdown__list */
+.ish-menu{border-radius:var(--naotech-radius-xl);border:var(--naotech-app-border-1-500);background:var(--naotech-app-background);box-shadow:var(--naotech-shadow-medium);padding:var(--naotech-sizing-8) var(--naotech-sizing-4)}
+.ish-menu button{border-radius:var(--naotech-radius-lg)}
+.ish-menu button:hover{background:var(--naotech-app-color-100)}
+.ish-menu button svg{color:var(--naotech-app-color-700)}
+.ish-menu__n{color:var(--naotech-app-color-600)}
+.ish-menu button.ish-peligro,.ish-menu button.ish-peligro svg{color:var(--naotech-negative-color-700)}
+.ish-menu button.ish-peligro:hover{background:var(--naotech-negative-color-050)}
+/* Avisos (toast): como nwt-alert, con los temas del SDK */
+.ish-toast{border-radius:var(--naotech-radius-xl);box-shadow:var(--naotech-shadow-medium);color:var(--naotech-app-color-900);background:var(--naotech-informative-color-050)}
+.ish-toast--ok{background:var(--naotech-positive-color-050)}
+.ish-toast--err{background:var(--naotech-negative-color-050);color:var(--naotech-app-color-900)}
+/* Tablas (nwt-datatable): cabecera radius-xl, fila con hover y selección en grises del SDK */
+.ish-perms .nwt-datatable__record:hover{background:var(--naotech-app-color-050)}
+.ish-fila-sel:hover,.ish-fila-sel.on,.ish-fila-sel.on td{background:var(--naotech-app-color-100)}
+.ish-fila-ext:hover,.ish-fila-ext.on{background:var(--naotech-caution-color-050)}
+.ish-pf-pan .nwt-datatable__title:first-child,.ish-tipos .nwt-datatable__title:first-child{border-radius:var(--naotech-radius-xl) 0 0 var(--naotech-radius-xl)}
+.ish-pf-pan .nwt-datatable__title:last-child,.ish-tipos .nwt-datatable__title:last-child{border-radius:0 var(--naotech-radius-xl) var(--naotech-radius-xl) 0}
+.ish-ext-split__l .nwt-datatable__title{color:var(--naotech-app-color-700)}
+/* Campos desplegables y filtros */
+.ish-sel__in{color:var(--naotech-app-color-900)}
+.ish-ext-campos .nwt-input-box--disabled .nwt-dropdown__content,.ish-ext-campos .nwt-input-box--disabled select{color:var(--naotech-app-color-500);-webkit-text-fill-color:var(--naotech-app-color-500)}
