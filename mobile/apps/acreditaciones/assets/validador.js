@@ -317,7 +317,7 @@
   window.ACRED_PANTALLAS = window.ACRED_PANTALLAS || {};
   window.ACRED_PANTALLAS.validador = { render(el) { cont = el; S.tab = 'scan'; S.pant = 'cam'; S.vq = ''; S.vsm = []; S.vem = []; S.vf = 'hoy'; S.vfd = hoy(); S.vcm = hoy().slice(0, 8) + '01'; S.vdd = ''; S.vfa = true; S.vqa = false; S.pant = 'cam'; S.fallo = false; S.pers = ''; S.scan = ''; S.ok = null; S.tab = 'scan'; const ir = () => { if (el.dataset.id === 'validador') dibujar(); }; (UI() ? UI().listo() : Promise.resolve(null)).then((est) => { EST = est || window.__ACRED_ESTADO__ || null; try { sembrar(); } catch (x) { console.error("sembrar", x); } ir(); }).catch(ir); } };
   // «Mi perfil» del menú del validador: el mismo celular, abierto en la pestaña de perfil.
-  window.addEventListener('acred-miperfil', () => { if (cont && cont.isConnected && cont.dataset.id === 'perfilvalidador') dibujar(); });
+  window.ACRED_VAL_SERVICIOS = () => (esVal() ? misIds() : []).map((id) => (catalogo(id) || {}).name).filter(Boolean);
   window.ACRED_PANTALLAS.perfilvalidador = { render(el) { cont = el; S.tab = 'perfil'; S.pant = 'inicio'; S.pers = ''; S.scan = ''; S.ok = null; S.fallo = false; S.vdd = ''; const ir = () => { if (el.dataset.id === 'perfilvalidador') dibujar(); }; (UI() ? UI().listo() : Promise.resolve(null)).then((est) => { EST = est || window.__ACRED_ESTADO__ || null; try { sembrar(); } catch (x) {} ir(); }).catch(ir); } };
   window.ACRED_PANTALLAS.accesos = { render(el) { contA = el; A.pag = 1; A.vcm = hoy().slice(0, 8) + '01'; A.vfd = hoy(); A.vdd = ''; (UI() ? UI().listo() : Promise.resolve(null)).then((est) => { EST = est || window.__ACRED_ESTADO__ || EST; if (el.dataset.id === 'accesos') dibujarA(); }).catch(() => dibujarA()); } };
 })();
