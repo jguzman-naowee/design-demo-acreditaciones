@@ -1874,3 +1874,6 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 /* Los últimos campos del formulario no quedan pegados a la línea que separa el pie (Cancelar / Crear). */
 .ish-modal--ancho .nws-access-permission-modal__body{padding-bottom:32px!important}
 .ish-vp-col{display:flex;flex-direction:column;gap:16px}
+/* Icono del modal de confirmación (SDK: nwt-confirmation-modal__icon) arriba del título */
+.ish-modal:has(.ish-conf-ico) .nwt-modal__header__description{flex-direction:column;align-items:center;gap:0}
+.ish-conf-ico{flex:none;margin:8px 0 20px!important}
