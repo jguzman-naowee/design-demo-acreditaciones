@@ -1,6 +1,6 @@
 /* Ajuste del ns-sidebar a lo que pinta Sports en producción (medido sobre captura, nov-2026). */
 .ns-sidebar,.ns-sidebar *{box-sizing:border-box}
-.ns-sidebar{border-right-color:#e6e9f3;font-family:'Google Sans',-apple-system,BlinkMacSystemFont,sans-serif}
+.ns-sidebar{border-right-color:#e6e9f3;font-family:var(--naotech-sdk-font-family)}
 .ns-sidebar__menu-section{padding:14px 20px 4px}
 .ns-sidebar__menu-section:first-child{padding-top:0}
 .ns-sidebar__menu-title{padding:0;font-family:inherit;font-size:12px;font-weight:600;line-height:16px;letter-spacing:.01em;text-transform:uppercase;color:#898bae}

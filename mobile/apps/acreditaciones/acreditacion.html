@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Acreditación · Naowee</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/inter.css">
+<link rel="stylesheet" href="assets/vendor/foundations/styles.css"><link rel="stylesheet" href="assets/vendor/foundations/google-sans.css">
 <style>
 /* Perfil público de la acreditación (se abre al escanear el carnet).
    Celular: cabecera fija y permisos que se desplazan. Computador (≥ 900 px): banner ancho, tarjeta de la persona y permisos en columnas.
@@ -15,7 +15,7 @@
   --std:cubic-bezier(.2,0,0,1);
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--g100);color:var(--g900);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.43}
+html,body{margin:0;height:100%;background:var(--g100);color:var(--g900);font-family:var(--naotech-sdk-font-family);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.43}
 body{display:flex;flex-direction:column}
 .demo-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 16px;background:#0d2a4b;color:#fff;font-size:13px}
 .demo-bar a{color:#ffd9a8;font-weight:600;text-decoration:none;white-space:nowrap}
@@ -59,7 +59,7 @@ h1.nombre span{display:block}h1.nombre .ap{text-transform:uppercase}
 .lb{flex:1;min-width:0;font-size:13px;line-height:16px;font-weight:600}
 .ok{flex:none;width:18px;height:18px;color:var(--dep)}
 .sin{padding:12px 2px;color:var(--g700);font-size:13px}
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--or700);color:#fff;font:700 14px/18px Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .2s ease}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--or700);color:#fff;font:700 14px/18px var(--naotech-sdk-font-family);cursor:pointer;transition:background-color .2s ease}
 .cta:hover{background:var(--or800)}.cta:active{background:var(--or900)}
 .cta:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(215,64,9,.3)}
 .cta[aria-disabled="true"]{background:var(--g300);color:var(--g700)}
@@ -150,7 +150,7 @@ h1.nombre span{display:block}h1.nombre .ap{text-transform:uppercase}
 
 /* ── Demo: marcos de dispositivo con interruptor Celular / Escritorio ── */
 .seg{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:3px;gap:3px}
-.seg button{appearance:none;border:0;background:transparent;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:6px 14px;border-radius:9px;cursor:pointer}
+.seg button{appearance:none;border:0;background:transparent;color:#fff;font:600 13px var(--naotech-sdk-font-family);padding:6px 14px;border-radius:9px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:#fff;color:#0d2a4b}
 .seg button:focus-visible{outline:3px solid #ffd9a8;outline-offset:1px}
 .stage{display:contents}
