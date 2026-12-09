@@ -107,7 +107,7 @@
   // Cada acreditación ya generada tiene dos cosas independientes: si está Activa o Inactiva (su validez) y si ya fue Entregada (se le dio el carnet).
   // Entregada no reemplaza a Activa: una acreditación entregada sigue activa hasta que se inactive.
   const inactiva = (p) => !!p.inactiva, entregada = (p) => !!p.entregada;
-  const S = { fv: { g: false, a: false }, f: F0(), fa: F0(), col: {}, sel: {}, aviso: '', det: '', dt: 'acred', zoom: 100, dq: '', lq: '', lfd: '', lfh: '', pag: 1, pagA: 1, selA: {}, menuA: false, sp: '', pend: null, resalta: '' };
+  const S = { fv: { g: false, a: false }, f: F0(), fa: F0(), col: {}, sel: {}, aviso: '', det: '', dt: 'acred', zoom: 100, dq: '', lq: '', lfd: '', lfh: '', pag: 1, pagA: 1, pg: {}, sigG: '', selA: {}, menuA: false, sp: '', pend: null, resalta: '' };
   let cont = null, cont2 = null, cont3 = null, tAv = null;
   // Filtros específicos (los mismos en «Gestión» y en «Lista de acreditados»): buscador por nombre, documento o correo, más listas.
   const CAMPOS = [['origen', 'Origen', (p) => (p.origen === 'delegacion' ? 'Delegación' : 'Personal del evento')], ['tipo', 'Tipo', (p) => p.tipo], ['deleg', 'Delegación', (p) => p.delegacion], ['dep', 'Deporte', (p) => p.deporte], ['cat', 'Categoría', (p) => p.categoria], ['rama', 'Sexo', (p) => p.rama], ['est', 'Estado', (p) => (p.estado === 'ACREDITADO' ? (inactiva(p) ? 'Inactiva' : 'Activa') : undefined)], ['ent', 'Entrega', (p) => (p.estado === 'ACREDITADO' ? (entregada(p) ? 'Entregada' : 'Por entregar') : undefined)]];
@@ -126,8 +126,10 @@
     `<div class="ish-au-pan${ab ? ' open' : ''}" id="fil-${ns}"><div class="ish-au-pan__in"><div class="ish-fil__panel">` + CAMPOS.map(([k, t, g]) => { const ops = [...new Set(lista.map(g).filter(Boolean))].sort(); return ops.length ? `<div class="ish-fil__s">${select(`data-fil="${ns}:${k}"`, `fil-${ns}-${k}`, f[k], [['', `${t}: Todos`]].concat(ops.map((o) => [o, o])), `Filtrar por ${t}`)}</div>` : ''; }).join('') + '</div></div></div></div>'; };
   const aviso = () => { clearTimeout(tAv); if (S.aviso) tAv = setTimeout(() => { S.aviso = ''; document.querySelectorAll('.ish-entrega .ish-guardado').forEach((e) => { e.textContent = ''; }); }, 4000); };
   const catPill = (sg) => { const c = window.ACRED_CATS && window.ACRED_CATS.porSiglas(sg); return c ? `<span class="ish-catp" style="background:${esc(c.color)}" title="${esc(c.nombre)}">${esc(sg)}</span>` : esc(sg); };
+  const GP = 20; // filas por página dentro de un grupo grande
   const dibujarG = () => {
     if (!cont) return; aviso();
+    { const sg = JSON.stringify(S.f); if (sg !== S.sigG) { S.sigG = sg; S.pg = {}; } }
     const foco = document.activeElement && cont.contains(document.activeElement) ? document.activeElement.dataset.key : null;
     const d = lee(), gsAll = grupos(d), todos = d.personas.filter((p) => p.estado === 'HABILITADO'), act = hayFiltro(S.f);
     const gs = gsAll.map((g) => Object.assign(g, { vis: g.habilitados.filter((p) => coincide(p, S.f)) })).filter((g) => (act ? g.vis.length : g.habilitados.length || g.pend));
@@ -136,10 +138,12 @@
     const bloque = (g) => {
       const marc = (S.sel[g.k] || []).filter((id) => g.habilitados.some((p) => p.id === id)), n = marc.length || g.habilitados.length, abierto = !S.col[g.k], total = g.habilitados.length + g.acreditados + g.pend;
       const todas = g.vis.length && g.vis.every((p) => marc.includes(p.id));
+      const gpags = Math.max(1, Math.ceil(g.vis.length / GP)), grande = g.vis.length > GP; { const ir = S.resalta ? g.vis.findIndex((p) => p.id === S.resalta) : -1; if (ir >= 0) S.pg[g.k] = Math.floor(ir / GP) + 1; }
+      const gp = Math.min(Math.max(1, S.pg[g.k] || 1), gpags), vp = grande ? g.vis.slice((gp - 1) * GP, gp * GP) : g.vis;
       return `<div class="ish-grupo" data-grupo="${esc(g.k)}"><div class="ish-grupo__cab"><button type="button" class="ish-m-colapsa${abierto ? ' abierta' : ''}" data-colapsa="${esc(g.k)}" data-key="col-${esc(g.k)}" aria-expanded="${abierto}" aria-label="${abierto ? 'Contraer' : 'Expandir'} ${esc(etiqueta(g.k))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>` +
         `<div class="ish-grupo__t"><span class="nwt-text-font-medium">${esc(etiqueta(g.k))}</span><small class="nwt-smalltext-font-regular ish-cert-sub">${g.habilitados.length} ${g.habilitados.length === 1 ? 'habilitado' : 'habilitados'} · ${g.acreditados} ${g.acreditados === 1 ? 'acreditado' : 'acreditados'} · ${g.pend} para completar el grupo (de ${total})${g.partes ? ` · ${g.partes} ${g.partes === 1 ? 'lote' : 'lotes'}` : ''}</small></div>` +
         `<div class="ish-grupo__acc">${crea && g.habilitados.length ? btn('loud', `data-lote="${esc(g.k)}" data-key="lote-${esc(g.k)}"`, marc.length ? `Generar lote (${n} marcados)` : `Generar lote (${n})`, 'small') : ''}</div></div>` +
-        (abierto ? `<div class="ish-grupo__cuerpo">` + (g.vis.length ? tabla(th('nwt-width-xs-5', `<label class="ish-chk"><input type="checkbox" data-marca-todos="${esc(g.k)}" data-key="mt-${esc(g.k)}"${todas ? ' checked' : ''} aria-label="Marcar todos"></label>`) + th('nwt-width-xs-15', 'Tipo') + th('nwt-width-xs-35', 'Nombre') + th('nwt-width-xs-25', 'Documento') + th('nwt-width-xs-20', 'Categoría'), g.vis.map((p) => filaP(g, p)).join('')) : '<p class="nwt-smalltext-font-regular ish-cert-s">Nadie habilitado por ahora: faltan documentos por aprobar.</p>') + '</div>' : '') + '</div>';
+        (abierto ? `<div class="ish-grupo__cuerpo">` + (g.vis.length ? tabla(th('nwt-width-xs-5', `<label class="ish-chk"><input type="checkbox" data-marca-todos="${esc(g.k)}" data-key="mt-${esc(g.k)}"${todas ? ' checked' : ''} aria-label="Marcar todos"></label>`) + th('nwt-width-xs-15', 'Tipo') + th('nwt-width-xs-35', 'Nombre') + th('nwt-width-xs-25', 'Documento') + th('nwt-width-xs-20', 'Categoría'), vp.map((p) => filaP(g, p)).join('')) + (grande ? UI().paginador(gp, gpags).replace(/data-pag="(prev|next)"/g, `data-gpag="$1" data-gk="${esc(g.k)}"`) : '') : '<p class="nwt-smalltext-font-regular ish-cert-s">Nadie habilitado por ahora: faltan documentos por aprobar.</p>') + '</div>' : '') + '</div>';
     };
     const cuerpo = gs.map(bloque).join('') || UI().vacioHTML(act, 'Aún no hay personas habilitadas para acreditar.', 'Nadie coincide con la búsqueda.');
     cont.innerHTML =
@@ -383,6 +387,7 @@
   const en = (id, f) => (e) => { const c = id === 'habilitados' ? cont : id === 'acreditados' ? cont3 : cont2; if (c && c.dataset.id === id) f(e); };
   const clickG = (e) => {
     const q = (s) => e.target.closest(s); let b;
+    if ((b = q('[data-gpag]'))) { const k = b.dataset.gk; S.pg[k] = (S.pg[k] || 1) + (b.dataset.gpag === 'next' ? 1 : -1); S.resalta = ''; return dibujarG(); }
     if ((b = q('[data-colapsa]'))) { S.col[b.dataset.colapsa] = !S.col[b.dataset.colapsa]; return dibujarG(); }
     if ((b = q('[data-lote]'))) return abrirLote(b.dataset.lote);
     if (q('[data-nuevo]')) { opener = document.activeElement; M = { modo: 'nuevo', f: vacioN() }; return montar(modalNuevo(), 'nf-tipoDoc'); }
