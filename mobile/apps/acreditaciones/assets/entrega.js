@@ -85,10 +85,11 @@
   let modalEl = null, opener = null, M = null, ctx = null;
   const modalBase = (cuerpo, pie, titulo, ancho) => `<div class="nwt-modal nwt-modal--visible nws-accreditations-module nws-access-permission-modal ish-modal${ancho ? ' ish-modal--ancho' : ''}" role="dialog" aria-modal="true" aria-label="${esc(titulo || 'Aviso')}"><div class="nwt-modal__content"><div class="nwt-modal__header"><div class="nwt-modal__header__description">${titulo ? `<span class="ish-modal__t">${esc(titulo)}</span>` : ''}</div><span class="nwt-modal__close" role="button" tabindex="0" aria-label="Cerrar" data-cerrar><div class="nwt-icon"><i class="naotech-icon-close"></i></div></span></div><div class="nwt-modal__component"><div class="nws-access-permission-modal__body">${cuerpo}</div><footer class="nws-access-permission-modal__footer ish-modal__footer">${pie}</footer></div></div><div class="nwt-modal__backdrop" data-cerrar></div></div>`;
   const montar = (html, foco) => {
-    const rep = !!modalEl; if (modalEl) modalEl.remove();
+    const rep = !!modalEl, bd0 = rep && modalEl.querySelector('.nws-access-permission-modal__body'), sc = bd0 ? bd0.scrollTop : 0; if (modalEl) modalEl.remove();
     modalEl = document.createElement('div'); modalEl.id = 'ish-modal-entrega'; modalEl.innerHTML = html; if (rep) modalEl.classList.add("ish-remonta");
     modalEl.querySelectorAll('[data-err]').forEach((p) => { const pe = p.previousElementSibling; if (pe) { const ib = pe.matches('.nwt-input-box') ? pe : pe.querySelector('.nwt-input-box'); if (ib) ib.classList.add('nwt-input-box--error'); } });
     document.body.append(modalEl);
+    if (rep && sc) { const b2 = modalEl.querySelector('.nws-access-permission-modal__body'); if (b2) b2.scrollTop = sc; }
     const e = foco && modalEl.querySelector(`[data-key="${foco}"]`); (e || modalEl.querySelector('input,select,button')).focus();
   };
   const cerrar = () => { if (modalEl) { modalEl.remove(); modalEl = null; } M = null; if (opener && document.contains(opener)) opener.focus(); if (S.pend) { const id = S.pend; S.pend = null; muestra(id); } };
@@ -153,12 +154,13 @@
   // Nuevo acreditado (registro manual) — con categoría.
   const tiposEvento = () => { const e = window.__ACRED_ESTADO__; return ((e && e.roles) || []).filter((r) => r.is_active !== false && !(['ATHLETE', 'SUPPORT_PERSONNEL'].includes(r.platform_role) || /delegad/i.test(r.role_name || ''))); };
   const catsActivas = () => (window.ACRED_CATS ? window.ACRED_CATS.activas() : []);
-  const vacioN = () => ({ tipoDoc: 'CC', doc: '', n1: '', n2: '', a1: '', a2: '', sexo: '', correo: '', tipo: '', cat: '', ver: false });
+  const vacioN = () => ({ tipoDoc: 'CC', doc: '', n1: '', n2: '', a1: '', a2: '', sexo: '', correo: '', tipo: '', cat: '', foto: null, ver: false });
   const errN = (f) => {
     const e = {}, d = lee();
     if (!f.doc.trim()) e.doc = 'Escribe el número de documento.'; else if (d.personas.some((p) => p.doc === f.doc.trim())) e.doc = 'Ya existe una persona con ese documento.';
     if (!f.n1.trim()) e.n1 = 'Escribe el nombre.'; if (!f.a1.trim()) e.a1 = 'Escribe el apellido.'; if (!f.sexo) e.sexo = 'Selecciona el sexo.';
     if (!f.correo.trim()) e.correo = 'Escribe el correo electrónico.'; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.correo.trim())) e.correo = 'Escribe un correo válido.';
+    if (!f.foto || f.foto.estado === 'falta') e.foto = 'Sube la foto de la persona.'; else if (f.foto.estado === 'validando') e.foto = 'Espera a que termine la validación de la foto.'; else if (f.foto.estado === 'no') e.foto = 'Sube una foto válida.';
     if (!f.tipo) e.tipo = 'Selecciona el tipo de acreditado.'; if (!f.cat) e.cat = catsActivas().length ? 'Selecciona la categoría.' : 'Primero crea una categoría en «Categorías».';
     return e;
   };
@@ -173,6 +175,7 @@
       `<div class="naotech-col--2">${campo('Nombre', 'n1', true)}</div><div class="naotech-col--2">${campo('Segundo nombre', 'n2', false)}</div>` +
       `<div class="naotech-col--2">${campo('Apellido', 'a1', true)}</div><div class="naotech-col--2">${campo('Segundo apellido', 'a2', false)}</div>` +
       `<div class="naotech-col--2">${selN('Sexo', 'sexo', [['Masculino', 'Masculino'], ['Femenino', 'Femenino']], 'Seleccionar sexo')}</div><div class="naotech-col--2">${campo('Correo electrónico', 'correo', true, 'juan.perez@naowee.com', 'email')}</div>` +
+      `<div class="naotech-col--4">${sec('Foto')}</div><div class="naotech-col--4">${window.ACRED_FOTO.campo(M.f.foto, 'data-nfoto data-key="nf-foto"')}${M.f.foto && M.f.foto.estado === 'no' ? '' : erN('foto')}</div>` +
       `<div class="naotech-col--4">${sec('Información de acreditación')}</div>` +
       `<div class="naotech-col--2">${selN('Tipo de acreditado', 'tipo', tiposEvento().map((r) => [r.code, r.role_name]), 'Seleccionar')}</div><div class="naotech-col--2">${selN('Categoría', 'cat', catsActivas().map((c) => [c.siglas, `${c.siglas} · ${c.nombre}`]), 'Seleccionar')}</div></div>`;
     return modalBase(cuerpo, btn('quiet', 'data-cerrar', 'Cancelar', 'large') + btn('loud', 'data-crear', 'Crear', 'large'), 'Nuevo acreditado', true);
@@ -180,7 +183,7 @@
   const crearN = () => {
     const f = M.f; if (Object.keys(errN(f)).length) { f.ver = true; montar(modalNuevo()); const p = modalEl.querySelector('[data-err]'); const c = p && p.previousElementSibling && p.previousElementSibling.querySelector('input,select'); if (c) c.focus(); return; }
     const d = lee(), r = tiposEvento().find((x) => x.code === f.tipo), nombre = [f.n1, f.n2, f.a1, f.a2].map((s) => s.trim()).filter(Boolean).join(' ');
-    d.personas.push({ id: 'p' + Date.now(), origen: 'evento', tipo: r ? r.role_name : f.tipo, tipoDoc: f.tipoDoc, nombre, doc: f.doc.trim(), correo: f.correo.trim(), sexo: f.sexo, catAcred: f.cat, via: 'Registro manual', estado: 'HABILITADO', lote: null, registro: { por: quien(), cuando: ahora() } });
+    d.personas.push({ id: 'p' + Date.now(), origen: 'evento', tipo: r ? r.role_name : f.tipo, tipoDoc: f.tipoDoc, nombre, doc: f.doc.trim(), correo: f.correo.trim(), sexo: f.sexo, catAcred: f.cat, via: 'Registro manual', foto: f.foto.thumb, estado: 'HABILITADO', lote: null, registro: { por: quien(), cuando: ahora() } });
     const nid = d.personas[d.personas.length - 1].id; guarda(d); const doc = f.doc.trim(); S.pend = null; cerrar(); S.pend = nid;
     montar(modalBase(`<div class="ish-exito"><span class="ish-exito__i">${CHK}</span><h3>Creación exitosa</h3><p>Se creó con éxito el nuevo acreditado con el No. de documento ${esc(doc)}.</p><p class="nwt-smalltext-font-regular ish-cert-sub">Quedó habilitado en su grupo de «Gestión de acreditables». Búscalo por su documento.</p></div>`, btn('loud', 'data-cerrar', 'Cerrar', 'large'), 'Nuevo acreditado'));
   };
@@ -313,18 +316,20 @@
     const n = aplica.length, txt = n === 1 ? 'la acreditación' : `las ${n} acreditaciones`, omit = ps.length - n;
     const T = { ENTREGADA: [`Vas a marcar ${txt} como <b>entregadas</b>.`, 'Siguen activas y pasan a «Entregada». Quedará registrado quién y cuándo.', 'Sí, marcar como entregadas', 'Marcar como entregadas'], INACTIVA: [`Vas a <b>inactivar</b> ${txt}.`, 'Las acreditaciones inactivas pierden su validez, aunque ya hayan sido entregadas. Quedará registrado quién y cuándo.', 'Sí, inactivar', 'Inactivar acreditaciones'], ACTIVA: [`Vas a <b>reactivar</b> ${txt}.`, 'Vuelven a ser válidas. Quedará registrado quién y cuándo.', 'Sí, reactivar', 'Reactivar acreditaciones'] }[tipo];
     if (!n) { S.aviso = tipo === 'ENTREGADA' ? 'Las acreditaciones inactivas no se entregan: reactívalas primero.' : 'No hay acreditaciones a las que aplicar esta acción.'; return dibujarA(); }
-    opener = document.activeElement; M = { modo: 'masiva', tipo };
-    montar(modalBase(`<div class="ish-conf-w"><p class="ish-conf">${T[0]}</p><p class="ish-conf ish-conf--sub">${T[1]}</p>${omit ? alerta('caution', `${omit === 1 ? 'Una de las marcadas no aplica' : omit + ' de las marcadas no aplican'} y se dejan como están.`) : ''}</div>`, btn('quiet', 'data-cerrar', 'Cancelar', 'large') + btn('loud', 'data-confirma-masiva', T[2], 'large'), T[3]));
+    opener = document.activeElement; M = { modo: 'masiva', tipo, coment: '' };
+    const coment = tipo === 'ACTIVA' ? '' : `<div class="ish-coment"><label for="ish-coment"><span>Comentario (opcional)</span><span data-coment-n>0/250</span></label><textarea id="ish-coment" maxlength="250" data-coment data-key="coment" placeholder="${tipo === 'INACTIVA' ? 'Ej.: la persona no participará en el evento.' : 'Ej.: la recibió en la sede principal.'}"></textarea></div>`;
+    montar(modalBase(`<div class="ish-conf-w"><p class="ish-conf">${T[0]}</p><p class="ish-conf ish-conf--sub">${T[1]}</p>${omit ? alerta('caution', `${omit === 1 ? 'Una de las marcadas no aplica' : omit + ' de las marcadas no aplican'} y se dejan como están.`) : ''}${coment}</div>`, btn('quiet', 'data-cerrar', 'Cancelar', 'large') + btn('loud', 'data-confirma-masiva', T[2], 'large'), T[3]));
   };
   const confirmaMasiva = (b) => {
     if (b.disabled) return; b.disabled = true; b.innerHTML = '<span class="ish-spin" aria-hidden="true"></span>Aplicando…';
     setTimeout(() => {
       const d = lee(), tipo = M.tipo, ids = Object.keys(S.selA).filter((k) => S.selA[k]), todas = d.personas.filter((p) => ids.includes(p.id) && p.estado === 'ACREDITADO'),
         ps = tipo === 'ACTIVA' ? todas.filter((p) => inactiva(p)) : todas.filter((p) => !inactiva(p)), porLote = {};
-      ps.forEach((p) => { if (tipo === 'ENTREGADA') p.entregada = true; else p.inactiva = tipo === 'INACTIVA'; (porLote[p.lote] = porLote[p.lote] || []).push(p); });
+      const com = String((M && M.coment) || '').trim();
+      ps.forEach((p) => { if (tipo === 'ENTREGADA') p.entregada = true; else p.inactiva = tipo === 'INACTIVA'; (porLote[p.lote] = porLote[p.lote] || []).push(p); if (com && tipo !== 'ACTIVA') (p.obs = p.obs || []).push({ cuando: ahora(), quien: quien(), accion: tipo === 'ENTREGADA' ? 'Entrega' : 'Inactivación', txt: com }); });
       const VERBO = { ENTREGADA: ['Marcó', 'como entregada'], INACTIVA: ['Inactivó', ''], ACTIVA: ['Reactivó', ''] }[tipo];
       Object.keys(porLote).forEach((lid) => { const l = d.lotes.find((x) => x.id === lid); if (!l) return; const n = porLote[lid].length;
-        l.traza.push({ cuando: ahora(), quien: quien(), txt: `${VERBO[0]} ${n === 1 ? '1 acreditación' : n + ' acreditaciones'}${VERBO[1] ? ' ' + VERBO[1] + (n === 1 ? '' : 's') : ''}: ${porLote[lid].map((x) => x.nombre).join(', ')}` });
+        l.traza.push({ cuando: ahora(), quien: quien(), txt: `${VERBO[0]} ${n === 1 ? '1 acreditación' : n + ' acreditaciones'}${VERBO[1] ? ' ' + VERBO[1] + (n === 1 ? '' : 's') : ''}: ${porLote[lid].map((x) => x.nombre).join(', ')}${com && tipo !== 'ACTIVA' ? `. Comentario: «${com}»` : ''}` });
         const vivas = l.personas.map((id) => d.personas.find((x) => x.id === id)).filter((x) => x && !inactiva(x));
         if (vivas.length && vivas.every((x) => entregada(x)) && l.estado !== 'ENTREGADO') { l.estado = 'ENTREGADO'; l.traza.push({ cuando: ahora(), quien: 'Sistema', txt: 'Todas las acreditaciones activas del lote fueron entregadas' }); } });
       guarda(d); const n = ps.length; S.selA = {}; S.menuA = false; cerrar();
@@ -383,6 +388,7 @@
   });
   document.addEventListener('input', (e) => {
     const t = e.target;
+    if (modalEl && modalEl.contains(t) && M && t.matches('[data-coment]')) { M.coment = t.value; const n = modalEl.querySelector('[data-coment-n]'); if (n) n.textContent = t.value.length + '/250'; return; }
     if (modalEl && modalEl.contains(t) && M && M.modo === 'nuevo' && t.dataset.nf) { M.f[t.dataset.nf] = t.value; if (M.f.ver) { const er0 = errN(M.f); modalEl.querySelectorAll('[data-err]').forEach((p) => { if (!er0[p.dataset.err]) { const pe = p.previousElementSibling; if (pe) { const ib = pe.matches('.nwt-input-box') ? pe : pe.querySelector('.nwt-input-box'); if (ib) ib.classList.remove('nwt-input-box--error'); } p.remove(); } }); } return; }
     if (cont && cont.dataset.id === 'habilitados' && cont.contains(t)) {
       if (t.matches('[data-fq="g"]')) { S.f.q = t.value; if (t.value.trim()) abreCoincidentes(); dibujarG(); } else if (t.matches('[data-marca]')) { const g = t.closest('.ish-grupo').querySelector('[data-lote]'); const k = g && g.dataset.lote; if (k) { const a = S.sel[k] || (S.sel[k] = []); const i = a.indexOf(t.dataset.marca); if (t.checked && i < 0) a.push(t.dataset.marca); if (!t.checked && i >= 0) a.splice(i, 1); dibujarG(); } }
@@ -392,6 +398,10 @@
   });
   document.addEventListener('change', (e) => {
     const t = e.target;
+    if (modalEl && modalEl.contains(t) && M && M.modo === 'nuevo' && t.matches('[data-nfoto]')) {
+      const a = t.files && t.files[0]; if (!a) return; const m = M; m.f.foto = { estado: 'validando', archivo: a.name }; montar(modalNuevo(), 'nf-foto');
+      window.ACRED_FOTO.validar(a).then((r) => { if (M !== m || !modalEl) return; m.f.foto = r.ok ? { estado: 'ok', thumb: r.thumb, archivo: a.name } : { estado: 'no', motivo: r.motivo, archivo: a.name }; montar(modalNuevo(), 'nf-foto'); }); return;
+    }
     if (modalEl && modalEl.contains(t) && M && M.modo === 'nuevo' && t.dataset.nf) { M.f[t.dataset.nf] = t.value; if (t.dataset.nf === 'tipo') { const r = tiposEvento().find((x) => x.code === t.value); if (r && r.acred_categoria && !M.f.cat) M.f.cat = r.acred_categoria; montar(modalNuevo(), 'nf-' + (M.f.cat ? 'cat' : 'tipo')); } return; }
     if (cont && cont.dataset.id === 'habilitados' && t.matches('[data-fil^="g:"]')) { S.f[t.dataset.fil.slice(2)] = t.value; abreCoincidentes(); dibujarG(); }
     if (cont && cont.dataset.id === 'habilitados' && t.matches('[data-marca-todos]')) { const k = t.dataset.marcaTodos, d = lee(), g = grupos(d).find((x) => x.k === k); if (g) { const vis = g.habilitados.filter((p) => coincide(p, S.f)).map((p) => p.id); S.sel[k] = t.checked ? [...new Set([...(S.sel[k] || []), ...vis])] : (S.sel[k] || []).filter((id) => !vis.includes(id)); dibujarG(); } }
@@ -403,7 +413,7 @@
       if (e.key === 'Escape') { e.stopPropagation(); return cerrar(); }
       if (e.key === 'Enter' && M && M.modo === 'nuevo' && e.target.matches && e.target.matches('input[data-nf]')) { e.preventDefault(); return crearN(); }
       if (e.target.matches && e.target.matches('[data-cerrar][role=button]') && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); cerrar(); }
-      if (e.key === 'Tab') { const f = [...modalEl.querySelectorAll('button:not([disabled]),input,select,[tabindex="0"]')].filter((x) => x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      if (e.key === 'Tab') { const f = [...modalEl.querySelectorAll('button:not([disabled]),input,select,textarea,[tabindex="0"]')].filter((x) => x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
     } else if (cont2 && cont2.dataset.id === 'lotesgen' && e.target.matches && e.target.matches('[data-ver]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); S.sp = e.target.dataset.ver; dibujarL(); }
   });
 

@@ -91,7 +91,8 @@
     const c = mk(2, 'Isa Pabon', 'isa.pabon@demo.co', 'externo', codEv ? { [codEv]: vol ? [vol.code] : [] } : {}, propio ? { propios: { [codEv]: propio.code }, formulario: 'f1', cupos: 1 } : {});
     const v = mk(4, 'Esteban Mora', 'esteban.mora@demo.co', 'validador', codEv ? { [codEv]: [] } : {});
     v.perm.valida = alim ? [alim.id] : [];
-    D.usuarios = [mk(1, 'Danna Arrieta', 'danna.arrieta@demo.co', 'gestor', null), c, mk(3, 'Jorge Guzman', 'jorge.guzman@demo.co', 'operador', codEv ? { [codEv]: tipos } : {}), v];
+    const gSeed = mk(1, 'Danna Arrieta', 'danna.arrieta@demo.co', 'gestor', null, propio ? { seAcredita: true, propios: { [codEv]: propio.code } } : {}); c.seAcredita = true; const tV = (S.tipos[codEv] || []).find((r) => /log[ií]stic|apoyo|voluntari/i.test(r.nombre)) || (S.tipos[codEv] || []).find((r) => !/deportista|atleta|delegad/i.test(r.nombre)) || vol; if (tV) { v.seAcredita = true; v.propios = { [codEv]: tV.code }; }
+    D.usuarios = [gSeed, c, mk(3, 'Jorge Guzman', 'jorge.guzman@demo.co', 'operador', codEv ? { [codEv]: tipos } : {}), v];
     guardar();
   };
 
@@ -180,7 +181,7 @@
   const avisar = (html) => { S.toast = html; dibujar(); clearTimeout(toastT); toastT = setTimeout(() => { S.toast = ''; dibujar(); }, 5000); };
 
   // ── Modal de crear / editar (2 pasos) ─────────────────────────────────────
-  const vacioF = () => ({ nombre: '', n1: '', n2: '', a1: '', a2: '', correo: '', tipoDoc: 'CC', doc: '', conocido: null, desde: hoy(), hasta: sumar(hoy(), 30), perfil: '', eventos: {}, propios: {}, formulario: '', cupos: '', perm: null, error: '' });
+  const vacioF = () => ({ nombre: '', n1: '', n2: '', a1: '', a2: '', correo: '', tipoDoc: 'CC', doc: '', conocido: null, desde: hoy(), hasta: sumar(hoy(), 30), perfil: '', eventos: {}, propios: {}, seAcredita: false, formulario: '', cupos: '', perm: null, error: '' });
   // Crear: 1 Correo (se verifica), 2 Datos, 3 Rol y permisos. Editar: sin el paso del correo.
   // El nombre se captura en cuatro campos; los usuarios guardados con un solo nombre se reparten así: 2 palabras = nombre y apellido; 3 = nombre y dos apellidos; 4 o más = dos nombres y dos apellidos.
   const partirNombre = (nombre) => { const t = String(nombre || '').trim().split(/\s+/).filter(Boolean); if (t.length <= 1) return { n1: t[0] || '', n2: '', a1: '', a2: '' }; if (t.length === 2) return { n1: t[0], n2: '', a1: t[1], a2: '' }; if (t.length === 3) return { n1: t[0], n2: '', a1: t[1], a2: t[2] }; return { n1: t[0], n2: t[1], a1: t[2], a2: t.slice(3).join(' ') }; };
@@ -215,6 +216,7 @@
     if (!f.perfil) { e.perfil = 'Selecciona un rol.'; return e; }
     const al = perfil(f.perfil).alcance, sinPerm = ['gestor', 'operador'].includes(f.perfil) && !celdasMatriz(f).some(([k, a]) => f.perm.filas[k][a]);
     if (sinPerm) e.matriz = 'Marca al menos un permiso.';
+    if (['gestor', 'validador'].includes(f.perfil) && f.seAcredita && evAct() && !f.propios[evAct()]) e['po:' + evAct()] = 'Selecciona su tipo de acreditado.';
     if (al === 'todos') return e;
     const ev = evAct(), evs = ev ? [ev] : [];
     if (!evs.length) { e.ev = 'No hay un evento activo.'; return e; }
@@ -325,7 +327,11 @@
     const permisos = pf ? (pf.id === 'externo' ? extHTML() : pf.id === 'validador'
       ? `<div class="ish-bloque">${validacionHTML(f, true)}</div>`
       : `<div class="ish-bloque"><div class="ish-bloque__top"><h4>Permisos</h4>${btnTodo('matriz', matrizTodo(f))}</div>${matrizHTML(f)}${er('matriz')}</div>` + (f.perm.filas.validadores && f.perm.filas.validadores.crear ? `<div class="ish-bloque">${validacionHTML(f, false)}</div>` : '')) : '';
-    return `<div class="ish-bloque">${desplegable}${er('perfil')}</div>${alcance}${permisos}`;
+    // Gestor y validador pueden además acreditarse (con su tipo): así ven «Mi perfil», cargan su foto y pasan solos a «Gestión de acreditables».
+    const seAcredita = () => { if (!pf || !['gestor', 'validador'].includes(pf.id)) return ''; const ev = evAct(), t = ev ? (S.tipos[ev] || []) : [];
+      return `<div class="ish-bloque ish-se-acredita"><div class="ish-bloque__top"><h4>Acreditación</h4></div><div class="ish-switch-fila">${sw(f.seAcredita, 'También se acredita en el evento', 'data-se-acredita data-key="sea"')}<div><b>También se acredita en el evento</b><small class="ish-ayuda">Si lo activas, verá «Mi perfil» en la plataforma, cargará su foto y, al validarla el sistema, pasará solo a «Gestión de acreditables».</small></div></div>` +
+        (f.seAcredita ? (t.length ? propioSel(ev, t, f.propios[ev]) + er('po:' + ev) : `<div class="nwt-alert nwt-alert--visible ish-alerta" nwt-theme="negative" nwt-variant="quiet" role="alert"><div class="nwt-alert__content"><div class="nwt-alert__icon"><div class="nwt-icon"><i class="naotech-icon-info"></i></div></div><span class="nwt-alert__label">El evento aún no tiene tipos de acreditado configurados.</span></div></div>`) : '') + `</div>`; };
+    return `<div class="ish-bloque">${desplegable}${er('perfil')}</div>${alcance}${permisos}${seAcredita()}`;
   };
   const modalHTML = () => {
     const f = M.f, total = pasosTotal(f), edita = M.modo === 'editar', paso = M.paso, ultimo = paso === total;
@@ -358,7 +364,7 @@
   const abrirForm = (modo, u) => {
     opener = document.activeElement; S.menu = null;
     const f = vacioF();
-    if (u) Object.assign(f, partirNombre(u.nombre), { nombre: u.nombre, correo: u.correo, tipoDoc: u.tipoDoc || 'CC', doc: u.doc || '', desde: u.desde, hasta: u.hasta, perfil: u.perfil, eventos: u.eventos ? JSON.parse(JSON.stringify(u.eventos)) : {}, propios: JSON.parse(JSON.stringify(u.propios || {})), formulario: u.formulario || '', cupos: u.cupos == null ? '' : String(u.cupos), perm: JSON.parse(JSON.stringify(u.perm)) });
+    if (u) Object.assign(f, partirNombre(u.nombre), { nombre: u.nombre, correo: u.correo, tipoDoc: u.tipoDoc || 'CC', doc: u.doc || '', desde: u.desde, hasta: u.hasta, perfil: u.perfil, eventos: u.eventos ? JSON.parse(JSON.stringify(u.eventos)) : {}, propios: JSON.parse(JSON.stringify(u.propios || {})), seAcredita: typeof u.seAcredita === 'boolean' ? u.seAcredita : (window.ACRED_MIPERFIL ? window.ACRED_MIPERFIL.acreditado(u.nombre) : false), formulario: u.formulario || '', cupos: u.cupos == null ? '' : String(u.cupos), perm: JSON.parse(JSON.stringify(u.perm)) });
     if (!u && perfilesNuevos().length === 1) { f.perfil = perfilesNuevos()[0].id; f.perm = preset(f.perfil, S.permisos); autoEvento(f); }
     autoEvento(f);
     if (f.perm) GRUPOS.forEach((g) => g.filas.forEach((x) => { if (!f.perm.filas[x.k]) { f.perm.filas[x.k] = {}; if (f.perfil === 'gestor') marca(f.perm.filas, x.k, x.a); else if (f.perfil === 'operador' && x.k === 'certificados') marca(f.perm.filas, x.k, ['descargar']); } }));
@@ -371,7 +377,7 @@
   const autoEvento = (f) => { if (f.perfil && perfil(f.perfil).alcance !== 'todos') { const c = eventoVinculo(); if (c && f.eventos[c] === undefined) f.eventos[c] = []; } };
   const elegirPerfil = (id) => {
     const f = M.f; if (f.perfil === id) return;
-    f.perfil = id; f.perm = preset(id, S.permisos); f.eventos = {}; f.propios = {}; f.formulario = ''; f.cupos = ''; autoEvento(f); f.error = ''; M.ms = null;
+    f.perfil = id; f.perm = preset(id, S.permisos); f.eventos = {}; f.propios = {}; f.seAcredita = false; f.formulario = ''; f.cupos = ''; autoEvento(f); f.error = ''; M.ms = null;
   };
   const siguiente = () => {
     const f = M.f; if (!validoPaso(f, M.paso)) { M.ver = true; const k = Object.keys(errores(f, M.paso))[0]; M.ms = null; montar(k === 'nombre' ? undefined : undefined); const p = modalEl.querySelector('[data-err]'); if (p) { const c = p.previousElementSibling && p.previousElementSibling.querySelector('input,select,[tabindex="0"]'); if (c) c.focus(); p.scrollIntoView({ block: 'nearest' }); } return; }
@@ -390,7 +396,7 @@
     guardarUsuario();
   };
   const guardarUsuario = () => {
-    const f = M.f, d = { nombre: unirNombre(f), correo: f.correo.trim(), tipoDoc: f.tipoDoc, doc: String(f.doc).trim(), desde: f.desde, hasta: f.hasta, perfil: f.perfil, eventos: perfil(f.perfil).alcance === 'todos' ? null : f.eventos, formulario: perfil(f.perfil).alcance === 'externo' ? f.formulario : '', cupos: perfil(f.perfil).alcance === 'externo' && String(f.cupos).trim() !== '' ? Math.max(1, Math.floor(+f.cupos) || 1) : null, propios: perfil(f.perfil).alcance === 'externo' ? Object.fromEntries(Object.entries(f.propios).filter(([c]) => f.eventos[c])) : {}, perm: f.perm };
+    const f = M.f, d = { nombre: unirNombre(f), correo: f.correo.trim(), tipoDoc: f.tipoDoc, doc: String(f.doc).trim(), desde: f.desde, hasta: f.hasta, perfil: f.perfil, eventos: perfil(f.perfil).alcance === 'todos' ? null : f.eventos, formulario: perfil(f.perfil).alcance === 'externo' ? f.formulario : '', cupos: perfil(f.perfil).alcance === 'externo' && String(f.cupos).trim() !== '' ? Math.max(1, Math.floor(+f.cupos) || 1) : null, propios: perfil(f.perfil).alcance === 'externo' ? Object.fromEntries(Object.entries(f.propios).filter(([c]) => f.eventos[c])) : (['gestor', 'validador'].includes(f.perfil) && f.seAcredita ? Object.fromEntries(Object.entries(f.propios).filter(([c]) => c === evAct())) : {}), seAcredita: ['gestor', 'validador'].includes(f.perfil) ? !!f.seAcredita : f.perfil === 'externo', perm: f.perm };
     const edita = M.modo === 'editar'; let u;
     if (edita) { u = lista().find((x) => x.id === M.id); const vencido = u.hasta && u.hasta < hoy(); Object.assign(u, d); if (vencido && (!u.hasta || u.hasta >= hoy())) u.activo = true; }
     else { u = Object.assign({ id: Math.max(0, ...lista().map((x) => x.id)) + 1, activo: true, creado: hoy() }, d); lista().push(u); }
@@ -455,6 +461,7 @@
       if (b.dataset.marcarTodo === 'matriz') { const c = celdasMatriz(f), todo = c.every(([k, a]) => f.perm.filas[k][a]); c.forEach(([k, a]) => { f.perm.filas[k][a] = !todo; }); return montar('mt'); }
       const todo = S.permisos.every((x) => f.perm.valida.includes(x.id)); f.perm.valida = todo ? [] : S.permisos.map((x) => x.id); return montar('mv');
     }
+    if (q('[data-se-acredita]')) { f.seAcredita = !f.seAcredita; if (!f.seAcredita) f.propios = {}; return montar('sea'); }
     if ((b = q('[data-ext]'))) { f.perm.ext[b.dataset.ext] = !f.perm.ext[b.dataset.ext]; return montar('x-' + b.dataset.ext); }
     if ((b = q('[data-celda]'))) { const [k, a] = b.dataset.celda.split(':'); f.perm.filas[k][a] = !f.perm.filas[k][a]; return montar('c-' + k + '-' + a); }
     if ((b = q('[data-valida]'))) { alterna(f.perm.valida, +b.dataset.valida); return montar('v-' + b.dataset.valida); }

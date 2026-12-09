@@ -159,13 +159,13 @@
       /* Rellenar: se pone el valor y se avisa a la pantalla con los mismos eventos que lanza una persona. */
       if (!F) await sleep(RM ? 0 : 500);
       if (st.t === "file") {
-        const dt = new DataTransfer(); dt.items.add(new File([st.contenido || ""], st.nombre || "ejemplo.svg", { type: st.mime || "image/svg+xml" }));
-        const inp = document.querySelector(st.sel); inp.files = dt.files; inp.dispatchEvent(new Event("change", { bubbles: true }));
+        const dt = new DataTransfer(); dt.items.add(new File([st.b64 ? Uint8Array.from(atob(st.b64), (c) => c.charCodeAt(0)) : (st.contenido || "")], st.nombre || "ejemplo.svg", { type: st.mime || "image/svg+xml" }));
+        const inp = document.querySelector(st.sel); inp.files = dt.files; inp.dispatchEvent(new Event("change", { bubbles: true })); if (st.espera) await sleep(RM ? 0 : st.espera);
       } else {
         if (st.t === "type") el.focus();
         let v = st.value;
         if (st.t === "select" && st.opcion) { const o = [...el.options].find((x) => x.textContent.includes(st.opcion)); if (!o) throw new Error("No hay la opción «" + st.opcion + "» en la lista."); v = o.value; }
-        const proto = el instanceof HTMLSelectElement ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+        const proto = el instanceof HTMLSelectElement ? HTMLSelectElement.prototype : el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
         Object.getOwnPropertyDescriptor(proto, "value").set.call(el, v);
         el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
       }

@@ -1,80 +1,90 @@
-// «Mi perfil» (#miperfil): lo ve el operador externo sobre sí mismo. Mismo formato que el perfil de un usuario: datos y, aparte,
-// «Mis documentos», donde carga los archivos que pide su formulario para acreditarse como persona. Guardado en localStorage.
+// «Mi perfil» (#miperfil): lo ven el gestor, el validador y el operador externo sobre sí mismos, SOLO si en «Usuarios» se parametrizaron
+// también como acreditados («Se acredita en el evento» + su tipo). Ahí cargan su foto: la plataforma la valida sola y, si cumple, la
+// persona pasa directo a «Gestión de acreditables» (vía «Mi perfil»). Mientras falte, el panel lateral muestra un puntito en «Mi perfil».
+// Datos en localStorage `naowee.acreditaciones.miperfil.v1` → { fotos: { [persona]: { estado, thumb, archivo, motivo, enviado } } }.
 (() => {
   const H = window.ACRED_EU; if (!H) return;
   const { esc } = H;
   const KEY = 'naowee.acreditaciones.miperfil.v1', KU = 'naowee.acreditaciones.usuarios.v4';
-  const NOMBRE = 'Isa Pabon';
-  const ESTADO = { PENDIENTE: ['Por cargar', 'neutral'], POR_REVISAR: ['Por revisar', 'caution'], APROBADO: ['Aprobado', 'positive'], RECHAZADO: ['Rechazado', 'negative'] };
-  const lee = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || { docs: {} }; } catch (e) { return { docs: {} }; } };
+  const ROLES = { gestor: { n: 'Gestor de acreditaciones', bg: '#c4b5fd', fg: '#4c1d95' }, validador: { n: 'Validador', bg: '#bbf7d0', fg: '#166534' }, externo: { n: 'Operador externo', bg: '#bfdbfe', fg: '#1e3a8a' } };
+  // Personas de ejemplo: si todavía no hay usuarios guardados (o son datos viejos sin la casilla «Se acredita»), se tratan como acreditadas.
+  const DEMO = { 'Isa Pabon': { doc: '1020300002', correo: 'isa.pabon@demo.co', tipo: /coord/i }, 'Danna Arrieta': { doc: '1020300001', correo: 'danna.arrieta@demo.co', tipo: /coord/i }, 'Esteban Mora': { doc: '1020300004', correo: 'esteban.mora@demo.co', tipo: /voluntari/i } };
+  const persona = () => (window.__ACRED_PERSONA__ && window.__ACRED_PERSONA__()) || 'Isa Pabon';
+  const rolId = () => (window.__ACRED_ROL__ && window.__ACRED_ROL__()) || '';
+  const lee = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } };
   const guarda = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} };
-  const usuario = () => { try { return ((JSON.parse(localStorage.getItem(KU) || 'null') || {}).usuarios || []).find((u) => u.nombre === NOMBRE) || null; } catch (e) { return null; } };
+  const usuario = (n) => { try { return ((JSON.parse(localStorage.getItem(KU) || 'null') || {}).usuarios || []).find((u) => u.nombre === (n || persona())) || null; } catch (e) { return null; } };
+  const tieneP = (u) => Object.values((u && u.propios) || {}).some(Boolean);
   const est = () => window.__ACRED_ESTADO__ || {};
-  const nombreTipo = (c) => { const r = (est().roles || []).find((x) => x.code === c); return r ? String(r.role_name || c).replace(/\s*\([^)]*\)\s*$/, '') : c; };
+  const limpio = (r) => String((r && r.role_name) || '').replace(/\s*\([^)]*\)\s*$/, '');
   const evNombre = () => { try { return (JSON.parse(localStorage.getItem('naowee.acreditaciones.active-event') || 'null') || {}).name || 'Juegos Intercolegiados'; } catch (e) { return 'Juegos Intercolegiados'; } };
   const fmt = (d) => (d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : '—');
-  const badge = (t, th2) => `<span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${th2}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${esc(t)}</div></div></span>`;
+
+  // ¿Esta persona también se acredita? Lo decide «Usuarios» (casilla «Se acredita en el evento» + su tipo).
+  const acreditado = (n) => { const u = usuario(n); if (!u) return !!DEMO[n || persona()]; if (typeof u.seAcredita === 'boolean') return u.seAcredita; return tieneP(u) || !!DEMO[u.nombre]; };
+  const aplica = () => !!ROLES[rolId()] && acreditado();
+  const foto = (n) => ((lee().fotos || {})[n || persona()]) || { estado: 'falta' };
+  const pendiente = () => aplica() && !(foto().estado === 'ok' && foto().enviado);
+  const tipoPropio = (n) => {
+    const u = usuario(n), code = u && Object.values(u.propios || {}).find(Boolean), R = est().roles || [];
+    let r = code && R.find((x) => x.code === code);
+    if (!r) { const re = (DEMO[n || persona()] || {}).tipo || /coord|voluntari/i; r = R.find((x) => re.test(x.role_name)) || R.find((x) => x.is_active !== false && !/deportista|atleta|delegad/i.test(x.role_name)) || R.find((x) => x.is_active !== false) || null; }
+    return { nombre: r ? limpio(r) : 'Coordinador de acreditaciones', cat: (r && r.acred_categoria) || 'MINDEP' };
+  };
+  const avisa = () => window.dispatchEvent(new Event('acred-miperfil'));
+
+  // Foto válida → la persona entra sola a «Gestión de acreditables» (sin pasar por una revisión manual).
+  const enviar = (n, f) => {
+    const u = usuario(n) || {}, d = DEMO[n] || {}, t = tipoPropio(n), doc = u.doc || d.doc || '', E = window.ACRED_ENTREGA; if (!E) return;
+    if (!(doc && E.datos().personas.some((p) => p.doc === doc))) E.agregar([{ id: 'pm' + Date.now(), nombre: u.nombre || n, doc, tipoDoc: u.tipoDoc || 'CC', tipo: t.nombre, catAcred: t.cat, via: 'Mi perfil', foto: f.thumb, registro: { por: 'Sistema', cuando: H.ahora() } }]);
+    f.enviado = true; f.enviadoEn = H.ahora();
+  };
+  document.addEventListener('change', (e) => {
+    const t = e.target; if (!t.matches || !t.matches('[data-mp-foto]') || !t.files || !t.files[0]) return;
+    const a = t.files[0], yo = persona(), d = lee(); d.fotos = d.fotos || {}; d.fotos[yo] = { estado: 'validando', archivo: a.name }; guarda(d); avisa();
+    window.ACRED_FOTO.validar(a).then((r) => {
+      const d2 = lee(); d2.fotos = d2.fotos || {}; const f = r.ok ? { estado: 'ok', thumb: r.thumb, archivo: a.name } : { estado: 'no', motivo: r.motivo, archivo: a.name };
+      if (r.ok) enviar(yo, f); d2.fotos[yo] = f; guarda(d2);
+      if (window.ACRED_AVISOS && rolId() === 'externo') window.ACRED_AVISOS.agrega(r.ok ? 'Tu foto fue aprobada' : 'Tu foto fue rechazada', r.ok ? 'Pasaste a «Gestión de acreditables»: el equipo generará tu carnet.' : r.motivo + ' Sube otra foto.');
+      avisa();
+    });
+  });
+
+  // Bloque de la foto (se usa en «Mi perfil» y también en el perfil del validador).
+  const bloque = () => {
+    const f = foto(), enviada = f.estado === 'ok' && f.enviado;
+    return `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>Mi foto</h3></div><p class="nwt-smalltext-font-regular ish-cert-sub ish-mp-sub">Sube tu foto para acreditarte en el evento. La plataforma la revisa sola: si cumple, pasas directo a «Gestión de acreditables» para que se genere tu carnet.</p>` +
+      window.ACRED_FOTO.campo(f, 'data-mp-foto data-key="mp-foto"', { bloqueado: enviada }) +
+      (enviada ? `<div class="ish-mp-ok">${H.alerta('positive', `Tu foto fue aprobada y enviada a acreditar el ${f.enviadoEn || ''}. Si necesitas cambiarla, habla con el coordinador.`)}</div>` : '') + `</div>`;
+  };
+  const card = () => `<div class="nwt-card ish-mp-card" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content">${bloque()}</div></div></div>`;
+
+  window.ACRED_MIPERFIL = { aplica, pendiente, foto, bloque, card, acreditado };
+
+  // ── Pantalla ───────────────────────────────────────────────────────────────
+  const ESTADO_BADGE = (t, th2) => `<span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${th2}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${esc(t)}</div></div></span>`;
   const SV = (d, w) => `<svg viewBox="0 0 24 24" width="${w || 22}" height="${w || 22}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const PERFIL = '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', DOCS = '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/>';
-  // Los documentos que pide su formulario (preguntas de tipo archivo); si no hay formulario, los dos básicos.
-  const requeridos = () => {
-    const u = usuario(), l = window.ACRED_FORMS ? window.ACRED_FORMS.lista() : [], f = l.find((x) => x.id === ((u && u.formulario) || 'f1')) || l[0];
-    const a = f ? (f.preguntas || []).filter((q) => q.tipo === 'archivo').map((q) => ({ k: 'q' + q.uid, t: q.texto, tipos: q.tipos || ['pdf'], mb: q.mb || 5, ia: !!q.ia })) : [];
-    if (!a.some((x) => /foto/i.test(x.t))) a.unshift({ k: 'foto', t: 'Foto tipo documento', tipos: ['jpg', 'png'], mb: 5 });
-    if (!a.some((x) => /identidad|c[eé]dula/i.test(x.t))) a.push({ k: 'cedula', t: 'Documento de identidad', tipos: ['pdf', 'jpg', 'png'], mb: 5 });
-    return a;
-  };
-  // Al completar los documentos, la persona entra a «Registros» como un registro propio: ahí los revisa y se manda a acreditar.
-  const KE = 'naowee.acreditaciones.externo.v1';
-  const leeE = () => { try { return JSON.parse(localStorage.getItem(KE) || 'null') || { seq: 0, enlaces: [], registros: [] }; } catch (e) { return { seq: 0, enlaces: [], registros: [] }; } };
-  const guardaE = (d) => { try { localStorage.setItem(KE, JSON.stringify(d)); } catch (e) {} };
-  const regPropio = () => leeE().registros.find((r) => r.propio && r.usuario === NOMBRE) || null;
-  const ahoraT = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
-  const sincroniza = (u) => {
-    const D = lee().docs, rq = requeridos(); if (!rq.every((r) => D[r.k])) return null;
-    const d = leeE(), ex = d.registros.find((r) => r.propio && r.usuario === NOMBRE), docs = rq.map((r) => { const o = ex && ex.docs.find((x) => x.uid === r.k); return o && o.archivo === D[r.k].archivo ? o : { uid: r.k, nombre: r.t, archivo: D[r.k].archivo, estado: 'PENDIENTE', nota: '' }; });
-    if (ex) { ex.docs = docs; ex.enviado = false; ex.traza.push({ cuando: ahoraT(), quien: NOMBRE, txt: 'Actualizó sus documentos' }); }
-    else { d.seq++; d.registros.unshift({ id: 'r' + d.seq, nombre: u.nombre, doc: u.doc || '1020300002', tipoDoc: u.tipoDoc || 'CC', via: 'Mi perfil', formId: (u.formulario || 'f1'), usuario: NOMBRE, propio: true, creado: ahoraT(), resp: {}, enviado: false, docs, traza: [{ cuando: ahoraT(), quien: NOMBRE, txt: 'Cargó sus documentos desde su perfil' }, { cuando: ahoraT(), quien: 'Sistema', txt: 'Los documentos han sido puestos en revisión.' }] }); }
-    guardaE(d); return true;
-  };
-  const TRASH = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
-  const S = { sec: 'perfil', aviso: '' };
+  const PERFIL = '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', CAMARA = '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>';
+  const S = { sec: 'perfil' };
   let cont = null;
   const dibujar = () => {
     if (!cont) return;
-    const u = usuario() || { nombre: NOMBRE, tipoDoc: 'CC', doc: '1020300002', correo: 'isa.pabon@demo.co', desde: '2026-11-01', hasta: '2026-12-31', propios: {}, eventos: {}, cupos: 1 };
-    const propio = Object.values(u.propios || {}).map(nombreTipo)[0] || 'Coordinador de acreditaciones', registra = Object.values(u.eventos || {}).flat().map(nombreTipo);
-    const D = lee().docs, rq = requeridos(), faltan = rq.filter((r) => !D[r.k]).length, rp = regPropio();
-    const c = (t, v) => `<div class="ish-pf-c"><span class="ish-pf-c__t">${esc(t)}</span><span class="ish-pf-c__v">${v}</span></div>`;
-    const perfil = `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>Mis datos</h3></div><div class="ish-pf-grid">${c('Nombre', esc(u.nombre))}${c('Documento', u.doc ? esc((u.tipoDoc || 'CC') + ' ' + u.doc) : '—')}${c('Correo', esc(u.correo))}${c('Rol', 'Operador externo')}${c('Mi tipo de acreditado', esc(propio))}${c('Inicio del acceso', fmt(u.desde))}${c('Cierre del acceso', u.hasta ? fmt(u.hasta) : 'Sin vencimiento')}${c('Evento', esc(evNombre()))}${c('Puedo registrar', esc(registra.length ? registra.join(', ') : '—'))}${c('Cupos de registro', u.cupos ? esc(String(u.cupos)) : 'Sin límite')}</div></div>`;
-    const fila = (r) => { const d = D[r.k], od = rp && rp.docs.find((x) => x.uid === r.k), e = !d ? 'PENDIENTE' : od ? (od.estado === 'PENDIENTE' ? 'POR_REVISAR' : od.estado) : d.estado;
-      return `<div class="ish-ext-arch ish-mp-doc"><div><span class="nwt-text-font-medium">${esc(r.t)}</span><small class="nwt-smalltext-font-regular ish-cert-sub">${esc(r.tipos.map((t) => t.toUpperCase()).join(', '))} · máx. ${r.mb} MB${r.ia ? ' · se valida con IA' : ''}${od && od.nota ? ' · ' + esc(od.nota) : ''}</small></div>${badge(ESTADO[e][0], ESTADO[e][1])}` +
-        `<label class="nwt-button ish-ext-subir" nwt-variant="mute" nwt-size="small"><span class="nwt-button__content">${d ? esc(d.archivo) : 'Subir archivo'}</span><input type="file" hidden data-mp-file="${esc(r.k)}" data-key="mp-${esc(r.k)}"></label>${d && e !== 'APROBADO' ? `<span class="nwt-icon-button" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" data-mp-borrar="${esc(r.k)}" data-key="mpb-${esc(r.k)}" aria-label="Eliminar ${esc(r.t)}" title="Eliminar documento"><div class="nwt-icon">${TRASH}</div></button></span>` : ''}</div>`; };
-    const docs = `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>Mis documentos</h3></div><p class="nwt-smalltext-font-regular ish-cert-sub ish-mp-sub">Sube los documentos que pide tu formulario para acreditarte. Cuando estén todos, tu usuario pasa a «Registros» para que los revises y te mandes a acreditar.</p>${rp ? `<div class="ish-mp-est"><span class="nwt-smalltext-font-regular">Tu registro</span>${badge(rp.enviado || rp.docs.every((x) => x.estado === 'APROBADO') ? 'Enviado a acreditar' : rp.docs.some((x) => x.estado === 'RECHAZADO') ? 'Rechazado' : 'Por revisar', rp.enviado || rp.docs.every((x) => x.estado === 'APROBADO') ? 'informative' : rp.docs.some((x) => x.estado === 'RECHAZADO') ? 'negative' : 'caution')}<a class="nwt-button" nwt-variant="quiet" nwt-size="small" href="#/registros" data-mp-ir><span class="nwt-button__content">Ir a Registros</span></a></div>` : ''}${rq.map(fila).join('')}</div>`;
+    const yo = persona(), R = ROLES[rolId()] || ROLES.externo, d = DEMO[yo] || {}, u = usuario() || {};
+    const nombre = u.nombre || yo, correo = u.correo || d.correo || '—', t = tipoPropio(), falta = pendiente();
+    const c = (tt, v) => `<div class="ish-pf-c"><span class="ish-pf-c__t">${esc(tt)}</span><span class="ish-pf-c__v">${v}</span></div>`;
+    const registra = Object.values(u.eventos || {}).flat().map((cd) => limpio((est().roles || []).find((x) => x.code === cd) || { role_name: cd }));
+    const perfil = `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>Mis datos</h3></div><div class="ish-pf-grid">${c('Nombre', esc(nombre))}${c('Documento', (u.doc || d.doc) ? esc((u.tipoDoc || 'CC') + ' ' + (u.doc || d.doc)) : '—')}${c('Correo', esc(correo))}${c('Rol', esc(R.n))}${c('Mi tipo de acreditado', esc(t.nombre))}${c('Inicio del acceso', fmt(u.desde || '2026-11-01'))}${c('Cierre del acceso', (u.hasta || '2026-12-31') ? fmt(u.hasta || '2026-12-31') : 'Sin vencimiento')}${c('Evento', esc(evNombre()))}` +
+      (rolId() === 'externo' ? `${c('Puedo registrar', esc(registra.length ? registra.join(', ') : '—'))}${c('Cupos de registro', u.cupos ? esc(String(u.cupos)) : 'Sin límite')}` : '') + `</div></div>`;
     cont.innerHTML = `<section class="nws-access-permissions ish-perms ish-entrega ish-pf ish-mp">` +
-      `<div class="ish-pf-top"><div class="ish-pf-head"><span class="ish-pf-av" style="background:#bfdbfe;color:#1e3a8a" aria-hidden="true">${esc(u.nombre.split(/\s+/).slice(0, 2).map((x) => x[0]).join('').toUpperCase())}</span><div class="ish-pf-id"><h1>${esc(u.nombre)}</h1><div class="ish-pf-roles"><span class="ish-pf-rol">Operador externo</span><span class="ish-pf-rol ish-pf-rol--t">${esc(propio)}</span>${badge('Activo', 'positive')}</div></div></div>` +
-      `<div class="ish-pf-strip"><div><span>Evento</span><b>${esc(evNombre())}</b></div><div><span>Vigencia</span><b>${fmt(u.desde)} – ${fmt(u.hasta)}</b></div><div><span>Correo</span><b>${esc(u.correo)}</b></div></div></div>` +
+      `<div class="ish-pf-top"><div class="ish-pf-head"><span class="ish-pf-av" style="background:${R.bg};color:${R.fg}" aria-hidden="true">${esc(nombre.split(/\s+/).slice(0, 2).map((x) => x[0]).join('').toUpperCase())}</span><div class="ish-pf-id"><h1>${esc(nombre)}</h1><div class="ish-pf-roles"><span class="ish-pf-rol">${esc(R.n)}</span><span class="ish-pf-rol ish-pf-rol--t">${esc(t.nombre)}</span>${ESTADO_BADGE('Activo', 'positive')}</div></div></div>` +
+      `<div class="ish-pf-strip"><div><span>Evento</span><b>${esc(evNombre())}</b></div><div><span>Vigencia</span><b>${fmt(u.desde || '2026-11-01')} – ${fmt(u.hasta || '2026-12-31')}</b></div><div><span>Correo</span><b>${esc(correo)}</b></div></div></div>` +
       `<div class="ish-pf-body"><aside class="ish-pf-nav" aria-label="Secciones de mi perfil"><button type="button" class="${S.sec === 'perfil' ? 'on' : ''}" data-mp-sec="perfil" data-key="mp-perfil">${SV(PERFIL)}<span>Perfil</span></button>` +
-      `<div class="ish-pf-gr">Para acreditarme</div><button type="button" class="${S.sec === 'docs' ? 'on' : ''}" data-mp-sec="docs" data-key="mp-docs">${SV(DOCS)}<span>Mis documentos</span>${faltan ? `<em title="${faltan} por cargar" aria-label="${faltan} por cargar">${faltan}</em>` : ''}</button></aside>` +
-      `<div class="ish-pf-main nwt-card" nwt-variant="quiet" nwt-size="medium"><div class="ish-pf-pan">${S.sec === 'docs' ? docs : perfil}</div></div></div></section>`;
+      `<div class="ish-pf-gr">Para acreditarme</div><button type="button" class="${S.sec === 'foto' ? 'on' : ''}" data-mp-sec="foto" data-key="mp-foto-s">${SV(CAMARA)}<span>Mi foto</span>${falta ? '<em title="Falta tu foto" aria-label="Falta tu foto">1</em>' : ''}</button></aside>` +
+      `<div class="ish-pf-main nwt-card" nwt-variant="quiet" nwt-size="medium"><div class="ish-pf-pan">${S.sec === 'foto' ? bloque() : perfil}</div></div></div></section>`;
   };
-  const onClick = (e) => {
-    const bo = e.target.closest('[data-mp-borrar]');
-    if (bo) { // Eliminar un documento: si ya había pasado a «Registros», ese registro propio se retira hasta volver a completarlos.
-      const d = lee(); delete d.docs[bo.dataset.mpBorrar]; guarda(d);
-      const x = leeE(); x.registros = x.registros.filter((r) => !(r.propio && r.usuario === NOMBRE)); guardaE(x);
-      if (window.ACRED_AVISOS) window.ACRED_AVISOS.agrega('Eliminaste un documento', 'Sube el archivo de nuevo para que tu registro pase a revisión.');
-      return dibujar();
-    }
-    if (e.target.closest('[data-mp-ir]')) { e.preventDefault(); history.pushState(null, '', location.pathname + location.search + '#/registros'); window.dispatchEvent(new PopStateEvent('popstate')); return; } const b = e.target.closest('[data-mp-sec]'); if (!b) return; S.sec = b.dataset.mpSec; dibujar(); };
-  const onChange = (e) => {
-    const t = e.target; if (!t.matches || !t.matches('[data-mp-file]') || !t.files || !t.files[0]) return;
-    const rq = requeridos().find((r) => r.k === t.dataset.mpFile), d = lee(), ahora = new Date().toISOString();
-    d.docs[t.dataset.mpFile] = { archivo: t.files[0].name, estado: 'POR_REVISAR', cuando: ahora, nota: '' }; guarda(d);
-    const todos = requeridos().every((r) => d.docs[r.k]), u = usuario() || { nombre: NOMBRE, tipoDoc: 'CC', doc: '1020300002' };
-    if (todos) sincroniza(u);
-    if (window.ACRED_AVISOS) window.ACRED_AVISOS.agrega(todos ? 'Tus documentos están en revisión' : 'Cargaste ' + ((rq && rq.t) || 'un documento'), todos ? 'Tu usuario pasó a «Registros»: revisa tus documentos y mándate a acreditar.' : 'Quedó por revisar. Sigue con los demás documentos de tu perfil.');
-    dibujar();
-  };
-  window.ACRED_PANTALLAS.miperfil = { render(el) { cont = el; if (!el.dataset.mpOk) { el.dataset.mpOk = '1'; el.addEventListener('click', onClick); el.addEventListener('change', onChange); } dibujar(); } };
+  const onClick = (e) => { const b = e.target.closest('[data-mp-sec]'); if (!b) return; S.sec = b.dataset.mpSec; dibujar(); };
+  window.addEventListener('acred-miperfil', () => { if (cont && cont.isConnected && cont.dataset.id === 'miperfil') dibujar(); });
+  window.ACRED_PANTALLAS = window.ACRED_PANTALLAS || {};
+  window.ACRED_PANTALLAS.miperfil = { render(el) { cont = el; if (!el.dataset.mpOk) { el.dataset.mpOk = '1'; el.addEventListener('click', onClick); } S.sec = pendiente() ? 'foto' : 'perfil'; dibujar(); } };
+  avisa(); // el panel lateral se pintó antes de que existiera esto: se repinta para mostrar el puntito
 })();

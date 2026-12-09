@@ -73,11 +73,16 @@
   // ── Estado de la vista ─────────────────────────────────────────────────────
   const S = { tab: 'POR_REVISAR', fe: '', pv: true, nt: {}, q: '', pag: 1, sel: {}, det: '', dsel: '', dtab: 'doc', dr: {}, dsl: {}, zoom: 100, aviso: '' };
   let cont = null, modalEl = null, M = null, opener = null, tAv = null;
-  const lista = () => lee().registros.filter((r) => (r.usuario || 'Isa Pabon') === dueno());
+  const lista = () => lee().registros.filter((r) => !r.propio && (r.usuario || 'Isa Pabon') === dueno());
   // Cupos: tope opcional de personas que el operador puede registrar (a mano o por enlace); al llenarlos se bloquea el registro.
   // Isa Pabon (la persona de ejemplo) trae 1 cupo aunque «Usuarios» no se haya abierto aún y su registro no exista.
   const cupos = () => { const u = usuario(), max = u ? (u.cupos ? +u.cupos : 0) : (dueno() === 'Isa Pabon' ? 1 : 0), n = lista().filter((r) => !r.propio).length; return { max, n, lleno: max > 0 && n >= max }; };
   const por = (id) => lista().find((r) => r.id === id);
+  // Eliminar un registro libera su cupo. Solo antes de mandarla a acreditar; después hay que hablar con el coordinador.
+  const puedeBorrar = (r) => dueno() === quien() && !r.propio;
+  const borrarBtn = (r) => { if (!puedeBorrar(r)) return ''; return estadoDe(r) === 'ENVIADO'
+    ? `<span class="ish-ext-del ish-ext-del--off">${ico('delete', 'Ya la mandaste a acreditar. Para quitarla, habla con el coordinador.', 'disabled aria-disabled="true"')}</span>`
+    : `<span class="ish-ext-del">${ico('delete', 'Eliminar el registro de ' + r.nombre + ' (libera el cupo)', `data-eliminar="${r.id}" data-key="del-${r.id}"`)}</span>`; };
   const aviso = (t) => { S.aviso = t; clearTimeout(tAv); tAv = setTimeout(() => { S.aviso = ''; document.querySelectorAll('.ish-ext .ish-guardado').forEach((e) => { e.textContent = ''; }); }, 3500); document.querySelectorAll('.ish-ext .ish-guardado').forEach((e) => { e.textContent = t; }); };
   const SVG_LINK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
   const SVG_FL = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
@@ -102,7 +107,7 @@
       return `<tr class="nwt-datatable__record">` +
         td('nwt-width-xs-22-5', `<div class="ish-lote-c"><span class="nwt-text-font-medium">${esc(r.nombre)}</span><small class="nwt-smalltext-font-regular ish-cert-sub">${esc(r.tipoDoc + ' ' + r.doc)}</small></div>`) +
         td('nwt-width-xs-10', esc(r.via)) + td('nwt-width-xs-17-5', r.docs.length ? `${ap} de ${r.docs.length} aprobados` : 'Sin documentos') + td('nwt-width-xs-17-5', `<div class="ish-cert-est">${badge(ESTADOS, estadoDe(r))}</div>`) + td('nwt-width-xs-12-5', esc(r.creado.slice(0, 10))) +
-        td('nwt-width-xs-20', `<button type="button" class="ish-ext-rev" data-abrir="${r.id}" data-key="ab-${r.id}" aria-label="Revisar a ${esc(r.nombre)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>Revisar</span></button>`) + `</tr>`; };
+        td('nwt-width-xs-20', `<div class="ish-ext-acc"><button type="button" class="ish-ext-rev" data-abrir="${r.id}" data-key="ab-${r.id}" aria-label="Revisar a ${esc(r.nombre)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>Revisar</span></button>${borrarBtn(r)}</div>`) + `</tr>`; };
     const cuerpo = pg.length ? tabla(th('nwt-width-xs-22-5', 'Persona') + th('nwt-width-xs-10', 'Vía') + th('nwt-width-xs-17-5', 'Documentos') + th('nwt-width-xs-17-5', 'Estado') + th('nwt-width-xs-12-5', 'Registrado') + th('nwt-width-xs-20', ''), pg.map(fila).join('')) + H.UI().paginador(S.pag, pags)
       : H.UI().vacioHTML(!!(S.q || S.fe), 'No hay registros en esta pestaña.', 'Nadie coincide con la búsqueda.');
     cont.innerHTML = `<section class="nws-access-permissions ish-perms ish-entrega ish-ext">${cabecera(f)}${kpis()}<div class="ish-tabs"><div class="nwt-tabs"><div class="nwt-tabs__list" role="tablist" aria-label="Estado de los registros"><div class="nwt-tabs__divider"></div>` +
@@ -154,7 +159,7 @@
       `<div class="ish-ext-pv"><button type="button" class="ish-ext-pv__h" data-pv aria-expanded="${S.pv}" data-key="pv"><span>Previsualización del documento</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(${S.pv ? 0 : 180}deg)"><path d="m6 15 6-6 6 6"/></svg></button>${S.pv ? `<div class="ish-ext-pv__b">${visor(r, sel)}</div>` : ''}</div>` : '<p class="nwt-smalltext-font-regular ish-cert-sub">Esta persona no cargó documentos.</p>';
     const traza = historial(r);
     cont.innerHTML = `<section class="nws-access-permissions ish-perms ish-entrega ish-ext"><div class="nws-access-permissions__header"><div class="nws-access-permissions__description"><nav class="ish-crumb" aria-label="Ruta"><a href="#" data-volver data-key="volver">${ajeno() ? esc(dueno()) : 'Registros'}</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><b aria-current="page">Revisión</b></nav><div class="ish-ext-nom"><span class="nwt-h5-font-bold">${esc(r.nombre)}</span>${badge(ESTADOS, est)}</div><small class="nwt-smalltext-font-regular">${esc((r.tipoDoc + ' ' + r.doc).trim())} · Registrado ${esc(r.via === 'Enlace' ? 'desde el enlace' : r.via === 'Mi perfil' ? 'desde su perfil' : 'a mano')} el ${esc(r.creado)}</small></div>` +
-      `<div class="nws-access-permissions__actions"><span class="ish-guardado" role="status" aria-live="polite">${esc(S.aviso)}</span>${est === 'LISTO' ? btn('loud', `data-mandar="${r.id}" data-key="mandar"`, 'Mandar a acreditar') : ''}${est === 'RECHAZADO' ? btn('mute', `data-recarga="${r.id}" data-key="recarga"`, 'Simular nueva carga') : ''}<a href="#" class="ish-atras" data-volver data-key="volver2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>${ajeno() ? 'Volver al perfil' : 'Volver a la lista'}</a></div></div>` +
+      `<div class="nws-access-permissions__actions"><span class="ish-guardado" role="status" aria-live="polite">${esc(S.aviso)}</span>${est === 'LISTO' ? btn('loud', `data-mandar="${r.id}" data-key="mandar"`, 'Mandar a acreditar') : ''}${est === 'RECHAZADO' ? btn('mute', `data-recarga="${r.id}" data-key="recarga"`, 'Simular nueva carga') : ''}${puedeBorrar(r) && est !== 'ENVIADO' ? btn('mute', `data-eliminar="${r.id}" data-key="eliminar"`, 'Eliminar registro') : ''}<a href="#" class="ish-atras" data-volver data-key="volver2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>${ajeno() ? 'Volver al perfil' : 'Volver a la lista'}</a></div></div>` +
       `<div class="ish-ext-split"><div class="ish-ext-split__l">` +
       (multi ? `<div class="ish-ext-bulk${marcados2.length && marcados2.length === nDec.length ? '' : ' oculto'}">${btn('mute', `data-rechazar-sel data-key="rcs"${marcados2.length ? '' : ' disabled'}`, marcados2.length && marcados2.length === nDec.length ? 'Rechazar todos' : marcados2.length ? `Rechazar (${marcados2.length})` : 'Rechazar todos', 'small').replace('nwt-button"', 'nwt-button ish-bulk-no"')}${btn('mute', `data-aprobar-sel data-key="aps"${marcados2.length ? '' : ' disabled'}`, marcados2.length && marcados2.length === nDec.length ? 'Aprobar todos' : marcados2.length ? `Aprobar (${marcados2.length})` : 'Aprobar todos', 'small').replace('nwt-button"', 'nwt-button ish-bulk-ok"')}</div>` : '') +
       (r.docs.length ? tabla((multi ? th('nwt-width-xs-7-5', chkTodos) : '') + th(multi ? 'nwt-width-xs-37-5' : 'nwt-width-xs-45', 'Documento') + th('nwt-width-xs-27-5', 'Estado') + th('nwt-width-xs-27-5', 'Fecha de cargue'), r.docs.map(fila).join('')) : H.UI().vacioHTML(false, 'Sin documentos para revisar.', '')) + `</div>` +
@@ -229,6 +234,21 @@
     setTimeout(() => { const ids = M.ids, d = lee(), lis = []; ids.forEach((id) => { const r = d.registros.find((x) => x.id === id); if (!r) return; lis.push(aEntrega(d, r)); });
       guarda(d); if (window.ACRED_ENTREGA) window.ACRED_ENTREGA.agregar(lis); cerrar(); S.sel = {}; S.det = ''; S.tab = 'APROBADOS'; S.fe = 'ENVIADO'; dibuja(); exito('Enviado a acreditar', `${lis.length === 1 ? 'La persona pasó' : `${lis.length} personas pasaron`} a «Gestión de acreditables». El equipo de acreditaciones generará su carnet.`); }, 1000);
   };
+  const eliminar = (id) => {
+    const r = por(id); if (!r || !puedeBorrar(r)) return;
+    if (estadoDe(r) === 'ENVIADO') return aviso('Ya la mandaste a acreditar: habla con el coordinador.');
+    opener = document.activeElement; M = { modo: 'eliminar', id }; const c = cupos();
+    montar(modalBase(`<div class="ish-conf-w"><p class="ish-conf">Vas a eliminar el registro de <b>${esc(r.nombre)}</b>.</p><p class="ish-conf ish-conf--sub">${c.max ? 'Se libera 1 cupo y podrás registrar a otra persona. ' : ''}Esta acción no se puede deshacer.</p></div>`, btn('quiet', 'data-cerrar', 'Cancelar', 'large') + btn('loud', 'data-confirma-eliminar', 'Sí, eliminar', 'large'), 'Eliminar registro'));
+  };
+  const confirmaEliminar = (b) => {
+    if (b.disabled) return; b.disabled = true; b.innerHTML = '<span class="ish-spin" aria-hidden="true"></span>Eliminando…';
+    setTimeout(() => {
+      const d = lee(), r = d.registros.find((x) => x.id === M.id); let msg = 'No se pudo eliminar el registro.';
+      if (r && estadoDe(r) === 'ENVIADO') msg = 'Ya la mandaste a acreditar: habla con el coordinador.';
+      else if (r) { d.registros = d.registros.filter((x) => x.id !== r.id); guarda(d); msg = `Registro de ${r.nombre} eliminado`; if (window.ACRED_AVISOS) window.ACRED_AVISOS.agrega('Eliminaste un registro', `${r.nombre} ya no está en tus registros y su cupo quedó libre.`); }
+      cerrar(); S.det = ''; S.sel = {}; S.dr = {}; dibuja(); const c = cupos(); aviso(msg + (c.max && r ? ` · Cupos: ${c.n} de ${c.max}` : ''));
+    }, 700);
+  };
   const enviarRev = () => {
     const r = por(S.det); if (!r) return; const rech = r.docs.filter((d) => S.dr[d.uid] && S.dr[d.uid].e === 'RECHAZADO'), mal = rech.filter((d) => !String(S.dr[d.uid].nota || '').trim());
     if (mal.length) { mal.forEach((d) => { S.dr[d.uid].err = true; }); S.dsel = String(mal[0].uid); S.dtab = 'doc'; dibujarD(); return; }
@@ -256,6 +276,7 @@
       if (q('[data-cerrar]')) return cerrar();
       if (q('[data-crear]')) return crear();
       if ((b = q('[data-confirma-mandar]'))) return confirmaMandar(b);
+      if ((b = q('[data-confirma-eliminar]'))) return confirmaEliminar(b);
       if ((b = q('[data-confirma-rev]'))) return confirmaRev(b);
       if ((b = q('[data-copiar]'))) { const u = modalEl.querySelector('[data-url]'); u.select(); try { navigator.clipboard.writeText(u.value); } catch (x) {} b.querySelector('.nwt-icon').innerHTML = CHK; b.title = '¡Enlace copiado!'; const nt = modalEl.querySelector('.ish-ext-copiado'); if (nt) nt.textContent = '¡Enlace copiado!'; return; }
       if (q('[data-nuevo-enlace]')) { cerrar(); return abrirEnlace(document.activeElement, true); }
@@ -264,6 +285,7 @@
     if (!activo() || !cont.contains(e.target)) return;
     if (q('[data-al-perfil]')) { e.preventDefault(); if (window.ACRED_PERFIL) window.ACRED_PERFIL.abrir(usuarioId(), 'gestion'); return; }
     if (q('[data-limpiar]')) { S.q = ''; S.fe = ''; S.pag = 1; return dibujarL(); }
+    if ((b = q('[data-eliminar]'))) return eliminar(b.dataset.eliminar);
     if ((b = q('[data-nuevo]'))) return abrirNuevo(b);
     if ((b = q('[data-enlace]'))) return abrirEnlace(b);
     if ((b = q('[data-tab]'))) { S.tab = b.dataset.tab; S.fe = ''; S.pag = 1; S.sel = {}; return dibujarL(); }

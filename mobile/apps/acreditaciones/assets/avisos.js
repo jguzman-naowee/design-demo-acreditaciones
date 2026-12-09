@@ -10,7 +10,7 @@
   const sembrar = () => {
     const d = lee(); if (d.sembrado) return d; d.sembrado = 1; const t = Date.now();
     d.items = [
-      { id: 2, t: 'Sube tus documentos para acreditarte', x: 'En «Mi perfil» carga tu foto tipo documento y tu documento de identidad.', c: new Date(t - 3600000).toISOString(), l: 0 },
+      { id: 2, t: 'Sube tus documentos para acreditarte', x: 'En «Mi perfil» carga tu foto: la plataforma la valida sola y, si cumple, pasas a acreditar.', c: new Date(t - 3600000).toISOString(), l: 0 },
       { id: 1, t: 'Ya puedes registrar a tu gente', x: 'El gestor te asignó un formulario de registro y un cupo de personas para registrar.', c: new Date(t - 7200000).toISOString(), l: 0 }
     ]; guarda(d); return d;
   };

@@ -45,7 +45,7 @@
   // las personas son el mismo elenco de la demo de Incentivos: se cambian solo acá. `ok` = rutas del menú que ve
   // ('*' = todas); `extra` = lo que aún no existe y se muestra «próximamente». Solo filtra el menú: la ruta escrita a mano abre igual.
   const ROLES = [
-    { id: 'gestor', n: 'Gestor de acreditaciones', d: 'Parametriza usuarios, permisos y tipos', p: 'Danna Arrieta', i: 'DA', bg: '#c4b5fd', fg: '#4c1d95', ok: '#resumen #accesos #validador #usuarios #perfilusuario #registros #permisos #categorias #tipos #formularios /parametrization/accredited-types #habilitados #acreditados #lotesgen /delivery/enabled /delivery/accredited /delivery/card-batches #certgen #auditoria /audit', extra: [{ s: 'Validaciones', c: [['Control de accesos', '#accesos', 'list'], ['Escanear y validar', '#validador', 'scan']] }] },
+    { id: 'gestor', n: 'Gestor de acreditaciones', d: 'Parametriza usuarios, permisos y tipos', p: 'Danna Arrieta', i: 'DA', bg: '#c4b5fd', fg: '#4c1d95', ok: '#resumen #accesos #validador #usuarios #perfilusuario #registros #permisos #categorias #tipos #formularios /parametrization/accredited-types #habilitados #acreditados #lotesgen /delivery/enabled /delivery/accredited /delivery/card-batches #certgen #auditoria /audit #miperfil', extra: [{ s: 'Validaciones', c: [['Control de accesos', '#accesos', 'list'], ['Escanear y validar', '#validador', 'scan']] }, { s: 'Mi cuenta', c: [['Mi perfil', '#miperfil', 'id']] }] },
     { id: 'operador', n: 'Operador de acreditaciones', d: 'Entrega y gestiona operadores externos', p: 'Jorge Guzman', i: 'JG', bg: '#fed7aa', fg: '#9a3412', ok: '#resumen #accesos #validador #usuarios #perfilusuario #registros #formularios #habilitados #acreditados #lotesgen /delivery/enabled /delivery/accredited /delivery/card-batches #certgen', extra: [{ s: 'Validaciones', c: [['Control de accesos', '#accesos', 'list'], ['Escanear y validar', '#validador', 'scan']] }] },
     { id: 'externo', n: 'Operador externo', d: 'Coordinador de acreditaciones', p: 'Isa Pabon', i: 'IP', bg: '#bfdbfe', fg: '#1e3a8a', ok: '#registros #miperfil', extra: [{ s: 'Registro de acreditados', c: [['Registros', '#registros', 'users', ['/delivery/enabled']], ['Mi perfil', '#miperfil', 'id']] }] },
     { id: 'invitado', n: 'Persona invitada', d: 'Se registra desde el enlace, sin iniciar sesión', p: 'Invitado por enlace', i: 'PI', bg: '#fde68a', fg: '#92400e', ok: '' },
@@ -66,6 +66,7 @@
   };
   window.__ACRED_PERMISO__ = permiso;
   const verMenu = (m) => { const k = m[1] === '#usuarios' ? (rol.id === 'operador' ? 'externos' : null) : m[1] === '#formularios' ? 'formularios' : GRUPO_RUTA[m[1]]; return !k || ACC4.some((a) => permiso(k, a)); };
+  const miPerfilOk = (m) => m[1] !== '#miperfil' || !window.ACRED_MIPERFIL || window.ACRED_MIPERFIL.aplica();
   const permite = (m) => !m[1] || rol.ok === '*' || rol.ok.split(' ').some((p) => p === m[1] || (m[3] || []).includes(p));
   const globales = () => GLOBAL.filter((m) => permite(m) && verMenu(m)).map((m) => (rol.id === 'operador' ? ['Usuarios', m[1], m[2]] : m));
   // El panel lleva SIEMPRE arriba la sección global «Plataforma» (Eventos para todos; Usuarios según el perfil) y, al entrar en un
@@ -75,12 +76,14 @@
   // selector); el Operador de acreditaciones ve «Operadores externos» justo bajo «Eventos». Las demás secciones son las del evento.
   const menu = () => {
     const enEv = contexto(), gl = enEv ? globales() : [], suelto = rol.id === 'externo' || rol.id === 'validador' ? [] : rol.id === 'operador' ? [...gl] : [['Eventos', '/', 'list']], usr = rol.id === 'gestor' ? gl : [];
-    const ev = [...NAV.slice(0, -1), ...(rol.extra || []), NAV[NAV.length - 1]].map((g) => ({ s: g.s, c: [...(g.s === 'Parametrización' ? usr : []), ...g.c.filter((m) => permite(m) && verMenu(m))] }));
+    const ev = [...NAV.slice(0, -1), ...(rol.extra || []), NAV[NAV.length - 1]].map((g) => ({ s: g.s, c: [...(g.s === 'Parametrización' ? usr : []), ...g.c.filter((m) => permite(m) && verMenu(m) && miPerfilOk(m))] }));
     const base = contexto() ? ev : (usr.length ? [{ s: 'Parametrización', c: usr }] : []);
     return [{ s: '', c: suelto }, ...base.filter((g) => g.c.length)];
   };
   window.__ACRED_ROL__ = () => rol.id;
   window.__ACRED_PERSONA__ = () => rol.p;
+  // «Mi perfil»: al cargar o validar la foto, el puntito del panel se actualiza.
+  window.addEventListener('acred-miperfil', () => { try { pintar(); } catch (e) {} });
   window.__ACRED_ROL__ = () => rol.id;
 
   const rel = () => location.pathname.slice(base.length) || '/';
@@ -106,7 +109,7 @@
   const row = (m) => {
     if (!m[1]) return `<span class="ish-row ish-row--static${m[2] ? '' : ' ish-row--noicon'}">${m[2] ? `<div class="ish-icon">${I[m[2]]}</div>` : ''}<span class="ish-lbl">${esc(m[0])}</span></span>`;
     const act = onAny(m);
-    if (propia(m)) return `<a class="ish-row${act ? ' on' : ''}" href="${m[1].replace('#', '#/')}" data-pantalla="${m[1].slice(1)}" title="${esc(m[0])}" aria-label="${esc(m[0])}"${act ? ' aria-current="page"' : ''}>${act ? '<div class="ish-bar"></div>' : ''}<div class="ish-icon">${I[m[2]]}</div><span class="ish-lbl">${esc(m[0])}</span></a>`;
+    if (propia(m)) { const pt = (m[1] === '#miperfil' || m[1] === '#perfilvalidador') && window.ACRED_MIPERFIL && window.ACRED_MIPERFIL.pendiente(); return `<a class="ish-row${act ? ' on' : ''}" href="${m[1].replace('#', '#/')}" data-pantalla="${m[1].slice(1)}" title="${esc(m[0])}${pt ? ' · falta tu foto' : ''}" aria-label="${esc(m[0])}${pt ? ' (falta tu foto)' : ''}"${act ? ' aria-current="page"' : ''}>${act ? '<div class="ish-bar"></div>' : ''}<div class="ish-icon">${I[m[2]]}${pt ? '<span class="ish-dotp" aria-hidden="true"></span>' : ''}</div><span class="ish-lbl">${esc(m[0])}</span></a>`; }
     return `<a class="ish-row${act ? ' on' : ''}" href="${base}${m[1]}" data-go="${m[1]}" title="${esc(m[0])}" aria-label="${esc(m[0])}"${act ? ' aria-current="page"' : ''}>${act ? '<div class="ish-bar"></div>' : ''}<div class="ish-icon">${I[m[2]]}</div><span class="ish-lbl">${esc(m[0])}</span></a>`;
   };
   const pintar = () => {

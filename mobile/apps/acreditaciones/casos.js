@@ -13,6 +13,9 @@
   const ESC = (sel, value, body) => ({ t: "type", sel, value, body });
   const ELIGE = (sel, value, body) => ({ t: "select", sel, value, body });
   const ADJ = (sel, body) => ({ t: "file", sel, mira: ".nwt-file-field__content", nombre: "icono-ejemplo.svg", contenido: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>', body });
+  // Foto de ejemplo (PNG vertical de 320 × 400): la plataforma la valida de verdad, así que tiene que ser una imagen.
+  const FOTO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAUAAAAGQCAIAAABQzC7SAAADXElEQVR42u3TQQkAAAgEwesfwBomsZMZfAoDk2BhM13AU5EADAwYGDAwGBgwMGBgwMBgYMDAgIHBwICBAQMDBgYDAwYGDAwYGAwMGBgwMBgYMDBgYMDAYGDAwICBAQODgQEDAwYGAwMGBgwMGBgMDBgYMDAYWAUwMGBgwMBgYMDAgIEBA4OBAQMDBgYDAwYGDAwYGAwMGBgwMGBgMDBgYMDAYGDAwICBAQODgQEDAwYGDAwGBgwMGBgMDBgYMDBgYDAwYGDAwGBgwMCAgQEDg4EBAwMGBgwMBgYMDBgYDAwYGDAwYGAwMGBgwMCAgcHAgIEBA4OBAQMDBgYMDAYGDAwYGDAwGBgwMGBgMDBgYMDAgIHBwICBAQODgQEDAwYGDAwGBgwMGBgwMBgYMDBgYDAwYGDAwICBwcCAgQEDAwYGAwMGBgwMBgYMDBgYMDAYGDAwYGAwsApgYMDAgIHBwICBAQMDBgYDAwYGDAwGBgwMGBgwMBgYMDBgYMDAYGDAwICBwcCAgQEDAwYGAwMGBgwMGBgMDBgYMDAYGDAwYGDAwGBgwMCAgcHAgIEBAwMGBgMDBgYMDBgYDAwYGDAwGBgwMGBgwMBgYMDAgIEBA4OBAQMDBgYDAwYGDAwYGAwMGBgwMGBgMDBgYMDAYGDAwICBAQODgQEDAwYGAwMGBgwMGBgMDBgYMDBgYDAwYGDAwGBgwMCAgQEDg4EBAwMGBgwMBgYMDBgYDAwYGDAwYGAwMGBgwMBgYAnAwICBAQODgQEDAwYGDAwGBgwMGBgMDBgYMDBgYDAwYGDAwICBwcCAgQEDg4EBAwMGBgwMBgYMDBgYMDAYGDAwYGAwMGBgwMCAgcHAgIEBA4OBVQADAwYGDAwGBgwMGBgwMBgYMDBgYDAwYGDAwICBwcCAgQEDAwYGAwMGBgwMBgYMDBgYMDAYGDAwYGDAwGBgwMCAgcHAgIEBAwMGBgMDBgYMDAYGDAwYGDAwGBgwMGBgwMBgYMDAgIHBwICBAQMDBgYDAwYGDAwYGAwMGBgwMBgYMDBgYMDAYGDAwICBAQODgQEDAwYGAwMGBgwMGBgMDBgYMDAYGDAwYGDAwGBgwMCAgQEDg4EBAwMGBgMDBgYMDBgYDAwYGDAwYGAwMGBg4G4Bo4xkpuXXlq0AAAAASUVORK5CYII=";
+  const FOTO = (sel, mira, body) => ({ t: "file", sel, mira, nombre: "foto-ejemplo.png", mime: "image/png", b64: FOTO_B64, espera: 1900, body });
   const CLIC = (sel, body) => ({ t: "click", sel, body });
   const NOTA = (sel, body) => ({ t: "note", sel, body });
   const IR = (ruta, texto) => ({ t: "click", sel: MENU(ruta), body: texto });
@@ -145,6 +148,7 @@
         ESC('[data-nf="correo"]', "ana.prueba@demo.co", "Correo electrónico."),
         { t: "select", sel: '[data-nf="tipo"]', opcion: "Cuerpo de prensa", body: "Tipo de acreditado: los que creamos en Parametrización." },
         { t: "select", sel: '[data-nf="cat"]', opcion: "COJNJ", body: "Y la categoría: la franja de color del carnet." },
+        FOTO("[data-nfoto]", ".ish-foto .ish-ext-subir", "La foto de la persona es obligatoria y la plataforma la valida sola: formato, tamaño y encuadre. Mientras no sea válida no se puede crear."),
         CLIC("[data-crear]", "Creamos el registro."),
         CLIC("[data-cerrar]", "Queda habilitada en su grupo."),
         NOTA(".ish-fil", "Se puede buscar por nombre, documento o correo, y con los filtros fijos por origen, tipo, delegación, deporte, categoría y rama. Al buscar, se abren los grupos con coincidencias; con el ícono de arriba de los grupos se colapsan o expanden todos."),
@@ -162,6 +166,7 @@
         CLIC("[data-acciones]", "El botón «Acciones» trabaja sobre lo marcado."),
         NOTA(".ish-acciones .ish-menu", "Dos acciones en bloque: «Marcar como entregadas» e «Inactivar». Ambas piden confirmar y dejan quién y cuándo en el lote."),
         CLIC("[data-entregar-sel]", "Marcamos como entregadas."),
+        ESC("[data-coment]", "Entregadas en la sede principal.", "Al entregar o inactivar se puede dejar un comentario. Es opcional y queda en el historial del lote."),
         CLIC("[data-confirma-masiva]", "Confirmamos."),
         NOTA(".nws-access-permissions__description", "Pasan al estado «Entregada» y el resumen cuenta las generadas y las entregadas. Si todo un lote queda entregado, el lote pasa a «Entregado».")] },
     { id: "9", titulo: "Operador externo · registrar, revisar y mandar a acreditar",
@@ -280,6 +285,11 @@
         CLIC("[data-enlace]", "El enlace también se cierra."),
         NOTA(".ish-ext-enlace", "El aviso lo dice: con los cupos completos, el enlace ya no recibe registros."),
         CLIC("#ish-modal-externo .nwt-modal__close", "Cerramos."),
+        NOTA(".ish-ext-del", "Si alguien decide no participar, se elimina su registro con el ícono de basura y el cupo queda libre. Solo se puede antes de mandarla a acreditar; después hay que hablar con el coordinador."),
+        CLIC("[data-eliminar]", "Eliminamos el registro."),
+        CLIC("[data-confirma-eliminar]", "Confirmamos."),
+        NOTA(".ish-ext-cupos", "El cupo quedó libre: «Cupos: 0 de 1»."),
+        NOTA("[data-nuevo]", "Y «Registrar acreditado» vuelve a habilitarse."),
         { t: "goto", url: "/registro.html?t=demo&demo=1&cupos=1", body: "Quien abra el enlace de este operador ve que se completaron los cupos y no puede enviar el formulario. Para ampliar el tope, el gestor edita sus cupos en «Usuarios»." },
         NOTA(".fin", "El formulario por enlace queda cerrado.")] },
     { id: "14", titulo: "Validaciones · escanear, validar y control de accesos",
@@ -303,7 +313,7 @@
         NOTA(".ish-af", "Los mismos filtros de la app, en una fila: buscador, permiso, etiqueta y fecha."),
         NOTA(".ish-perms .nwt-datatable", "Cada lectura trae su ID, la persona, el servicio con su etiqueta, la fecha, los topes y quién validó. «Descargar reporte» baja un CSV con lo filtrado.")] },
     { id: "15", titulo: "Operador externo · notificaciones y Mi perfil",
-      falta: "Los archivos son de ejemplo y la revisión de los documentos propios (aprobar o rechazar) aún no está conectada: quedan «Por revisar».",
+      falta: "La validación de la foto la hace el navegador (formato, tamaño y encuadre); en la versión real la hace el sistema con reconocimiento facial.",
       steps: [...ENTRAR, CLIC(".ish-user .ish-chip", "Cambiamos de perfil."),
         CLIC('[data-rol="externo"]', "Entramos como operador externo: Isa Pabon."),
         NOTA(".ish-bell", "La campana muestra cuántas notificaciones tiene sin leer."),
@@ -313,16 +323,11 @@
         CLIC('.ish-nav [data-pantalla="miperfil"]', "En el menú, «Mi perfil»: el operador externo también es una persona que se acredita."),
         NOTA(".ish-pf-top", "Mismo formato que el perfil de un usuario: quién es, su tipo de acreditado, el evento, la vigencia y el correo."),
         NOTA(".ish-pf-grid", "Sus datos, los tipos que puede registrar y sus cupos de registro."),
-        CLIC('[data-mp-sec="docs"]', "«Mis documentos»: lo que debe cargar para acreditarse."),
-        NOTA(".ish-mp-doc", "Cada documento pide su tipo de archivo y tamaño, y muestra su estado: por cargar, por revisar, aprobado o rechazado."),
-        { t: "file", sel: ".ish-mp-doc input[type=file]", mira: ".ish-mp-doc .ish-ext-subir", nombre: "foto-documento.jpg", mime: "image/jpeg", contenido: "ejemplo", body: "Subimos la foto tipo documento: queda «Por revisar» y llega una notificación." },
-        NOTA(".ish-bell", "El contador de la campana subió con el aviso nuevo."),
-        { t: "file", sel: '[data-mp-file="cedula"]', mira: '[data-mp-file="cedula"]', nombre: "cedula.jpg", mime: "image/jpeg", contenido: "ejemplo", body: "Subimos también el documento de identidad. Cada documento se puede eliminar con el ícono de basura mientras no esté aprobado." },
-        NOTA(".ish-mp-est", "Al subir todos los documentos, su usuario pasa a «Registros» como un registro propio (vía «Mi perfil»): ahí los revisa, los aprueba y se manda a acreditar, igual que con cualquier persona. Ese registro no gasta cupos."),
-        CLIC("[data-mp-ir]", "«Ir a Registros»: ahí está su registro propio, vía «Mi perfil»."),
-        CLIC("[data-abrir]", "Lo abrimos para revisar sus documentos."),
-        CLIC("[data-dmarca-todos]", "Con más de un documento hay casillas: la general marca todos."),
-        NOTA(".ish-ext-bulk", "Solo con todos marcados salen «Rechazar todos» y «Aprobar todos». Rechazar pide la nota de cada documento.")] },
+        NOTA(".ish-nav .ish-dotp", "El puntito rojo avisa que le falta cargar su foto. Solo lo ven quienes, además de su rol, se parametrizaron como acreditados en «Usuarios» (gestor, validador y operador externo)."),
+        CLIC('[data-mp-sec="foto"]', "«Mi foto»: lo único que necesita para acreditarse."),
+        NOTA(".ish-foto", "Pide una foto JPG o PNG, de frente y con fondo claro. Muestra su estado: por cargar, validando, foto válida o rechazada con el motivo."),
+        FOTO("[data-mp-foto]", ".ish-foto .ish-ext-subir", "Subimos la foto: la plataforma la valida sola."),
+        NOTA(".ish-mp-ok", "Si cumple, no hay revisión manual: la persona pasa directo a «Gestión de acreditables» para que se genere su carnet, y el puntito desaparece. Si no cumple, se le dice por qué y sube otra.")] },
     { id: "16", titulo: "Auditoría del evento · todo lo que pasó, quién y cuándo",
       falta: "Las cifras de las tarjetas, sin filtros, son de ejemplo (suman un histórico simulado). Los movimientos de la tabla salen de lo que se hizo en los demás recorridos y de casos de ejemplo.",
       steps: [...ENTRAR, NOTA(".ish-nav", "«Auditoría del evento» es solo del gestor: reúne lo que se hizo en todas las demás pantallas."),
