@@ -1879,3 +1879,5 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 .ish-conf-ico{flex:none;margin:8px 0 20px!important}
 .ish-conf-ico--positive{background-color:var(--naotech-positive-color-700)!important;--naotech-icon-color:#fff}
 .ish-conf-ico--negative{background-color:var(--naotech-negative-color-700)!important;--naotech-icon-color:#fff}
+/* Registrar desactivado deja pasar el clic al pie para que el doble clic (autorrelleno de demo) llegue. */
+.ish-modal [data-crear]:disabled{pointer-events:none}

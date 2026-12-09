@@ -310,6 +310,31 @@
     if ((b = q('[data-doc]'))) { S.dsel = b.dataset.doc; return dibujarD(); }
   };
   document.addEventListener('click', clic);
+  // Atajo de demo: doble clic en «Registrar» rellena el formulario con una persona de ejemplo (nombres y documentos plausibles, distintos cada vez).
+  const NOM = ['Camila', 'Santiago', 'Valentina', 'Mateo', 'Daniela', 'Sebastián', 'Laura', 'Andrés', 'Juliana', 'Felipe', 'Natalia', 'Julián'], NOM2 = ['Andrea', 'David', 'Sofía', 'Alejandro', 'Paula', 'Esteban', 'Carolina', 'Nicolás'], APE = ['Gómez', 'Rodríguez', 'Martínez', 'López', 'Hernández', 'Ramírez', 'Torres', 'Vargas', 'Castaño', 'Ospina', 'Restrepo', 'Cardona', 'Giraldo', 'Zapata'];
+  const pick = (l) => l[Math.floor(Math.random() * l.length)];
+  const rellenar = () => {
+    if (!M || M.modo !== 'nuevo') return; const ps = preguntasDe(M.f), resp = {}, arch = {};
+    const n1 = pick(NOM), n2 = Math.random() < 0.5 ? pick(NOM2) : '', a1 = pick(APE), a2 = pick(APE), doc = String(1000000000 + Math.floor(Math.random() * 99999999));
+    const dq = ps.find((q) => q.geo === 'depto'), dep = dq && dq.opciones.includes('Antioquia') ? 'Antioquia' : dq && dq.opciones[0];
+    ps.forEach((q) => { const t = sinTildes(q.texto || '').toLowerCase();
+      if (q.tipo === 'archivo') { arch[q.uid] = `${sinTildes(q.texto).replace(/\W+/g, '-')}.${(q.tipos || [])[0] || 'pdf'}`; return; }
+      if (q.geo === 'pais') resp[q.uid] = 'Colombia';
+      else if (q.geo === 'depto') resp[q.uid] = dep;
+      else if (q.geo === 'ciudad') { const o = (dep && (window.ACRED_COL || {})[dep]) || []; resp[q.uid] = o.includes('Medellín') ? 'Medellín' : o[0] || ''; }
+      else if (q.tipo === 'selector') resp[q.uid] = /tipo de documento/.test(t) ? 'CC' : (q.opciones || [])[0] || '';
+      else if (/segundo nombre/.test(t)) resp[q.uid] = n2; else if (/segundo apellido/.test(t)) resp[q.uid] = a2; else if (/apellido/.test(t)) resp[q.uid] = a1; else if (/nombre/.test(t)) resp[q.uid] = n1;
+      else if (/documento|identificaci|cedula/.test(t)) resp[q.uid] = doc;
+      else if (q.formato === 'fecha') resp[q.uid] = `${1990 + Math.floor(Math.random() * 15)}-0${1 + Math.floor(Math.random() * 9)}-1${Math.floor(Math.random() * 9)}`;
+      else if (q.formato === 'numero') resp[q.uid] = String(300 + Math.floor(Math.random() * 40));
+      else if (/correo|email/.test(t)) resp[q.uid] = `${sinTildes(n1).toLowerCase()}.${sinTildes(a1).toLowerCase()}@correo.co`;
+      else if (/celular|tel/.test(t)) resp[q.uid] = '3' + String(100000000 + Math.floor(Math.random() * 99999999));
+      else if (q.req) resp[q.uid] = 'Ejemplo';
+    });
+    M.resp = resp; M.arch = arch; M.err = {}; M.ver = false; montar(modalNuevo());
+  };
+  // Un botón desactivado no emite dblclick: se detecta por posición sobre «Registrar».
+  document.addEventListener('dblclick', (e) => { if (!modalEl || !M || M.modo !== 'nuevo') return; const b = modalEl.querySelector('[data-crear]'); if (!b) return; const r = b.getBoundingClientRect(); if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { e.preventDefault(); rellenar(); } });
   document.addEventListener('input', (e) => {
     const t = e.target;
     if (modalEl && modalEl.contains(t) && t.matches('[data-q]')) { M.resp[t.dataset.q] = t.value; if (M.modo === 'nuevo') { const bc = modalEl.querySelector('[data-crear]'); if (bc) bc.disabled = Object.keys(errores(M.f, M.resp, M.arch)).length > 0; } return; }
