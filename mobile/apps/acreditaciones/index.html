@@ -12,7 +12,11 @@ document.write('<base href="'+(window.__BASE__||'')+'/">');
 // «?reset=1» (lo usan los casos): datos y evento elegido vuelven al principio. Los de Pages piden la ruta con «?r=».
 try{var q=new URLSearchParams(location.search);
 window.__ROL__=q.get('rol')||'';window.__HASH__=/^#\/[\w-]+$/.test(location.hash)?location.hash:'';// ?rol=gestor|operador|externo|validador: la ruta (?r=) reescribe la URL y borra la query, por eso se guarda antes
+// El marco quita ?rol= de los enlaces de los casos: el perfil se deduce de la pantalla a la que apuntan.
+if(!window.__ROL__&&q.get('marco')){window.__ROL__={miperfil:'externo',registros:'externo',perfilvalidador:'validador',usuarios:'gestor',habilitados:'gestor',acreditados:'gestor'}[location.hash.slice(2)]||'';}
 if(q.has('reset')){localStorage.removeItem('naowee.acreditaciones-module.estado');localStorage.removeItem('naowee.acreditaciones.active-event');localStorage.removeItem('naowee.acreditaciones.validacion');localStorage.removeItem('naowee.acreditaciones.usuarios');localStorage.removeItem('naowee.acreditaciones.usuarios.v2');localStorage.removeItem('naowee.acreditaciones.usuarios.v3');localStorage.removeItem('naowee.acreditaciones.usuarios.v4');localStorage.removeItem('naowee.acreditaciones.formularios');localStorage.removeItem('naowee.acreditaciones.categorias');localStorage.removeItem('naowee.acreditaciones.certificados');localStorage.removeItem('naowee.acreditaciones.certgen');localStorage.removeItem('naowee.acreditaciones.entrega.v1');localStorage.removeItem('naowee.acreditaciones.externo.v1');localStorage.removeItem('naowee-acreditaciones-rol');localStorage.removeItem('naowee.acreditaciones.tipos-nombres');}
+// Enlace directo a una pantalla con rol (los casos de las historias): sin evento elegido, el gestor caería en el selector; se entra al evento de la demo.
+if(q.get('r')&&(q.get('rol')||q.get('marco'))&&!localStorage.getItem('naowee.acreditaciones.active-event')){localStorage.setItem('naowee.acreditaciones.active-event',JSON.stringify({code:'80fd12ca-337b-417b-83cd-fe39ad4a343a',name:'Juegos Intercolegiados',phaseCode:'fase-elim-1',phaseName:'Fase Regional',momentCode:null}));}
 if(q.get('r')){history.replaceState(null,'',window.__BASE__+q.get('r'));}}catch(e){}
 </script>
 <script>
