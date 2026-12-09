@@ -107,7 +107,7 @@
       "para": "que quede dicho por qué o cómo se hizo",
       "criterios": [
         "Las tres acciones están en «Acciones» de la «Lista de acreditados» y se aplican a las acreditaciones marcadas.",
-        "El modal de cada acción lleva un campo «Comentario (opcional)» de hasta 250 caracteres, con contador.",
+        "El modal de cada acción lleva un campo «Comentario» (opcional) de hasta 250 caracteres, con contador.",
         "El icono del modal sigue el estado: círculo verde con check para entregar y reactivar, círculo rojo con X para inactivar.",
         "El comentario queda en la observación de cada persona y en la traza del lote, junto a quién y cuándo.",
         "Las acreditaciones inactivas no se entregan: hay que reactivarlas primero.",
