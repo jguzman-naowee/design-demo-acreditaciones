@@ -2,60 +2,42 @@
   "$schema": "../../../motor/schema/docs/flujos.schema.json",
   "flujos": [
     {
-      "id": "modulo",
-      "titulo": "De la parametrización al acceso en la puerta",
+      "id": "parametrizacion",
+      "titulo": "Parametrización",
       "hu": [
-        "HU-AC-01",
-        "HU-AC-02",
-        "HU-AC-03",
-        "HU-AC-04",
-        "HU-AC-05",
-        "HU-AC-06",
-        "HU-AC-07",
-        "HU-AC-08",
-        "HU-AC-09",
-        "HU-AC-10",
         "HU-AC-11",
-        "HU-AC-12",
-        "HU-AC-13",
-        "HU-AC-14"
+        "HU-AC-13"
       ],
       "carriles": [
         {
           "id": "gestor",
-          "titulo": "Gestor · parametriza, revisa y entrega"
-        },
-        {
-          "id": "persona",
-          "titulo": "Operador externo y personas que se acreditan"
-        },
-        {
-          "id": "plataforma",
-          "titulo": "Plataforma · valida la foto sola"
-        },
-        {
-          "id": "validador",
-          "titulo": "Validador · en la puerta"
-        },
-        {
-          "id": "revisa",
-          "titulo": "Quien sigue el avance · Resumen"
+          "titulo": "Gestor · deja listo el evento"
         }
       ],
       "nodos": [
         {
           "id": "g1",
           "carril": "gestor",
-          "t": "Crea los permisos y los tipos de acreditado",
+          "t": "Crea los permisos de acceso",
           "camino": "principal",
           "vista": "permisos",
-          "d": "Permisos de acceso por evento y tipos de acreditado (categorías con sus siglas)."
+          "d": "Qué zonas o accesos existen en el evento."
         },
         {
           "id": "g2",
           "carril": "gestor",
-          "t": "Marca «También se acredita» en Usuarios",
+          "t": "Define los tipos de acreditado",
           "de": "g1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "tipos",
+          "d": "Categorías con sus siglas; cada una trae sus permisos."
+        },
+        {
+          "id": "g3",
+          "carril": "gestor",
+          "t": "Marca «También se acredita» en Usuarios",
+          "de": "g2",
           "camino": "principal",
           "rel": "accion",
           "vista": "usuarios",
@@ -66,85 +48,47 @@
           "tec": "Se guarda seAcredita y el tipo propio por evento en el usuario."
         },
         {
-          "id": "g3",
-          "carril": "gestor",
-          "t": "O registra a la persona a mano con foto",
-          "de": "g2",
-          "camino": "aparte",
-          "vista": "gestion",
-          "hu": [
-            "HU-AC-07"
-          ],
-          "d": "«Nuevo acreditado»: solo personal del evento; la foto es obligatoria."
-        },
-        {
           "id": "g4",
           "carril": "gestor",
-          "t": "Revisa los registros y manda a acreditar",
-          "de": "g2",
+          "t": "Gestiona la foto de gestor y operador desde Usuarios",
+          "de": "g3",
           "camino": "principal",
           "rel": "accion",
-          "vista": "gestion",
+          "vista": "usuarios",
           "hu": [
-            "HU-AC-09"
+            "HU-AC-13"
           ],
-          "d": "Aprueba los documentos y la persona pasa a acreditar. Aquí llegan los registros del operador externo y los de «Mi perfil».",
-          "tec": "Datos de ejemplo: el servicio no existe todavía."
+          "d": "La foto de quien opera la plataforma se carga y cambia desde su ficha en Usuarios."
+        }
+      ]
+    },
+    {
+      "id": "entrega",
+      "titulo": "Entrega de acreditaciones",
+      "hu": [
+        "HU-AC-07",
+        "HU-AC-08",
+        "HU-AC-12"
+      ],
+      "carriles": [
+        {
+          "id": "persona",
+          "titulo": "Persona que también se acredita"
         },
         {
-          "id": "g5",
-          "carril": "gestor",
-          "t": "Entrega, inactiva o reactiva con comentario",
-          "de": "g4",
-          "camino": "principal",
-          "rel": "accion",
-          "vista": "lista",
-          "hu": [
-            "HU-AC-08"
-          ],
-          "d": "El modal lleva un icono de estado (verde con check, o rojo con X) y un comentario opcional de hasta 250 caracteres."
+          "id": "plataforma",
+          "titulo": "Plataforma · valida la foto sola"
         },
         {
-          "id": "g6",
-          "carril": "gestor",
-          "t": "Genera el lote de carnés y revisa su comentario",
-          "de": "g5",
-          "camino": "principal",
-          "rel": "accion",
-          "vista": "lotes",
-          "hu": [
-            "HU-AC-08"
-          ],
-          "d": "Los PDFs de carnés del evento. El comentario queda en la traza del lote, con quién y cuándo."
-        },
+          "id": "gestor",
+          "titulo": "Gestor u operador de acreditaciones"
+        }
+      ],
+      "nodos": [
         {
           "id": "p1",
           "carril": "persona",
-          "t": "Operador externo: registra a su gente",
-          "camino": "principal",
-          "vista": "registros-externo",
-          "hu": [
-            "HU-AC-09"
-          ],
-          "d": "Con el formulario que le asignó el gestor. En la demo, doble clic en «Registrar» llena un ejemplo."
-        },
-        {
-          "id": "p2",
-          "carril": "persona",
-          "t": "Quita a alguien antes de mandarla",
-          "de": "p1",
-          "camino": "aparte",
-          "rel": "accion",
-          "vista": "registros-externo",
-          "hu": [
-            "HU-AC-10"
-          ],
-          "d": "Elimina el registro, confirma y el cupo vuelve a quedar libre."
-        },
-        {
-          "id": "p3",
-          "carril": "persona",
-          "t": "Persona que también se acredita: ve el aviso de su foto",
+          "t": "Ve el aviso: falta su foto",
           "camino": "principal",
           "vista": "mi-perfil",
           "hu": [
@@ -153,16 +97,15 @@
           "d": "Puntito rojo en «Mi perfil» (o en «Usuarios» para gestor y operador) y un «1» en «Mi foto»."
         },
         {
-          "id": "p4",
+          "id": "p2",
           "carril": "persona",
           "t": "Sube su foto",
-          "de": "p3",
+          "de": "p1",
           "camino": "principal",
           "rel": "accion",
           "vista": "mi-perfil",
           "hu": [
-            "HU-AC-12",
-            "HU-AC-13"
+            "HU-AC-12"
           ]
         },
         {
@@ -195,15 +138,113 @@
           "d": "Se reconoce por documento o correo; no vuelve a pedir la foto."
         },
         {
+          "id": "g1",
+          "carril": "gestor",
+          "t": "Registra a la persona a mano con foto",
+          "de": "g1",
+          "camino": "principal",
+          "vista": "gestion",
+          "hu": [
+            "HU-AC-07"
+          ],
+          "d": "«Nuevo acreditado»: solo personal del evento; la foto es obligatoria."
+        },
+        {
+          "id": "g2",
+          "carril": "gestor",
+          "t": "Gestiona los habilitados",
+          "de": "g1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "gestion",
+          "hu": [
+            "HU-AC-12"
+          ],
+          "d": "Aquí llegan los que mandó la plataforma y los registrados a mano.",
+          "tec": "Datos de ejemplo: el servicio no existe todavía."
+        },
+        {
+          "id": "g3",
+          "carril": "gestor",
+          "t": "Entrega, inactiva o reactiva",
+          "de": "g2",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "lista",
+          "hu": [
+            "HU-AC-08"
+          ],
+          "d": "El modal lleva un icono de estado (verde con check, o rojo con X) y un comentario opcional de hasta 250 caracteres."
+        },
+        {
+          "id": "g4",
+          "carril": "gestor",
+          "t": "Genera el lote de carnés y revisa su comentario",
+          "de": "g3",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "lotes",
+          "hu": [
+            "HU-AC-08"
+          ],
+          "d": "Los PDFs de carnés del evento. El comentario queda en la traza del lote, con quién y cuándo."
+        },
+        {
+          "id": "g5",
+          "carril": "gestor",
+          "t": "Consulta los acreditados con carné",
+          "de": "g4",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "lista"
+        },
+        {
+          "id": "g6",
+          "carril": "gestor",
+          "t": "Consulta el historial de movimientos",
+          "de": "g5",
+          "camino": "aparte",
+          "vista": "historial",
+          "tec": "Datos de ejemplo: el servicio no existe todavía."
+        }
+      ],
+      "cruces": [
+        {
+          "de": "persona:p2",
+          "a": "plataforma:s1"
+        },
+        {
+          "de": "gestor:g1",
+          "a": "plataforma:s1",
+          "et": "Misma validación"
+        },
+        {
+          "de": "plataforma:s2",
+          "a": "gestor:g2",
+          "et": "Llega a acreditar"
+        }
+      ]
+    },
+    {
+      "id": "validacion",
+      "titulo": "Validación en la puerta",
+      "hu": [
+        "HU-AC-14"
+      ],
+      "carriles": [
+        {
+          "id": "validador",
+          "titulo": "Validador · en la puerta"
+        }
+      ],
+      "nodos": [
+        {
           "id": "v1",
           "carril": "validador",
           "t": "Lee el carné en la puerta",
           "camino": "principal",
           "vista": "validar",
-          "hu": [
-            "HU-AC-14"
-          ],
-          "d": "Consume el permiso; solo se registran las validaciones concedidas. Su perfil es igual al de los demás usuarios."
+          "d": "Consume el permiso; solo se registran las validaciones concedidas."
         },
         {
           "id": "v2",
@@ -225,18 +266,116 @@
           "hu": [
             "HU-AC-14"
           ]
+        }
+      ]
+    },
+    {
+      "id": "externo",
+      "titulo": "Del registro al cupo liberado",
+      "hu": [
+        "HU-AC-09",
+        "HU-AC-10"
+      ],
+      "carriles": [
+        {
+          "id": "externo",
+          "titulo": "Operador externo"
         },
+        {
+          "id": "coordinador",
+          "titulo": "Coordinador · revisa y manda a acreditar"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "x1",
+          "carril": "externo",
+          "t": "Registra a una persona",
+          "camino": "principal",
+          "vista": "registros-externo",
+          "hu": [
+            "HU-AC-09"
+          ],
+          "d": "Con el formulario que le asignó el gestor. En la demo, doble clic en «Registrar» llena un ejemplo."
+        },
+        {
+          "id": "x2",
+          "carril": "externo",
+          "t": "Decide quitar a alguien antes de mandarla",
+          "de": "x1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "registros-externo",
+          "hu": [
+            "HU-AC-10"
+          ],
+          "d": "Elimina el registro, confirma y el cupo vuelve a quedar libre."
+        },
+        {
+          "id": "x3",
+          "carril": "externo",
+          "t": "Ya la mandó a acreditar: no puede eliminarla",
+          "de": "x2",
+          "camino": "aparte",
+          "vista": "registros-externo",
+          "d": "El icono sale deshabilitado: debe hablar con el coordinador."
+        },
+        {
+          "id": "c1",
+          "carril": "coordinador",
+          "t": "Revisa y manda a acreditar",
+          "camino": "principal",
+          "vista": "gestion",
+          "d": "Aprueba los documentos y la persona pasa a acreditar."
+        }
+      ],
+      "cruces": [
+        {
+          "de": "externo:x1",
+          "a": "coordinador:c1",
+          "et": "Por revisar"
+        },
+        {
+          "de": "coordinador:c1",
+          "a": "externo:x3",
+          "et": "Enviada"
+        }
+      ]
+    },
+    {
+      "id": "avance",
+      "titulo": "Resumen de avance",
+      "hu": [
+        "HU-AC-01",
+        "HU-AC-02",
+        "HU-AC-03"
+      ],
+      "carriles": [
+        {
+          "id": "revisa",
+          "titulo": "Quien sigue el avance"
+        },
+        {
+          "id": "delegacion",
+          "titulo": "Delegación · destraba «Por revisar documentación»"
+        },
+        {
+          "id": "naowee",
+          "titulo": "Naowee · destraba «Listos sin acreditar»"
+        }
+      ],
+      "nodos": [
         {
           "id": "r1",
           "carril": "revisa",
           "t": "Abre el Resumen con los datos de hoy",
           "camino": "principal",
           "vista": "resumen-hoy",
+          "d": "Entra directo a Juegos Intercolegiados 2026: la demo no tiene selector de evento.",
+          "tec": "Opción A: total de acreditaciones filtrado por deporte, delegación, rol y estado.",
           "hu": [
             "HU-AC-01"
-          ],
-          "d": "Entra directo a Juegos Intercolegiados 2026: la demo no tiene selector de evento.",
-          "tec": "Opción A: total de acreditaciones filtrado por deporte, delegación, rol y estado."
+          ]
         },
         {
           "id": "r2",
@@ -245,69 +384,53 @@
           "de": "r1",
           "camino": "principal",
           "rel": "accion",
+          "et": "Con todos los datos",
           "vista": "resumen-todos",
+          "d": "Ve el recorrido completo con cupo y separa los pendientes por responsable.",
+          "tec": "Opción B: necesita un servicio que reúna reglas de competencia, inscripción y documentos. ?vista=hoy|todos manda sobre lo guardado.",
           "hu": [
             "HU-AC-02",
             "HU-AC-03"
-          ],
-          "d": "Ve el recorrido completo con cupo y separa los pendientes: «Por revisar documentación» los destraba la delegación y «Listos sin acreditar», Naowee.",
-          "tec": "Opción B: necesita un servicio que reúna reglas de competencia, inscripción y documentos. ?vista=hoy|todos manda sobre lo guardado."
+          ]
         },
         {
           "id": "r3",
           "carril": "revisa",
-          "t": "Filtra por fase, delegación o rol y abre el detalle de un deporte",
+          "t": "Filtra por fase, delegación o rol",
           "de": "r2",
           "camino": "aparte",
           "vista": "resumen-todos",
+          "d": "Arranca en el total y se recalcula al elegir un rol. En Regional Atletismo la unidad es la prueba.",
           "hu": [
-            "HU-AC-04",
-            "HU-AC-05"
-          ],
-          "d": "Arranca en el total y se recalcula al elegir un rol. En Regional Atletismo la unidad es la prueba."
+            "HU-AC-04"
+          ]
         },
         {
-          "id": "r4",
-          "carril": "revisa",
-          "t": "Descarga el informe",
-          "de": "r2",
-          "camino": "aparte",
-          "vista": "resumen-todos",
-          "hu": [
-            "HU-AC-06"
-          ],
-          "d": "Baja lo que está viendo, con los filtros aplicados."
+          "id": "d1",
+          "carril": "delegacion",
+          "t": "Completa la documentación",
+          "camino": "principal",
+          "d": "Fuera de la demo: pasa en la inscripción, antes del módulo de acreditaciones."
+        },
+        {
+          "id": "n1",
+          "carril": "naowee",
+          "t": "Emite, imprime y entrega el carné",
+          "camino": "principal",
+          "vista": "lotes",
+          "d": "Generada: acreditación activa. Impresa: el carné está en un lote terminado. Entregada: tiene fecha de entrega."
         }
       ],
       "cruces": [
         {
-          "de": "gestor:g2",
-          "a": "persona:p3",
-          "et": "Aparece el aviso"
+          "de": "revisa:r2",
+          "a": "delegacion:d1",
+          "et": "Por revisar documentación"
         },
         {
-          "de": "persona:p4",
-          "a": "plataforma:s1"
-        },
-        {
-          "de": "gestor:g3",
-          "a": "plataforma:s1",
-          "et": "Misma validación"
-        },
-        {
-          "de": "persona:p1",
-          "a": "gestor:g4",
-          "et": "Por revisar"
-        },
-        {
-          "de": "plataforma:s2",
-          "a": "gestor:g4",
-          "et": "Llega a acreditar"
-        },
-        {
-          "de": "gestor:g6",
-          "a": "validador:v1",
-          "et": "Carné generado"
+          "de": "revisa:r2",
+          "a": "naowee:n1",
+          "et": "Listos sin acreditar"
         }
       ]
     }
