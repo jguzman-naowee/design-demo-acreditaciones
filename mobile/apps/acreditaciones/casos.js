@@ -152,7 +152,7 @@
         CLIC("[data-crear]", "Creamos el registro."),
         CLIC("[data-cerrar]", "Queda habilitada en su grupo."),
         NOTA(".ish-fil", "Se puede buscar por nombre, documento o correo, y con los filtros fijos por origen, tipo, delegación, deporte, categoría y rama. Al buscar, se abren los grupos con coincidencias; con el ícono de arriba de los grupos se colapsan o expanden todos."),
-        NOTA('[data-lote^="E|Voluntario"]', "Un grupo muy grande, como Voluntarios con 100 personas, se pagina por dentro, de 20 en 20, sin afectar a los demás grupos; lo marcado se conserva al cambiar de página. Y no se genera de una vez: al generar el lote quien lo hace decide cuántas acreditaciones lleva (por defecto 50). Las demás siguen habilitadas para el siguiente lote. Solo pasa en los grupos que superan los 50; los demás salen en un solo lote."),
+        NOTA('[data-lote^="E|Voluntario"]', "Un grupo muy grande, como Voluntarios con 100 personas, se pagina por dentro, de 15 en 15, sin afectar a los demás grupos; lo marcado se conserva al cambiar de página. Y no se genera de una vez: al generar el lote quien lo hace decide cuántas acreditaciones lleva (por defecto 50). Las demás siguen habilitadas para el siguiente lote. Solo pasa en los grupos que superan los 50; los demás salen en un solo lote."),
         NOTA('[data-lote^="D|Magdalena"]', "Cada grupo muestra cuántos están listos y cuántos faltan: hoy llegaron 3 de 12 y el lunes llega el resto. Se genera el lote de lo que ya está listo."),
         CLIC('[data-lote^="D|Magdalena"]', "Generamos el lote del grupo."),
         CLIC("[data-confirma]", "Confirmamos. El PDF se descarga solo, el lote queda como «parte 1» del grupo y las personas salen de esta lista: pasan a la lista de acreditados."),

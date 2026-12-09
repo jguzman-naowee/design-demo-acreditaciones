@@ -126,7 +126,7 @@
     `<div class="ish-au-pan${ab ? ' open' : ''}" id="fil-${ns}"><div class="ish-au-pan__in"><div class="ish-fil__panel">` + CAMPOS.map(([k, t, g]) => { const ops = [...new Set(lista.map(g).filter(Boolean))].sort(); return ops.length ? `<div class="ish-fil__s">${select(`data-fil="${ns}:${k}"`, `fil-${ns}-${k}`, f[k], [['', `${t}: Todos`]].concat(ops.map((o) => [o, o])), `Filtrar por ${t}`)}</div>` : ''; }).join('') + '</div></div></div></div>'; };
   const aviso = () => { clearTimeout(tAv); if (S.aviso) tAv = setTimeout(() => { S.aviso = ''; document.querySelectorAll('.ish-entrega .ish-guardado').forEach((e) => { e.textContent = ''; }); }, 4000); };
   const catPill = (sg) => { const c = window.ACRED_CATS && window.ACRED_CATS.porSiglas(sg); return c ? `<span class="ish-catp" style="background:${esc(c.color)}" title="${esc(c.nombre)}">${esc(sg)}</span>` : esc(sg); };
-  const GP = 20; // filas por página dentro de un grupo grande
+  const GP = 15; // filas por página dentro de un grupo grande
   const dibujarG = () => {
     if (!cont) return; aviso();
     { const sg = JSON.stringify(S.f); if (sg !== S.sigG) { S.sigG = sg; S.pg = {}; } }
