@@ -34,7 +34,7 @@
     const est = f.estado || 'falta', bloqueado = !!opt.bloqueado, tiene = est === 'ok' || est === 'no';
     return `<div class="ish-foto${est === 'no' ? ' ish-foto--no' : ''}"><span class="ish-foto__img">${f.thumb ? `<img src="${f.thumb}" alt="Foto cargada">` : PERSONA}</span>` +
       `<div class="ish-foto__t"><span class="nwt-text-font-medium">${esc(opt.titulo || 'Foto tipo documento')}${opt.req === false ? '' : '<span class="nwt-input-box__required">*</span>'}</span>` +
-      `<small class="nwt-smalltext-font-regular ish-cert-sub">JPG o PNG · máx. ${MB} MB · de frente, fondo claro y sin gafas oscuras. La plataforma la valida sola.</small>` +
+      `<small class="nwt-smalltext-font-regular ish-cert-sub">JPG o PNG · máx. ${MB} MB · de frente, fondo claro y sin gafas oscuras.</small>` +
       `${est === 'no' && f.motivo ? `<small class="ish-foto__m" role="alert">${esc(f.motivo)}</small>` : ''}${est === 'ok' && f.archivo ? `<small class="nwt-smalltext-font-regular ish-cert-sub">${esc(f.archivo)}</small>` : ''}</div>` +
       `${badge(est)}` +
       (bloqueado ? '' : `<label class="nwt-button ish-ext-subir${est === 'validando' ? ' ish-foto__off' : ''}" nwt-variant="mute" nwt-size="small"><span class="nwt-button__content">${tiene ? 'Cambiar foto' : 'Subir foto'}</span><input type="file" hidden accept="image/jpeg,image/png" ${attr}${est === 'validando' ? ' disabled' : ''}></label>`) + `</div>`;

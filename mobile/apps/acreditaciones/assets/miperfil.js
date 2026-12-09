@@ -53,7 +53,7 @@
   // Bloque de la foto (se usa en «Mi perfil» y también en el perfil del validador).
   const bloque = () => {
     const f = foto(), enviada = f.estado === 'ok' && f.enviado;
-    return `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>Mi foto</h3></div><p class="nwt-smalltext-font-regular ish-cert-sub ish-mp-sub">Sube tu foto para acreditarte en el evento. La plataforma la revisa sola: si cumple, pasas directo a «Gestión de acreditables» para que se genere tu carnet.</p>` +
+    return `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>Mi foto</h3></div><p class="nwt-smalltext-font-regular ish-cert-sub ish-mp-sub">Sube tu foto para acreditarte en el evento. Pasas directo a «Gestión de acreditables».</p>` +
       window.ACRED_FOTO.campo(f, 'data-mp-foto data-key="mp-foto"', { bloqueado: enviada }) +
       (enviada ? `<div class="ish-mp-ok">${H.alerta('positive', `Tu foto fue aprobada y enviada a acreditar el ${f.enviadoEn || ''}. Si necesitas cambiarla, habla con el coordinador.`)}</div>` : '') + `</div>`;
   };
