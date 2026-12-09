@@ -51,7 +51,6 @@
     return d;
   };
   const lee = () => { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) return conEstados(conVoluntarios(d)); } catch (x) {} return conEstados(conVoluntarios(semilla())); };
-  const LOTE_REF = 50;
   const guarda = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (x) {} };
   const clave = (p) => (p.origen === 'delegacion' ? ['D', p.delegacion, p.deporte, p.categoria, p.rama] : ['E', p.tipo, p.catAcred]).join('|');
   const etiqueta = (k) => { const a = k.split('|'); return a[0] === 'D' ? `${a[1]} · ${a[2]} · ${a[3]} · ${a[4]}` : `${a[1]} · ${a[2]}`; };
@@ -137,13 +136,12 @@
     const filaP = (g, p) => `<tr class="nwt-datatable__record${S.resalta === p.id ? ' ish-flash' : ''}" data-fila="${p.id}">${td('nwt-width-xs-5', `<label class="ish-chk"><input type="checkbox" data-marca="${p.id}" data-key="m-${p.id}"${(S.sel[g.k] || []).includes(p.id) ? ' checked' : ''} aria-label="Marcar a ${esc(p.nombre)}"></label>`)}${td('nwt-width-xs-15', esc(p.tipo))}${td('nwt-width-xs-35', `<span class="nwt-text-font-medium">${esc(p.nombre)}</span>`)}${td('nwt-width-xs-25', esc(p.tipoDoc + ' ' + p.doc))}${td('nwt-width-xs-20', catPill(p.catAcred))}</tr>`;
     const bloque = (g) => {
       const marc = (S.sel[g.k] || []).filter((id) => g.habilitados.some((p) => p.id === id)), n = marc.length || g.habilitados.length, abierto = !S.col[g.k], total = g.habilitados.length + g.acreditados + g.pend;
-      const todas = g.vis.length && g.vis.every((p) => marc.includes(p.id));
       const gpags = Math.max(1, Math.ceil(g.vis.length / GP)), grande = g.vis.length > GP; { const ir = S.resalta ? g.vis.findIndex((p) => p.id === S.resalta) : -1; if (ir >= 0) S.pg[g.k] = Math.floor(ir / GP) + 1; }
-      const gp = Math.min(Math.max(1, S.pg[g.k] || 1), gpags), vp = grande ? g.vis.slice((gp - 1) * GP, gp * GP) : g.vis;
+      const gp = Math.min(Math.max(1, S.pg[g.k] || 1), gpags), vp = grande ? g.vis.slice((gp - 1) * GP, gp * GP) : g.vis, todas = vp.length && vp.every((p) => marc.includes(p.id));
       return `<div class="ish-grupo" data-grupo="${esc(g.k)}"><div class="ish-grupo__cab"><button type="button" class="ish-m-colapsa${abierto ? ' abierta' : ''}" data-colapsa="${esc(g.k)}" data-key="col-${esc(g.k)}" aria-expanded="${abierto}" aria-label="${abierto ? 'Contraer' : 'Expandir'} ${esc(etiqueta(g.k))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>` +
         `<div class="ish-grupo__t"><span class="nwt-text-font-medium">${esc(etiqueta(g.k))}</span><small class="nwt-smalltext-font-regular ish-cert-sub">${g.habilitados.length} ${g.habilitados.length === 1 ? 'habilitado' : 'habilitados'} · ${g.acreditados} ${g.acreditados === 1 ? 'acreditado' : 'acreditados'} · ${g.pend} para completar el grupo (de ${total})${g.partes ? ` · ${g.partes} ${g.partes === 1 ? 'lote' : 'lotes'}` : ''}</small></div>` +
         `<div class="ish-grupo__acc">${crea && g.habilitados.length ? btn('loud', `data-lote="${esc(g.k)}" data-key="lote-${esc(g.k)}"`, marc.length ? `Generar lote (${n} marcados)` : `Generar lote (${n})`, 'small') : ''}</div></div>` +
-        (abierto ? `<div class="ish-grupo__cuerpo">` + (g.vis.length ? tabla(th('nwt-width-xs-5', `<label class="ish-chk"><input type="checkbox" data-marca-todos="${esc(g.k)}" data-key="mt-${esc(g.k)}"${todas ? ' checked' : ''} aria-label="Marcar todos"></label>`) + th('nwt-width-xs-15', 'Tipo') + th('nwt-width-xs-35', 'Nombre') + th('nwt-width-xs-25', 'Documento') + th('nwt-width-xs-20', 'Categoría'), vp.map((p) => filaP(g, p)).join('')) + (grande ? UI().paginador(gp, gpags).replace(/data-pag="(prev|next)"/g, `data-gpag="$1" data-gk="${esc(g.k)}"`) : '') : '<p class="nwt-smalltext-font-regular ish-cert-s">Nadie habilitado por ahora: faltan documentos por aprobar.</p>') + '</div>' : '') + '</div>';
+        (abierto ? `<div class="ish-grupo__cuerpo">` + (g.vis.length ? tabla(th('nwt-width-xs-5', `<label class="ish-chk"><input type="checkbox" data-marca-todos="${esc(g.k)}" data-key="mt-${esc(g.k)}"${todas ? ' checked' : ''} aria-label="${grande ? 'Marcar los de esta página' : 'Marcar todos'}"></label>`) + th('nwt-width-xs-15', 'Tipo') + th('nwt-width-xs-35', 'Nombre') + th('nwt-width-xs-25', 'Documento') + th('nwt-width-xs-20', 'Categoría'), vp.map((p) => filaP(g, p)).join('')) + (grande ? UI().paginador(gp, gpags).replace(/data-pag="(prev|next)"/g, `data-gpag="$1" data-gk="${esc(g.k)}"`) : '') : '<p class="nwt-smalltext-font-regular ish-cert-s">Nadie habilitado por ahora: faltan documentos por aprobar.</p>') + '</div>' : '') + '</div>';
     };
     const cuerpo = gs.map(bloque).join('') || UI().vacioHTML(act, 'Aún no hay personas habilitadas para acreditar.', 'Nadie coincide con la búsqueda.');
     cont.innerHTML =
@@ -204,16 +202,11 @@
   const abrirLote = (k, ids) => {
     const d = lee(), g = grupos(d).find((x) => x.k === k); if (!g) return;
     const marc = ids || ((S.sel[k] || []).filter((id) => g.habilitados.some((p) => p.id === id))), personas = marc.length ? marc : g.habilitados.map((p) => p.id);
-    const grande = personas.length > LOTE_REF;
-    opener = document.activeElement; M = { modo: 'lote', k, todas: personas, personas, parte: g.partes + 1, grande, tam: Math.min(LOTE_REF, personas.length) };
-    const campoTam = grande ? `<div class="ish-tam"><div class="nwt-text-field"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label" for="ish-tam">Acreditaciones en este lote</label><div class="nwt-input-box__control"><input id="ish-tam" class="nwt-text-field__input" type="number" min="1" max="${personas.length}" value="${M.tam}" data-tam data-key="tam" autocomplete="off"></div></div></div></div><small class="nwt-smalltext-font-regular ish-cert-sub" data-tam-res>${resTam(M)}</small></div>` : '';
-    montar(modalBase(`<div class="ish-conf-w"><p class="ish-conf">Estás a punto de generar un lote de acreditaciones.</p><p class="ish-conf">¿Quieres generarlo?</p><ul class="ish-resumen"><li><b>Grupo:</b> ${esc(etiqueta(k))}</li><li><b>Habilitados:</b> ${personas.length}</li><li><b>Lote:</b> parte ${M.parte} del grupo</li></ul>` + campoTam + alerta('caution', 'Después de generar las acreditaciones, cualquier cambio deberá ser gestionado por el equipo de soporte.') + `<p class="nwt-smalltext-font-regular ish-cert-s">Podrás ver el estado de cada acreditación en el listado de acreditados. El PDF se descarga automáticamente.</p></div>`, btn('quiet', 'data-cerrar', 'Cancelar', 'large') + btn('loud', 'data-confirma', 'Sí, generar', 'large'), 'Generar lote'), grande ? 'tam' : 'x');
+    opener = document.activeElement; M = { modo: 'lote', k, personas, parte: g.partes + 1 };
+    montar(modalBase(`<div class="ish-conf-w"><p class="ish-conf">Estás a punto de generar un lote de acreditaciones.</p><p class="ish-conf">¿Quieres generarlo?</p><ul class="ish-resumen"><li><b>Grupo:</b> ${esc(etiqueta(k))}</li><li><b>Acreditaciones:</b> ${personas.length}</li><li><b>Lote:</b> parte ${M.parte} del grupo</li></ul>` + alerta('caution', 'Después de generar las acreditaciones, cualquier cambio deberá ser gestionado por el equipo de soporte.') + `<p class="nwt-smalltext-font-regular ish-cert-s">Podrás ver el estado de cada acreditación en el listado de acreditados. El PDF se descarga automáticamente.</p></div>`, btn('quiet', 'data-cerrar', 'Cancelar', 'large') + btn('loud', 'data-confirma', 'Sí, generar', 'large'), 'Generar lote'), 'x');
   };
-  // Grupo muy grande: quien genera decide cuántas acreditaciones lleva este lote; el resto queda habilitado para el siguiente.
-  const resTam = (m) => { const n = m.todas.length, t = m.tam, r = n - t; return t < 1 || t > n || !Number.isFinite(t) ? `Escribe un número entre 1 y ${n}.` : r ? `Se genera ahora la parte ${m.parte} con ${t}. Las otras ${r} siguen habilitadas para el siguiente lote.` : `Se genera un solo lote con las ${n}.`; };
   const generarLote = () => {
-    const d = lee(), m = M; if (m.grande) m.personas = m.todas.slice(0, Math.max(1, Math.min(m.todas.length, m.tam || LOTE_REF)));
-    const num = d.seq++, id = 'l' + num, c = ahora();
+    const d = lee(), m = M, num = d.seq++, id = 'l' + num, c = ahora();
     d.personas.forEach((p) => { if (m.personas.includes(p.id)) { p.estado = 'ACREDITADO'; p.lote = id; } });
     const lote = { id, num, grupo: m.k, parte: m.parte, personas: m.personas.slice(), estado: 'DESCARGADO', por: quien(), cuando: c, iso: hoyIso(), traza: [{ cuando: c, quien: quien(), txt: 'Generó el lote' }, { cuando: c, quien: quien(), txt: 'Descargó el lote' }] };
     d.lotes.unshift(lote); guarda(d); delete S.sel[m.k]; cerrar(); dibujarG(); pdfLote(d, lote);
@@ -422,7 +415,6 @@
   });
   document.addEventListener('input', (e) => {
     const t = e.target;
-    if (modalEl && modalEl.contains(t) && M && M.modo === 'lote' && t.matches('[data-tam]')) { M.tam = Math.floor(Number(t.value)); const ok = M.tam >= 1 && M.tam <= M.todas.length, r = modalEl.querySelector('[data-tam-res]'), c = modalEl.querySelector('[data-confirma]'); if (r) r.textContent = resTam(M); if (c) c.disabled = !ok; return; }
     if (modalEl && modalEl.contains(t) && M && t.matches('[data-coment]')) { M.coment = t.value; const n = modalEl.querySelector('[data-coment-n]'); if (n) n.textContent = t.value.length + '/250'; return; }
     if (modalEl && modalEl.contains(t) && M && M.modo === 'nuevo' && t.dataset.nf) { M.f[t.dataset.nf] = t.value; if (M.f.ver) { const er0 = errN(M.f); modalEl.querySelectorAll('[data-err]').forEach((p) => { if (!er0[p.dataset.err]) { const pe = p.previousElementSibling; if (pe) { const ib = pe.matches('.nwt-input-box') ? pe : pe.querySelector('.nwt-input-box'); if (ib) ib.classList.remove('nwt-input-box--error'); } p.remove(); } }); } return; }
     if (cont && cont.dataset.id === 'habilitados' && cont.contains(t)) {
@@ -439,7 +431,7 @@
     }
     if (modalEl && modalEl.contains(t) && M && M.modo === 'nuevo' && t.dataset.nf) { M.f[t.dataset.nf] = t.value; if (t.dataset.nf === 'tipo') { const r = tiposEvento().find((x) => x.code === t.value); if (r && r.acred_categoria && !M.f.cat) M.f.cat = r.acred_categoria; montar(modalNuevo(), 'nf-' + (M.f.cat ? 'cat' : 'tipo')); } return; }
     if (cont && cont.dataset.id === 'habilitados' && t.matches('[data-fil^="g:"]')) { S.f[t.dataset.fil.slice(2)] = t.value; abreCoincidentes(); dibujarG(); }
-    if (cont && cont.dataset.id === 'habilitados' && t.matches('[data-marca-todos]')) { const k = t.dataset.marcaTodos, d = lee(), g = grupos(d).find((x) => x.k === k); if (g) { const vis = g.habilitados.filter((p) => coincide(p, S.f)).map((p) => p.id); S.sel[k] = t.checked ? [...new Set([...(S.sel[k] || []), ...vis])] : (S.sel[k] || []).filter((id) => !vis.includes(id)); dibujarG(); } }
+    if (cont && cont.dataset.id === 'habilitados' && t.matches('[data-marca-todos]')) { const k = t.dataset.marcaTodos, d = lee(), g = grupos(d).find((x) => x.k === k); if (g) { const fl = g.habilitados.filter((p) => coincide(p, S.f)), gp = Math.min(Math.max(1, S.pg[k] || 1), Math.max(1, Math.ceil(fl.length / GP))), vis = (fl.length > GP ? fl.slice((gp - 1) * GP, gp * GP) : fl).map((p) => p.id); S.sel[k] = t.checked ? [...new Set([...(S.sel[k] || []), ...vis])] : (S.sel[k] || []).filter((id) => !vis.includes(id)); dibujarG(); } }
     if (cont3 && cont3.dataset.id === 'acreditados' && t.matches('[data-fil^="a:"]')) { S.fa[t.dataset.fil.slice(2)] = t.value; S.pagA = 1; dibujarA(); }
     if (cont2 && cont2.dataset.id === 'lotesgen' && t.matches('[data-lfd],[data-lfh]')) { if (t.matches('[data-lfd]')) S.lfd = t.value; else S.lfh = t.value; S.pag = 1; dibujarL(); }
   });
