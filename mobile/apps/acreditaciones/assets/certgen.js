@@ -21,13 +21,13 @@
     const A = 'aaaa1111-0000-4000-8000-00000000000', T = (cuando, quien, txt) => ({ cuando, quien, txt });
     return {
       batches: [
-        { id: 's4', kind: 'INDIVIDUAL', sport: null, nombre: 'Juan Esteban Ríos Peña', fecha: '2026-12-30', total: 1, status: 'FAILED', por: 'Jorge Guzman', cuando: '26/11/2026 10:42', error: ERR_SIS, traza: [T('26/11/2026 10:42', 'Jorge Guzman', 'Generó el lote'), T('26/11/2026 10:43', 'Sistema', 'El lote falló: ' + ERR_SIS)] },
+        { id: 's4', kind: 'INDIVIDUAL', sport: null, nombre: 'Juan Esteban Ríos Peña', fecha: '2026-12-30', total: 1, status: 'COMPLETED', por: 'Jorge Guzman', cuando: '26/11/2026 10:42', traza: [T('26/11/2026 10:42', 'Jorge Guzman', 'Generó el lote'), T('26/11/2026 10:43', 'Sistema', 'Lote completado')] },
         { id: 's3', kind: 'INDIVIDUAL', sport: null, nombre: 'María Camila Arias Díaz', fecha: '2026-12-30', total: 1, status: 'COMPLETED', por: 'Danna Arrieta', cuando: '26/11/2026 09:15', traza: [T('26/11/2026 09:15', 'Danna Arrieta', 'Generó el lote'), T('26/11/2026 09:16', 'Sistema', 'Lote completado')] },
         { id: 's2', kind: 'BULK', sport: 'BAL3', nombre: '', fecha: '2026-12-22', total: 4, status: 'COMPLETED', por: 'Danna Arrieta', cuando: '25/11/2026 16:30', traza: [T('25/11/2026 16:30', 'Danna Arrieta', 'Generó el lote'), T('25/11/2026 16:33', 'Sistema', 'Lote completado')] },
         { id: 's1', kind: 'BULK', sport: 'ATL', nombre: '', fecha: '2026-12-20', total: 1, status: 'COMPLETED', por: 'Danna Arrieta', cuando: '25/11/2026 11:05', traza: [T('25/11/2026 11:05', 'Danna Arrieta', 'Generó el lote'), T('25/11/2026 11:06', 'Sistema', 'Lote completado')] }
       ],
       certs: [
-        c(1, A + '3', 'Juan Esteban Ríos Peña', '150001004055', 'Cuerpo de prensa', '2026-12-30', 'FAILED', 's4', ERR_SIS),
+        c(1, A + '3', 'Juan Esteban Ríos Peña', '150001004055', 'Cuerpo de prensa', '2026-12-30', 'COMPLETED', 's4'),
         c(1, A + '2', 'María Camila Arias Díaz', '150001003081', 'Delegado', '2026-12-30', 'COMPLETED', 's3'),
         c(1, 'bal-1', 'Camilo Torres Ibarra', '150001011021', 'Deportista', '2026-12-22', 'COMPLETED', 's2'),
         c(2, 'bal-2', 'Sofía Mejía Cardona', '150001011087', 'Deportista', '2026-12-22', 'COMPLETED', 's2'),
@@ -37,7 +37,9 @@
       ]
     };
   };
-  const lee = () => { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) return d; } catch (x) {} return semilla(); };
+  // El lote de ejemplo que fallaba ya no existe: si el navegador lo guardó así, se deja completado.
+  const sinFallo = (d) => { (d.batches || []).forEach((b) => { if (b.id === 's4' && b.status === 'FAILED') { b.status = 'COMPLETED'; delete b.error; (b.traza || []).forEach((t) => { if (/falló/.test(t.txt)) t.txt = 'Lote completado'; }); } }); (d.certs || []).forEach((c) => { if (c.batch === 's4' && c.status === 'FAILED') { c.status = 'COMPLETED'; c.error = ''; } }); return d; };
+  const lee = () => { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) return sinFallo(d); } catch (x) {} return semilla(); };
   const guarda = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (x) {} };
   const config = () => { try { return JSON.parse(localStorage.getItem(CFG) || 'null') || { enabled: true, general: '', deportes: {} }; } catch (x) { return { enabled: true, general: '', deportes: {} }; } };
   const fechaTxt = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : '—'; };

@@ -135,7 +135,7 @@
         CLIC("[data-generar]", "Generamos el lote."),
         NOTA(".ish-cert", "Ojo: el botón «Certificado de participación» del perfil público de cada persona solo aparece cuando llega la fecha parametrizada aquí (la general o la de su deporte)."),
         NOTA(".ish-cert .nwt-datatable", "Queda el lote con quién lo generó, cuándo y su estado. Desde acá se descarga el lote completo; los certificados de cada persona están en «Certificados vigentes»."),
-        NOTA('[data-reintentar]', "Un lote que falla muestra una alerta con el motivo y se puede reintentar: repite solo lo fallido con la misma fecha. Cada lote deja quién lo generó y cuándo, y esa persona lo ve también en el historial de su perfil (recorrido 10).")] },
+        NOTA(".ish-cert .nwt-datatable", "Cada lote deja quién lo generó y cuándo, y esa persona lo ve también en el historial de su perfil (recorrido 10).")] },
     { id: "8", titulo: "Entrega · Gestión de acreditables y lotes",
       falta: "La Lista de acreditados y la impresión real de los carnets quedan para la siguiente etapa.",
       steps: [...ENTRAR, CLIC('.ish-nav [data-pantalla="habilitados"]', "Abrimos «Gestión de acreditables» en Entrega."),
