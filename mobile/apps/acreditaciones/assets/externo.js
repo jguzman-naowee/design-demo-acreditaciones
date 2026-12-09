@@ -75,8 +75,8 @@
   let cont = null, modalEl = null, M = null, opener = null, tAv = null;
   const lista = () => lee().registros.filter((r) => !r.propio && (r.usuario || 'Isa Pabon') === dueno());
   // Cupos: tope opcional de personas que el operador puede registrar (a mano o por enlace); al llenarlos se bloquea el registro.
-  // Isa Pabon (la persona de ejemplo) trae 1 cupo aunque «Usuarios» no se haya abierto aún y su registro no exista.
-  const cupos = () => { const u = usuario(), max = u ? (u.cupos ? +u.cupos : 0) : (dueno() === 'Isa Pabon' ? 1 : 0), n = lista().filter((r) => !r.propio).length; return { max, n, lleno: max > 0 && n >= max }; };
+  // Isa Pabon (la persona de ejemplo) trae 20 cupos aunque «Usuarios» no se haya abierto aún y su registro no exista.
+  const cupos = () => { const u = usuario(), max = u ? (u.cupos ? +u.cupos : 0) : (dueno() === 'Isa Pabon' ? 20 : 0), n = lista().filter((r) => !r.propio).length; return { max, n, lleno: max > 0 && n >= max }; };
   const por = (id) => lista().find((r) => r.id === id);
   // Eliminar un registro libera su cupo. Solo antes de mandarla a acreditar; después hay que hablar con el coordinador.
   const puedeBorrar = (r) => dueno() === quien() && !r.propio;

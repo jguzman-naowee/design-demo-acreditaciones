@@ -82,13 +82,14 @@
   // Primera vez: el mismo elenco del selector de perfiles, para que la demo arranque con datos.
   // `eventos` = { código del evento: [códigos de tipos de acreditado] }; el gestor entra a todos (eventos: null).
   const sembrar = () => {
-    if (D.usuarios) return;
+    // Demo ya sembrada con 1 cupo: se sube a 20 para poder registrar varias personas y probar «Eliminar».
+    if (D.usuarios) { D.usuarios.forEach((x) => { if (x.perfil === 'externo' && x.nombre === 'Isa Pabon' && +x.cupos === 1) x.cupos = 20; }); return; }
     const ev = S.eventos[0], codEv = ev && ev.code, tipos = (S.tipos[codEv] || []).map((r) => r.code);
     const vol = (S.tipos[codEv] || []).find((r) => /voluntari/i.test(r.nombre)) || (S.tipos[codEv] || [])[0];
     const alim = S.permisos.find((p) => /^alimentaci/i.test(p.name) && p.kind !== 'zona') || S.permisos.find((p) => /aliment/i.test(p.name));
     const mk = (id, nombre, correo, pf, eventos, extra) => Object.assign({ tipoDoc: 'CC', doc: `1020300${String(id).padStart(3, '0')}`, propios: {}, id, nombre, correo, desde: '2026-11-01', hasta: '2026-12-31', perfil: pf, activo: true, eventos, perm: preset(pf, S.permisos), creado: '2026-11-01' }, extra || {});
     const propio = (S.tipos[codEv] || []).find((r) => /coord/i.test(r.nombre)) || vol;
-    const c = mk(2, 'Isa Pabon', 'isa.pabon@demo.co', 'externo', codEv ? { [codEv]: vol ? [vol.code] : [] } : {}, propio ? { propios: { [codEv]: propio.code }, formulario: 'f1', cupos: 1 } : {});
+    const c = mk(2, 'Isa Pabon', 'isa.pabon@demo.co', 'externo', codEv ? { [codEv]: vol ? [vol.code] : [] } : {}, propio ? { propios: { [codEv]: propio.code }, formulario: 'f1', cupos: 20 } : {});
     const v = mk(4, 'Esteban Mora', 'esteban.mora@demo.co', 'validador', codEv ? { [codEv]: [] } : {});
     v.perm.valida = alim ? [alim.id] : [];
     const gSeed = mk(1, 'Danna Arrieta', 'danna.arrieta@demo.co', 'gestor', null, propio ? { seAcredita: true, propios: { [codEv]: propio.code } } : {}); c.seAcredita = true; const tV = (S.tipos[codEv] || []).find((r) => /log[ií]stic|apoyo|voluntari/i.test(r.nombre)) || (S.tipos[codEv] || []).find((r) => !/deportista|atleta|delegad/i.test(r.nombre)) || vol; if (tV) { v.seAcredita = true; v.propios = { [codEv]: tV.code }; }
