@@ -6,9 +6,9 @@
   const H = window.ACRED_EU; if (!H) return;
   const { esc } = H;
   const KEY = 'naowee.acreditaciones.miperfil.v1', KU = 'naowee.acreditaciones.usuarios.v4';
-  const ROLES = { gestor: { n: 'Gestor de acreditaciones', bg: '#c4b5fd', fg: '#4c1d95' }, validador: { n: 'Validador', bg: '#bbf7d0', fg: '#166534' }, externo: { n: 'Operador externo', bg: '#bfdbfe', fg: '#1e3a8a' } };
+  const ROLES = { gestor: { n: 'Gestor de acreditaciones', bg: '#c4b5fd', fg: '#4c1d95' }, operador: { n: 'Operador de acreditaciones', bg: '#fed7aa', fg: '#9a3412' }, validador: { n: 'Validador', bg: '#bbf7d0', fg: '#166534' }, externo: { n: 'Operador externo', bg: '#bfdbfe', fg: '#1e3a8a' } };
   // Personas de ejemplo: si todavía no hay usuarios guardados (o son datos viejos sin la casilla «Se acredita»), se tratan como acreditadas.
-  const DEMO = { 'Isa Pabon': { doc: '1020300002', correo: 'isa.pabon@demo.co', tipo: /coord/i }, 'Danna Arrieta': { doc: '1020300001', correo: 'danna.arrieta@demo.co', tipo: /coord/i }, 'Esteban Mora': { doc: '1020300004', correo: 'esteban.mora@demo.co', tipo: /voluntari/i } };
+  const DEMO = { 'Isa Pabon': { doc: '1020300002', correo: 'isa.pabon@demo.co', tipo: /coord/i }, 'Danna Arrieta': { doc: '1020300001', correo: 'danna.arrieta@demo.co', tipo: /coord/i }, 'Jorge Guzman': { doc: '1020300003', correo: 'jorge.guzman@demo.co', tipo: /coord/i }, 'Esteban Mora': { doc: '1020300004', correo: 'esteban.mora@demo.co', tipo: /voluntari/i } };
   const persona = () => (window.__ACRED_PERSONA__ && window.__ACRED_PERSONA__()) || 'Isa Pabon';
   const rolId = () => (window.__ACRED_ROL__ && window.__ACRED_ROL__()) || '';
   const lee = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } };
@@ -51,15 +51,16 @@
   });
 
   // Bloque de la foto (se usa en «Mi perfil» y también en el perfil del validador).
-  const bloque = () => {
-    const f = foto(), enviada = f.estado === 'ok' && f.enviado;
-    return `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>Mi foto</h3></div><p class="nwt-smalltext-font-regular ish-cert-sub ish-mp-sub">Sube tu foto para acreditarte en el evento. Pasas directo a «Gestión de acreditables».</p>` +
-      window.ACRED_FOTO.campo(f, 'data-mp-foto data-key="mp-foto"', { bloqueado: enviada }) +
+  // `n` = de quién es la foto; `lectura` = solo se ve el estado (el gestor mirando a otra persona en «Usuarios»).
+  const bloque = (n, lectura) => {
+    const f = foto(n), enviada = f.estado === 'ok' && f.enviado;
+    return `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>${lectura ? 'Foto' : 'Mi foto'}</h3></div><p class="nwt-smalltext-font-regular ish-cert-sub ish-mp-sub">${lectura ? 'Cada persona carga su propia foto desde su cuenta. Aquí ves cómo va.' : 'Sube tu foto para acreditarte en el evento. Pasas directo a «Gestión de acreditables».'}</p>` +
+      window.ACRED_FOTO.campo(f, 'data-mp-foto data-key="mp-foto"', { bloqueado: enviada || !!lectura }) +
       (enviada ? `<div class="ish-mp-ok">${H.alerta('positive', `Tu foto fue aprobada y enviada a acreditar el ${f.enviadoEn || ''}. Si necesitas cambiarla, habla con el coordinador.`)}</div>` : '') + `</div>`;
   };
   const card = () => `<div class="nwt-card ish-mp-card" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content">${bloque()}</div></div></div>`;
 
-  window.ACRED_MIPERFIL = { aplica, pendiente, foto, bloque, card, acreditado };
+  window.ACRED_MIPERFIL = { aplica, pendiente, foto, bloque, card, acreditado, yo: persona };
 
   // ── Pantalla ───────────────────────────────────────────────────────────────
   const ESTADO_BADGE = (t, th2) => `<span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${th2}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${esc(t)}</div></div></span>`;

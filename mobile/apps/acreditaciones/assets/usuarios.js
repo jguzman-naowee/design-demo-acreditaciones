@@ -92,7 +92,7 @@
     const v = mk(4, 'Esteban Mora', 'esteban.mora@demo.co', 'validador', codEv ? { [codEv]: [] } : {});
     v.perm.valida = alim ? [alim.id] : [];
     const gSeed = mk(1, 'Danna Arrieta', 'danna.arrieta@demo.co', 'gestor', null, propio ? { seAcredita: true, propios: { [codEv]: propio.code } } : {}); c.seAcredita = true; const tV = (S.tipos[codEv] || []).find((r) => /log[ií]stic|apoyo|voluntari/i.test(r.nombre)) || (S.tipos[codEv] || []).find((r) => !/deportista|atleta|delegad/i.test(r.nombre)) || vol; if (tV) { v.seAcredita = true; v.propios = { [codEv]: tV.code }; }
-    D.usuarios = [gSeed, c, mk(3, 'Jorge Guzman', 'jorge.guzman@demo.co', 'operador', codEv ? { [codEv]: tipos } : {}), v];
+    D.usuarios = [gSeed, c, mk(3, 'Jorge Guzman', 'jorge.guzman@demo.co', 'operador', codEv ? { [codEv]: tipos } : {}, propio ? { seAcredita: true, propios: { [codEv]: propio.code } } : {}), v];
     guardar();
   };
 
@@ -216,7 +216,7 @@
     if (!f.perfil) { e.perfil = 'Selecciona un rol.'; return e; }
     const al = perfil(f.perfil).alcance, sinPerm = ['gestor', 'operador'].includes(f.perfil) && !celdasMatriz(f).some(([k, a]) => f.perm.filas[k][a]);
     if (sinPerm) e.matriz = 'Marca al menos un permiso.';
-    if (['gestor', 'validador'].includes(f.perfil) && f.seAcredita && evAct() && !f.propios[evAct()]) e['po:' + evAct()] = 'Selecciona su tipo de acreditado.';
+    if (['gestor', 'operador', 'validador'].includes(f.perfil) && f.seAcredita && evAct() && !f.propios[evAct()]) e['po:' + evAct()] = 'Selecciona su tipo de acreditado.';
     if (al === 'todos') return e;
     const ev = evAct(), evs = ev ? [ev] : [];
     if (!evs.length) { e.ev = 'No hay un evento activo.'; return e; }
@@ -328,7 +328,7 @@
       ? `<div class="ish-bloque">${validacionHTML(f, true)}</div>`
       : `<div class="ish-bloque"><div class="ish-bloque__top"><h4>Permisos</h4>${btnTodo('matriz', matrizTodo(f))}</div>${matrizHTML(f)}${er('matriz')}</div>` + (f.perm.filas.validadores && f.perm.filas.validadores.crear ? `<div class="ish-bloque">${validacionHTML(f, false)}</div>` : '')) : '';
     // Gestor y validador pueden además acreditarse (con su tipo): así ven «Mi perfil», cargan su foto y pasan solos a «Gestión de acreditables».
-    const seAcredita = () => { if (!pf || !['gestor', 'validador'].includes(pf.id)) return ''; const ev = evAct(), t = ev ? (S.tipos[ev] || []) : [];
+    const seAcredita = () => { if (!pf || !['gestor', 'operador', 'validador'].includes(pf.id)) return ''; const ev = evAct(), t = ev ? (S.tipos[ev] || []) : [];
       return `<div class="ish-bloque ish-se-acredita"><div class="ish-bloque__top"><h4>Acreditación</h4></div><div class="ish-switch-fila">${sw(f.seAcredita, 'También se acredita en el evento', 'data-se-acredita data-key="sea"')}<div><b>También se acredita en el evento</b><small class="ish-ayuda">Si lo activas, verá «Mi perfil» en la plataforma, cargará su foto y, al validarla el sistema, pasará solo a «Gestión de acreditables».</small></div></div>` +
         (f.seAcredita ? (t.length ? propioSel(ev, t, f.propios[ev]) + er('po:' + ev) : `<div class="nwt-alert nwt-alert--visible ish-alerta" nwt-theme="negative" nwt-variant="quiet" role="alert"><div class="nwt-alert__content"><div class="nwt-alert__icon"><div class="nwt-icon"><i class="naotech-icon-info"></i></div></div><span class="nwt-alert__label">El evento aún no tiene tipos de acreditado configurados.</span></div></div>`) : '') + `</div>`; };
     return `<div class="ish-bloque">${desplegable}${er('perfil')}</div>${alcance}${permisos}${seAcredita()}`;
@@ -396,7 +396,7 @@
     guardarUsuario();
   };
   const guardarUsuario = () => {
-    const f = M.f, d = { nombre: unirNombre(f), correo: f.correo.trim(), tipoDoc: f.tipoDoc, doc: String(f.doc).trim(), desde: f.desde, hasta: f.hasta, perfil: f.perfil, eventos: perfil(f.perfil).alcance === 'todos' ? null : f.eventos, formulario: perfil(f.perfil).alcance === 'externo' ? f.formulario : '', cupos: perfil(f.perfil).alcance === 'externo' && String(f.cupos).trim() !== '' ? Math.max(1, Math.floor(+f.cupos) || 1) : null, propios: perfil(f.perfil).alcance === 'externo' ? Object.fromEntries(Object.entries(f.propios).filter(([c]) => f.eventos[c])) : (['gestor', 'validador'].includes(f.perfil) && f.seAcredita ? Object.fromEntries(Object.entries(f.propios).filter(([c]) => c === evAct())) : {}), seAcredita: ['gestor', 'validador'].includes(f.perfil) ? !!f.seAcredita : f.perfil === 'externo', perm: f.perm };
+    const f = M.f, d = { nombre: unirNombre(f), correo: f.correo.trim(), tipoDoc: f.tipoDoc, doc: String(f.doc).trim(), desde: f.desde, hasta: f.hasta, perfil: f.perfil, eventos: perfil(f.perfil).alcance === 'todos' ? null : f.eventos, formulario: perfil(f.perfil).alcance === 'externo' ? f.formulario : '', cupos: perfil(f.perfil).alcance === 'externo' && String(f.cupos).trim() !== '' ? Math.max(1, Math.floor(+f.cupos) || 1) : null, propios: perfil(f.perfil).alcance === 'externo' ? Object.fromEntries(Object.entries(f.propios).filter(([c]) => f.eventos[c])) : (['gestor', 'operador', 'validador'].includes(f.perfil) && f.seAcredita ? Object.fromEntries(Object.entries(f.propios).filter(([c]) => c === evAct())) : {}), seAcredita: ['gestor', 'operador', 'validador'].includes(f.perfil) ? !!f.seAcredita : f.perfil === 'externo', perm: f.perm };
     const edita = M.modo === 'editar'; let u;
     if (edita) { u = lista().find((x) => x.id === M.id); const vencido = u.hasta && u.hasta < hoy(); Object.assign(u, d); if (vencido && (!u.hasta || u.hasta >= hoy())) u.activo = true; }
     else { u = Object.assign({ id: Math.max(0, ...lista().map((x) => x.id)) + 1, activo: true, creado: hoy() }, d); lista().push(u); }
