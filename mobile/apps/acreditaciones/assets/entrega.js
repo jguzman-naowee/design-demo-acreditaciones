@@ -291,9 +291,22 @@
   const badgeEst = (p) => (inactiva(p) ? mini('Inactiva', 'neutral') : mini('Activa', 'positive'));
   const badgeEnt = (p) => (entregada(p) ? '<span class="ish-ent ish-ent--si"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Entregada</span>' : '<span class="ish-ent">Por entregar</span>');
   const puedeEntregar = () => puede('generar', 'crear'), puedeInactivar = () => puede('generar', 'inhabilitar');
-  // Último comentario dejado al entregar, inactivar o reactivar (HU-AC-08); el tooltip del SDK (nwt-tooltip) lo muestra completo, con quién y cuándo.
+  // Último comentario dejado al entregar, inactivar o reactivar (HU-AC-08). Al pasar el cursor (o enfocar) sale el tooltip del SDK (.nwt-tooltip__panel) con el texto completo, quién y cuándo.
   const comentario = (p) => { const o = p.obs || [], u = o[o.length - 1]; if (!u) return '<span class="ish-cert-sub">—</span>';
-    return `<nwt-tooltip class="ish-com-tt" position="top" wrap content="${esc(`${u.txt} — ${u.quien}, ${u.accion.toLowerCase()} el ${u.cuando}`)}"><div class="ish-com"><span class="ish-com__t">${esc(u.txt)}</span><small class="nwt-smalltext-font-regular ish-cert-sub">${esc(u.accion)} · ${esc(u.cuando)}</small></div></nwt-tooltip>`; };
+    return `<div class="ish-com" tabindex="0" data-com-tip="${esc(`${u.txt} — ${u.quien}, ${u.accion.toLowerCase()} el ${u.cuando}`)}"><span class="ish-com__t">${esc(u.txt)}</span><small class="nwt-smalltext-font-regular ish-cert-sub">${esc(u.accion)} · ${esc(u.cuando)}</small></div>`; };
+  // El panel va en <body> con position:fixed para que la tabla no lo recorte; usa las clases del tooltip del SDK.
+  let comTip = null;
+  const comOculta = () => { if (comTip) { comTip.remove(); comTip = null; } };
+  const comVer = (e) => {
+    const t = e.target.closest && e.target.closest('[data-com-tip]'); if (!t || (comTip && comTip.dataset.de === t.dataset.comTip)) return;
+    comOculta(); comTip = document.createElement('div'); comTip.className = 'nwt-tooltip__panel nwt-tooltip__panel--wrap ish-com-panel'; comTip.setAttribute('role', 'tooltip'); comTip.dataset.de = t.dataset.comTip; comTip.textContent = t.dataset.comTip; document.body.append(comTip);
+    const r = t.getBoundingClientRect(), w = comTip.offsetWidth, h = comTip.offsetHeight;
+    comTip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; comTip.style.top = (r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8) + 'px';
+  };
+  document.addEventListener('mouseover', comVer); document.addEventListener('focusin', comVer);
+  document.addEventListener('mouseout', (e) => { if (e.target.closest && e.target.closest('[data-com-tip]')) comOculta(); });
+  document.addEventListener('focusout', (e) => { if (e.target.closest && e.target.closest('[data-com-tip]')) comOculta(); });
+  window.addEventListener('scroll', comOculta, true);
   const dibujarA = () => {
     if (!cont3) return; aviso();
     const foco = document.activeElement && cont3.contains(document.activeElement) ? document.activeElement.dataset.key : null;

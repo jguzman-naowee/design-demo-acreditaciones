@@ -1921,4 +1921,5 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 .ish-au-fil [data-limpiar-f]{margin-left:0}
 .ish-com{display:flex;flex-direction:column;gap:var(--naotech-sizing-2,2px);min-width:0}
 .ish-com__t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.ish-com-tt{display:flex;min-width:0;max-width:100%}
+.ish-com-panel{position:fixed;transform:none;pointer-events:none}
+.ish-com:focus-visible{outline:2px solid var(--naotech-app-color-500);outline-offset:2px;border-radius:var(--naotech-radius-sm)}
