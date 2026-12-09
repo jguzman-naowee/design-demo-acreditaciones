@@ -10,7 +10,7 @@ window.PROYECTOS = [
     "id": "acreditaciones",
     "motor": 1,
     "nombre": "Acreditaciones",
-    "fase": "Fase 1",
+    "fase": "Acreditaciones",
     "etiqueta": "Ministerio del Deporte",
     "roles": [],
     "apps": [
@@ -154,9 +154,8 @@ window.PROYECTOS = [
       "fases": [
         {
           "id": "f1",
-          "nombre": "Fase 1",
-          "actual": true,
-          "titulo": "Resumen de avance (PROD-97)",
+          "nombre": "Acreditaciones",
+          "titulo": "Del Resumen al módulo completo",
           "pestanas": [
             {
               "id": "para",
@@ -169,61 +168,7 @@ window.PROYECTOS = [
               "etiqueta": "Historias",
               "seccion": "historias",
               "grupos": [
-                "resumen"
-              ],
-              "junta": [
-                {
-                  "seccion": "casos"
-                }
-              ]
-            },
-            {
-              "id": "superficie",
-              "etiqueta": "Superficie",
-              "seccion": "superficie",
-              "grupos": [
-                "resumen"
-              ]
-            },
-            {
-              "id": "flujos",
-              "etiqueta": "Flujos",
-              "seccion": "flujos",
-              "fuente": "docs/flujos-resumen.json"
-            },
-            {
-              "id": "datos",
-              "etiqueta": "Datos",
-              "seccion": "datos",
-              "fuente": "docs/datos.json"
-            },
-            {
-              "id": "tecnica",
-              "etiqueta": "Base técnica",
-              "seccion": "tecnica",
-              "fuente": "docs/tecnica.json",
-              "final": true
-            },
-            {
-              "id": "sdk-app",
-              "etiqueta": "Demo → SDK App",
-              "url": "demo-sdk-app.html",
-              "final": true,
-              "transversal": true
-            }
-          ]
-        },
-        {
-          "id": "f3",
-          "nombre": "Fase 3",
-          "actual": false,
-          "titulo": "Refinamiento del módulo con Danna (9-dic-2026)",
-          "pestanas": [
-            {
-              "id": "historias",
-              "etiqueta": "Historias",
-              "seccion": "historias",
-              "grupos": [
+                "resumen",
                 "gestion",
                 "externo",
                 "perfil"
@@ -239,44 +184,11 @@ window.PROYECTOS = [
               "etiqueta": "Superficie",
               "seccion": "superficie",
               "grupos": [
+                "resumen",
                 "entrega",
                 "externo",
-                "perfil"
-              ]
-            },
-            {
-              "id": "flujos",
-              "etiqueta": "Flujos",
-              "seccion": "flujos",
-              "fuente": "docs/flujos-refinamiento.json"
-            },
-            {
-              "id": "datos",
-              "etiqueta": "Datos y reglas",
-              "seccion": "datos",
-              "fuente": "docs/datos-refinamiento.json"
-            },
-            {
-              "id": "sdk-app",
-              "etiqueta": "Demo → SDK App",
-              "url": "demo-sdk-app.html",
-              "final": true,
-              "transversal": true
-            }
-          ]
-        },
-        {
-          "id": "f2",
-          "nombre": "Fase 2",
-          "titulo": "Módulo compilado (contexto)",
-          "pestanas": [
-            {
-              "id": "superficie",
-              "etiqueta": "Superficie",
-              "seccion": "superficie",
-              "grupos": [
+                "perfil",
                 "parametrizacion",
-                "entrega",
                 "validacion",
                 "modulo"
               ]
@@ -285,15 +197,28 @@ window.PROYECTOS = [
               "id": "flujos",
               "etiqueta": "Flujos",
               "seccion": "flujos",
-              "fuente": "docs/flujos-modulo.json"
+              "fuente": "docs/flujos.json"
+            },
+            {
+              "id": "datos",
+              "etiqueta": "Datos y reglas",
+              "seccion": "datos",
+              "fuente": "docs/datos.json"
             },
             {
               "id": "casos",
-              "etiqueta": "Casos",
+              "etiqueta": "Casos del módulo",
               "seccion": "casos",
               "grupos": [
                 "modulo"
               ]
+            },
+            {
+              "id": "tecnica",
+              "etiqueta": "Base técnica",
+              "seccion": "tecnica",
+              "fuente": "docs/tecnica.json",
+              "final": true
             },
             {
               "id": "sdk-app",
