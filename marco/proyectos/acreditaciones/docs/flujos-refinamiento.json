@@ -1,0 +1,255 @@
+{
+  "$schema": "../../../motor/schema/docs/flujos.schema.json",
+  "flujos": [
+    {
+      "id": "foto",
+      "titulo": "De la foto al acreditado",
+      "hu": [
+        "HU-AC-07",
+        "HU-AC-11",
+        "HU-AC-12",
+        "HU-AC-13",
+        "HU-AC-14"
+      ],
+      "carriles": [
+        {
+          "id": "gestor",
+          "titulo": "Gestor · parametriza y registra"
+        },
+        {
+          "id": "persona",
+          "titulo": "Persona que también se acredita"
+        },
+        {
+          "id": "plataforma",
+          "titulo": "Plataforma · valida sola"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "g1",
+          "carril": "gestor",
+          "t": "Marca «También se acredita» en Usuarios",
+          "camino": "principal",
+          "vista": "usuarios",
+          "hu": [
+            "HU-AC-11"
+          ],
+          "d": "Activa el interruptor y elige su tipo de acreditado. Aplica a gestor, operador y validador.",
+          "tec": "Se guarda seAcredita y el tipo propio por evento en el usuario."
+        },
+        {
+          "id": "g2",
+          "carril": "gestor",
+          "t": "O registra a la persona a mano con foto",
+          "de": "g1",
+          "camino": "aparte",
+          "vista": "gestion",
+          "hu": [
+            "HU-AC-07"
+          ],
+          "d": "«Nuevo acreditado»: solo personal del evento; la foto es obligatoria."
+        },
+        {
+          "id": "p1",
+          "carril": "persona",
+          "t": "Ve el aviso: falta su foto",
+          "camino": "principal",
+          "vista": "mi-perfil",
+          "hu": [
+            "HU-AC-12"
+          ],
+          "d": "Puntito rojo en «Mi perfil» (o en «Usuarios» para gestor y operador) y un «1» en «Mi foto»."
+        },
+        {
+          "id": "p2",
+          "carril": "persona",
+          "t": "Sube su foto",
+          "de": "p1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "mi-perfil",
+          "hu": [
+            "HU-AC-12",
+            "HU-AC-13"
+          ]
+        },
+        {
+          "id": "p3",
+          "carril": "persona",
+          "t": "Su perfil de validador, igual que los demás",
+          "de": "p2",
+          "camino": "aparte",
+          "vista": "perfil-validador",
+          "hu": [
+            "HU-AC-14"
+          ]
+        },
+        {
+          "id": "s1",
+          "carril": "plataforma",
+          "t": "Valida la foto",
+          "camino": "principal",
+          "d": "JPG o PNG, máx. 5 MB, lado mínimo 300 px y de frente. Estados: Por cargar, Validando, Foto válida o Rechazada.",
+          "tec": "En la demo es una simulación en el navegador (1,3 s) que devuelve una miniatura de 160×200. El servicio real no existe todavía."
+        },
+        {
+          "id": "s2",
+          "carril": "plataforma",
+          "t": "Si cumple, la manda a acreditar",
+          "de": "s1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "gestion",
+          "d": "La persona aparece en «Gestión de acreditables» con la vía «Mi perfil». Ya no se puede cambiar la foto sin hablar con el coordinador.",
+          "hu": [
+            "HU-AC-12"
+          ]
+        },
+        {
+          "id": "s3",
+          "carril": "plataforma",
+          "t": "Si ya estaba acreditada con foto, la muestra cargada",
+          "de": "s1",
+          "camino": "aparte",
+          "d": "Se reconoce por documento o correo; no vuelve a pedir la foto."
+        }
+      ],
+      "cruces": [
+        {
+          "de": "gestor:g1",
+          "a": "persona:p1",
+          "et": "Aparece el aviso"
+        },
+        {
+          "de": "persona:p2",
+          "a": "plataforma:s1"
+        },
+        {
+          "de": "gestor:g2",
+          "a": "plataforma:s1",
+          "et": "Misma validación"
+        }
+      ]
+    },
+    {
+      "id": "entrega",
+      "titulo": "De la lista al comentario y al lote",
+      "hu": [
+        "HU-AC-08"
+      ],
+      "carriles": [
+        {
+          "id": "gestor",
+          "titulo": "Gestor u operador de acreditaciones"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "l1",
+          "carril": "gestor",
+          "t": "Marca acreditaciones en la lista",
+          "camino": "principal",
+          "vista": "lista",
+          "d": "Marca una o varias y abre «Acciones»."
+        },
+        {
+          "id": "l2",
+          "carril": "gestor",
+          "t": "Entrega, inactiva o reactiva",
+          "de": "l1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "lista",
+          "hu": [
+            "HU-AC-08"
+          ],
+          "d": "El modal lleva un icono de estado (verde con check, o rojo con X) y un comentario opcional de hasta 250 caracteres."
+        },
+        {
+          "id": "l3",
+          "carril": "gestor",
+          "t": "Revisa el comentario en el lote",
+          "de": "l2",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "lotes",
+          "d": "El comentario queda en la observación de cada persona y en la traza del lote, con quién y cuándo."
+        }
+      ]
+    },
+    {
+      "id": "externo",
+      "titulo": "Del registro al cupo liberado",
+      "hu": [
+        "HU-AC-09",
+        "HU-AC-10"
+      ],
+      "carriles": [
+        {
+          "id": "externo",
+          "titulo": "Operador externo"
+        },
+        {
+          "id": "coordinador",
+          "titulo": "Coordinador · revisa y manda a acreditar"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "x1",
+          "carril": "externo",
+          "t": "Registra a una persona",
+          "camino": "principal",
+          "vista": "registros-externo",
+          "hu": [
+            "HU-AC-09"
+          ],
+          "d": "Con el formulario que le asignó el gestor. En la demo, doble clic en «Registrar» llena un ejemplo."
+        },
+        {
+          "id": "x2",
+          "carril": "externo",
+          "t": "Decide quitar a alguien antes de mandarla",
+          "de": "x1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "registros-externo",
+          "hu": [
+            "HU-AC-10"
+          ],
+          "d": "Elimina el registro, confirma y el cupo vuelve a quedar libre."
+        },
+        {
+          "id": "x3",
+          "carril": "externo",
+          "t": "Ya la mandó a acreditar: no puede eliminarla",
+          "de": "x2",
+          "camino": "aparte",
+          "vista": "registros-externo",
+          "d": "El icono sale deshabilitado: debe hablar con el coordinador."
+        },
+        {
+          "id": "c1",
+          "carril": "coordinador",
+          "t": "Revisa y manda a acreditar",
+          "camino": "principal",
+          "vista": "gestion",
+          "d": "Aprueba los documentos y la persona pasa a acreditar."
+        }
+      ],
+      "cruces": [
+        {
+          "de": "externo:x1",
+          "a": "coordinador:c1",
+          "et": "Por revisar"
+        },
+        {
+          "de": "coordinador:c1",
+          "a": "externo:x3",
+          "et": "Enviada"
+        }
+      ]
+    }
+  ]
+}

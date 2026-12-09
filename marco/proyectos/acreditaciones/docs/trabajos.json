@@ -16,8 +16,16 @@
       "para": "dejar de reconstruirlo a mano en una planilla",
       "bien": "Las cifras coinciden con la base y se pueden acotar por fase, delegación y rol.",
       "fuente": "PROD-97",
-      "hu": ["HU-AC-01", "HU-AC-02", "HU-AC-04", "HU-AC-05"],
-      "vistas": ["resumen-hoy", "resumen-todos"]
+      "hu": [
+        "HU-AC-01",
+        "HU-AC-02",
+        "HU-AC-04",
+        "HU-AC-05"
+      ],
+      "vistas": [
+        "resumen-hoy",
+        "resumen-todos"
+      ]
     },
     {
       "id": "T2",
@@ -25,10 +33,14 @@
       "cuando": "un deporte va atrasado",
       "quiero": "ver si le falta documentación o si falta emitir la acreditación",
       "para": "pedirle a la delegación o a Naowee lo que le toca a cada uno",
-      "bien": "«Por subsanar» apunta a la delegación y «Listos sin acreditar» a Naowee.",
+      "bien": "«Por revisar documentación» apunta a la delegación y «Listos sin acreditar» a Naowee.",
       "fuente": "PROD-97",
-      "hu": ["HU-AC-03"],
-      "vistas": ["resumen-todos"]
+      "hu": [
+        "HU-AC-03"
+      ],
+      "vistas": [
+        "resumen-todos"
+      ]
     },
     {
       "id": "T3",
@@ -38,8 +50,13 @@
       "para": "llevarlo a una hoja de cálculo o a un informe",
       "bien": "El archivo abre bien en Excel y dice de qué vista salió.",
       "fuente": "PROD-97",
-      "hu": ["HU-AC-06"],
-      "vistas": ["resumen-hoy", "resumen-todos"]
+      "hu": [
+        "HU-AC-06"
+      ],
+      "vistas": [
+        "resumen-hoy",
+        "resumen-todos"
+      ]
     }
   ]
 }

@@ -8,29 +8,95 @@
       "grupo": "resumen",
       "titulo": "Estado de una persona en el recorrido",
       "desc": "Cada persona está en un solo estado; el Resumen cuenta personas por estado.",
-      "hu": ["HU-AC-02", "HU-AC-03"],
-      "campos": [
-        { "nombre": "Cupo", "tipo": "número", "obligatorio": "auto", "desc": "Cupos asignados al rol o al deporte." },
-        { "nombre": "Inscrito", "tipo": "estado", "obligatorio": "auto", "desc": "La delegación lo anotó en un grupo.", "reglas": "Sale de la inscripción." },
-        { "nombre": "Por subsanar", "tipo": "estado", "obligatorio": "auto", "desc": "Le falta documentación. Lo destraba la delegación.", "reglas": "Sale de inscripción y documentos." },
-        { "nombre": "Listo sin acreditar", "tipo": "estado", "obligatorio": "auto", "desc": "Documentación aprobada, sin acreditación. Lo destraba Naowee." },
-        { "nombre": "Generada", "tipo": "estado", "obligatorio": "auto", "desc": "Acreditación activa.", "reglas": "Las inactivas no cuentan." },
-        { "nombre": "Impresa", "tipo": "estado", "obligatorio": "auto", "desc": "El carné está en un lote terminado." },
-        { "nombre": "Entregada", "tipo": "estado", "obligatorio": "auto", "desc": "La acreditación tiene fecha de entrega." }
+      "hu": [
+        "HU-AC-02",
+        "HU-AC-03"
       ],
-      "relaciones": ["Persona → delegación, deporte y rol: son los ejes del Resumen."]
+      "campos": [
+        {
+          "nombre": "Cupo",
+          "tipo": "número",
+          "obligatorio": "auto",
+          "desc": "Cupos asignados al rol o al deporte."
+        },
+        {
+          "nombre": "Inscrito",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "desc": "La delegación lo anotó en un grupo.",
+          "reglas": "Sale de la inscripción."
+        },
+        {
+          "nombre": "Por revisar documentación",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "desc": "Le falta documentación. Lo destraba la delegación.",
+          "reglas": "Sale de inscripción y documentos."
+        },
+        {
+          "nombre": "Listo sin acreditar",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "desc": "Documentación aprobada, sin acreditación. Lo destraba Naowee."
+        },
+        {
+          "nombre": "Generada",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "desc": "Acreditación activa.",
+          "reglas": "Las inactivas no cuentan."
+        },
+        {
+          "nombre": "Impresa",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "desc": "El carné está en un lote terminado."
+        },
+        {
+          "nombre": "Entregada",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "desc": "La acreditación tiene fecha de entrega."
+        }
+      ],
+      "relaciones": [
+        "Persona → delegación, deporte y rol: son los ejes del Resumen."
+      ]
     },
     {
       "id": "filtros",
       "grupo": "resumen",
       "titulo": "Filtros del Resumen",
       "desc": "Acotan todas las cifras de la pantalla a la vez.",
-      "hu": ["HU-AC-04"],
+      "hu": [
+        "HU-AC-04"
+      ],
       "campos": [
-        { "nombre": "Fase", "tipo": "lista", "obligatorio": "opc", "desc": "Nacionales, Regional Conjunto o Regional Atletismo.", "reglas": "En Regional Atletismo la unidad es la prueba, no el deporte." },
-        { "nombre": "Delegación", "tipo": "lista", "obligatorio": "opc" },
-        { "nombre": "Rol con deporte", "tipo": "lista", "obligatorio": "opc", "desc": "Deportista y los roles que se acreditan por deporte." },
-        { "nombre": "Rol sin deporte", "tipo": "lista", "obligatorio": "opc", "desc": "Misión, personal Naowee, logístico, médico y voluntarios.", "reglas": "Van en un bloque aparte: no tienen deporte." }
+        {
+          "nombre": "Fase",
+          "tipo": "lista",
+          "obligatorio": "opc",
+          "desc": "Nacionales, Regional Conjunto o Regional Atletismo.",
+          "reglas": "En Regional Atletismo la unidad es la prueba, no el deporte."
+        },
+        {
+          "nombre": "Delegación",
+          "tipo": "lista",
+          "obligatorio": "opc"
+        },
+        {
+          "nombre": "Rol con deporte",
+          "tipo": "lista",
+          "obligatorio": "opc",
+          "desc": "Deportista y los roles que se acreditan por deporte."
+        },
+        {
+          "nombre": "Rol sin deporte",
+          "tipo": "lista",
+          "obligatorio": "opc",
+          "desc": "Personal Naowee, logístico, médico y voluntarios.",
+          "reglas": "Van en un bloque aparte: no tienen deporte."
+        }
       ]
     }
   ]

@@ -2,11 +2,26 @@
   "$schema": "../../../motor/schema/docs/historias.schema.json",
   "origen": {
     "fuente": "jira",
-    "detalle": "PROD-97 (épica PROD-98 · Acreditaciones JIN), en «Esperando aprobación»: falta elegir la opción A o la B. Los criterios salen del ticket; los de comportamiento, del Resumen de la demo.",
+    "detalle": "PROD-97 (épica PROD-98 · Acreditaciones JIN), en «Esperando aprobación»: falta elegir la opción A o la B. Los criterios salen del ticket; los de comportamiento, del Resumen de la demo. Desde el 9-dic-2026 suma las historias de los ajustes con Danna (foto validada, comentario al entregar, operador externo y Mi perfil), escritas desde lo que se refinó en la demo.",
     "sincronizado": "2026-12-07"
   },
   "grupos": [
-    { "id": "resumen", "titulo": "Resumen de avance" }
+    {
+      "id": "resumen",
+      "titulo": "Resumen de avance"
+    },
+    {
+      "id": "gestion",
+      "titulo": "Gestión y lista de acreditados"
+    },
+    {
+      "id": "externo",
+      "titulo": "Operador externo"
+    },
+    {
+      "id": "perfil",
+      "titulo": "Usuarios, Mi perfil y foto"
+    }
   ],
   "historias": [
     {
@@ -16,14 +31,21 @@
       "texto": "Ver cuántas acreditaciones hay generadas y entregadas por deporte, rol y delegación, con los datos que ya existen en la plataforma.",
       "criterios": [
         "Muestra generadas y entregadas por deporte, rol y delegación.",
-        "Los estados son Entregadas, Generadas sin entregar y Por subsanar.",
+        "Los estados son Entregadas, Generadas sin entregar y Por revisar documentación (en el ticket PROD-97 se llamaba «Por subsanar»).",
+        "«Por revisar documentación» son los documentos que están pendientes de revisión; va antes que «Generadas» en las tarjetas, en la tabla y en el detalle de cada deporte.",
+        "Las columnas numéricas de la tabla por rol van centradas bajo su título.",
+        "La barra de generadas por rol solo muestra el porcentaje y el rol; el detalle sale al pasar el mouse.",
         "Se construye con lo que ya existe: el total de acreditaciones filtrado por deporte, delegación, rol y estado.",
-        "Por confirmar: hoy no hay dato de «Por subsanar» y las entregadas reales son 0; las cifras de la demo son de ejemplo."
+        "Por confirmar: hoy no hay dato de «Por revisar documentación» y las entregadas reales son 0; las cifras de la demo son de ejemplo."
       ],
       "jira": "PROD-97",
       "recorrido": false,
-      "vistas": ["resumen-hoy"],
-      "pantallas": ["hoy"]
+      "vistas": [
+        "resumen-hoy"
+      ],
+      "pantallas": [
+        "hoy"
+      ]
     },
     {
       "id": "HU-AC-02",
@@ -31,15 +53,19 @@
       "titulo": "Ver el recorrido del inscrito al carné entregado (opción B)",
       "texto": "Ver en qué paso va cada persona, desde el cupo hasta el carné entregado, para saber dónde se frena cada deporte.",
       "criterios": [
-        "El recorrido es Cupo, Inscritos, Por subsanar, Listos sin acreditar, Generadas, Impresas y Entregadas.",
+        "El recorrido es Cupo, Inscritos, Por revisar documentación, Listos sin acreditar, Generadas, Impresas y Entregadas.",
         "Solo cuentan las acreditaciones activas; las inactivas no suman.",
         "Necesita un servicio que reúna reglas de competencia, inscripción y documentos: no existe todavía.",
         "Por confirmar: las cifras de la demo son ilustrativas y los indicadores no cuadran con la tabla."
       ],
       "jira": "PROD-97",
       "recorrido": false,
-      "vistas": ["resumen-todos"],
-      "pantallas": ["todos"]
+      "vistas": [
+        "resumen-todos"
+      ],
+      "pantallas": [
+        "todos"
+      ]
     },
     {
       "id": "HU-AC-03",
@@ -47,13 +73,17 @@
       "titulo": "Saber quién destraba cada pendiente",
       "texto": "Separar los pendientes por responsable para que cada uno sepa qué le toca.",
       "criterios": [
-        "«Por subsanar» le toca a la delegación: a la persona le falta documentación.",
+        "«Por revisar documentación» le toca a la delegación: a la persona le falta que se revise su documentación.",
         "«Listos sin acreditar» le toca a Naowee: la documentación está aprobada y falta emitir la acreditación."
       ],
       "jira": "PROD-97",
       "recorrido": false,
-      "vistas": ["resumen-todos"],
-      "pantallas": ["todos"]
+      "vistas": [
+        "resumen-todos"
+      ],
+      "pantallas": [
+        "todos"
+      ]
     },
     {
       "id": "HU-AC-04",
@@ -62,14 +92,27 @@
       "texto": "Acotar el Resumen a una fase, una delegación o un rol sin salir de la pantalla.",
       "criterios": [
         "Arranca en el total y se recalcula al elegir un rol.",
-        "El rol se elige entre roles con deporte y roles sin deporte.",
-        ["dado que se filtra por Regional Atletismo", "cuando la tabla se actualiza", "entonces la unidad pasa de deporte a prueba"],
-        "«Limpiar filtros» vuelve al total."
+        "Hay dos filtros de rol: «Rol con deporte» (deportista y personal de apoyo, o cualquier rol que en la inscripción vincule un deporte) y «Rol sin deporte».",
+        "«Rol sin deporte» lista Personal Naowee, Personal logístico, Voluntarios y Personal médico. Personal de misión ya no se muestra.",
+        "El personal de apoyo se elige en dos pasos dentro del mismo selector: primero el rol y, ahí mismo, el subrol.",
+        [
+          "dado que se filtra por Regional Atletismo",
+          "cuando la tabla se actualiza",
+          "entonces la unidad pasa de deporte a prueba y solo salen pruebas de atletismo"
+        ],
+        "En Regional Conjunto no salen los deportes paralímpicos ni los individuales.",
+        "«Limpiar filtros» queda a la derecha y vuelve al total."
       ],
       "jira": "PROD-97",
       "recorrido": false,
-      "vistas": ["resumen-hoy", "resumen-todos"],
-      "pantallas": ["hoy", "todos"]
+      "vistas": [
+        "resumen-hoy",
+        "resumen-todos"
+      ],
+      "pantallas": [
+        "hoy",
+        "todos"
+      ]
     },
     {
       "id": "HU-AC-05",
@@ -77,14 +120,22 @@
       "titulo": "Ver el detalle de un deporte",
       "texto": "Abrir un deporte para ver su avance por rol.",
       "criterios": [
-        "La tabla lista los deportes y cada uno se despliega con su detalle por rol.",
-        "Se puede buscar y paginar.",
-        "Misión y personal Naowee no tienen deporte: van en un bloque aparte."
+        "La tabla «Avance por deporte» lista los deportes y cada uno se despliega con su detalle por rol, con animación al abrir y al cerrar.",
+        "Tiene buscador a la izquierda, acciones a la derecha y paginado al pie. La tabla no lleva elevación.",
+        "Cerrada, la fila muestra solo el porcentaje de avance; abierta, el detalle queda resaltado y lo de abajo en fondo blanco.",
+        "Los roles sin deporte no usan la tabla: llevan una tarjeta general con el cupo (no «inscritos»).",
+        "No se muestran impresas y laminadas ni cupos por deporte en la vista de los datos de hoy."
       ],
       "jira": "PROD-97",
       "recorrido": false,
-      "vistas": ["resumen-hoy", "resumen-todos"],
-      "pantallas": ["hoy", "todos"]
+      "vistas": [
+        "resumen-hoy",
+        "resumen-todos"
+      ],
+      "pantallas": [
+        "hoy",
+        "todos"
+      ]
     },
     {
       "id": "HU-AC-06",
@@ -93,12 +144,218 @@
       "texto": "Llevarse el Resumen a una hoja de cálculo con los filtros aplicados.",
       "criterios": [
         "Descarga un CSV separado por «;» que abre bien en Excel.",
-        "El nombre dice la vista: resumen-acreditaciones-datos-de-hoy.csv o resumen-acreditaciones-todos-los-datos.csv."
+        "El nombre dice la vista: resumen-acreditaciones-datos-de-hoy.csv o resumen-acreditaciones-todos-los-datos.csv.",
+        "El botón «Descargar informe» es naranja y va arriba a la derecha, frente al nombre del evento y su etiqueta «Activo».",
+        "El informe respeta el orden de columnas de la tabla (Por revisar documentación, Generadas, Entregadas)."
       ],
       "jira": "PROD-97",
       "recorrido": false,
-      "vistas": ["resumen-hoy", "resumen-todos"],
-      "pantallas": ["hoy", "todos"]
+      "vistas": [
+        "resumen-hoy",
+        "resumen-todos"
+      ],
+      "pantallas": [
+        "hoy",
+        "todos"
+      ]
+    },
+    {
+      "id": "HU-AC-07",
+      "grupo": "gestion",
+      "titulo": "Registrar manualmente a una persona del evento con foto validada",
+      "como": "gestor o operador de acreditaciones",
+      "quiero": "registrar a mano a alguien del personal del evento y cargar su foto",
+      "para": "que la plataforma valide la foto antes de acreditarlo",
+      "criterios": [
+        "«Nuevo acreditado» (registro manual) es solo para personal del evento.",
+        "El formulario pide tipo y número de documento, nombres, apellidos, sexo, correo, tipo de acreditado y categoría.",
+        "Tiene una sección «Foto» con el campo «Foto tipo documento», obligatoria.",
+        "La plataforma valida la foto sola: JPG o PNG, máximo 5 MB, lado mínimo de 300 px y de frente (si es más ancha que alta, se rechaza).",
+        "La foto pasa por cuatro estados: Por cargar, Validando…, Foto válida y Rechazada. Si se rechaza, dice el motivo y se puede cargar otra.",
+        [
+          "dado que la foto está por cargar o fue rechazada",
+          "cuando se pulsa «Crear»",
+          "entonces el formulario no se envía y señala el campo de foto"
+        ],
+        "Al crear, la persona queda en «Gestión de acreditables» con la miniatura de su foto.",
+        "Entre los últimos campos y la línea del pie del modal queda espacio para que no se vean pegados."
+      ],
+      "vistas": [
+        "gestion"
+      ],
+      "pantallas": [
+        "gestion"
+      ]
+    },
+    {
+      "id": "HU-AC-08",
+      "grupo": "gestion",
+      "titulo": "Dejar un comentario al entregar, inactivar o reactivar",
+      "como": "gestor o operador de acreditaciones",
+      "quiero": "dejar un comentario al marcar acreditaciones como entregadas, inactivarlas o reactivarlas",
+      "para": "que quede dicho por qué o cómo se hizo",
+      "criterios": [
+        "Las tres acciones están en «Acciones» de la «Lista de acreditados» y se aplican a las acreditaciones marcadas.",
+        "El modal de cada acción lleva un campo «Comentario (opcional)» de hasta 250 caracteres, con contador.",
+        "El icono del modal sigue el estado: círculo verde con check para entregar y reactivar, círculo rojo con X para inactivar.",
+        "El comentario queda en la observación de cada persona y en la traza del lote, junto a quién y cuándo.",
+        "Las acreditaciones inactivas no se entregan: hay que reactivarlas primero.",
+        "Si alguna de las marcadas no aplica, el modal avisa cuántas y las deja como están.",
+        [
+          "dado que se inactiva sin escribir comentario",
+          "cuando se confirma",
+          "entonces la acción se aplica igual: el comentario nunca es obligatorio"
+        ],
+        "Entregar y reactivar las deja activas; inactivar les quita la validez aunque ya se hayan entregado."
+      ],
+      "vistas": [
+        "lista",
+        "lotes"
+      ],
+      "pantallas": [
+        "lista",
+        "lotes"
+      ]
+    },
+    {
+      "id": "HU-AC-09",
+      "grupo": "externo",
+      "titulo": "Registrar acreditados como operador externo",
+      "como": "operador externo",
+      "quiero": "registrar a las personas de mi delegación con el formulario que me asignó el gestor",
+      "para": "que lleguen a revisión sin pasar por el coordinador",
+      "criterios": [
+        "El formulario lo asigna el gestor en «Usuarios»; sin formulario, el botón avisa que aún no hay uno.",
+        "Se registra a mano o compartiendo un enlace de registro que abre el formulario sin iniciar sesión.",
+        "Cada operador tiene un tope de cupos (en la demo, 20); al llenarlos se bloquea el registro manual y el enlace.",
+        "Cada registro nace «Por revisar», con sus documentos puestos en revisión.",
+        "La tabla se separa por estado: Por revisar, Listos, Rechazados y Enviados.",
+        "Solo ve los registros que hizo él: no ve a las personas que se registraron con su propio «Mi perfil».",
+        "Atajo solo de demo: un doble clic sobre «Registrar» llena el formulario con una persona de ejemplo, con nombres y documentos distintos cada vez."
+      ],
+      "vistas": [
+        "registros-externo"
+      ],
+      "pantallas": [
+        "registros"
+      ]
+    },
+    {
+      "id": "HU-AC-10",
+      "grupo": "externo",
+      "titulo": "Eliminar un registro para liberar el cupo",
+      "como": "operador externo",
+      "quiero": "eliminar el registro de alguien que decidió no participar",
+      "para": "liberar su cupo y registrar a otra persona",
+      "criterios": [
+        "Cada fila trae un icono de eliminar y el detalle un botón «Eliminar registro».",
+        "Solo se puede eliminar mientras no se haya mandado a acreditar (Por revisar, Listos o Rechazados).",
+        [
+          "dado que el registro ya fue mandado a acreditar",
+          "cuando se mira su fila",
+          "entonces el icono sale deshabilitado con el texto «Ya la mandaste a acreditar. Para quitarla, habla con el coordinador.»"
+        ],
+        "Antes de borrar pide confirmación y avisa que se libera un cupo.",
+        "Al confirmar, el registro desaparece, el cupo vuelve a quedar disponible y llega un aviso a las notificaciones.",
+        "Solo el dueño del registro puede eliminarlo."
+      ],
+      "vistas": [
+        "registros-externo"
+      ],
+      "pantallas": [
+        "registros"
+      ]
+    },
+    {
+      "id": "HU-AC-11",
+      "grupo": "perfil",
+      "titulo": "Parametrizar que un usuario también se acredita",
+      "como": "gestor",
+      "quiero": "marcar a un usuario como persona que también se acredita en el evento",
+      "para": "que pueda cargar su foto y recibir su propio carné",
+      "criterios": [
+        "En «Usuarios», paso «Acreditación», hay un interruptor «También se acredita en el evento» para gestor, operador y validador.",
+        "Si se activa, es obligatorio elegir «Su tipo de acreditado»; sin tipo no se guarda.",
+        "El operador externo siempre se acredita con su tipo propio.",
+        "Solo quien se parametriza así ve la foto y el aviso en su perfil; para los demás no aparece nada."
+      ],
+      "vistas": [
+        "usuarios"
+      ],
+      "pantallas": [
+        "usuarios"
+      ]
+    },
+    {
+      "id": "HU-AC-12",
+      "grupo": "perfil",
+      "titulo": "Cargar mi foto desde Mi perfil y pasar a acreditar solo",
+      "como": "operador externo o validador que también se acredita",
+      "quiero": "cargar mi foto desde mi perfil de la plataforma",
+      "para": "que la plataforma la valide y me mande a acreditar sin pasos extra",
+      "criterios": [
+        "«Mi perfil» tiene dos secciones: «Perfil» y, en «Para acreditarme», «Mi foto».",
+        "Mientras falta la foto, el ítem «Mi perfil» del panel lateral lleva un puntito rojo y «Mi foto» un «1».",
+        "La foto se valida con las mismas reglas del registro manual (JPG o PNG, 5 MB, 300 px, de frente).",
+        [
+          "dado que la foto cumple la revisión",
+          "cuando termina la validación",
+          "entonces la persona pasa sola a «Gestión de acreditables» (vía «Mi perfil»), el puntito desaparece y el campo queda bloqueado"
+        ],
+        "Una vez enviada a acreditar, la foto no se cambia: hay que hablar con el coordinador.",
+        "Si la persona ya estaba registrada como acreditada (por la lista o por registro manual) y ya tiene foto, su perfil la muestra cargada, sin pedirla otra vez; se reconoce por documento o correo.",
+        "Si la foto se rechaza, dice el motivo y se puede cargar otra."
+      ],
+      "vistas": [
+        "mi-perfil"
+      ],
+      "pantallas": [
+        "miperfil",
+        "perfilvalidador"
+      ]
+    },
+    {
+      "id": "HU-AC-13",
+      "grupo": "perfil",
+      "titulo": "Gestionar la foto de gestor y operador desde Usuarios",
+      "como": "gestor u operador de acreditaciones que también se acredita",
+      "quiero": "cargar mi foto desde mi perfil en «Usuarios»",
+      "para": "no necesitar otro ítem en el panel lateral",
+      "criterios": [
+        "Gestor y operador no tienen «Mi perfil» en el panel: su perfil se abre desde «Usuarios».",
+        "El perfil de usuario suma la sección «Foto», en «Para acreditarse», solo si esa persona se acredita.",
+        "Mientras falta la foto, la sección lleva un «1» y el ítem «Usuarios» del panel un puntito rojo.",
+        "Cuando un gestor abre el perfil de otra persona, ve el estado de su foto pero no puede cargarla: cada persona sube la suya.",
+        "La validación y el envío automático a acreditar son los mismos de «Mi perfil»."
+      ],
+      "vistas": [
+        "usuarios",
+        "perfil-usuario"
+      ],
+      "pantallas": [
+        "usuarios"
+      ]
+    },
+    {
+      "id": "HU-AC-14",
+      "grupo": "perfil",
+      "titulo": "Ver mi perfil de validador como el de los demás",
+      "como": "validador",
+      "quiero": "ver mis datos de la plataforma con el mismo formato que los demás perfiles",
+      "para": "entender quién soy y qué valido",
+      "criterios": [
+        "«Mi perfil» muestra el encabezado (nombre, rol, tipo de acreditado, estado), la franja de evento, vigencia y correo, y «Mis datos» con los servicios que valida.",
+        "La app del celular con los carnets de ejemplo ya no está aquí: vive en «Escanear y validar».",
+        "«Mi foto» aparece solo si el validador también se acredita; sigue las mismas reglas de HU-AC-12."
+      ],
+      "vistas": [
+        "perfil-validador",
+        "escanear"
+      ],
+      "pantallas": [
+        "perfilvalidador",
+        "escanear"
+      ]
     }
   ]
 }

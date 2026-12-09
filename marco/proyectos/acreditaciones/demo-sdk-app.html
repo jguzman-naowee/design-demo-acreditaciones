@@ -278,12 +278,12 @@ nwt-datatable { width: 100%; }
     <g class="t-s">
       <text x="40" y="60">nwt-sidebar</text><text x="40" y="80">nwt-toolbar</text>
       <text x="218" y="62">Fase · Delegación · Rol</text><text x="628" y="62">Descargar</text>
-      <text x="218" y="118">Generadas</text><text x="397" y="118">Por subsanar</text><text x="576" y="118">Entregadas</text>
+      <text x="218" y="118">Generadas</text><text x="397" y="118">Por revisar documentación</text><text x="576" y="118">Entregadas</text>
       <text x="222" y="222">Buscar deporte…</text><text x="628" y="222">‹ 1 de 4 ›</text>
-      <text x="218" y="269">Deporte · Generadas · Por subsanar · Avance de entrega</text>
+      <text x="218" y="269">Deporte · Generadas · Por revisar documentación · Avance de entrega</text>
       <text x="218" y="302">▾ Bádminton</text>
       <text x="236" y="346">detalle por rol: deportistas, entrenadores, apoyo…</text>
-      <text x="218" y="420">Misión y personal Naowee: bloque aparte</text>
+      <text x="218" y="420">Personal Naowee y demás roles sin deporte: bloque aparte</text>
     </g>
     <g class="t-tag" text-anchor="middle">
       <circle cx="95" cy="235" r="13" class="f-no"/><text x="95" y="239" style="fill:var(--tr-card)">1</text>
@@ -311,7 +311,7 @@ nwt-datatable { width: 100%; }
   </svg>
   </div>
   <div class="grid2">
-    <div class="trampa"><b>4 · La barra apilada cambia según la opción</b><p>Con A son tres tramos (Entregadas, Generadas sin entregar, Por subsanar); con B, cinco (Entregadas, Impresas, Generadas sin imprimir, Listos sin acreditar, Por subsanar). En el micro se arma una sola vez, con los tramos que traiga la opción aprobada.</p></div>
+    <div class="trampa"><b>4 · La barra apilada cambia según la opción</b><p>Con A son tres tramos (Entregadas, Generadas sin entregar, Por revisar documentación); con B, cinco (Entregadas, Impresas, Generadas sin imprimir, Listos sin acreditar, Por revisar documentación). En el micro se arma una sola vez, con los tramos que traiga la opción aprobada.</p></div>
     <div class="trampa"><b>6 · Rol y delegación son otra consulta</b><p>En la demo, filtrar por rol o por delegación aplica proporciones fijas sobre los totales (deportistas = 85 %). En el micro es el mismo conteo pedido con el filtro: se consulta, no se estima.</p></div>
   </div>
 </section>
@@ -349,8 +349,8 @@ nwt-datatable { width: 100%; }
     </nwt-datatable-header>
     <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Solo cuentan las activas</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc">Implícita en las cifras</div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Back: filtro <code>status=ACTIVE</code>. Hoy <code>status</code> solo vale ACTIVE; el mapeo debe tolerar SUSPENDED y REVOKED cuando lleguen.</div></nwt-datatable-cell></nwt-datatable-record>
     <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Entregada</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc">Columna de ejemplo</div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Back: fecha de entrega. El listado real no la trae todavía (SUV2-1632); el <code>delivery_status</code> del micro es de sus mocks.</div></nwt-datatable-cell></nwt-datatable-record>
-    <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Por subsanar · Listos sin acreditar</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc"><code>SPORTS_B</code></div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Solo con la opción B: cruzan inscripción y documentos, que <code>accreditation-ms</code> no tiene. Lo calcula el endpoint agregado.</div></nwt-datatable-cell></nwt-datatable-record>
-    <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Roles sin deporte aparte</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc"><code>CON</code> / <code>SIN</code></div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Dominio: la familia del rol dice si tiene deporte. Misión y personal Naowee van en un bloque aparte, no en la tabla por deporte.</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Por revisar documentación · Listos sin acreditar</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc"><code>SPORTS_B</code></div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Solo con la opción B: cruzan inscripción y documentos, que <code>accreditation-ms</code> no tiene. Lo calcula el endpoint agregado.</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Roles sin deporte aparte</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc"><code>CON</code> / <code>SIN</code></div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Dominio: la familia del rol dice si tiene deporte. Personal Naowee y los demás roles sin deporte van en un bloque aparte, no en la tabla por deporte.</div></nwt-datatable-cell></nwt-datatable-record>
     <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Deporte o prueba</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc"><code>UNIT()</code></div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Presentación, según la fase: en Regional Atletismo la unidad es la prueba. Por confirmar si el back ya entrega las pruebas como unidad.</div></nwt-datatable-cell></nwt-datatable-record>
     <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Totales calculados, no digitados</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc">Sumas en el navegador</div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Back. Es el problema de PROD-97: la planilla decía 167 en Baloncesto Juvenil y la base tenía 157. El front no suma registros: muestra el conteo.</div></nwt-datatable-cell></nwt-datatable-record>
   </nwt-datatable>

@@ -56,7 +56,7 @@
   const GLOBAL = [['Usuarios', '#usuarios', 'users']];
   const ROL_KEY = 'naowee-acreditaciones-rol';
   let rol = ROLES[0];
-  try { if (!new URLSearchParams(location.search).has('reset')) rol = ROLES.find((r) => r.id === localStorage.getItem(ROL_KEY)) || ROLES[0]; } catch (e) {}
+  try { if (!new URLSearchParams(location.search).has('reset')) rol = ROLES.find((r) => r.id === (window.__ROL__ || new URLSearchParams(location.search).get('rol') || localStorage.getItem(ROL_KEY))) || ROLES[0]; } catch (e) {} // ?rol=gestor|operador|externo|validador abre la demo con ese perfil (lo usa el panel de documentación)
   // Permisos de la matriz de «Usuarios»: lo que el usuario de este rol tiene desmarcado se quita. El gestor lo tiene todo.
   const ACC4 = ['crear', 'editar', 'inhabilitar', 'descargar'];
   const GRUPO_RUTA = { '/delivery/enabled': 'nuevos', '#habilitados': 'nuevos', '/delivery/accredited': 'lista', '#acreditados': 'lista', '/delivery/card-batches': 'generar', '#lotesgen': 'generar', '#certgen': 'certificados' };
@@ -229,6 +229,8 @@
 
   // El micro avisa por `acred-ruta` cada vez que cambia de pantalla; los redirects (replaceState) se cubren acá.
   history.replaceState = (...a) => { replace(...a); pintar(); };
+  // Enlace directo a una pantalla propia (#/usuarios, #/registros…): el micro redirige al cargar y borra el hash; se vuelve a abrir.
+  if (window.__HASH__) { const h = window.__HASH__; [700, 1500].forEach((ms) => setTimeout(() => { if (location.hash !== h && h.slice(2) !== (location.hash || '').slice(2)) { try { abrirPantalla(h.slice(2)); } catch (e) {} } }, ms)); }
   window.addEventListener('acred-permisos', pintar);
   window.addEventListener('acred-avisos', pintar);
   // Botones y acciones del micro (descargar, editar, inhabilitar, crear) según la matriz: se ocultan los que el rol no tiene.

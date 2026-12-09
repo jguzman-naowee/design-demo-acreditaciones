@@ -2,6 +2,22 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## v0.3.0 · 2026-12-09
+
+### Demo
+
+- `CH-020` **Ajuste**: Modales, menús, avisos, tablas y campos con los tokens del SDK foundations; Google Sans en toda la demo · **Dónde:** Estilos · 2026-12-09 · código en GitHub: [4aac123](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/4aac123), [d3485fe](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/d3485fe), [9193ebc](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/9193ebc)
+- `CH-019` **Ajuste**: Resumen: «Por subsanar» pasa a «Por revisar documentación» y va antes de «Generadas»; se quita «Personal de misión»; columnas por rol centradas · **Dónde:** Resumen · **Documentado en:** HU-AC-01, HU-AC-03, HU-AC-04 · 2026-12-09 · código en GitHub: [696ead9](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/696ead9), [1538b05](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/1538b05), [1d19cb4](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/1d19cb4)
+- `CH-018` **Nuevo**: «También se acredita en el evento» en Usuarios; Mi perfil con foto para operador externo y validador; foto de gestor y operador desde su perfil en Usuarios; puntito de aviso en el panel · **Dónde:** Usuarios · Mi perfil · **Documentado en:** HU-AC-11, HU-AC-12, HU-AC-13, HU-AC-14 · 2026-12-09 · código en GitHub: [bd27c70](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/bd27c70), [33e18eb](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/33e18eb), [cd374cd](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/cd374cd)
+- `CH-017` **Nuevo**: El operador externo elimina registros para liberar el cupo, solo antes de mandarlos a acreditar; 20 cupos en el ejemplo y doble clic en «Registrar» para llenar el formulario · **Dónde:** Registros · **Documentado en:** HU-AC-09, HU-AC-10 · 2026-12-09 · código en GitHub: [bd27c70](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/bd27c70), [e09396d](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/e09396d), [49aec90](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/49aec90)
+- `CH-016` **Nuevo**: Entregar, inactivar y reactivar con comentario opcional de 250 caracteres e icono de estado (verde con check, rojo con X) · **Dónde:** Lista de acreditados · **Documentado en:** HU-AC-08 · 2026-12-09 · código en GitHub: [bd27c70](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/bd27c70), [b0f893d](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/b0f893d), [3298e87](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/3298e87), [8fd4673](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/8fd4673)
+- `CH-015` **Nuevo**: Nuevo acreditado: foto obligatoria que la plataforma valida sola (JPG o PNG, 5 MB, 300 px, de frente) · **Dónde:** Gestión de acreditables · **Documentado en:** HU-AC-07 · 2026-12-09 · código en GitHub: [bd27c70](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/bd27c70)
+
+### Documentación
+
+- `CH-022` **Nuevo**: Historias HU-AC-07 a HU-AC-14, fase 3 con flujos, datos y reglas, y casos guiados de los ajustes con Danna; el Resumen usa los nombres nuevos · **Dónde:** Documentación › Fase 3 · **Documentado en:** HU-AC-07, HU-AC-08, HU-AC-09, HU-AC-10, HU-AC-11, HU-AC-12, HU-AC-13, HU-AC-14 · 2026-12-09
+- `CH-021` **Ajuste**: Los enlaces del panel abren la demo con el perfil (?rol=) y la pantalla (#/…) que piden · **Dónde:** Documentación · 2026-12-09
+
 ## v0.2.0 · 2026-12-07
 
 ### Demo

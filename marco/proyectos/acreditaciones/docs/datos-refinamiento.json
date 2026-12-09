@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../motor/schema/docs/datos.schema.json",
+  "titulo": "Datos y reglas",
+  "sub": "Lo que guarda y valida la demo en los ajustes de la fase 3. Todo vive en el navegador; el servicio real no existe todavía.",
+  "entidades": [
+    {
+      "id": "foto",
+      "grupo": "perfil",
+      "titulo": "Foto de una persona que se acredita",
+      "desc": "La carga la persona (o el gestor al registrarla a mano) y la valida la plataforma.",
+      "hu": [
+        "HU-AC-07",
+        "HU-AC-12",
+        "HU-AC-13"
+      ],
+      "campos": [
+        {
+          "nombre": "Archivo",
+          "tipo": "imagen",
+          "obligatorio": "req",
+          "reglas": "JPG o PNG, máximo 5 MB, lado mínimo 300 px; si es más ancha que alta (>1,15), se rechaza.",
+          "desc": "Foto tipo documento, de frente, fondo claro y sin gafas oscuras."
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "reglas": "Por cargar → Validando → Foto válida o Rechazada.",
+          "desc": "Lo calcula la plataforma."
+        },
+        {
+          "nombre": "Motivo del rechazo",
+          "tipo": "texto",
+          "obligatorio": "auto",
+          "desc": "Se muestra para cargar otra."
+        },
+        {
+          "nombre": "Enviada a acreditar",
+          "tipo": "fecha",
+          "obligatorio": "auto",
+          "reglas": "Si la foto es válida, se envía sola; después no se cambia sin hablar con el coordinador.",
+          "desc": "Vía «Mi perfil»."
+        }
+      ],
+      "relaciones": [
+        "Persona → documento y correo: así se reconoce una foto cargada antes en la lista de acreditados."
+      ]
+    },
+    {
+      "id": "se-acredita",
+      "grupo": "perfil",
+      "titulo": "Usuario que también se acredita",
+      "desc": "Se parametriza en «Usuarios».",
+      "hu": [
+        "HU-AC-11",
+        "HU-AC-13",
+        "HU-AC-14"
+      ],
+      "campos": [
+        {
+          "nombre": "También se acredita en el evento",
+          "tipo": "sí / no",
+          "obligatorio": "opc",
+          "desc": "Para gestor, operador y validador. El operador externo siempre se acredita."
+        },
+        {
+          "nombre": "Su tipo de acreditado",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "reglas": "Obligatorio si «También se acredita» está activo.",
+          "desc": "El tipo con el que recibe su carné."
+        }
+      ],
+      "relaciones": [
+        "Usuario → tipo de acreditado por evento."
+      ]
+    },
+    {
+      "id": "comentario",
+      "grupo": "gestion",
+      "titulo": "Comentario de una acción masiva",
+      "desc": "Al entregar, inactivar o reactivar acreditaciones.",
+      "hu": [
+        "HU-AC-08"
+      ],
+      "campos": [
+        {
+          "nombre": "Comentario",
+          "tipo": "texto",
+          "obligatorio": "opc",
+          "reglas": "Hasta 250 caracteres.",
+          "desc": "Opcional."
+        },
+        {
+          "nombre": "Acción",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "desc": "Entrega, Inactivación o Reactivación."
+        },
+        {
+          "nombre": "Quién y cuándo",
+          "tipo": "auto",
+          "obligatorio": "auto",
+          "desc": "Queda en la observación de la persona y en la traza del lote."
+        }
+      ],
+      "relaciones": [
+        "Acreditación → lote: el comentario se ve en el lote."
+      ]
+    },
+    {
+      "id": "cupo-externo",
+      "grupo": "externo",
+      "titulo": "Cupos del operador externo",
+      "desc": "Tope de personas que puede registrar.",
+      "hu": [
+        "HU-AC-09",
+        "HU-AC-10"
+      ],
+      "campos": [
+        {
+          "nombre": "Cupos",
+          "tipo": "número",
+          "obligatorio": "opc",
+          "reglas": "Al llegar al tope se bloquea el registro manual y el enlace. Eliminar un registro libera un cupo.",
+          "desc": "En la demo, 20 para el operador de ejemplo."
+        },
+        {
+          "nombre": "Registro eliminable",
+          "tipo": "regla",
+          "obligatorio": "auto",
+          "reglas": "Solo si el registro es del operador y aún no se mandó a acreditar.",
+          "desc": "Después, hablar con el coordinador."
+        }
+      ],
+      "relaciones": [
+        "Registro → operador dueño."
+      ]
+    }
+  ]
+}

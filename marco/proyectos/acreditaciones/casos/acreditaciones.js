@@ -7,11 +7,11 @@ window.CASOS = [
     grupo: "resumen",
     steps: [
       { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=hoy", body: "El Resumen abre en Juegos Intercolegiados 2026, con los datos que ya existen en la plataforma (opción A)." },
-      { t: "note", sel: ".nws-summary__stats", body: "Los totales del evento: cuántas acreditaciones hay generadas, por subsanar y entregadas." },
-      { t: "note", sel: ".rsa-leg", body: "La barra y la tabla usan tres estados: Entregadas, Generadas sin entregar y Por subsanar." },
-      { t: "note", sel: ".nws-summary__table", body: "Cada deporte muestra cuántas generadas tiene, cuántas por subsanar y su avance de entrega." }
+      { t: "note", sel: ".nws-summary__stats", body: "Los totales del evento: cuántas acreditaciones hay generadas, por revisar documentación y entregadas." },
+      { t: "note", sel: ".rsa-leg", body: "La barra y la tabla usan tres estados: Entregadas, Generadas sin entregar y Por revisar documentación." },
+      { t: "note", sel: ".nws-summary__table", body: "Cada deporte muestra cuántas generadas tiene, cuántas por revisar documentación y su avance de entrega." }
     ],
-    falta: "Las cifras son de ejemplo. «Por subsanar» todavía no tiene dato real y las entregadas reales son 0."
+    falta: "Las cifras son de ejemplo. «Por revisar documentación» todavía no tiene dato real y las entregadas reales son 0."
   },
   {
     id: "HU-AC-04",
@@ -48,7 +48,7 @@ window.CASOS = [
     grupo: "resumen",
     steps: [
       { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=todos", body: "Con todos los datos (opción B), el Resumen sigue a cada persona desde el cupo hasta el carné entregado." },
-      { t: "note", sel: ".nws-summary__stats", body: "Los totales del recorrido: cupos, inscritos, por subsanar, listos sin acreditar, generadas, impresas y entregadas." },
+      { t: "note", sel: ".nws-summary__stats", body: "Los totales del recorrido: cupos, inscritos, por revisar documentación, listos sin acreditar, generadas, impresas y entregadas." },
       { t: "note", sel: ".nws-summary__table", body: "Cada deporte muestra en qué paso se queda su gente." }
     ],
     falta: "Las cifras son ilustrativas: los indicadores y la tabla no cuadran entre sí. Necesita un servicio que todavía no existe."
@@ -60,7 +60,7 @@ window.CASOS = [
     grupo: "resumen",
     steps: [
       { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=todos", body: "Los pendientes se separan por responsable." },
-      { t: "note", sel: ".rsa-leg", body: "«Por subsanar» le toca a la delegación: falta documentación. «Listos sin acreditar» le toca a Naowee: falta emitir la acreditación." }
+      { t: "note", sel: ".rsa-leg", body: "«Por revisar documentación» le toca a la delegación: falta documentación. «Listos sin acreditar» le toca a Naowee: falta emitir la acreditación." }
     ],
     falta: "La demo no muestra a quién se avisa ni cómo se pide."
   },
@@ -111,5 +111,103 @@ window.CASOS = [
       { t: "note", sel: ".nws-access-validate__logs", body: "Las lecturas registradas: el backend solo guarda las validaciones concedidas." }
     ],
     falta: "No lee un carné: el recorrido no puede teclear el código."
+  },
+  {
+    id: "HU-AC-07",
+    titulo: "Registrar a mano con foto validada",
+    plataforma: "web",
+    grupo: "gestion",
+    steps: [
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/habilitados", body: "Gestión de acreditables: aquí se registra a mano al personal del evento." },
+      { t: "click", sel: "[data-nuevo]", body: "«Nuevo acreditado» abre el formulario del registro manual." },
+      { t: "note", sel: ".ish-foto", body: "La foto es obligatoria. La plataforma la valida sola: JPG o PNG, hasta 5 MB, de frente y con lado mínimo de 300 px." },
+      { t: "note", sel: "[data-crear]", body: "Mientras la foto esté por cargar o rechazada, «Crear» no envía el formulario." }
+    ],
+    falta: "No sube una foto: el recorrido no puede escoger un archivo. La validación es simulada en el navegador."
+  },
+  {
+    id: "HU-AC-08",
+    titulo: "Entregar, inactivar o reactivar con comentario",
+    plataforma: "web",
+    grupo: "gestion",
+    steps: [
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/acreditados", body: "La lista de acreditados trae las acciones masivas." },
+      { t: "click", sel: "[data-amarca]", body: "Se marca una acreditación." },
+      { t: "click", sel: "[data-acciones]", body: "«Acciones» muestra Marcar como entregadas, Inactivar y Reactivar." },
+      { t: "click", sel: "[data-inactivar-sel]", body: "Inactivar abre el modal con el icono rojo de estado." },
+      { t: "note", sel: "[data-coment]", body: "El comentario es opcional, de hasta 250 caracteres. Queda en la persona y en el lote." }
+    ],
+    falta: "No confirma la acción para no cambiar los datos de ejemplo."
+  },
+  {
+    id: "HU-AC-09",
+    titulo: "Registrar como operador externo",
+    plataforma: "web",
+    grupo: "externo",
+    steps: [
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=externo#/registros", body: "El operador externo registra a las personas de su delegación." },
+      { t: "note", sel: "[data-nuevo]", body: "«Registrar acreditado» usa el formulario que le asignó el gestor, hasta llenar sus cupos." },
+      { t: "click", sel: "[data-nuevo]", body: "Se abre el formulario. En la demo, un doble clic sobre «Registrar» lo llena con una persona de ejemplo." },
+      { t: "note", sel: "[data-crear]", body: "«Registrar» se habilita al completar los campos obligatorios y la foto." }
+    ],
+    falta: "No llena el formulario: el doble clic de «Registrar» es un atajo de la demo."
+  },
+  {
+    id: "HU-AC-10",
+    titulo: "Eliminar un registro y liberar el cupo",
+    plataforma: "web",
+    grupo: "externo",
+    steps: [
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=externo#/registros", body: "La tabla de registros del operador externo." },
+      { t: "note", sel: ".nws-access-permissions__header", body: "Cada registro trae un icono de eliminar mientras la persona no se haya mandado a acreditar. Eliminar libera el cupo." },
+      { t: "note", sel: "[data-nuevo]", body: "Si ya la mandó a acreditar, el icono sale deshabilitado y debe hablar con el coordinador." }
+    ],
+    falta: "El operador de ejemplo empieza sin registros: hay que registrar a alguien para ver el icono. No elimina nada para no cambiar los datos de ejemplo."
+  },
+  {
+    id: "HU-AC-11",
+    titulo: "Parametrizar que un usuario también se acredita",
+    plataforma: "web",
+    grupo: "perfil",
+    steps: [
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/usuarios", body: "El gestor parametriza usuarios." },
+      { t: "note", sel: "table, .nwt-datatable", body: "La lista de usuarios con su rol y estado." }
+    ],
+    falta: "El interruptor está en el paso «Acreditación» del modal de creación; el recorrido no abre el modal."
+  },
+  {
+    id: "HU-AC-12",
+    titulo: "Cargar mi foto desde Mi perfil",
+    plataforma: "web",
+    grupo: "perfil",
+    steps: [
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=externo#/miperfil", body: "«Mi perfil» del operador externo." },
+      { t: "note", sel: ".ish-pf-nav", body: "El menú tiene «Perfil» y, en «Para acreditarme», «Mi foto» con un «1» mientras falte la foto." },
+      { t: "note", sel: ".ish-foto", body: "Al subirla, la plataforma la valida; si cumple, la persona pasa sola a «Gestión de acreditables» y el campo se bloquea." }
+    ],
+    falta: "No sube una foto: el recorrido no puede escoger un archivo."
+  },
+  {
+    id: "HU-AC-13",
+    titulo: "Foto de gestor y operador desde Usuarios",
+    plataforma: "web",
+    grupo: "perfil",
+    steps: [
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/usuarios", body: "Gestor y operador no tienen «Mi perfil» en el panel: su foto se gestiona desde su perfil en «Usuarios»." },
+      { t: "note", sel: "table, .nwt-datatable", body: "Se abre el perfil de la persona; si se acredita, tiene la sección «Foto» y el panel marca «Usuarios» con un puntito si falta." }
+    ],
+    falta: "El recorrido no abre el perfil de un usuario."
+  },
+  {
+    id: "HU-AC-14",
+    titulo: "Mi perfil del validador",
+    plataforma: "web",
+    grupo: "perfil",
+    steps: [
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=validador#/perfilvalidador", body: "El validador ve su perfil con el mismo formato que los demás." },
+      { t: "note", sel: ".ish-pf-nav", body: "Perfil y, si también se acredita, «Mi foto»." },
+      { t: "note", sel: ".ish-pf-main", body: "Mis datos, con los servicios que valida. La app del celular está en «Escanear y validar»." }
+    ],
+    falta: ""
   }
 ];

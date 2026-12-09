@@ -11,6 +11,7 @@ document.write('<base href="'+(window.__BASE__||'')+'/">');
 <script>
 // «?reset=1» (lo usan los casos): datos y evento elegido vuelven al principio. Los de Pages piden la ruta con «?r=».
 try{var q=new URLSearchParams(location.search);
+window.__ROL__=q.get('rol')||'';window.__HASH__=/^#\/[\w-]+$/.test(location.hash)?location.hash:'';// ?rol=gestor|operador|externo|validador: la ruta (?r=) reescribe la URL y borra la query, por eso se guarda antes
 if(q.has('reset')){localStorage.removeItem('naowee.acreditaciones-module.estado');localStorage.removeItem('naowee.acreditaciones.active-event');localStorage.removeItem('naowee.acreditaciones.validacion');localStorage.removeItem('naowee.acreditaciones.usuarios');localStorage.removeItem('naowee.acreditaciones.usuarios.v2');localStorage.removeItem('naowee.acreditaciones.usuarios.v3');localStorage.removeItem('naowee.acreditaciones.usuarios.v4');localStorage.removeItem('naowee.acreditaciones.formularios');localStorage.removeItem('naowee.acreditaciones.categorias');localStorage.removeItem('naowee.acreditaciones.certificados');localStorage.removeItem('naowee.acreditaciones.certgen');localStorage.removeItem('naowee.acreditaciones.entrega.v1');localStorage.removeItem('naowee.acreditaciones.externo.v1');localStorage.removeItem('naowee-acreditaciones-rol');localStorage.removeItem('naowee.acreditaciones.tipos-nombres');}
 if(q.get('r')){history.replaceState(null,'',window.__BASE__+q.get('r'));}}catch(e){}
 </script>
