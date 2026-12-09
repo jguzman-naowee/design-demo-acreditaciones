@@ -4,8 +4,6 @@
 // Convive con el Resumen compilado, que queda oculto en esta ruta. Los datos son de ejemplo.
 (() => {
   const base = window.__BASE__ || '';
-  const ROUTE = '/delivery/summary';
-  const rel = () => location.pathname.slice(base.length) || '/';
   const V = (n) => `var(--naotech-${n})`;
 
   // Datos de prueba tomados de la hoja de cálculo: cupos, acreditaciones generadas, por subsanar (Ministerio) e impresas y laminadas.
@@ -281,17 +279,10 @@
     st.anim = ''; st.fx = ''; st.pop.clear();
   };
 
-  const host = document.createElement('div'); host.id = 'resumen-a'; host.hidden = true;
-  (document.querySelector('.ish-main') || document.body).appendChild(host);
-  let wasOn = false;
-  const sync = () => {
-    const on = rel() === ROUTE;
-    document.documentElement.classList.toggle('res-a', on);
-    host.hidden = !on;
-    if (on && !wasOn) st.anim = 'all';
-    wasOn = on;
-    if (on) render(host);
-  };
+  // Pantalla propia de la demo (#/resumen): el shell la monta en #ish-pantalla; aquí solo se crea el contenedor.
+  const host = document.createElement('div'); host.id = 'resumen-a';
+  window.ACRED_PANTALLAS = window.ACRED_PANTALLAS || {};
+  window.ACRED_PANTALLAS.resumen = { render(el) { el.appendChild(host); st.anim = 'all'; render(host); } };
   // Tooltip con el dato de cada segmento de «Generadas por rol» (útil para los roles pequeños)
   const tip = document.createElement('div'); tip.className = 'rsa-tip'; tip.hidden = true; document.body.appendChild(tip);
   const showTip = (el) => {
@@ -387,10 +378,7 @@
     try { localStorage.setItem(VKEY, v); } catch (e) {}
     if (st.vista === v) return;
     st.vista = v; st.anim = 'all'; st.page = 1; st.q = ''; st.menu = false;
-    if (rel() === ROUTE) render(host);
+    if (host.isConnected) render(host);
   };
   window.ResumenVista = { get: () => st.vista, set: setVista };
-  window.addEventListener('popstate', sync);
-  const rp = history.replaceState.bind(history); history.replaceState = (...a) => { rp(...a); sync(); };
-  sync();
 })();
