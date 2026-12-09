@@ -63,8 +63,8 @@
   // Vista de hoy: solo los estados que ya existen (la barra de entrega y el detalle de cada deporte).
   // Colores de las tarjetas: Generadas (naranja, en un tono más claro para que la barra no pese), Por subsanar (amarillo) y Entregadas (azul).
   const CA = { gen: V('caution-color-300'), sub: V('warning-color-700'), ent: V('informative-color-700') };
-  const LEGEND_A = [['Entregadas', CA.ent], ['Generadas sin entregar', CA.gen], ['Por subsanar', CA.sub]];
-  const LEGEND_B = [['Entregadas', CB.delivered], ['Impresas', CB.printed], ['Generadas sin imprimir', CB.generated], ['Listos sin acreditar', CB.ready], ['Por subsanar', CB.toFix]];
+  const LEGEND_A = [['Entregadas', CA.ent], ['Generadas sin entregar', CA.gen], ['Por revisar documentación', CA.sub]];
+  const LEGEND_B = [['Entregadas', CB.delivered], ['Impresas', CB.printed], ['Generadas sin imprimir', CB.generated], ['Listos sin acreditar', CB.ready], ['Por revisar documentación', CB.toFix]];
 
   // Regional Atletismo: solo pruebas de atletismo (cifras de prueba). Cada una trae los campos de las dos vistas (hoy y todos los datos).
   const mk = (sport, g, sub, p, d, q, rd) => ({ sport, generated: g, subsanar: sub, printed: p, delivered: d, cupo: q, quota: q, toFix: sub, ready: rd });
@@ -193,7 +193,7 @@
       const tog = `<button type="button" class="nws-summary__toggle" data-open="${esc(r.sport)}" aria-expanded="${open}"><div class="nwt-icon nws-summary__chevron"><i class="naotech-icon-chevron-right"></i></div><span class="nwt-subtitle-font-semibold">${esc(r.sport)}</span></button>`;
       if (B) {
         const share = (v) => (r.ins ? (v / r.ins) * 100 : 0);
-        const parts = [['Entregadas', r.e, CB.delivered], ['Impresas sin entregar', r.p - r.e, CB.printed], ['Generadas sin imprimir', r.g - r.p, CB.generated], ['Listos sin acreditar', r.rd, CB.ready], ['Por subsanar', r.sub, CB.toFix]];
+        const parts = [['Entregadas', r.e, CB.delivered], ['Impresas sin entregar', r.p - r.e, CB.printed], ['Generadas sin imprimir', r.g - r.p, CB.generated], ['Listos sin acreditar', r.rd, CB.ready], ['Por revisar documentación', r.sub, CB.toFix]];
         const num = (w, v) => `<td class="nwt-datatable__cell nws-summary__center" ${wd(w)}><span>${fmt(v)}</span></td>`;
         const recB = `<tr class="nwt-datatable__record ${open ? 'nws-summary__open' : ''}">` +
           `<td class="nwt-datatable__cell" ${wd(19)}>${tog}</td>` + `<td class="nwt-datatable__cell nws-summary__center rsa-muted" ${wd(7)}><span>${fmt(r.cupo)}</span></td>` +
@@ -204,7 +204,7 @@
             `<div class="rsa-d__kpi rsa-d__kpi--main"><span>Inscritos</span><b>${fmt(r.ins)}</b></div>` +
             `<div class="rsa-d__kpi"><span>Cupo ocupado</span><b>${r.cupo ? pct((r.ins / r.cupo) * 100) : '—'}</b><small>${fmt(r.ins)} inscritos de ${fmt(r.cupo)} cupos</small></div>` +
             `<div class="rsa-d__kpi"><span>${dot(CB.ready)}Listos sin acreditar</span><b>${fmt(r.rd)}</b><small>Ya cumplen con todo</small></div>` +
-            `<div class="rsa-d__kpi"><span>${dot(CB.toFix)}Por subsanar</span><b>${fmt(r.sub)}</b><small>Les falta documentación</small></div>` +
+            `<div class="rsa-d__kpi"><span>${dot(CB.toFix)}Por revisar documentación</span><b>${fmt(r.sub)}</b><small>Les falta documentación</small></div>` +
           `</div>` +
           `<span class="rsa-d__sub">Dónde están los ${fmt(r.ins)} inscritos</span>` +
           `<div class="nws-summary__stack rsa-d__bar" role="img" aria-label="${parts.map((x) => x[0] + ' ' + pct(share(x[1]))).join(', ')}">${parts.map((x) => (x[1] ? `<span class="nws-summary__stack-part" data-tip="${x[0]}|${fmt(x[1])} · ${pct(share(x[1]))} de los inscritos|${x[2]}" style="width:${share(x[1])}%;background:${x[2]}"></span>` : '')).join('')}</div>` +
@@ -216,19 +216,19 @@
       const pr = Math.min(100, pc(r.e, r.g));
       const rec = `<tr class="nwt-datatable__record ${open ? 'nws-summary__open' : ''}">` +
         `<td class="nwt-datatable__cell" ${wd(32)}>${tog}</td>` +
-        `<td class="nwt-datatable__cell nws-summary__center" ${wd(18)}><span>${fmt(r.g)}</span></td>` +
         `<td class="nwt-datatable__cell nws-summary__center" ${wd(18)}><span>${fmt(r.sub)}</span></td>` +
+        `<td class="nwt-datatable__cell nws-summary__center" ${wd(18)}><span>${fmt(r.g)}</span></td>` +
         `<td class="nwt-datatable__cell nws-summary__center" ${wd(32)}><span>${pr} %</span></td></tr>`;
       const pend1 = r.g - r.p, over = r.p > r.g;
       const det = open ? `<tr class="nws-summary__detail"><td colspan="4"><div class="rsa-d${st.pop.has(r.sport) ? ' rsa-d--in' : ''}">` +
         `<div class="rsa-d__kpis">` +
+          `<div class="rsa-d__kpi"><span>${dot(CA.sub)}Por revisar documentación</span><b>${fmt(r.sub)}</b><small>Documentos pendientes de revisión</small></div>` +
           `<div class="rsa-d__kpi rsa-d__kpi--main"><span>${dot(CA.gen)}Generadas</span><b>${fmt(r.g)}</b></div>` +
-          `<div class="rsa-d__kpi"><span>${dot(CA.sub)}Por subsanar</span><b>${fmt(r.sub)}</b><small>Por parte del Ministerio</small></div>` +
           `<div class="rsa-d__kpi"><span>${dot(CA.ent)}Entregadas</span><b>${fmt(r.e)}</b><small>${pc(r.e, r.g)} % de las generadas</small></div>` +
         `</div>` +
-        (() => { const tot = r.g + r.sub, e = r.e, pe = r.g - e, parts = [['Entregadas', e, CA.ent], ['Generadas sin entregar', pe, CA.gen], ['Por subsanar', r.sub, CA.sub]]; return `<div class="nws-summary__stack rsa-d__bar" role="img" aria-label="${parts.map((x) => x[0] + ' ' + x[1]).join(', ')}">${parts.map((x) => (x[1] ? `<span class="nws-summary__stack-part" data-tip="${x[0]}|${fmt(x[1])} · ${pc(x[1], tot)} % del total|${x[2]}" style="width:${(x[1] / tot) * 100}%;background:${x[2]}"></span>` : '')).join('')}</div>`; })() +
-        `<div class="rsa-d__roles"><div class="rsa-d__rhead"><span>Por rol</span><span>Cupos asignados</span><span>Generadas</span><span>Por subsanar</span><span>Entregadas</span></div>` +
-        r.roles.map((x) => `<div class="rsa-d__rrow"><span class="rsa-d__rname">${esc(x.label)}</span><span>${x.cupo == null ? '—' : fmt(x.cupo)}</span><span>${fmt(x.count)}</span><span>${fmt(x.sub)}</span><span>${fmt(x.e)}</span></div>`).join('') + `</div>` +
+        (() => { const tot = r.g + r.sub, e = r.e, pe = r.g - e, parts = [['Entregadas', e, CA.ent], ['Generadas sin entregar', pe, CA.gen], ['Por revisar documentación', r.sub, CA.sub]]; return `<div class="nws-summary__stack rsa-d__bar" role="img" aria-label="${parts.map((x) => x[0] + ' ' + x[1]).join(', ')}">${parts.map((x) => (x[1] ? `<span class="nws-summary__stack-part" data-tip="${x[0]}|${fmt(x[1])} · ${pc(x[1], tot)} % del total|${x[2]}" style="width:${(x[1] / tot) * 100}%;background:${x[2]}"></span>` : '')).join('')}</div>`; })() +
+        `<div class="rsa-d__roles"><div class="rsa-d__rhead"><span>Por rol</span><span>Cupos asignados</span><span>Por revisar documentación</span><span>Generadas</span><span>Entregadas</span></div>` +
+        r.roles.map((x) => `<div class="rsa-d__rrow"><span class="rsa-d__rname">${esc(x.label)}</span><span>${x.cupo == null ? '—' : fmt(x.cupo)}</span><span>${fmt(x.sub)}</span><span>${fmt(x.count)}</span><span>${fmt(x.e)}</span></div>`).join('') + `</div>` +
         `</div></td></tr>` : '';
       return rec + det;
     }).join('') + (sportFamily && st.q && !rows.length ? `<tr class="nwt-datatable__record"><td class="nwt-datatable__cell rsa-empty" colspan="${B ? 9 : 4}">Ningún ${UNIT().uno} coincide con «${esc(st.q)}».</td></tr>` : '') + (!sportFamily ? `<tr class="nwt-datatable__record"><td class="nwt-datatable__cell rsa-empty" colspan="4">Este rol no se acredita por deporte: ver «Sin deporte» abajo.</td></tr>` : '');
@@ -242,15 +242,15 @@
       card('rsa-filtros', filtros()) +
       (B ? (() => { const k = famCount / TOTAL_B, ins = Math.round(5258 * k), imp = Math.round(4217 * k); return `<div class="nws-summary__stats rsa-stats rsa-stats--6">` +
         (CUPO_B[st.family] ? stat('bookmark', 'informative', 'Cupos', fmt(Math.round(CUPO_B[st.family] * delegF)), 'Cupos asignados al rol') : stat('user', '', 'Inscritos', fmt(ins), 'Personas activas en los grupos de las delegaciones')) +
-        stat('edit', 'warning', 'Por subsanar', fmt(Math.round(236 * k)), 'Les falta documentación') +
+        stat('edit', 'warning', 'Por revisar documentación', fmt(Math.round(236 * k)), 'Les falta documentación') +
         stat('to-agree', 'positive', 'Listos sin acreditar', fmt(Math.round(118 * k)), 'Cumplen todo: falta emitir') +
         stat('copy', '', 'Generadas', fmt(famCount), '93 % de los inscritos') +
         stat('file', 'informative', 'Impresas', fmt(imp), '86 % de las generadas') +
         stat('history', 'informative', 'Entregadas', '0', '0 % de las generadas') + `</div>`; })() : (
       `<div class="nws-summary__stats rsa-stats${sinSel ? ' rsa-stats--5' : ''}">` +
         (sinSel ? stat('bookmark', 'informative', 'Cupos asignados', fmt(Math.round(sinSel.cupo * delegF)), `${sinSel.count && sinSel.cupo ? pc(sinSel.count, sinSel.cupo) : 0} % del cupo con acreditación generada`) : '') +
-        stat('copy', '', 'Generadas', fmt(G), sportFamily ? `+ ${fmt(SUB)} por subsanar · ${fmt(G + SUB)} en total` : 'Acreditaciones activas') +
-        stat('edit', 'warning', 'Por subsanar', fmt(sportFamily ? SUB : 0), 'Por parte del Ministerio') +
+        stat('edit', 'warning', 'Por revisar documentación', fmt(sportFamily ? SUB : 0), 'Documentos pendientes de revisión') +
+        stat('copy', '', 'Generadas', fmt(G), sportFamily ? `+ ${fmt(SUB)} por revisar documentación · ${fmt(G + SUB)} en total` : 'Acreditaciones activas') +
         stat('history', 'informative', 'Entregadas', fmt(sportFamily ? E : 0), sportFamily ? `${pc(E, G)} % de las generadas` : 'Tienen fecha de entrega registrada') + `</div>`)) +
       card('rsa-rolcard', `<div class="rsa-rolhead"><span class="nwt-subtitle-font-semibold">Generadas por rol</span></div>` +
         (() => {
@@ -269,7 +269,7 @@
       `</div>` +
       card('nws-summary__table', `<div class="rsa-headtools">` + (sportFamily ? `<label class="rsa-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" data-q placeholder="Buscar ${UNIT().uno}" aria-label="Buscar ${UNIT().uno}" value="${esc(st.q)}"></label>` : '') +
         (rows.length ? `<button type="button" class="rsa-allbtn" data-all="${allOpen ? 'close' : 'open'}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${allOpen ? '<path d="M7 20l5-5 5 5"/><path d="M7 4l5 5 5-5"/>' : '<path d="M7 15l5 5 5-5"/><path d="M7 9l5-5 5 5"/>'}</svg><span>${allOpen ? 'Plegar todos' : 'Desplegar todos'}</span></button>` : '') + `</div>` + `<div class="nwt-datatable"><div class="nwt-datatable__table"><table><thead class="nwt-datatable__head"><tr class="nwt-datatable__header">` +
-        `${B ? `<th class="nwt-datatable__title" style="width:19%">${UNIT().Uno}</th><th class="nwt-datatable__title nws-summary__center" style="width:7%">Cupo</th><th class="nwt-datatable__title nws-summary__center" style="width:8%">Inscritos</th><th class="nwt-datatable__title nws-summary__center" style="width:9%">Por subsanar</th><th class="nwt-datatable__title nws-summary__center" style="width:9.5%">Listos sin acreditar</th><th class="nwt-datatable__title nws-summary__center" style="width:8.5%">Generadas</th><th class="nwt-datatable__title nws-summary__center" style="width:8%">Impresas</th><th class="nwt-datatable__title nws-summary__center" style="width:7%">Entregadas</th><th class="nwt-datatable__title nws-summary__center" style="width:24%">Acreditados</th>` : `<th class="nwt-datatable__title" style="width:32%">${UNIT().Uno}</th><th class="nwt-datatable__title nws-summary__center" style="width:18%">Generadas</th><th class="nwt-datatable__title nws-summary__center" style="width:18%">Por subsanar</th><th class="nwt-datatable__title nws-summary__center" style="width:32%">Avance de entrega</th>`}</tr></thead><tbody class="nwt-datatable__body">${body}</tbody></table></div></div>` + (sportFamily && rows.length ? `<div class="rsa-pager"><span class="rsa-pager__info">Mostrando ${(st.page - 1) * PAGE + 1}–${(st.page - 1) * PAGE + pageRows.length} de ${rows.length} ${UNIT().otros}</span><div class="rsa-pager__ctl"><span>Página</span><input type="number" class="rsa-pager__in" data-pg min="1" max="${pages}" value="${st.page}" aria-label="Página"><span>de <b>${pages}</b></span><button type="button" class="rsa-pager__btn" data-page="prev" aria-label="Página anterior"${st.page <= 1 ? ' disabled' : ''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="rsa-pager__btn" data-page="next" aria-label="Página siguiente"${st.page >= pages ? ' disabled' : ''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>` : ''))
+        `${B ? `<th class="nwt-datatable__title" style="width:19%">${UNIT().Uno}</th><th class="nwt-datatable__title nws-summary__center" style="width:7%">Cupo</th><th class="nwt-datatable__title nws-summary__center" style="width:8%">Inscritos</th><th class="nwt-datatable__title nws-summary__center" style="width:9%">Por revisar documentación</th><th class="nwt-datatable__title nws-summary__center" style="width:9.5%">Listos sin acreditar</th><th class="nwt-datatable__title nws-summary__center" style="width:8.5%">Generadas</th><th class="nwt-datatable__title nws-summary__center" style="width:8%">Impresas</th><th class="nwt-datatable__title nws-summary__center" style="width:7%">Entregadas</th><th class="nwt-datatable__title nws-summary__center" style="width:24%">Acreditados</th>` : `<th class="nwt-datatable__title" style="width:32%">${UNIT().Uno}</th><th class="nwt-datatable__title nws-summary__center" style="width:18%">Por revisar documentación</th><th class="nwt-datatable__title nws-summary__center" style="width:18%">Generadas</th><th class="nwt-datatable__title nws-summary__center" style="width:32%">Avance de entrega</th>`}</tr></thead><tbody class="nwt-datatable__body">${body}</tbody></table></div></div>` + (sportFamily && rows.length ? `<div class="rsa-pager"><span class="rsa-pager__info">Mostrando ${(st.page - 1) * PAGE + 1}–${(st.page - 1) * PAGE + pageRows.length} de ${rows.length} ${UNIT().otros}</span><div class="rsa-pager__ctl"><span>Página</span><input type="number" class="rsa-pager__in" data-pg min="1" max="${pages}" value="${st.page}" aria-label="Página"><span>de <b>${pages}</b></span><button type="button" class="rsa-pager__btn" data-page="prev" aria-label="Página anterior"${st.page <= 1 ? ' disabled' : ''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="rsa-pager__btn" data-page="next" aria-label="Página siguiente"${st.page >= pages ? ' disabled' : ''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>` : ''))
       ) : '') +
       `</div></section>`;
     // Animaciones: solo cuando cambia algo relevante; al escribir en el buscador no se repiten.
@@ -341,13 +341,13 @@
     if (l.sportFamily && l.rows.length) {
       const sum = (k) => l.rows.reduce((a, r) => a + (r[k] || 0), 0);
       if (l.B) {
-        lineas.push([UNIT().Uno, 'Cupo', 'Inscritos', 'Por subsanar', 'Listos sin acreditar', 'Generadas', 'Impresas', 'Entregadas']);
+        lineas.push([UNIT().Uno, 'Cupo', 'Inscritos', 'Por revisar documentación', 'Listos sin acreditar', 'Generadas', 'Impresas', 'Entregadas']);
         l.rows.forEach((r) => lineas.push([r.sport, r.cupo, r.ins, r.sub, r.rd, r.g, r.p, r.e]));
         lineas.push(['Total', sum('cupo'), sum('ins'), sum('sub'), sum('rd'), sum('g'), sum('p'), sum('e')]);
       } else {
-        lineas.push([UNIT().Uno, 'Generadas', 'Por subsanar', 'Entregadas']);
-        l.rows.forEach((r) => lineas.push([r.sport, r.g, r.sub, r.e]));
-        lineas.push(['Total', sum('g'), sum('sub'), sum('e')]);
+        lineas.push([UNIT().Uno, 'Por revisar documentación', 'Generadas', 'Entregadas']);
+        l.rows.forEach((r) => lineas.push([r.sport, r.sub, r.g, r.e]));
+        lineas.push(['Total', sum('sub'), sum('g'), sum('e')]);
       }
     } else lineas.push(['Rol', 'Generadas'], [fam, l.famCount]);
     const csv = '\ufeff' + lineas.map((r) => r.map(q).join(';')).join('\r\n');
