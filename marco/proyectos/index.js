@@ -168,10 +168,11 @@ window.PROYECTOS = [
               "etiqueta": "Historias",
               "seccion": "historias",
               "grupos": [
-                "resumen",
-                "gestion",
+                "parametrizacion",
+                "entrega",
+                "validacion",
                 "externo",
-                "perfil"
+                "resumen"
               ],
               "junta": [
                 {

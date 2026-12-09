@@ -116,7 +116,7 @@ window.CASOS = [
     id: "HU-AC-07",
     titulo: "Registrar a mano con foto validada",
     plataforma: "web",
-    grupo: "gestion",
+    grupo: "entrega",
     steps: [
       { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/habilitados", body: "Gestión de acreditables: aquí se registra a mano al personal del evento." },
       { t: "click", sel: "[data-nuevo]", body: "«Nuevo acreditado» abre el formulario del registro manual." },
@@ -129,7 +129,7 @@ window.CASOS = [
     id: "HU-AC-08",
     titulo: "Entregar, inactivar o reactivar con comentario",
     plataforma: "web",
-    grupo: "gestion",
+    grupo: "entrega",
     steps: [
       { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/acreditados", body: "La lista de acreditados trae las acciones masivas." },
       { t: "click", sel: "[data-amarca]", body: "Se marca una acreditación." },
@@ -168,7 +168,7 @@ window.CASOS = [
     id: "HU-AC-11",
     titulo: "Parametrizar que un usuario también se acredita",
     plataforma: "web",
-    grupo: "perfil",
+    grupo: "parametrizacion",
     steps: [
       { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/usuarios", body: "El gestor parametriza usuarios." },
       { t: "note", sel: "table, .nwt-datatable", body: "La lista de usuarios con su rol y estado." }
@@ -179,7 +179,7 @@ window.CASOS = [
     id: "HU-AC-12",
     titulo: "Cargar mi foto desde Mi perfil",
     plataforma: "web",
-    grupo: "perfil",
+    grupo: "entrega",
     steps: [
       { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=externo#/miperfil", body: "«Mi perfil» del operador externo." },
       { t: "note", sel: ".ish-pf-nav", body: "El menú tiene «Perfil» y, en «Para acreditarme», «Mi foto» con un «1» mientras falte la foto." },
@@ -191,7 +191,7 @@ window.CASOS = [
     id: "HU-AC-13",
     titulo: "Foto de gestor y operador desde Usuarios",
     plataforma: "web",
-    grupo: "perfil",
+    grupo: "parametrizacion",
     steps: [
       { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/usuarios", body: "Gestor y operador no tienen «Mi perfil» en el panel: su foto se gestiona desde su perfil en «Usuarios»." },
       { t: "note", sel: "table, .nwt-datatable", body: "Se abre el perfil de la persona; si se acredita, tiene la sección «Foto» y el panel marca «Usuarios» con un puntito si falta." }
@@ -202,7 +202,7 @@ window.CASOS = [
     id: "HU-AC-14",
     titulo: "Mi perfil del validador",
     plataforma: "web",
-    grupo: "perfil",
+    grupo: "validacion",
     steps: [
       { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=validador#/perfilvalidador", body: "El validador ve su perfil con el mismo formato que los demás." },
       { t: "note", sel: ".ish-pf-nav", body: "Perfil y, si también se acredita, «Mi foto»." },
