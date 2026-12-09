@@ -1923,3 +1923,15 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 .ish-com__t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .ish-com-panel{position:fixed;transform:none;pointer-events:none}
 .ish-com:focus-visible{outline:2px solid var(--naotech-app-color-500);outline-offset:2px;border-radius:var(--naotech-radius-sm)}
+/* Gestión de acreditables en pantallas angostas (375): encabezado, filtros y cabecera de grupo apilados. */
+@media (max-width:640px){
+.ish-entrega .nws-access-permissions__header{flex-direction:column;align-items:stretch;gap:12px}
+.ish-entrega .nws-access-permissions__description{width:100%;min-width:0}
+.ish-entrega .nws-access-permissions__actions{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+.ish-fil__panel{grid-template-columns:minmax(0,1fr)}
+.ish-fil__q{flex:1 1 100%;max-width:none}
+.ish-grupo__cab{flex-wrap:wrap}
+.ish-grupo__t{flex:1 1 calc(100% - 48px)}
+.ish-grupo__acc{flex:0 0 100%}
+.ish-grupo__acc .nwt-button{width:100%}
+}
