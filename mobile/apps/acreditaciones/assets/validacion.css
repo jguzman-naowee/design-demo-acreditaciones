@@ -1877,3 +1877,5 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 /* Icono del modal de confirmación (SDK: nwt-confirmation-modal__icon) arriba del título */
 .ish-modal:has(.ish-conf-ico) .nwt-modal__header__description{flex-direction:column;align-items:center;gap:0}
 .ish-conf-ico{flex:none;margin:8px 0 20px!important}
+.ish-conf-ico--positive{background-color:var(--naotech-positive-color-700)!important;--naotech-icon-color:#fff}
+.ish-conf-ico--negative{background-color:var(--naotech-negative-color-700)!important;--naotech-icon-color:#fff}
