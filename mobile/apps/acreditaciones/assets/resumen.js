@@ -21,11 +21,10 @@
   // Roles con deporte: los que en la inscripción vinculan un deporte. Sin deporte: el resto, que se acredita por evento.
   // `count: null` = todavía sin dato en la demo (no se inventa una cifra).
   const CON = [
-    { code: 'ATHLETE', label: 'Deportista', icon: 'thunder', count: 800, color: V('color-blue-700') },
+    { code: 'ATHLETE', label: 'Deportista', icon: 'thunder', count: 883, color: V('color-blue-700') },
     { code: 'SUPPORT', label: 'Personal de apoyo', icon: 'helper', count: 140, color: V('color-teal-700') }
   ];
   const SIN = [
-    { code: 'MISSION', cupo: 90, label: 'Personal de misión', count: 83, color: V('color-orange-700'), icon: 'avatar', theme: '', hint: '34 funciones: Jefe de Misión, Prensa, Coordinador de Jueces…' },
     { code: 'NAOWEE', cupo: 5, label: 'Personal Naowee', count: 4, color: V('color-purple-700'), icon: 'star', theme: 'informative', hint: 'Coordinador Naowee y Personal de apoyo Naowee' },
     { code: 'LOGISTICS', cupo: 45, label: 'Personal logístico', count: 40, color: V('color-yellow-700'), icon: 'delivery', theme: 'warning', hint: 'Transporte, montaje y apoyo en sedes' },
     { code: 'VOLUNTEERS', cupo: 40, label: 'Voluntarios', count: 36, color: V('color-green-700'), icon: 'donation', theme: 'positive', hint: 'Apoyo en escenarios y acreditación' },
@@ -46,9 +45,8 @@
   // Los tres roles sin deporte que se añadieron en la vista de hoy (logístico, voluntarios, médico) entran con cifras de prueba;
   // el total sigue en 4.904, así que Deportista y Personal de apoyo bajan en proporción.
   const FAM_B = [
-    { code: 'ATHLETE', label: 'Deportista', count: 3486, color: V('color-blue-700') },
+    { code: 'ATHLETE', label: 'Deportista', count: 3850, color: V('color-blue-700') },
     { code: 'SUPPORT', label: 'Personal de apoyo', count: 617, color: V('color-teal-700') },
-    { code: 'MISSION', label: 'Personal de misión', count: 364, color: V('color-orange-700') },
     { code: 'NAOWEE', label: 'Personal Naowee', count: 18, color: V('color-purple-700') },
     { code: 'LOGISTICS', label: 'Personal logístico', count: 175, color: V('color-yellow-700') },
     { code: 'VOLUNTEERS', label: 'Voluntarios', count: 157, color: V('color-green-700') },
@@ -57,7 +55,7 @@
 
   const TOTAL_B = 4904;
   // Cupos de prueba de los roles sin deporte en la escala de la vista B (misma proporción cupo/generadas que en la vista de hoy).
-  const CUPO_B = { MISSION: 395, NAOWEE: 23, LOGISTICS: 197, VOLUNTEERS: 174, MEDICAL: 109 };
+  const CUPO_B = { NAOWEE: 23, LOGISTICS: 197, VOLUNTEERS: 174, MEDICAL: 109 };
   // «Listos» usa teal-700: foundations no trae teal-500 (sdk-mejoras: series de gráfica).
   const CB = { delivered: V('positive-color-700'), printed: V('informative-color-900'), generated: V('informative-color-300'), ready: V('color-teal-700'), toFix: V('warning-color-500') };
   // Vista de hoy: solo los estados que ya existen (la barra de entrega y el detalle de cada deporte).
