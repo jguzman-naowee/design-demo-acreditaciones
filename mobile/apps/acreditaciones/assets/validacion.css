@@ -750,8 +750,8 @@ body:has(.ish-ed) .ish-pie{display:none}
 .ish-ext-doc .ph{position:absolute;left:14px;bottom:14px;width:76px;height:92px;border-radius:6px;background:#b9c3cf}
 .ish-ext-doc .ln{position:absolute;left:110px;height:7px;border-radius:3px;background:#b9c3cf;top:0}
 .ish-ext-nota{margin:16px 0 0}
-.ish-ext-nota label{display:block;font:400 13px/1.2 var(--ish-font);color:var(--naotech-color-gray-500);margin-bottom:6px}
-.ish-ext-nota textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;font:400 14px/1.4 var(--ish-font);border:1px solid #646587;border-radius:8px;padding:10px 12px;color:var(--ish-text)}
+.ish-ext-nota label{display:block;font:400 13px/1.2 var(--ish-font);color:var(--naotech-app-color-500);margin-bottom:var(--naotech-sizing-6)}
+.ish-ext-nota textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;font:400 14px/1.4 var(--ish-font);border:var(--naotech-app-border-1-700);border-radius:var(--naotech-radius-lg);padding:var(--naotech-sizing-10) var(--naotech-sizing-12);color:var(--ish-text)}
 .ish-ext-nota.bad textarea{border-color:#b42318}.ish-ext-err{display:none;color:#b42318;font-size:12px;margin-top:4px}.ish-ext-nota.bad .ish-ext-err{display:block}
 .ish-ext-pie{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding:16px 24px;border:1px solid var(--ish-border);border-radius:20px;background:#fff}
 .ish-ext-form{display:flex;flex-direction:column;gap:16px}
@@ -1847,21 +1847,21 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 @keyframes ish-au-cal-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 /* Foto de la persona (campo compartido: Nuevo acreditado y Mi perfil) */
-.ish-foto{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 16px;border:1px solid var(--ish-border);border-radius:12px;background:#fff}
-.ish-foto--no{border-color:#e9a39b;background:#fff8f7}
-.ish-foto__img{width:56px;height:70px;border-radius:8px;background:#f4f1f8;color:#8788ab;overflow:hidden;display:grid;place-items:center;flex:none}
+.ish-foto{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:var(--naotech-sizing-14);align-items:center;padding:var(--naotech-sizing-12) var(--naotech-sizing-16);border:var(--naotech-app-border-1-200);border-radius:var(--naotech-radius-xl);background:var(--naotech-app-background)}
+.ish-foto--no{border-color:var(--naotech-negative-color-200);background:var(--naotech-negative-color-050)}
+.ish-foto__img{width:56px;height:70px;border-radius:var(--naotech-radius-lg);background:var(--naotech-app-color-100);color:var(--naotech-app-color-600);overflow:hidden;display:grid;place-items:center;flex:none}
 .ish-foto__img img{width:100%;height:100%;object-fit:cover;display:block}
 .ish-foto__t{display:flex;flex-direction:column;gap:2px;min-width:0}
-.ish-foto__m{color:#b42318;font:500 13px/1.35 var(--ish-font)}
+.ish-foto__m{color:var(--naotech-negative-color-700);font:500 13px/1.35 var(--ish-font)}
 .ish-foto__off{opacity:.5;pointer-events:none}
 .ish-modal .ish-foto{margin:0}
 @media (max-width:640px){.ish-foto{grid-template-columns:auto minmax(0,1fr)}.ish-foto .nwt-badge,.ish-foto .ish-ext-subir{grid-column:2}}
 /* Comentario opcional al entregar o inactivar */
 .ish-coment{margin-top:14px;text-align:left}
-.ish-coment label{display:flex;justify-content:space-between;font:500 13px/1.2 var(--ish-font);color:var(--naotech-color-gray-500);margin-bottom:6px}
-.ish-coment textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;font:400 14px/1.4 var(--ish-font);border:1px solid #646587;border-radius:8px;padding:10px 12px;color:var(--ish-text)}
+.ish-coment label{display:flex;justify-content:space-between;font:500 13px/1.2 var(--ish-font);color:var(--naotech-app-color-500);margin-bottom:var(--naotech-sizing-6)}
+.ish-coment textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;font:400 14px/1.4 var(--ish-font);border:var(--naotech-app-border-1-700);border-radius:var(--naotech-radius-lg);padding:var(--naotech-sizing-10) var(--naotech-sizing-12);color:var(--ish-text)}
 .ish-coment textarea:focus{outline:2px solid var(--ish-accent);outline-offset:1px}
-.ish-coment small{display:block;text-align:right;margin-top:4px;color:var(--naotech-color-gray-500)}
+.ish-coment small{display:block;text-align:right;margin-top:var(--naotech-sizing-4);color:var(--naotech-app-color-500)}
 /* Punto de aviso en «Mi perfil» del panel lateral */
 .ish-row .ish-icon .ish-dotp{position:absolute;top:-2px;right:-3px;width:10px;height:10px;border-radius:50%;background:#d92d20;border:2px solid #fff;box-sizing:content-box}
 /* Eliminar registro (operador externo) */
@@ -1877,7 +1877,7 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 /* Icono del modal de confirmación (SDK: nwt-confirmation-modal__icon) arriba del título */
 .ish-modal:has(.ish-conf-ico) .nwt-modal__header__description{flex-direction:column;align-items:center;gap:0}
 .ish-conf-ico{flex:none;margin:8px 0 20px!important}
-.ish-conf-ico--positive{background-color:var(--naotech-positive-color-700)!important;--naotech-icon-color:#fff}
-.ish-conf-ico--negative{background-color:var(--naotech-negative-color-700)!important;--naotech-icon-color:#fff}
+.ish-conf-ico--positive{background-color:var(--naotech-positive-color-700)!important}
+.ish-conf-ico--negative{background-color:var(--naotech-negative-color-700)!important}
 /* Registrar desactivado deja pasar el clic al pie para que el doble clic (autorrelleno de demo) llegue. */
 .ish-modal [data-crear]:disabled{pointer-events:none}
