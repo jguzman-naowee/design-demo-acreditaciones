@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Acreditaciones · Naowee</title>
+<script>
+// GitHub Pages no sirve las rutas profundas de la app (al recargar daban 404):
+// se piden por ?r=, como ya hacen sus enlaces, conservando la query y el #.
+(function () {
+  var l = location, m = l.pathname.match(/^(.*\/mobile\/apps\/acreditaciones)(\/(?:parametrization|delivery|validation|profile|audit)(?:\/.*)?)$/);
+  if (m) l.replace(m[1] + "/index.html?r=" + encodeURIComponent(m[2]) + (l.search ? "&" + l.search.slice(1) : "") + l.hash);
+  else document.addEventListener("DOMContentLoaded", function () { document.getElementById("volver").href = "/" + l.pathname.split("/")[1] + "/"; });
+})();
+</script>
+</head>
+<body><p>Esta página no existe. <a id="volver" href="/">Volver a la demo de Acreditaciones</a></p></body>
+</html>
