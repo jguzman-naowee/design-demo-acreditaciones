@@ -136,7 +136,7 @@ html.con-shell .rsa-stats--6 .nwt-stat-card__icon .nwt-icon{transform:scale(.8)}
 .rsa-d__bar span[data-tip]:hover{filter:brightness(1.12)}
 .rsa-d__roles{display:flex;flex-direction:column}
 .rsa-d__rhead,.rsa-d__rrow{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:var(--naotech-sizing-16);align-items:center}
-.rsa-d__rhead span:nth-child(n+2),.rsa-d__rrow>span:nth-child(n+2){text-align:right}
+.rsa-d__rhead span:nth-child(n+2),.rsa-d__rrow>span:nth-child(n+2){text-align:center}
 .rsa-d__rhead{padding:var(--naotech-sizing-12) var(--naotech-sizing-18);border-radius:var(--naotech-radius-xl);background:var(--naotech-app-color-100);font-size:var(--naotech-sizing-12);font-weight:var(--naotech-font-weight-medium);letter-spacing:.3px;text-transform:uppercase;color:var(--naotech-app-color-600)}
 .rsa-d__rrow{padding:var(--naotech-sizing-14) var(--naotech-sizing-18);border-left:var(--naotech-app-border-3-300);border-bottom:1px solid var(--naotech-app-color-200);font-size:var(--naotech-sizing-14);color:var(--naotech-app-color-900)}
 .rsa-d__rrow:last-child{border-bottom:0}
@@ -216,3 +216,68 @@ html.con-shell .rsa-stats--6 .nwt-stat-card__icon .nwt-icon{transform:scale(.8)}
 @media (prefers-reduced-motion:reduce){
   #resumen-a *,#resumen-a *::before,#resumen-a *::after{animation:none!important;transition:none!important}
 }
+
+/* Reglas del Resumen compilado (nws-summary / nws-delivery) que el bundle de la demo de módulos no trae; salen del app.css de la base de Jorge. */
+.nws-delivery{--naotech-datatable-actions-width: 4rem}
+.nws-delivery .nwt-datatable__title,.nws-delivery .nwt-datatable__cell{flex-grow:0;min-width:0;overflow:hidden}
+.nws-delivery{display:flex;width:100%;flex-direction:column;box-sizing:border-box}
+.nws-delivery__content{display:flex;flex-direction:column;gap:var(--naotech-sizing-24);padding:var(--naotech-sizing-28) var(--naotech-sizing-32);box-sizing:border-box}
+.nws-delivery__header{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--naotech-sizing-16)}
+.nws-delivery__description{display:flex;flex-direction:column;row-gap:var(--naotech-sizing-4)}
+.nws-delivery__actions{display:flex;align-items:center;gap:var(--naotech-sizing-12)}
+.nws-delivery__filters{display:flex;align-items:center;justify-content:space-between;gap:var(--naotech-sizing-16);margin-bottom:var(--naotech-sizing-16)}
+.nws-delivery__search{display:flex;align-items:center;gap:var(--naotech-sizing-12)}
+.nws-delivery__actions-button{--naotech-primary-color-normal: var(--naotech-color-orange-400);--naotech-primary-color-hover: var(--naotech-color-orange-500);--naotech-primary-color-active: var(--naotech-color-orange-600);--naotech-primary-color-text-normal: var(--naotech-app-background)}
+.nws-delivery__actions-button .nwt-button__content{align-items:stretch}
+.nws-delivery__actions-button .nwt-icon{--naotech-icon-dimension: var(--naotech-sizing-20);align-self:center}
+.nws-delivery__actions-separator{width:1px;background:color-mix(in srgb,var(--naotech-app-background) 40%,transparent)}
+.nws-delivery-counters{box-sizing:border-box;background:var(--naotech-app-background)}
+.nws-delivery-counters .nwt-detail-item__icon{background:transparent}
+.nws-delivery-counters .nwt-detail-item:last-child .nwt-detail-item__icon{position:relative}
+.nws-delivery-counters .nwt-detail-item:last-child .nwt-detail-item__icon:after{content:"\e95a";position:absolute;right:var(--naotech-sizing-6);bottom:var(--naotech-sizing-6);padding:0rem 1px;border-radius:50%;background:var(--naotech-app-background);font-family:-naotech-icons;font-size:var(--naotech-sizing-12);line-height:1;color:var(--naotech-app-color-900)}
+.nws-delivery-confirm-modal__body,.nws-new-accredited-modal__body{display:flex;flex-direction:column;gap:var(--naotech-sizing-20)}
+.nws-delivery-confirm-modal__footer,.nws-new-accredited-modal__footer{display:flex;justify-content:flex-end;column-gap:var(--naotech-sizing-12);padding-top:var(--naotech-sizing-16);border-top:var(--naotech-app-border-1-200)}
+.nws-delivery-confirm-modal{--naotech-modal-max-width: 28rem}
+.nws-delivery-confirm-modal .nwt-modal__header:before{content:"";flex:0 0 auto;width:var(--naotech-sizing-24)}
+.nws-delivery-confirm-modal .nwt-modal__header__description{flex:1 1 auto;align-items:center;text-align:center}
+.nws-delivery-confirm-modal__question{display:flex;flex-direction:column;row-gap:var(--naotech-sizing-4);text-align:center}
+.nws-delivery-confirm-modal__question p{margin:0rem}
+.nws-delivery-confirm-modal__field textarea{resize:none}
+.nws-delivery-confirm-modal__footer{justify-content:space-between;border-top:none}
+.nws-accreditation-movements .nws-delivery__search .nwt-searchbox{--naotech-searchbox-width: 17.5rem}
+.nws-accreditation-movements .nws-delivery__search .nwt-dropdown{width:9rem}
+.nws-accreditation-movements .nws-delivery__search .nwt-dropdown input{width:100%;min-width:0rem}
+.nws-summary__stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--naotech-sizing-16)}
+.nws-summary__overall{display:flex;flex-direction:column;gap:var(--naotech-sizing-12)}
+.nws-summary__overall-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--naotech-sizing-8);color:var(--naotech-app-color-800)}
+.nws-summary__progress{display:flex;align-items:center;gap:var(--naotech-sizing-8);width:100%}
+.nws-summary__progress .nwt-progress-bar{flex:1}
+.nws-summary__progress>span{min-width:2.75rem;text-align:right}
+.nws-summary__chips{display:flex;flex-wrap:wrap;gap:var(--naotech-sizing-8)}
+.nws-summary .nwt-datatable__title.nws-summary__center,.nws-summary .nwt-datatable__cell.nws-summary__center{justify-content:center;text-align:center}
+.nws-summary__table .nwt-card__content{padding:0}
+.nws-summary__odd{background:var(--naotech-app-color-100)}
+.nws-summary__table-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(var(--naotech-sizing-12) * -1)}
+.nws-summary__toggle{display:inline-flex;align-items:center;gap:var(--naotech-sizing-8);padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.nws-summary__toggle:focus-visible{outline:2px solid var(--naotech-primary-color-normal);outline-offset:2px}
+.nws-summary__chevron{--naotech-icon-dimension: var(--naotech-sizing-16);transition:transform .15s ease}
+.nws-summary__open .nws-summary__chevron{transform:rotate(90deg)}
+.nws-summary__detail{display:flex}
+.nws-summary__detail>td{flex:1;padding:var(--naotech-sizing-16) var(--naotech-sizing-24) var(--naotech-sizing-20) var(--naotech-sizing-40);border-bottom:1px solid var(--naotech-app-color-200);background:var(--naotech-app-background)}
+.nws-summary__detail-body{display:flex;flex-direction:column;gap:var(--naotech-sizing-12)}
+.nws-summary__stack{display:flex;height:var(--naotech-sizing-12);overflow:hidden;border-radius:var(--naotech-sizing-6);background:var(--naotech-app-color-200)}
+.nws-summary__stack-part--printed{background:var(--naotech-positive-color-500)}
+.nws-summary__stack-part--to-print{background:var(--naotech-informative-color-500)}
+.nws-summary__stack-part--to-fix{background:var(--naotech-warning-color-500)}
+.nws-summary__legend{display:flex;flex-wrap:wrap;gap:var(--naotech-sizing-8) var(--naotech-sizing-24);margin:0;padding:0;list-style:none;font-size:var(--naotech-sizing-14);color:var(--naotech-app-color-800)}
+.nws-summary__legend li{display:inline-flex;align-items:center;gap:var(--naotech-sizing-6)}
+.nws-summary__dot{width:var(--naotech-sizing-10);height:var(--naotech-sizing-10);border-radius:50%}
+.nws-summary__metrics{display:grid;grid-template-columns:repeat(2,minmax(0,14rem));gap:var(--naotech-sizing-12)}
+.nws-summary__metric{display:flex;flex-direction:column;gap:var(--naotech-sizing-2);padding:var(--naotech-sizing-12);border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-sizing-8)}
+.nws-summary__metric-label,.nws-summary__metric-hint{font-size:var(--naotech-sizing-12);color:var(--naotech-app-color-600)}
+.nws-summary__metric-value{font-size:var(--naotech-sizing-20);font-weight:700;color:var(--naotech-app-color-900)}
+.nws-summary__detail-warn{display:flex;align-items:center;gap:var(--naotech-sizing-8);margin:0;font-size:var(--naotech-sizing-12);color:var(--naotech-app-color-800)}
+.nws-summary__muted{color:var(--naotech-app-color-500)}
+.nws-summary__total{border-top:2px solid var(--naotech-app-color-200)}
+.nws-summary__total .nwt-datatable__cell span{font-weight:700}
+.nws-summary__notes{margin:0;padding:var(--naotech-sizing-16) var(--naotech-sizing-16) var(--naotech-sizing-16) var(--naotech-sizing-36);color:var(--naotech-app-color-600);display:flex;flex-direction:column;gap:var(--naotech-sizing-4)}

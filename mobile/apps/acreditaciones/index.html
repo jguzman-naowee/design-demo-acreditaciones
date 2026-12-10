@@ -1,30 +1,31 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo · Acreditaciones</title>
+<html lang="es"><head>
+<link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo · Módulo de acreditaciones</title>
 <script>
-// Base de la app: sirve igual en localhost, bajo /design-demo-acreditaciones/ de GitHub Pages y dentro del marco (/mobile/apps/acreditaciones/index.html).
-var m=location.pathname.match(/^(.*?)(\/(parametrization|delivery|validation|profile)(\/.*)?)?$/);
+// Base de la app: sirve igual en localhost, bajo /design-demo-acreditaciones-module/ de GitHub Pages y dentro del marco.
+var m=location.pathname.match(/^(.*?)(\/(parametrization|delivery|validation|profile|audit)(\/.*)?)?$/);
 window.__BASE__=(m[1]||'').replace(/\/index\.html$/,'').replace(/\/$/,'');
 document.write('<base href="'+(window.__BASE__||'')+'/">');
 </script>
 <script>
-// Demo de un solo evento: se fija «Juegos Intercolegiados 2026» y la entrada cae directo en el Resumen (no hay selector de evento).
-(function(){
-  try{localStorage.setItem('naowee.acreditaciones.active-event',JSON.stringify({code:'c1a2b3d4-0000-4000-8000-000000000010',name:'Juegos Intercolegiados 2026',phaseCode:'fase-elim-1',phaseName:'Fase Eliminatoria'}));}catch(e){}
-  // El marco abre pantallas con ?ruta=/<modulo>/<pantalla> (solo arma inicio + query); acá se traduce a la ruta real.
-  var rel=location.pathname.slice(window.__BASE__.length)||'/';
-  if(rel==='/'||rel==='/index.html'){
-    var q=new URLSearchParams(location.search),r=q.get('ruta');q.delete('ruta');
-    var ok=/^\/(parametrization|delivery|validation|profile)(\/[a-z-]+)+$/.test(r||'');
-    history.replaceState(null,'',window.__BASE__+(ok?r:'/delivery/summary')+(q.toString()?'?'+q:'')+location.hash);
-  }
-})();
+// «?reset=1» (lo usan los casos): datos y evento elegido vuelven al principio. Los de Pages piden la ruta con «?r=».
+try{var q=new URLSearchParams(location.search);
+window.__ROL__=q.get('rol')||'';window.__HASH__=/^#\/[\w-]+$/.test(location.hash)?location.hash:'';// ?rol=gestor|operador|externo|validador: la ruta (?r=) reescribe la URL y borra la query, por eso se guarda antes
+// El marco quita ?rol= de los enlaces de los casos: el perfil se deduce de la pantalla a la que apuntan.
+if(!window.__ROL__&&q.get('marco')){window.__ROL__={miperfil:'externo',registros:'externo',perfilvalidador:'validador',usuarios:'gestor',habilitados:'gestor',acreditados:'gestor'}[location.hash.slice(2)]||'';}
+// Enlaces viejos de los casos y de las pantallas del marco: ?ruta=/… equivale a ?r=/… y ?vista=hoy|todos abre el Resumen con esa vista.
+var RR=q.get('r')||q.get('ruta')||(q.get('vista')?'/delivery/enabled':'');
+if(q.get('vista')==='hoy'||q.get('vista')==='todos'){try{localStorage.setItem('naowee.vistas.acreditaciones',q.get('vista'));}catch(e){}if(!window.__HASH__)window.__HASH__='#/resumen';}
+if(q.has('reset')){localStorage.removeItem('naowee.acreditaciones-module.estado');localStorage.removeItem('naowee.acreditaciones.active-event');localStorage.removeItem('naowee.acreditaciones.validacion');localStorage.removeItem('naowee.acreditaciones.usuarios');localStorage.removeItem('naowee.acreditaciones.usuarios.v2');localStorage.removeItem('naowee.acreditaciones.usuarios.v3');localStorage.removeItem('naowee.acreditaciones.usuarios.v4');localStorage.removeItem('naowee.acreditaciones.formularios');localStorage.removeItem('naowee.acreditaciones.categorias');localStorage.removeItem('naowee.acreditaciones.certificados');localStorage.removeItem('naowee.acreditaciones.certgen');localStorage.removeItem('naowee.acreditaciones.entrega.v1');localStorage.removeItem('naowee.acreditaciones.externo.v1');localStorage.removeItem('naowee-acreditaciones-rol');localStorage.removeItem('naowee.acreditaciones.tipos-nombres');}
+// Enlace directo a una pantalla con rol (los casos de las historias): sin evento elegido, el gestor caería en el selector; se entra al evento de la demo.
+if(RR&&(q.get('rol')||q.get('marco'))&&!localStorage.getItem('naowee.acreditaciones.active-event')){localStorage.setItem('naowee.acreditaciones.active-event',JSON.stringify({code:'80fd12ca-337b-417b-83cd-fe39ad4a343a',name:'Juegos Intercolegiados',phaseCode:'fase-elim-1',phaseName:'Fase Regional',momentCode:null}));}
+if(RR){history.replaceState(null,'',window.__BASE__+RR);}}catch(e){}
 </script>
-<script type="importmap">{"imports":{"@naowee-tech/sdk-frontend-web":"assets/vendor/sdk-frontend-web/index.js"}}</script>
-<!-- SDK: foundations (estilos y tokens) + Stencil (componentes nwt-*); el bundle compilado de React usa las mismas clases -->
-<link rel="stylesheet" href="assets/vendor/foundations/styles.css"><link rel="stylesheet" href="assets/vendor/foundations/google-sans.css"><link rel="stylesheet" href="assets/vendor/foundations/components.css"><link rel="stylesheet" href="assets/vendor/foundations/icons.css">
-<script type="module" src="assets/vendor/stencil/nwt.esm.js"></script>
-<link rel="stylesheet" href="assets/sidebar.css"><link rel="stylesheet" href="assets/sidebar-real.css"><link rel="stylesheet" href="assets/app.css">
-<link rel="stylesheet" href="assets/sdk-ajustes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/shell.css"><link rel="stylesheet" href="assets/resumen.css">
-<style>html,body{margin:0;min-height:100%}body{display:flex;min-height:100vh}#sidebar{flex:none;display:flex}#sidebar .ns-sidebar{height:auto;min-height:100vh}#root{flex:1;min-width:0}</style>
-</head><body><div id="sidebar"></div><div id="root"></div><script type="module" src="assets/app.js"></script><script src="assets/shell.js"></script><script src="assets/resumen.js"></script></body></html>
+<script>
+// Renombre del evento de la demo: lo que ya quedó guardado en el navegador con el nombre anterior se actualiza.
+try{['naowee.acreditaciones.active-event','naowee.acreditaciones-module.estado'].forEach(function(k){var v=localStorage.getItem(k);if(v&&(v.indexOf('Mini migraci')>-1||v.indexOf('Fase Eliminatoria')>-1)){localStorage.setItem(k,v.split('Juegos Intercolegiados 2026 - Mini migración STG').join('Juegos Intercolegiados').split('Fase Eliminatoria').join('Fase Regional'));}});}catch(e){}
+</script>
+<link rel="stylesheet" href="assets/inter.css"><link rel="stylesheet" href="assets/vendor/foundations/styles.css"><link rel="stylesheet" href="assets/vendor/foundations/google-sans.css"><link rel="stylesheet" href="assets/vendor/foundations/components.css"><link rel="stylesheet" href="assets/vendor/foundations/icons.css"><link rel="stylesheet" href="assets/app.css"><link rel="stylesheet" href="assets/shell.css?v=1796051137"><link rel="stylesheet" href="assets/validacion.css?v=1796051137"><link rel="stylesheet" href="assets/sdk-ajustes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/resumen.css">
+<style>html,body{margin:0;min-height:100%}#root{min-height:100vh}</style>
+</head><body><div id="root"></div><script type="module" src="assets/app.js"></script><script src="assets/shell.js?v=1796051137"></script><script src="assets/avisos.js?v=1796051137"></script><script src="assets/resumen.js"></script><script src="assets/multiselect.js?v=1796051137"></script><script src="assets/permisos.js?v=1796051137"></script><script src="assets/categorias.js?v=1796051137"></script><script src="assets/tipos.js?v=1796051137"></script><script src="assets/formularios.js?v=1796051137"></script><script src="assets/certgen.js?v=1796051137"></script><script src="assets/colombia.js?v=1796051137"></script><script src="assets/foto.js?v=1796051137"></script><script src="assets/entrega.js?v=1796051137"></script><script src="assets/externo.js?v=1796051137"></script><script src="assets/validador.js?v=1796051137"></script><script src="assets/auditoria.js?v=1796051137"></script><script src="assets/perfil.js?v=1796051137"></script><script src="assets/miperfil.js?v=1796051137"></script><script src="assets/usuarios.js?v=1796051137"></script><script src="casos.js?v=1796051137"></script><script src="assets/casos/web-casos.js?v=1796051137"></script></body></html>
