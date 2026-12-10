@@ -570,6 +570,7 @@ window.PROYECTOS = [
                 "parametrizacion",
                 "entrega",
                 "validacion",
+                "auditoria",
                 "externo"
               ],
               "junta": [

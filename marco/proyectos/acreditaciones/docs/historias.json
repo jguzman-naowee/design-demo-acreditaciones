@@ -2,7 +2,7 @@
   "$schema": "../../../motor/schema/docs/historias.schema.json",
   "origen": {
     "fuente": "jira",
-    "detalle": "PROD-97 (épica PROD-98 · Acreditaciones JIN), en «Esperando aprobación»: falta elegir la opción A o la B. Los criterios salen del ticket; los de comportamiento, del Resumen de la demo. Desde el 9-dic-2026 suma las historias de los ajustes con Danna (foto validada, comentario al entregar, operador externo y Mi perfil), escritas desde lo que se refinó en la demo.",
+    "detalle": "PROD-97 (épica PROD-98 · Acreditaciones JIN), en «Esperando aprobación»: falta elegir la opción A o la B. Los criterios salen del ticket; los de comportamiento, del Resumen de la demo. Desde el 9-dic-2026 suma las historias de los ajustes con Danna (foto validada, comentario al entregar, operador externo y Mi perfil), escritas desde lo que se refinó en la demo. Desde el 10-dic-2026 suma las HU-AC-15 a 32 de Isa: todo el módulo, de la entrada por rol a la auditoría, cada una con su recorrido.",
     "sincronizado": "2026-12-07"
   },
   "grupos": [
@@ -19,6 +19,10 @@
       "titulo": "Validación en la puerta"
     },
     {
+      "id": "auditoria",
+      "titulo": "Auditoría del evento"
+    },
+    {
       "id": "externo",
       "titulo": "Registro del operador externo"
     },
@@ -28,6 +32,154 @@
     }
   ],
   "historias": [
+    {
+      "id": "HU-AC-15",
+      "grupo": "parametrizacion",
+      "titulo": "Entrar al módulo y ver solo lo que mi rol permite",
+      "como": "persona con acceso al módulo de acreditaciones",
+      "quiero": "entrar al evento y ver un menú acorde a mi rol",
+      "para": "trabajar solo con lo que me corresponde",
+      "criterios": [
+        "Solo salen los eventos con acreditación configurada; todo lo demás se lee por evento y por fase.",
+        "El gestor ve Parametrización, Entrega, Validaciones y Auditoría.",
+        "El operador de acreditaciones entra a su evento sin lista, salvo que tenga dos o más: entonces elige.",
+        "El operador externo (Registros y Mi perfil) y el validador entran directo a su evento asignado.",
+        "Cambiar de perfil actualiza la pantalla a lo que ve ese rol."
+      ]
+    },
+    {
+      "id": "HU-AC-16",
+      "grupo": "parametrizacion",
+      "rol": "gestor",
+      "titulo": "Crear y mantener los permisos de acceso: zonas y servicios",
+      "como": "gestor de acreditaciones",
+      "quiero": "tener un catálogo de zonas y servicios del evento",
+      "para": "definir a qué puede acceder cada tipo de acreditado",
+      "criterios": [
+        "Los permisos se dividen en dos pestañas con su conteo: Zonas y Servicios; se busca por nombre, indicativo o etiqueta y se filtra por estado.",
+        "Cada zona lleva un indicativo o número único que aparece en la acreditación; no lleva ícono.",
+        "Cada servicio lleva un ícono y etiquetas (desayuno, almuerzo…) que se eligen o se crean; no lleva indicativo.",
+        "Editar o inactivar: un permiso inactivo deja de ofrecerse al configurar tipos y usuarios.",
+        "Cuántas veces se puede usar un permiso no se define aquí, sino por tipo de acreditado."
+      ],
+      "vistas": [
+        "permisos"
+      ],
+      "pantallas": [
+        "permisos"
+      ]
+    },
+    {
+      "id": "HU-AC-17",
+      "grupo": "parametrizacion",
+      "rol": "gestor",
+      "titulo": "Definir las categorías de acreditación",
+      "como": "gestor de acreditaciones",
+      "quiero": "crear categorías con sus siglas y su color",
+      "para": "que cada acreditación lleve la franja de su organización",
+      "criterios": [
+        "Cada categoría es una organización (Comité Organizador, Ministerio del Deporte…) con siglas y un color: la franja al pie de la acreditación.",
+        "Muestra cuántos tipos de acreditado la usan.",
+        "Al escribir el nombre, las siglas se sugieren con la inicial de cada palabra; se pueden editar y deben ser únicas.",
+        "El color se escribe por nombre, por código hex o con la barra del círculo cromático; la vista previa muestra la franja.",
+        "Si se cambian las siglas, se actualizan los tipos que la usan; una categoría inactiva no se elige en tipos nuevos."
+      ],
+      "vistas": [
+        "categorias"
+      ],
+      "pantallas": [
+        "categorias"
+      ]
+    },
+    {
+      "id": "HU-AC-18",
+      "grupo": "parametrizacion",
+      "rol": "gestor",
+      "titulo": "Configurar los tipos de acreditados",
+      "como": "gestor de acreditaciones",
+      "quiero": "definir cada tipo con su categoría, sus permisos y sus validaciones",
+      "para": "que cada persona se acredite con los accesos y topes que le tocan",
+      "criterios": [
+        "Cada tipo tiene su padre (Personal de la delegación, del evento o Naowee), su categoría, sus permisos y cuántos llevan validación.",
+        "Los tipos de la delegación llegan de inscripción como «Por configurar»: se editan para darles categoría y permisos; no se crean aquí.",
+        "La categoría es obligatoria y se exige al menos un permiso.",
+        "Un permiso con etiquetas las trae todas elegidas: se quitan las que no aplican al tipo.",
+        "La validación se fija por tipo: «Cuenta con validación» y un tope por etiqueta, en total o por día.",
+        "Un tipo inactivo no se ofrece al crear usuarios externos ni al acreditar."
+      ],
+      "vistas": [
+        "tipos"
+      ],
+      "pantallas": [
+        "tipos"
+      ]
+    },
+    {
+      "id": "HU-AC-19",
+      "grupo": "parametrizacion",
+      "titulo": "Armar los formularios de registro",
+      "como": "gestor u operador de acreditaciones",
+      "quiero": "construir formularios con sus preguntas y ver cómo quedan",
+      "para": "que cada operador externo registre a su gente con las preguntas correctas",
+      "criterios": [
+        "El catálogo muestra el número de preguntas, la última modificación (con quién) y el estado; solo los activos se ofrecen al crear un operador externo.",
+        "«Nuevo formulario» abre una vista de página: constructor a la izquierda y vista previa en vivo a la derecha.",
+        "Hay tres tipos de pregunta: respuesta abierta, selector y archivo; cada una obligatoria u opcional, con subtítulo, reordenable y colapsable.",
+        "Un archivo puede ser libre o un documento preestablecido (foto tipo documento, documento de identidad, certificado médico, carta o aval).",
+        "«Validar con IA» es opcional y se decide por documento; la vista previa lo marca.",
+        "Se puede editar, duplicar o inactivar."
+      ],
+      "vistas": [
+        "formularios"
+      ],
+      "pantallas": [
+        "formularios"
+      ]
+    },
+    {
+      "id": "HU-AC-20",
+      "grupo": "parametrizacion",
+      "titulo": "Crear usuarios del evento con su rol, sus tipos y sus cupos",
+      "como": "gestor de acreditaciones",
+      "quiero": "crear a las personas que trabajan en el evento y darles lo que necesitan",
+      "para": "que cada una entre con su rol y solo registre lo que le corresponde",
+      "criterios": [
+        "La gestión de usuarios es de cada evento y está en Parametrización → Usuarios.",
+        "Paso 1: se pide el correo para verificarlo; si la plataforma ya conoce a la persona, rellena sus datos y la invita.",
+        "Paso 2: el nombre va en cuatro campos (primer nombre y primer apellido obligatorios); la vigencia es opcional.",
+        "Paso 3: rol y permisos. El gestor crea todos los roles; el operador de acreditaciones solo crea operadores externos.",
+        "El operador externo lleva su tipo de acreditado, los tipos que puede registrar, sus cupos (opcionales) y su formulario (obligatorio).",
+        "Al crear, el usuario recibe sus credenciales por correo; inactivar quita el acceso."
+      ],
+      "vistas": [
+        "usuarios"
+      ],
+      "pantallas": [
+        "usuarios"
+      ]
+    },
+    {
+      "id": "HU-AC-21",
+      "grupo": "parametrizacion",
+      "titulo": "Ver y gestionar el perfil de un usuario",
+      "como": "gestor u operador de acreditaciones",
+      "quiero": "abrir el perfil de una persona del evento",
+      "para": "ver quién es, qué hace y su historial, y ajustar sus permisos",
+      "criterios": [
+        "El ojo del final de cada fila abre el perfil; el gestor ve a todos, el operador a los externos y validadores.",
+        "Arriba va quién es: rol, tipo de acreditado, estado, evento, vigencia y correo.",
+        "«Perfil» junta datos, acceso y permisos; un solo «Editar» los vuelve campos y casillas, y cancelar no guarda nada.",
+        "Un operador externo muestra además sus «Registros» con conteos y filtros, y el detalle de documentos.",
+        "En «Otras cosas», el historial paginado: qué hizo, cuándo y quién. Se inactiva o activa desde ahí.",
+        "Un gestor u operador no tiene pestaña de equipo: solo «Perfil» e «Historial»."
+      ],
+      "vistas": [
+        "perfil-usuario"
+      ],
+      "pantallas": [
+        "usuarios"
+      ]
+    },
     {
       "id": "HU-AC-11",
       "grupo": "parametrizacion",
@@ -100,6 +252,71 @@
       ]
     },
     {
+      "id": "HU-AC-22",
+      "grupo": "entrega",
+      "titulo": "Generar lotes de carnés desde Gestión de acreditables",
+      "como": "gestor u operador de acreditaciones",
+      "quiero": "marcar a quién acreditar y generar su lote",
+      "para": "imprimir los carnés por tandas, sin listas interminables",
+      "criterios": [
+        "Solo salen personas con todo listo, agrupadas por delegación, deporte, categoría y rama, o por tipo y categoría.",
+        "Se busca por nombre, documento o correo y se filtra por origen, tipo, delegación, deporte, categoría y rama.",
+        "Un grupo con más de 15 personas se pagina por dentro, de 15 en 15, sin afectar a los demás grupos.",
+        "La casilla del título marca solo a los de la página visible y lo marcado se conserva al cambiar de página.",
+        "Cada grupo muestra cuántos están listos y cuántos faltan; se genera lo que ya está listo.",
+        "«Generar lote» sale bloqueado y cuenta 0 hasta marcar a alguien; luego cuenta lo marcado.",
+        "Al confirmar, el PDF se descarga solo, el lote queda como «parte N» del grupo y las personas pasan a la lista de acreditados."
+      ],
+      "vistas": [
+        "gestion"
+      ],
+      "pantallas": [
+        "gestion"
+      ]
+    },
+    {
+      "id": "HU-AC-23",
+      "grupo": "entrega",
+      "titulo": "Consultar los lotes de carnés y su trazabilidad",
+      "como": "gestor u operador de acreditaciones",
+      "quiero": "ver los lotes generados y qué pasó con cada uno",
+      "para": "saber quién generó, descargó y entregó cada lote",
+      "criterios": [
+        "La lista ordena los lotes por grupo y por parte; se busca por lote, grupo o quién lo generó y se filtra por fecha.",
+        "Cada lote muestra cuántas acreditaciones lleva, quién lo generó, cuándo y su estado (Descargado o Entregado).",
+        "El detalle muestra sus acreditaciones y la previsualización del carné.",
+        "La pestaña Trazabilidad guarda quién lo generó, descargó y marcó como entregado, con fecha y hora.",
+        "Si todas las acreditaciones activas de un lote quedan entregadas, el lote pasa a «Entregado»."
+      ],
+      "vistas": [
+        "lotes"
+      ],
+      "pantallas": [
+        "lotes"
+      ]
+    },
+    {
+      "id": "HU-AC-24",
+      "grupo": "entrega",
+      "titulo": "Gestionar la lista de acreditados y actuar en bloque",
+      "como": "gestor u operador de acreditaciones",
+      "quiero": "ver a las personas acreditadas, filtrarlas y marcarlas como entregadas o inactivas",
+      "para": "llevar el control de quién ya tiene su carné",
+      "criterios": [
+        "Los filtros están en el botón «Filtros», un panel que se despliega.",
+        "Cada fila muestra su estado (Activa, Entregada o Inactiva) y un icono que abre el perfil público, el mismo que se ve al escanear el QR.",
+        "El número de lote es un enlace que abre ese lote.",
+        "Se marcan varias o todas con la casilla del título; «Acciones» trabaja sobre lo marcado.",
+        "Hay dos acciones en bloque, «Marcar como entregadas» e «Inactivar», y ambas piden confirmar y dejan quién y cuándo en el lote."
+      ],
+      "vistas": [
+        "lista"
+      ],
+      "pantallas": [
+        "lista"
+      ]
+    },
+    {
       "id": "HU-AC-08",
       "grupo": "entrega",
       "titulo": "Dejar un comentario al entregar, inactivar o reactivar",
@@ -158,6 +375,70 @@
       ]
     },
     {
+      "id": "HU-AC-25",
+      "grupo": "entrega",
+      "titulo": "Programar y generar los certificados de participación",
+      "como": "gestor u operador de acreditaciones",
+      "quiero": "definir cuándo se entregan los certificados y generarlos antes si hace falta",
+      "para": "que cada persona descargue el suyo desde su perfil",
+      "criterios": [
+        "Una sola vista reúne las fechas de entrega, los lotes de generación manual y los certificados vigentes.",
+        "Con la fecha general, todas las personas del evento descargan su certificado ese día.",
+        "Un deporte puede tener su propia fecha, antes o después de la general.",
+        "Quien lo necesita antes, lo genera a mano por deporte o de forma individual.",
+        "El botón «Certificado de participación» del perfil público solo aparece cuando llega la fecha parametrizada.",
+        "Cada lote deja quién lo generó, cuándo y su estado; todos salen en «Completado»."
+      ],
+      "vistas": [
+        "certificados"
+      ],
+      "pantallas": [
+        "certificados"
+      ]
+    },
+    {
+      "id": "HU-AC-27",
+      "grupo": "validacion",
+      "titulo": "Escanear un carné y validar un servicio",
+      "como": "validador",
+      "quiero": "leer el QR de un carné y registrar el uso de un servicio",
+      "para": "controlar el acceso en la puerta sin pasarme de los topes",
+      "criterios": [
+        "La app abre directo la cámara, con tres pestañas: Mis validaciones, Escanear y Mi perfil.",
+        "Un QR dañado avisa «No se pudo leer el código QR» y deja reintentar.",
+        "El resultado muestra foto, nombre, tipo de acreditado y vigencia, y solo los servicios que la persona puede usar y que este validador tiene asignados.",
+        "Cada servicio muestra sus etiquetas con su tope; si ya se alcanzó, no hay botón y queda el motivo.",
+        "«Validación registrada» con su ID; si falla, «Validación no exitosa» con el motivo, y también queda guardada.",
+        "«Escanear otro carné» vuelve a la cámara; Mis validaciones lista lo del día con filtros."
+      ],
+      "vistas": [
+        "escanear"
+      ],
+      "pantallas": [
+        "escanear"
+      ]
+    },
+    {
+      "id": "HU-AC-28",
+      "grupo": "validacion",
+      "titulo": "Consultar el control de accesos y descargar el reporte",
+      "como": "gestor u operador de acreditaciones",
+      "quiero": "ver todas las validaciones del evento",
+      "para": "tener la trazabilidad de cada lectura",
+      "criterios": [
+        "Los mismos filtros de la app, en una fila: buscador, permiso, etiqueta y fecha.",
+        "Cada lectura trae su ID, la persona, el servicio con su etiqueta, la fecha, los topes y quién validó.",
+        "Las validaciones no exitosas salen marcadas con su motivo.",
+        "«Descargar reporte» baja un CSV con lo filtrado."
+      ],
+      "vistas": [
+        "accesos"
+      ],
+      "pantallas": [
+        "accesos"
+      ]
+    },
+    {
       "id": "HU-AC-14",
       "grupo": "validacion",
       "rol": "validador",
@@ -177,6 +458,29 @@
       "pantallas": [
         "perfilvalidador",
         "escanear"
+      ]
+    },
+    {
+      "id": "HU-AC-26",
+      "grupo": "auditoria",
+      "rol": "gestor",
+      "titulo": "Consultar la auditoría del evento",
+      "como": "gestor de acreditaciones",
+      "quiero": "ver todo lo que pasó en el evento, quién lo hizo y cuándo",
+      "para": "responder cualquier duda sobre una persona o un movimiento",
+      "criterios": [
+        "Es solo del gestor: reúne lo que se hizo en las demás pantallas.",
+        "Cuatro tarjetas: acreditaciones generadas, entregadas, inactivas y validaciones exitosas; con filtros, pasan a ser las de lo que se ve.",
+        "Cada fila es un movimiento: persona, fuente, acción, lote, detalle, autor y fecha.",
+        "Se busca por nombre o documento y salen todos los movimientos de esa persona, incluidas sus validaciones concedidas y denegadas.",
+        "Se filtra por fuente, autor, resultado, delegación, deporte, categoría, sexo y fecha (rango con atajos de hoy, 7 y 30 días).",
+        "«Descargar reporte» baja en CSV la tabla tal como se ve: filtrada o completa."
+      ],
+      "vistas": [
+        "auditoria"
+      ],
+      "pantallas": [
+        "auditoria"
       ]
     },
     {
@@ -228,6 +532,88 @@
       ],
       "pantallas": [
         "registros"
+      ]
+    },
+    {
+      "id": "HU-AC-29",
+      "grupo": "externo",
+      "rol": "externo",
+      "titulo": "Compartir el enlace y revisar los documentos antes de acreditar",
+      "como": "operador externo",
+      "quiero": "generar el enlace de registro y revisar lo que sube cada persona",
+      "para": "mandar a acreditar solo a quien tiene todo en regla",
+      "criterios": [
+        "Si no hay registros, puede registrar a mano o compartir un enlace para que se registren ellos mismos.",
+        "El enlace abre el formulario del gestor sin iniciar sesión y vence a las 72 horas.",
+        "El resumen cuenta los registros por revisar, listos para acreditar, rechazados y enviados.",
+        "El detalle muestra los documentos con su estado, la previsualización con zoom, aprobar o rechazar y el historial.",
+        "Para rechazar un documento, la nota con el motivo es obligatoria; el registro pasa a «Rechazados».",
+        "Con todo aprobado, el botón cambia a «Enviar a acreditar» y la persona pasa a «Gestión de acreditables»."
+      ],
+      "vistas": [
+        "registros-externo"
+      ],
+      "pantallas": [
+        "registros"
+      ]
+    },
+    {
+      "id": "HU-AC-30",
+      "grupo": "externo",
+      "rol": "invitado",
+      "titulo": "Registrarme desde el enlace como persona invitada",
+      "como": "persona invitada",
+      "quiero": "llenar mi registro desde el enlace que me enviaron, sin iniciar sesión",
+      "para": "quedar registrada para acreditarme",
+      "criterios": [
+        "Arriba se ve hasta cuándo es válido el enlace; vencido, avisa que pida uno nuevo.",
+        "El formulario es el que el gestor le asignó al operador que me invitó.",
+        "Los segundos nombres y apellidos son opcionales; el país va fijo: Colombia.",
+        "«Enviar documentos» se habilita cuando todo lo obligatorio está listo y se acepta la política de datos.",
+        "Al enviar, recibo la confirmación y el registro le llega al operador como «Por revisar», con la vía «Enlace»."
+      ]
+    },
+    {
+      "id": "HU-AC-31",
+      "grupo": "externo",
+      "titulo": "Respetar el tope de cupos del operador externo",
+      "como": "gestor de acreditaciones",
+      "quiero": "ponerle un máximo de personas a cada operador externo",
+      "para": "controlar cuántas personas registra cada uno",
+      "criterios": [
+        "Junto a «Registrar acreditado» se ve cuántos cupos lleva: «Cupos: 0 de 1».",
+        "Al llegar al tope, «Registrar acreditado» queda bloqueado y el aviso lo dice.",
+        "Con los cupos completos, el enlace también se cierra y quien lo abre no puede enviar el formulario.",
+        "Eliminar un registro libera el cupo, solo antes de mandarlo a acreditar.",
+        "Para ampliar el tope, el gestor edita los cupos en «Usuarios»."
+      ],
+      "vistas": [
+        "registros-externo"
+      ],
+      "pantallas": [
+        "registros"
+      ]
+    },
+    {
+      "id": "HU-AC-32",
+      "grupo": "externo",
+      "rol": "externo",
+      "titulo": "Recibir notificaciones y completar Mi perfil como operador externo",
+      "como": "operador externo",
+      "quiero": "enterarme de lo que pasa con mis registros y cargar mi propia foto",
+      "para": "saber cuándo actuar y acreditarme yo también",
+      "criterios": [
+        "La campana muestra cuántas notificaciones tiene sin leer; al abrirlas se ve qué pasó, el detalle y cuándo.",
+        "Avisan, por ejemplo, que ya puede registrar gente, que cargó un documento, que registró a alguien o que completó sus cupos.",
+        "«Marcar como leídas» limpia el contador.",
+        "Mi perfil tiene el mismo formato que el de un usuario: quién es, su tipo de acreditado, el evento, la vigencia y el correo.",
+        "Un puntito rojo avisa que le falta cargar su foto, que es lo único que necesita para acreditarse."
+      ],
+      "vistas": [
+        "mi-perfil"
+      ],
+      "pantallas": [
+        "miperfil"
       ]
     },
     {
