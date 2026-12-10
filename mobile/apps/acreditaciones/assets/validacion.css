@@ -510,8 +510,6 @@ html.con-shell .ish-perms .nwt-card__content > .nwt-datatable{margin-top:0}
 .ish-qr__res{margin:0;min-height:44px;display:flex;align-items:center;font:600 15px var(--ish-font);color:var(--ish-text)}
 @media (max-width:1000px){.ish-ed{height:auto;overflow:visible}.ish-ed__grid,.ish-ed__izq,.ish-ed__der{overflow:visible}.ish-ed__bar{position:sticky;bottom:0;padding:12px 16px}}
 
-/* En el creador de formularios se quita el pie de Naowee: la vista llega hasta abajo y la barra de acciones queda pegada al borde */
-body:has(.ish-ed) .ish-pie{display:none}
 .ish-pantalla:has(.ish-ed){padding-bottom:0;min-height:0}
 .ish-ed{height:calc(100vh - var(--ish-h))}
 @media (max-width:1000px){.ish-ed{height:auto}}

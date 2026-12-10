@@ -141,9 +141,11 @@
   const evAct = () => eventoVinculo();
   const visibles = () => lista().filter((u) => verPerfil(u.perfil) && (!u.eventos || u.eventos[evAct()] !== undefined));
   const filtrados = () => { const q = sinTildes(S.q.trim()); return visibles().filter((u) => (S.estado === 'todos' || (S.estado === 'activo') === (estado(u) === 'Activo')) && (!q || sinTildes([u.nombre, u.correo, perfil(u.perfil).n, eventosTxt(u), detalleTxt(u)].join(' ')).includes(q))); };
+  // El gestor ve el aviso de su foto en su propia fila, no en el menú (DC-013).
+  const yoSinFoto = (u) => window.__ACRED_ROL__ && window.__ACRED_ROL__() === 'gestor' && window.ACRED_MIPERFIL && window.ACRED_MIPERFIL.pendiente() && u.nombre === window.ACRED_MIPERFIL.yo();
   const filaHTML = (u) => {
     const est = estado(u), tema = est === 'Activo' ? 'positive' : est === 'Vencido' ? 'warning' : 'neutral', ab = S.menu === u.id;
-    return `<tr class="nwt-datatable__record"><td class="nwt-datatable__cell nwt-width-xs-15"><span class="nwt-text-font-medium">${esc(u.nombre)}</span></td>` +
+    return `<tr class="nwt-datatable__record"><td class="nwt-datatable__cell nwt-width-xs-15"><span class="nwt-text-font-medium">${esc(u.nombre)}</span>${yoSinFoto(u) ? '<span class="ish-dotp ish-dotp--fila" role="img" aria-label="Falta tu foto" title="Falta tu foto"></span>' : ''}</td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-20"><span>${esc(u.correo)}</span></td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-15"><span class="ish-perfil-t">${esc(perfil(u.perfil).n)}</span></td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-20"><div class="ish-cel"><span class="ish-trunc" data-tip="${esc(u.eventos ? (detalleTxt(u) || '—') : 'Todos los eventos')}">${esc(u.eventos ? (detalleTxt(u) || '—') : 'Todos los eventos')}</span></div></td>` +

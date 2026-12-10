@@ -188,7 +188,7 @@
     const body = pageRows.map((r) => {
       const open = st.open.has(r.sport);
       const wd = (w) => `style="width:${w}%"`;
-      const tog = `<button type="button" class="nws-summary__toggle" data-open="${esc(r.sport)}" aria-expanded="${open}"><div class="nwt-icon nws-summary__chevron"><i class="naotech-icon-chevron-right"></i></div><span class="nwt-subtitle-font-semibold">${esc(r.sport)}</span></button>`;
+      const tog = `<button type="button" class="nws-summary__toggle" data-open="${esc(r.sport)}" aria-expanded="${open}"><div class="nwt-icon nws-summary__chevron"><i class="naotech-icon-chevron-right"></i></div><span class="nwt-body-font-semibold">${esc(r.sport)}</span></button>`;
       if (B) {
         const share = (v) => (r.ins ? (v / r.ins) * 100 : 0);
         const parts = [['Entregadas', r.e, CB.delivered], ['Impresas sin entregar', r.p - r.e, CB.printed], ['Generadas sin imprimir', r.g - r.p, CB.generated], ['Listos sin acreditar', r.rd, CB.ready], ['Por revisar documentación', r.sub, CB.toFix]];

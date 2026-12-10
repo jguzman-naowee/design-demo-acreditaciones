@@ -38,7 +38,10 @@
   const GLOBAL = [['Usuarios', '#usuarios', 'users']];
   const ROL_KEY = 'naowee-acreditaciones-rol';
   let rol = ROLES[0];
-  try { if (!new URLSearchParams(location.search).has('reset')) rol = ROLES.find((r) => r.id === (window.__ROL__ || new URLSearchParams(location.search).get('rol') || localStorage.getItem(ROL_KEY))) || ROLES[0]; } catch (e) {} // ?rol=gestor|operador|externo|validador abre la demo con ese perfil (lo usa el panel de documentación)
+  // El perfil lo elige «Ver como» del marco (?rol=); dentro del marco sin rol (Público) entra el gestor. Fuera, el último guardado.
+  try { const pedido = window.__ROL__ || new URLSearchParams(location.search).get('rol'); rol = ROLES.find((r) => r.id === (pedido || (window.__MARCO__ ? '' : localStorage.getItem(ROL_KEY)))) || ROLES[0]; localStorage.setItem(ROL_KEY, rol.id); } catch (e) {}
+  // La persona invitada no entra al módulo: ve el formulario público del enlace.
+  if (rol.id === 'invitado') { location.replace(base + '/registro.html?t=demo&demo=1'); return; }
   // Permisos de la matriz de «Usuarios»: lo que el usuario de este rol tiene desmarcado se quita. El gestor lo tiene todo.
   const ACC4 = ['crear', 'editar', 'inhabilitar', 'descargar'];
   const GRUPO_RUTA = { '/delivery/enabled': 'nuevos', '#habilitados': 'nuevos', '/delivery/accredited': 'lista', '#acreditados': 'lista', '/delivery/card-batches': 'generar', '#lotesgen': 'generar', '#certgen': 'certificados' };
@@ -87,10 +90,9 @@
   host.innerHTML = `<img class="ish-img" src="${base}/assets/logos/mindeporte.svg" alt="Ministerio del Deporte">`;
   const top = document.createElement('nwt-toolbar');
   top.className = 'ish-top'; top.setAttribute('data-testid', 'web-encabezado');
-  const pie = document.createElement('div'); pie.className = 'ish-pie';
   const main = document.createElement('div'); main.className = 'ish-main';
   const app = document.getElementById('root');
-  document.body.append(host, main, pie); main.append(top, app);
+  document.body.append(host, main); main.append(top, app);
   // Bajo el breakpoint del SDK (1024) arranca compacto y no guarda el colapso; si no, el escritorio quedaría compacto.
   if (innerWidth < 1024) host.defaultCollapsed = true; else host.persistKey = KEY;
   root.classList.add('con-shell');
@@ -110,9 +112,14 @@
   };
   // El SDK no trae aviso en el ítem: el puntito de «falta tu foto» se agrega sobre el ícono ya pintado.
   const puntos = () => menu().flatMap((g) => g.c).forEach((m) => {
-    const pt = (m[1] === '#miperfil' || m[1] === '#perfilvalidador' || (m[1] === '#usuarios' && (rol.id === 'gestor' || rol.id === 'operador'))) && window.ACRED_MIPERFIL && window.ACRED_MIPERFIL.pendiente();
+    const pt = (m[1] === '#miperfil' || m[1] === '#perfilvalidador' || (m[1] === '#usuarios' && rol.id === 'operador')) && window.ACRED_MIPERFIL && window.ACRED_MIPERFIL.pendiente();
     const a = pt && host.querySelector(`a[href$="${m[1].replace('#', '#/')}"]`), c = a && a.querySelector('.nwt-sidebar__menu__content');
     if (c && !c.querySelector('.ish-dotp')) { c.insertAdjacentHTML('beforeend', '<span class="ish-dotp" aria-hidden="true"></span>'); a.title = m[0] + ' · falta tu foto'; }
+  });
+  // Toda la fila del evento abre sus fases, no solo el nombre (DC-011).
+  document.addEventListener('click', (e) => {
+    const tr = e.target.closest('tr.nwt-datatable__record'), t = tr && tr.querySelector('.nws-event-entry__toggle');
+    if (t && !e.target.closest('button,a,input,select,label')) t.click();
   });
   host.addEventListener('nwtMenuClick', (e) => {
     const id = e.detail && e.detail.id, m = menu().flatMap((g) => g.c).find((x) => (x[1] || x[0]) === id);
@@ -135,26 +142,20 @@
   const pintarTop = () => {
     top.innerHTML =
       `<button type="button" class="ish-evento" data-go="/" hidden></button>` +
-      `<div slot="actions" class="ish-actions"><div class="ish-bellw"><button type="button" class="ish-bell" data-act="avisos" aria-haspopup="dialog" aria-expanded="false" aria-label="Notificaciones">${I.bell}${rol.id === 'externo' && window.ACRED_AVISOS && window.ACRED_AVISOS.n() ? `<span class="ish-bell__n">${window.ACRED_AVISOS.n()}</span>` : ''}</button>` +
+      `<div slot="actions" class="ish-actions"><div class="ish-bellw"><button type="button" class="ish-bell" data-act="avisos"${rol.id === 'externo' ? '' : ' disabled'} aria-haspopup="dialog" aria-expanded="false" aria-label="Notificaciones">${I.bell}${rol.id === 'externo' && window.ACRED_AVISOS && window.ACRED_AVISOS.n() ? `<span class="ish-bell__n">${window.ACRED_AVISOS.n()}</span>` : ''}</button>` +
         `<div class="ish-dd ish-avisos" role="dialog" aria-label="Notificaciones" hidden>${rol.id === 'externo' && window.ACRED_AVISOS ? window.ACRED_AVISOS.html() : '<div class="ish-av__h"><h2>Notificaciones</h2></div><p>No tienes notificaciones.</p>'}</div></div>` +
-      `<div class="ish-user"><button type="button" class="ish-chip" data-act="perfil" aria-haspopup="menu" aria-expanded="false" aria-label="Cambiar de perfil. Perfil actual: ${esc(rol.p)}, ${esc(rol.n)}">` +
+      // Solo el avatar, sin interacción: el perfil se cambia desde «Ver como» del marco.
+      `<div class="ish-user"><div class="ish-avatar-solo" role="img" aria-label="${esc(rol.p)}, ${esc(rol.n)}" title="${esc(rol.p)} · ${esc(rol.n)}">` +
         `<span class="ish-ava"><span class="ish-ring" style="background:${rol.bg};color:${rol.fg}">${rol.i}</span><span class="ish-dot"></span></span>` +
-        `<span class="ish-info"><span class="ish-name">${esc(rol.p)}</span><span class="ish-role">${esc(rol.n)}</span></span>` +
-        `<span class="ish-chev">${I.down}</span></button>` +
-        `<div class="ish-dd ish-perfiles" role="menu" aria-label="Cambiar de perfil" hidden><div class="ish-dd-label">Cambiar de perfil</div>` +
-        ROLES.map((r) => `<button type="button" role="menuitemradio" aria-checked="${r === rol}" class="ish-dd-item ish-perfil${r === rol ? ' on' : ''}" data-rol="${r.id}">` +
-          `<span class="ish-ring ish-ring--s" style="background:${r.bg};color:${r.fg}">${r.i}</span>` +
-          `<span class="ish-perfil-txt"><b>${esc(r.p)}</b><small>${esc(r.n)} · ${esc(r.d)}</small></span>${I.check}</button>`).join('') +
         `</div></div></div>`;
     pintarEvento();
-    pie.innerHTML = `<img src="${base}/assets/logos/naowee.svg" alt="Naowee" height="24"><span class="ish-sep" aria-hidden="true"></span><span>Todos los derechos reservados © 2026</span>`;
   };
 
   const replace = history.replaceState.bind(history);
   const evActivo = () => { try { return JSON.parse(localStorage.getItem('naowee.acreditaciones.active-event') || 'null'); } catch (e) { return null; } };
   const pintarPantalla = () => {
     let cont = document.getElementById('ish-pantalla');
-    if (!cont) { cont = document.createElement('main'); cont.id = 'ish-pantalla'; cont.className = 'ish-pantalla'; cont.hidden = true; document.body.append(cont); }
+    if (!cont) { cont = document.createElement('main'); cont.id = 'ish-pantalla'; cont.className = 'ish-pantalla'; cont.hidden = true; main.append(cont); }
     // Al recargar en una ruta que la demo reemplaza con pantalla propia (p. ej. /delivery/enabled) se abre la propia, no la del micro.
     if (!pantallaId() && evActivo() && rel() !== '/') { const its = menu().flatMap((g) => g.c), al = its.find((m) => propia(m) && (m[3] || []).some(on)) || (rol.id === 'validador' ? its.find((m) => propia(m)) : null); if (al) replace(null, '', location.pathname + location.search + '#/' + al[1].slice(1)); }
     const reg = pantallaReg(), abierta = !!reg && permite(['', '#' + pantallaId()]) && (!!reg.global || (!!evActivo() && rel() !== '/'));
@@ -188,31 +189,12 @@
     // Desde el selector el micro aún no leyó el evento activo: se recarga en la ruta del evento.
     if (rel() === '/') location.assign(base + ruta + (hab ? '#/' + hab[1].slice(1) : '')); else { go(ruta); if (hab) abrirPantalla(hab[1].slice(1)); }
   };
-  const cambiarRol = (id) => {
-    const nuevo = ROLES.find((r) => r.id === id);
-    if (!nuevo || nuevo === rol) return;
-    // La persona invitada no entra al módulo: ve el formulario público del enlace (sin menú ni sesión).
-    if (nuevo.id === 'invitado') { location.assign(base + '/registro.html?t=demo&demo=1'); return; }
-    rol = nuevo;
-    try { localStorage.setItem(ROL_KEY, id); } catch (x) {}
-    // La pantalla propia abierta se vuelve a dibujar con lo que ve el nuevo perfil (si no, queda pegada la del rol anterior).
-    const viva = document.getElementById('ish-pantalla'); if (viva) { viva.dataset.id = ''; viva.innerHTML = ''; }
-    pintar(); pintarTop();
-    window.dispatchEvent(new CustomEvent('acred-rol', { detail: id }));
-    // Si la pantalla abierta no existe para el nuevo perfil, lo llevamos a la primera que sí.
-    if (entraDirecto()) return entrar();
-    if (rol.id === 'operador' && rel() !== '/') { go('/'); return; }
-    if (rol.id === 'gestor') { cerrarPantalla(); if (rel() !== '/') go('/'); pintar(); return; } // el gestor arranca en la lista de eventos, no en la pantalla del rol anterior
-    if (!rutaOk()) { const p = menu().flatMap((g) => g.c).find((m) => m[1] && m[1] !== '/' && !propia(m)); go(p ? p[1] : '/'); }
-  };
   document.addEventListener('click', (e) => {
     const t = e.target;
-    const r = t.closest('[data-rol]');
-    if (r && top.contains(r)) { cerrar(); cambiarRol(r.dataset.rol); return; }
     const pan = t.closest('[data-pantalla]');
     const nav = t.closest('[data-go]');
     if (nav && top.contains(nav)) { e.preventDefault(); cerrar(); if (rel() !== nav.dataset.go) go(nav.dataset.go); else { cerrarPantalla(); pintar(); } return; }
-    const b = t.closest('[data-act=avisos],[data-act=perfil]');
+    const b = t.closest('[data-act=avisos]');
     if (b && top.contains(b)) {
       const panel = b.nextElementSibling, abrir = panel.hidden;
       cerrar(); panel.hidden = !abrir; b.setAttribute('aria-expanded', String(abrir)); return;
