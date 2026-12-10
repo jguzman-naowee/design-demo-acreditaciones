@@ -11,7 +11,8 @@
       "carriles": [
         {
           "id": "gestor",
-          "titulo": "Gestor · deja listo el evento"
+          "titulo": "Gestor · deja listo el evento",
+          "rol": "gestor"
         }
       ],
       "nodos": [
@@ -81,7 +82,8 @@
         },
         {
           "id": "gestor",
-          "titulo": "Gestor u operador de acreditaciones"
+          "titulo": "Gestor u operador de acreditaciones",
+          "rol": "operador"
         }
       ],
       "nodos": [
@@ -201,10 +203,10 @@
         {
           "id": "g6",
           "carril": "gestor",
-          "t": "Consulta el historial de movimientos",
+          "t": "Consulta la auditoría del evento",
           "de": "g5",
           "camino": "aparte",
-          "vista": "historial",
+          "vista": "auditoria",
           "tec": "Datos de ejemplo: el servicio no existe todavía."
         }
       ],
@@ -234,7 +236,8 @@
       "carriles": [
         {
           "id": "validador",
-          "titulo": "Validador · en la puerta"
+          "titulo": "Validador · en la puerta",
+          "rol": "validador"
         }
       ],
       "nodos": [
@@ -243,8 +246,8 @@
           "carril": "validador",
           "t": "Lee el carné en la puerta",
           "camino": "principal",
-          "vista": "validar",
-          "d": "Consume el permiso; solo se registran las validaciones concedidas."
+          "vista": "escanear",
+          "d": "Muestra solo los permisos que tienen quien valida y la persona; queda registrada concedida o denegada, con su motivo (fuera de fecha o tope alcanzado)."
         },
         {
           "id": "v2",
@@ -279,7 +282,8 @@
       "carriles": [
         {
           "id": "externo",
-          "titulo": "Operador externo"
+          "titulo": "Operador externo",
+          "rol": "externo"
         },
         {
           "id": "coordinador",
@@ -339,98 +343,6 @@
           "de": "coordinador:c1",
           "a": "externo:x3",
           "et": "Enviada"
-        }
-      ]
-    },
-    {
-      "id": "avance",
-      "titulo": "Resumen de avance",
-      "hu": [
-        "HU-AC-01",
-        "HU-AC-02",
-        "HU-AC-03"
-      ],
-      "carriles": [
-        {
-          "id": "revisa",
-          "titulo": "Quien sigue el avance"
-        },
-        {
-          "id": "delegacion",
-          "titulo": "Delegación · destraba «Por revisar documentación»"
-        },
-        {
-          "id": "naowee",
-          "titulo": "Naowee · destraba «Listos sin acreditar»"
-        }
-      ],
-      "nodos": [
-        {
-          "id": "r1",
-          "carril": "revisa",
-          "t": "Abre el Resumen con los datos de hoy",
-          "camino": "principal",
-          "vista": "resumen-hoy",
-          "d": "Entra directo a Juegos Intercolegiados 2026: la demo no tiene selector de evento.",
-          "tec": "Opción A: total de acreditaciones filtrado por deporte, delegación, rol y estado.",
-          "hu": [
-            "HU-AC-01"
-          ]
-        },
-        {
-          "id": "r2",
-          "carril": "revisa",
-          "t": "Cambia a «Con todos los datos»",
-          "de": "r1",
-          "camino": "principal",
-          "rel": "accion",
-          "et": "Con todos los datos",
-          "vista": "resumen-todos",
-          "d": "Ve el recorrido completo con cupo y separa los pendientes por responsable.",
-          "tec": "Opción B: necesita un servicio que reúna reglas de competencia, inscripción y documentos. ?vista=hoy|todos manda sobre lo guardado.",
-          "hu": [
-            "HU-AC-02",
-            "HU-AC-03"
-          ]
-        },
-        {
-          "id": "r3",
-          "carril": "revisa",
-          "t": "Filtra por fase, delegación o rol",
-          "de": "r2",
-          "camino": "aparte",
-          "vista": "resumen-todos",
-          "d": "Arranca en el total y se recalcula al elegir un rol. En Regional Atletismo la unidad es la prueba.",
-          "hu": [
-            "HU-AC-04"
-          ]
-        },
-        {
-          "id": "d1",
-          "carril": "delegacion",
-          "t": "Completa la documentación",
-          "camino": "principal",
-          "d": "Fuera de la demo: pasa en la inscripción, antes del módulo de acreditaciones."
-        },
-        {
-          "id": "n1",
-          "carril": "naowee",
-          "t": "Emite, imprime y entrega el carné",
-          "camino": "principal",
-          "vista": "lotes",
-          "d": "Generada: acreditación activa. Impresa: el carné está en un lote terminado. Entregada: tiene fecha de entrega."
-        }
-      ],
-      "cruces": [
-        {
-          "de": "revisa:r2",
-          "a": "delegacion:d1",
-          "et": "Por revisar documentación"
-        },
-        {
-          "de": "revisa:r2",
-          "a": "naowee:n1",
-          "et": "Listos sin acreditar"
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "$schema": "../../../motor/schema/docs/datos.schema.json",
   "titulo": "Datos y reglas",
-  "sub": "Qué cuenta el Resumen y qué guarda y valida la demo en la gestión, el registro externo y el perfil. Todo vive en el navegador; las cifras son de ejemplo y el servicio real no existe todavía.",
+  "sub": "Qué cuenta el Resumen y qué guarda y valida el módulo, de la parametrización a la auditoría. Todo vive en el navegador; las cifras son de ejemplo y el servicio real no existe todavía.",
   "entidades": [
     {
       "id": "estado",
@@ -100,6 +100,366 @@
       ]
     },
     {
+      "id": "rol-acreditado",
+      "grupo": "resumen",
+      "titulo": "Rol de quien se acredita",
+      "desc": "Es el tipo de persona que recibe el carné, no el rol de quien usa la plataforma.",
+      "hu": [
+        "HU-AC-04"
+      ],
+      "campos": [
+        {
+          "nombre": "Familia",
+          "tipo": "lista",
+          "obligatorio": "auto",
+          "reglas": "Los roles sin deporte se acreditan por evento y van en un bloque aparte.",
+          "desc": "Con deporte (Deportista, Personal de apoyo) o sin deporte (Personal Naowee, logístico, voluntarios, médico)."
+        },
+        {
+          "nombre": "Función",
+          "tipo": "lista",
+          "obligatorio": "opc",
+          "desc": "Solo en Personal de apoyo: Docente/Entrenador, Docente/Asistente, Auxiliar de discapacidad, Fisioterapeuta, Médico, Asistente técnico."
+        },
+        {
+          "nombre": "Cupo",
+          "tipo": "número",
+          "obligatorio": "auto",
+          "reglas": "Sin dato, se muestra «—»: no se inventa una cifra.",
+          "desc": "Solo en los roles sin deporte."
+        }
+      ],
+      "relaciones": [
+        "Rol con deporte → deporte (o prueba, en Regional Atletismo)."
+      ]
+    },
+    {
+      "id": "indicadores-a",
+      "grupo": "resumen",
+      "titulo": "Indicadores con los datos de hoy (opción A)",
+      "desc": "Solo los estados que ya existen en la plataforma.",
+      "hu": [
+        "HU-AC-01",
+        "HU-AC-05"
+      ],
+      "campos": [
+        {
+          "nombre": "Por revisar documentación",
+          "tipo": "número",
+          "obligatorio": "auto",
+          "desc": "Documentos pendientes de revisión."
+        },
+        {
+          "nombre": "Generadas",
+          "tipo": "número",
+          "obligatorio": "auto",
+          "reglas": "Las inactivas no cuentan.",
+          "desc": "Acreditaciones activas."
+        },
+        {
+          "nombre": "Entregadas",
+          "tipo": "número",
+          "obligatorio": "auto",
+          "desc": "Con su porcentaje sobre las generadas."
+        },
+        {
+          "nombre": "Detalle por deporte",
+          "tipo": "tabla",
+          "obligatorio": "auto",
+          "desc": "Cada deporte se despliega con su avance por rol."
+        }
+      ]
+    },
+    {
+      "id": "indicadores-b",
+      "grupo": "resumen",
+      "titulo": "Indicadores con todos los datos (opción B)",
+      "desc": "El recorrido completo con cupo. Las cifras de la demo son ilustrativas.",
+      "hu": [
+        "HU-AC-02",
+        "HU-AC-03"
+      ],
+      "campos": [
+        {
+          "nombre": "Inscritos",
+          "tipo": "número",
+          "obligatorio": "auto"
+        },
+        {
+          "nombre": "Cupo ocupado",
+          "tipo": "porcentaje",
+          "obligatorio": "auto",
+          "reglas": "Sin cupo cargado, «—».",
+          "desc": "Inscritos sobre cupos."
+        },
+        {
+          "nombre": "Listos sin acreditar",
+          "tipo": "número",
+          "obligatorio": "auto",
+          "desc": "Ya cumplen con todo; los destraba Naowee."
+        },
+        {
+          "nombre": "Por revisar documentación",
+          "tipo": "número",
+          "obligatorio": "auto",
+          "desc": "Les falta documentación; los destraba la delegación."
+        },
+        {
+          "nombre": "Barra de avance",
+          "tipo": "gráfica",
+          "obligatorio": "auto",
+          "desc": "Entregadas, impresas, generadas sin imprimir, listos sin acreditar y por revisar."
+        }
+      ]
+    },
+    {
+      "id": "informe",
+      "grupo": "resumen",
+      "titulo": "Informe del Resumen",
+      "desc": "Lo que se está viendo, con los filtros aplicados.",
+      "hu": [
+        "HU-AC-06"
+      ],
+      "campos": [
+        {
+          "nombre": "Formato",
+          "tipo": "archivo",
+          "obligatorio": "auto",
+          "desc": "CSV separado por «;», con BOM para que Excel lo abra bien en español."
+        },
+        {
+          "nombre": "Encabezado",
+          "tipo": "texto",
+          "obligatorio": "auto",
+          "desc": "Evento, vista, fase, delegación y rol."
+        },
+        {
+          "nombre": "Columnas",
+          "tipo": "tabla",
+          "obligatorio": "auto",
+          "reglas": "Cierra con una fila de total.",
+          "desc": "Opción A: deporte, por revisar, generadas y entregadas. Opción B suma cupo, inscritos, listos sin acreditar e impresas."
+        },
+        {
+          "nombre": "Nombre del archivo",
+          "tipo": "texto",
+          "obligatorio": "auto",
+          "desc": "resumen-acreditaciones-datos-de-hoy o -todos-los-datos."
+        }
+      ]
+    },
+    {
+      "id": "permiso-acceso",
+      "grupo": "parametrizacion",
+      "titulo": "Permiso de acceso",
+      "desc": "Una zona o un servicio del evento que el carné habilita.",
+      "campos": [
+        {
+          "nombre": "Nombre",
+          "tipo": "texto",
+          "obligatorio": "req"
+        },
+        {
+          "nombre": "Clase",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "reglas": "Zona: indicativo o número obligatorio y sin repetir. Servicio: ícono obligatorio.",
+          "desc": "Zona o servicio."
+        },
+        {
+          "nombre": "Sedes",
+          "tipo": "lista",
+          "obligatorio": "opc",
+          "reglas": "Si están todas, se muestra «Todas las sedes».",
+          "desc": "Una, varias o todas las sedes del evento."
+        },
+        {
+          "nombre": "Etiquetas",
+          "tipo": "lista",
+          "obligatorio": "opc",
+          "reglas": "Con etiquetas, los topes van por etiqueta.",
+          "desc": "Ej. Desayuno, Almuerzo, Cena, Merienda."
+        },
+        {
+          "nombre": "Descripción",
+          "tipo": "texto",
+          "obligatorio": "opc"
+        },
+        {
+          "nombre": "Activo",
+          "tipo": "sí / no",
+          "obligatorio": "auto"
+        }
+      ],
+      "relaciones": [
+        "Permiso → tipos de acreditado que lo reciben.",
+        "Permiso → validadores que lo pueden validar."
+      ]
+    },
+    {
+      "id": "tope",
+      "grupo": "parametrizacion",
+      "titulo": "Tope de validación",
+      "desc": "Cuántas veces y hasta cuándo se puede usar un permiso. Se fija en el tipo de acreditado, no en el permiso (decisión del 26-nov).",
+      "campos": [
+        {
+          "nombre": "Cuenta con validación",
+          "tipo": "sí / no",
+          "obligatorio": "opc",
+          "desc": "Se decide al asignar el permiso al tipo."
+        },
+        {
+          "nombre": "Usos",
+          "tipo": "número",
+          "obligatorio": "opc",
+          "reglas": "Entero desde 1."
+        },
+        {
+          "nombre": "Por",
+          "tipo": "lista",
+          "obligatorio": "opc",
+          "desc": "En total o por día."
+        },
+        {
+          "nombre": "Desde y hasta",
+          "tipo": "fecha",
+          "obligatorio": "opc",
+          "reglas": "La fecha final no puede ser anterior a la inicial."
+        },
+        {
+          "nombre": "Tope por etiqueta",
+          "tipo": "regla",
+          "obligatorio": "auto",
+          "desc": "Si el permiso tiene etiquetas, cada una lleva su tope y el general es opcional."
+        }
+      ],
+      "relaciones": [
+        "Tipo de acreditado × permiso → tope."
+      ]
+    },
+    {
+      "id": "categoria",
+      "grupo": "parametrizacion",
+      "titulo": "Categoría",
+      "desc": "La organización a la que pertenece un tipo de acreditado; es la franja de color al pie del carné.",
+      "campos": [
+        {
+          "nombre": "Nombre",
+          "tipo": "texto",
+          "obligatorio": "req",
+          "desc": "Ej. Comité Organizador, Ministerio del Deporte."
+        },
+        {
+          "nombre": "Siglas",
+          "tipo": "texto",
+          "obligatorio": "req",
+          "reglas": "Se sugieren con la inicial de cada palabra, sin artículos ni preposiciones.",
+          "desc": "Ej. COJNJ."
+        },
+        {
+          "nombre": "Color",
+          "tipo": "color",
+          "obligatorio": "req",
+          "desc": "Se escribe el nombre (azul) o un código."
+        }
+      ],
+      "relaciones": [
+        "Categoría → tipos de acreditado: puede haber varios «Staff» de categorías distintas.",
+        "Si cambian las siglas, los tipos que la usan las siguen."
+      ]
+    },
+    {
+      "id": "tipo-acreditado",
+      "grupo": "parametrizacion",
+      "titulo": "Tipo de acreditado",
+      "desc": "Lo que la persona es en el evento; define sus permisos.",
+      "campos": [
+        {
+          "nombre": "Padre",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "reglas": "Los de la delegación llegan de inscripción: no se crean, se editan.",
+          "desc": "Personal de la delegación, del evento o de Naowee."
+        },
+        {
+          "nombre": "Nombre",
+          "tipo": "texto",
+          "obligatorio": "req"
+        },
+        {
+          "nombre": "Categoría",
+          "tipo": "lista",
+          "obligatorio": "req"
+        },
+        {
+          "nombre": "Permisos",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "desc": "Cada uno con su tope de validación."
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "reglas": "Uno de la delegación nace «por configurar» y pasa a activo al darle permisos.",
+          "desc": "Por configurar, activo o inactivo."
+        }
+      ],
+      "relaciones": [
+        "Tipo → categoría.",
+        "Tipo → permisos con tope.",
+        "Usuario que también se acredita → su tipo."
+      ]
+    },
+    {
+      "id": "formulario",
+      "grupo": "parametrizacion",
+      "titulo": "Formulario de registro",
+      "desc": "Lo que llena quien se registra con un operador externo o con el enlace.",
+      "campos": [
+        {
+          "nombre": "Nombre",
+          "tipo": "texto",
+          "obligatorio": "req"
+        },
+        {
+          "nombre": "Preguntas",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "reglas": "Al menos una."
+        },
+        {
+          "nombre": "Respuesta abierta",
+          "tipo": "pregunta",
+          "obligatorio": "opc",
+          "desc": "Texto corto, párrafo, número o fecha."
+        },
+        {
+          "nombre": "Selector",
+          "tipo": "pregunta",
+          "obligatorio": "opc",
+          "reglas": "Al menos dos opciones.",
+          "desc": "Una o varias opciones."
+        },
+        {
+          "nombre": "Archivo",
+          "tipo": "pregunta",
+          "obligatorio": "opc",
+          "reglas": "Documentos del catálogo: foto, documento de identidad, certificado médico…; la revisión con IA es opcional.",
+          "desc": "PDF, JPG o PNG, con tamaño máximo."
+        },
+        {
+          "nombre": "Activo",
+          "tipo": "sí / no",
+          "obligatorio": "auto"
+        }
+      ],
+      "relaciones": [
+        "Formulario → operadores externos que lo usan.",
+        "Respuesta de tipo archivo → documento por revisar."
+      ]
+    },
+    {
       "id": "foto",
       "grupo": "perfil",
       "titulo": "Foto de una persona que se acredita",
@@ -172,6 +532,203 @@
       ]
     },
     {
+      "id": "usuario",
+      "grupo": "perfil",
+      "titulo": "Usuario de la plataforma",
+      "desc": "Quien entra al módulo. Es de la cuenta, no de un evento.",
+      "hu": [
+        "HU-AC-11",
+        "HU-AC-13"
+      ],
+      "campos": [
+        {
+          "nombre": "Correo",
+          "tipo": "correo",
+          "obligatorio": "req",
+          "reglas": "Formato nombre@correo.com.",
+          "desc": "Si ya está en la base, se traen sus datos."
+        },
+        {
+          "nombre": "Nombres y apellidos",
+          "tipo": "texto",
+          "obligatorio": "req",
+          "desc": "Primer nombre y primer apellido obligatorios."
+        },
+        {
+          "nombre": "Tipo y número de documento",
+          "tipo": "texto",
+          "obligatorio": "req",
+          "desc": "CC, CE, TI, pasaporte o PEP.",
+          "reglas": "Solo letras y números, entre 4 y 20 caracteres."
+        },
+        {
+          "nombre": "Vigencia",
+          "tipo": "fecha",
+          "obligatorio": "opc",
+          "desc": "Desde y hasta; por defecto, 30 días.",
+          "reglas": "La fecha de cierre no puede ser anterior a la de inicio."
+        },
+        {
+          "nombre": "Perfil",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "reglas": "El gestor crea los cuatro; el operador, solo operadores externos.",
+          "desc": "Gestor, operador, operador externo o validador."
+        },
+        {
+          "nombre": "Por evento",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "desc": "Externo: su tipo de acreditado y al menos un tipo que gestiona. Validador: al menos un permiso que valida."
+        },
+        {
+          "nombre": "Cupos",
+          "tipo": "número",
+          "obligatorio": "opc",
+          "desc": "Solo operador externo."
+        },
+        {
+          "nombre": "Formulario",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "desc": "Solo operador externo.",
+          "reglas": "Si no hay formularios, primero hay que crear uno."
+        }
+      ],
+      "relaciones": [
+        "Usuario → eventos.",
+        "Usuario → matriz de permisos.",
+        "Usuario que también se acredita → tipo de acreditado."
+      ]
+    },
+    {
+      "id": "matriz",
+      "grupo": "perfil",
+      "titulo": "Matriz de permisos",
+      "desc": "Qué puede hacer cada usuario, fila por fila. Viene marcada según el perfil y se ajusta.",
+      "campos": [
+        {
+          "nombre": "Filas",
+          "tipo": "lista",
+          "obligatorio": "auto",
+          "desc": "Nuevos acreditados, Generar acreditaciones, Lista de acreditados, Certificados, Operadores externos, Formularios y Validadores."
+        },
+        {
+          "nombre": "Acciones",
+          "tipo": "sí / no",
+          "obligatorio": "opc",
+          "reglas": "Solo las que la fila admite. Gestor y operador, al menos una marcada.",
+          "desc": "Crear, Editar, Inhabilitar, Descargar."
+        },
+        {
+          "nombre": "Operador externo",
+          "tipo": "sí / no",
+          "obligatorio": "opc",
+          "desc": "Registrar, revisar documentación, aprobar o rechazar, mandar a acreditar y crear el enlace."
+        }
+      ],
+      "relaciones": [
+        "Lo desmarcado se quita del menú y de las acciones del usuario."
+      ]
+    },
+    {
+      "id": "cupo-externo",
+      "grupo": "externo",
+      "titulo": "Cupos del operador externo",
+      "desc": "Tope de personas que puede registrar.",
+      "hu": [
+        "HU-AC-09",
+        "HU-AC-10"
+      ],
+      "campos": [
+        {
+          "nombre": "Cupos",
+          "tipo": "número",
+          "obligatorio": "opc",
+          "reglas": "Al llegar al tope se bloquea el registro manual y el enlace. Eliminar un registro libera un cupo.",
+          "desc": "En la demo, 20 para el operador de ejemplo."
+        },
+        {
+          "nombre": "Registro eliminable",
+          "tipo": "regla",
+          "obligatorio": "auto",
+          "reglas": "Solo si el registro es del operador y aún no se mandó a acreditar.",
+          "desc": "Después, hablar con el coordinador."
+        }
+      ],
+      "relaciones": [
+        "Registro → operador dueño."
+      ]
+    },
+    {
+      "id": "registro-externo",
+      "grupo": "externo",
+      "titulo": "Registro de un operador externo",
+      "desc": "Una persona que el operador externo registró, a mano o por el enlace.",
+      "hu": [
+        "HU-AC-09",
+        "HU-AC-10"
+      ],
+      "campos": [
+        {
+          "nombre": "Respuestas",
+          "tipo": "formulario",
+          "obligatorio": "req",
+          "desc": "Las del formulario asignado."
+        },
+        {
+          "nombre": "Vía",
+          "tipo": "lista",
+          "obligatorio": "auto",
+          "desc": "Manual o enlace."
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "reglas": "Al aprobar todos los documentos pasa solo a «Enviado a acreditar».",
+          "desc": "Por revisar, Listo para acreditar, Rechazado o Enviado a acreditar."
+        },
+        {
+          "nombre": "Traza",
+          "tipo": "historial",
+          "obligatorio": "auto",
+          "desc": "Quién hizo qué y cuándo."
+        }
+      ],
+      "relaciones": [
+        "Registro → operador dueño.",
+        "Registro enviado → persona en «Gestión de acreditables»."
+      ]
+    },
+    {
+      "id": "documento",
+      "grupo": "externo",
+      "titulo": "Documento de un registro",
+      "desc": "Cada archivo que pide el formulario.",
+      "campos": [
+        {
+          "nombre": "Estado",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "desc": "Pendiente, aprobado o rechazado."
+        },
+        {
+          "nombre": "Nota",
+          "tipo": "texto",
+          "obligatorio": "opc",
+          "reglas": "Obligatoria al rechazar.",
+          "desc": "Motivo del rechazo."
+        },
+        {
+          "nombre": "Recarga",
+          "tipo": "regla",
+          "obligatorio": "auto",
+          "desc": "Rechazado, la persona lo vuelve a cargar y vuelve a «Pendiente»."
+        }
+      ]
+    },
+    {
       "id": "comentario",
       "grupo": "gestion",
       "titulo": "Comentario de una acción masiva",
@@ -205,32 +762,220 @@
       ]
     },
     {
-      "id": "cupo-externo",
-      "grupo": "externo",
-      "titulo": "Cupos del operador externo",
-      "desc": "Tope de personas que puede registrar.",
+      "id": "grupo-acreditables",
+      "grupo": "gestion",
+      "titulo": "Grupo de acreditables",
+      "desc": "Personas con todo listo, juntas para generar sus carnés.",
       "hu": [
-        "HU-AC-09",
-        "HU-AC-10"
+        "HU-AC-07"
       ],
       "campos": [
         {
-          "nombre": "Cupos",
-          "tipo": "número",
-          "obligatorio": "opc",
-          "reglas": "Al llegar al tope se bloquea el registro manual y el enlace. Eliminar un registro libera un cupo.",
-          "desc": "En la demo, 20 para el operador de ejemplo."
-        },
-        {
-          "nombre": "Registro eliminable",
+          "nombre": "Agrupación",
           "tipo": "regla",
           "obligatorio": "auto",
-          "reglas": "Solo si el registro es del operador y aún no se mandó a acreditar.",
-          "desc": "Después, hablar con el coordinador."
+          "desc": "Delegación + deporte + categoría + rama; o tipo + categoría para el personal del evento."
+        },
+        {
+          "nombre": "Origen",
+          "tipo": "lista",
+          "obligatorio": "auto",
+          "desc": "Delegación (inscripción) o personal del evento (operador externo, enlace, Mi perfil o registro manual)."
         }
       ],
       "relaciones": [
-        "Registro → operador dueño."
+        "Grupo → lotes «parte 1», «parte 2»… a medida que llegan personas."
+      ]
+    },
+    {
+      "id": "acreditacion",
+      "grupo": "gestion",
+      "titulo": "Acreditación de una persona",
+      "desc": "Dos cosas independientes: si está activa y si ya se entregó.",
+      "hu": [
+        "HU-AC-08"
+      ],
+      "campos": [
+        {
+          "nombre": "Código",
+          "tipo": "texto",
+          "obligatorio": "auto"
+        },
+        {
+          "nombre": "Activa",
+          "tipo": "sí / no",
+          "obligatorio": "auto",
+          "reglas": "Entregada no reemplaza a Activa: una entregada sigue activa hasta que se inactive."
+        },
+        {
+          "nombre": "Entregada",
+          "tipo": "fecha",
+          "obligatorio": "auto"
+        },
+        {
+          "nombre": "Observación",
+          "tipo": "texto",
+          "obligatorio": "opc",
+          "desc": "El comentario de la última acción."
+        }
+      ],
+      "relaciones": [
+        "Acreditación → lote.",
+        "Acreditación → validaciones en la puerta."
+      ]
+    },
+    {
+      "id": "lote",
+      "grupo": "gestion",
+      "titulo": "Lote de carnés",
+      "desc": "El PDF con los carnés de un grupo.",
+      "hu": [
+        "HU-AC-08"
+      ],
+      "campos": [
+        {
+          "nombre": "Número y parte",
+          "tipo": "texto",
+          "obligatorio": "auto"
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "desc": "Descargado o entregado."
+        },
+        {
+          "nombre": "Quién y cuándo",
+          "tipo": "auto",
+          "obligatorio": "auto"
+        },
+        {
+          "nombre": "Traza",
+          "tipo": "historial",
+          "obligatorio": "auto",
+          "desc": "Cada movimiento con su comentario."
+        }
+      ]
+    },
+    {
+      "id": "certificado",
+      "grupo": "gestion",
+      "titulo": "Certificado de participación",
+      "desc": "Cada persona lo descarga desde su acreditación cuando llega su fecha.",
+      "campos": [
+        {
+          "nombre": "Generación habilitada",
+          "tipo": "sí / no",
+          "obligatorio": "opc",
+          "reglas": "Apagada, no se genera ninguno."
+        },
+        {
+          "nombre": "Fecha general",
+          "tipo": "fecha",
+          "obligatorio": "opc",
+          "desc": "La del evento."
+        },
+        {
+          "nombre": "Fecha por deporte",
+          "tipo": "fecha",
+          "obligatorio": "opc",
+          "desc": "La excepción, antes o después de la general."
+        },
+        {
+          "nombre": "Lote de excepción",
+          "tipo": "lista",
+          "obligatorio": "auto",
+          "desc": "Individual o por deporte, para quien lo necesita antes."
+        },
+        {
+          "nombre": "Estado del lote",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "reglas": "Un fallo es del sistema: se reintenta solo lo fallido.",
+          "desc": "Generando, completado o fallido."
+        }
+      ]
+    },
+    {
+      "id": "validacion",
+      "grupo": "validacion",
+      "titulo": "Validación en la puerta",
+      "desc": "Cada vez que se escanea un carné.",
+      "hu": [
+        "HU-AC-14"
+      ],
+      "campos": [
+        {
+          "nombre": "Persona",
+          "tipo": "texto",
+          "obligatorio": "auto"
+        },
+        {
+          "nombre": "Permiso y etiqueta",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "desc": "Solo los que tienen quien valida y la persona."
+        },
+        {
+          "nombre": "Resultado",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "desc": "Concedida o denegada."
+        },
+        {
+          "nombre": "Motivo",
+          "tipo": "texto",
+          "obligatorio": "auto",
+          "desc": "Fuera de fecha o tope alcanzado."
+        },
+        {
+          "nombre": "Quién y cuándo",
+          "tipo": "auto",
+          "obligatorio": "auto"
+        }
+      ],
+      "relaciones": [
+        "Validación → tope del tipo de la persona.",
+        "Acreditación inactiva → no se valida."
+      ]
+    },
+    {
+      "id": "movimiento",
+      "grupo": "auditoria",
+      "titulo": "Movimiento de auditoría",
+      "desc": "Todo lo que pasa en el evento, en una sola lista.",
+      "campos": [
+        {
+          "nombre": "Fuente",
+          "tipo": "lista",
+          "obligatorio": "auto",
+          "desc": "Acreditación, Entrega, Registro, Validación, Certificados o Usuarios."
+        },
+        {
+          "nombre": "Persona",
+          "tipo": "texto",
+          "obligatorio": "auto",
+          "desc": "Nombre y documento; con delegación, deporte, categoría y sexo."
+        },
+        {
+          "nombre": "Autor",
+          "tipo": "texto",
+          "obligatorio": "auto"
+        },
+        {
+          "nombre": "Resultado y detalle",
+          "tipo": "texto",
+          "obligatorio": "auto"
+        },
+        {
+          "nombre": "Fecha",
+          "tipo": "fecha",
+          "obligatorio": "auto",
+          "desc": "Se filtra por rango."
+        }
+      ],
+      "relaciones": [
+        "Movimiento → lote, registro o validación de origen."
       ]
     }
   ]

@@ -58,7 +58,8 @@
         "HU-AC-04",
         "HU-AC-05",
         "HU-AC-06"
-      ]
+      ],
+      "rol": "gestor"
     },
     "resumen-todos": {
       "grupo": "resumen",
@@ -93,7 +94,8 @@
         "HU-AC-04",
         "HU-AC-05",
         "HU-AC-06"
-      ]
+      ],
+      "rol": "gestor"
     },
     "permisos": {
       "grupo": "parametrizacion",
@@ -117,7 +119,8 @@
         "No pudimos cargar los permisos",
         "Sin permisos",
         "Con permisos"
-      ]
+      ],
+      "rol": "gestor"
     },
     "tipos": {
       "grupo": "parametrizacion",
@@ -140,7 +143,8 @@
         "Cargando parametrizaciones",
         "No pudimos cargar los tipos de acreditado",
         "Con tipos"
-      ]
+      ],
+      "rol": "gestor"
     },
     "gestion": {
       "grupo": "entrega",
@@ -169,7 +173,8 @@
       ],
       "hu": [
         "HU-AC-07"
-      ]
+      ],
+      "rol": "gestor"
     },
     "lista": {
       "grupo": "entrega",
@@ -198,28 +203,8 @@
       ],
       "hu": [
         "HU-AC-08"
-      ]
-    },
-    "evento": {
-      "grupo": "entrega",
-      "titulo": "Acreditados del evento",
-      "app": "acreditaciones",
-      "plataforma": "web",
-      "pantalla": "evento",
-      "para": "Las acreditaciones emitidas, leídas del módulo de acreditación.",
-      "contiene": [
-        "Buscador",
-        "Tabla con nombre, documento, tipo, delegación, permisos, usos, fecha de emisión, entrega y estado"
       ],
-      "acciones": [
-        "Acreditar persona",
-        "Buscar"
-      ],
-      "estados": [
-        "Cargando acreditados",
-        "No pudimos cargar los acreditados",
-        "Con acreditados"
-      ]
+      "rol": "gestor"
     },
     "lotes": {
       "grupo": "entrega",
@@ -245,51 +230,8 @@
       ],
       "hu": [
         "HU-AC-08"
-      ]
-    },
-    "historial": {
-      "grupo": "entrega",
-      "titulo": "Historial de movimientos",
-      "app": "acreditaciones",
-      "plataforma": "web",
-      "pantalla": "historial",
-      "para": "Consultar los movimientos de cada acreditación.",
-      "contiene": [
-        "Encabezado «Lista de acreditados» (el menú dice «Historial de movimientos»)",
-        "Buscador por nombre o documento",
-        "Aviso de datos de ejemplo: el servicio no existe todavía"
       ],
-      "acciones": [
-        "Buscar",
-        "Abrir el historial de una acreditación"
-      ],
-      "estados": [
-        "Cargando movimientos",
-        "Con movimientos"
-      ]
-    },
-    "validar": {
-      "grupo": "validacion",
-      "titulo": "Validar acceso",
-      "app": "acreditaciones",
-      "plataforma": "web",
-      "pantalla": "validar",
-      "para": "Lee el carnet en la puerta y consume el permiso.",
-      "contiene": [
-        "Lectura del carnet: código del QR y observación opcional",
-        "Lecturas registradas: fecha, acreditación, permiso, resultado y observación",
-        "El backend solo registra las validaciones concedidas"
-      ],
-      "acciones": [
-        "Leer el carnet"
-      ],
-      "estados": [
-        "Cargando las lecturas",
-        "No pudimos cargar las lecturas",
-        "Aún no hay lecturas",
-        "Solo consulta: el usuario puede ver las lecturas, pero no validar",
-        "Con lecturas"
-      ]
+      "rol": "gestor"
     },
     "accesos": {
       "grupo": "validacion",
@@ -309,7 +251,8 @@
       "estados": [
         "Cargando accesos",
         "Con accesos"
-      ]
+      ],
+      "rol": "validador"
     },
     "registros-externo": {
       "grupo": "externo",
@@ -337,7 +280,8 @@
       "hu": [
         "HU-AC-09",
         "HU-AC-10"
-      ]
+      ],
+      "rol": "externo"
     },
     "usuarios": {
       "grupo": "perfil",
@@ -349,7 +293,7 @@
       "contiene": [
         "Lista de usuarios con rol y estado",
         "Modal de creación en pasos: datos, evento y permisos, acreditación",
-        "Punto rojo en el panel si falta la foto de quien se acredita"
+        "Punto rojo junto al nombre del gestor si le falta la foto"
       ],
       "acciones": [
         "Crear o editar un usuario",
@@ -364,7 +308,8 @@
       "hu": [
         "HU-AC-11",
         "HU-AC-13"
-      ]
+      ],
+      "rol": "gestor"
     },
     "perfil-usuario": {
       "grupo": "perfil",
@@ -390,7 +335,8 @@
       ],
       "hu": [
         "HU-AC-13"
-      ]
+      ],
+      "rol": "gestor"
     },
     "mi-perfil": {
       "grupo": "perfil",
@@ -417,7 +363,8 @@
       ],
       "hu": [
         "HU-AC-12"
-      ]
+      ],
+      "rol": "externo"
     },
     "perfil-validador": {
       "grupo": "perfil",
@@ -442,7 +389,8 @@
       "hu": [
         "HU-AC-12",
         "HU-AC-14"
-      ]
+      ],
+      "rol": "validador"
     },
     "escanear": {
       "grupo": "validacion",
@@ -467,7 +415,44 @@
       ],
       "hu": [
         "HU-AC-14"
-      ]
+      ],
+      "rol": "validador"
+    },
+    "categorias": {
+      "grupo": "parametrizacion",
+      "titulo": "Categorías",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "categorias",
+      "para": "Definir las categorías del evento.",
+      "rol": "gestor"
+    },
+    "formularios": {
+      "grupo": "parametrizacion",
+      "titulo": "Formularios de registro",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "formularios",
+      "para": "Armar los formularios con los que se registran los acreditados.",
+      "rol": "gestor"
+    },
+    "certificados": {
+      "grupo": "entrega",
+      "titulo": "Certificados",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "certificados",
+      "para": "Generar y descargar los certificados por lote.",
+      "rol": "gestor"
+    },
+    "auditoria": {
+      "grupo": "entrega",
+      "titulo": "Auditoría del evento",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "auditoria",
+      "para": "Consultar los movimientos del evento y descargarlos.",
+      "rol": "gestor"
     }
   }
 }

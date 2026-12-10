@@ -12,7 +12,259 @@ window.PROYECTOS = [
     "nombre": "Acreditaciones",
     "fase": "Acreditaciones",
     "etiqueta": "Ministerio del Deporte",
-    "roles": [],
+    "roles": [
+      {
+        "id": "gestor",
+        "etiqueta": "Gestor de acreditaciones",
+        "ini": "GA",
+        "desc": "Parametriza usuarios, permisos y tipos",
+        "puede": [
+          "resumen",
+          "resumen-informe",
+          "permisos-acceso",
+          "categorias",
+          "tipos",
+          "formularios",
+          "crear-equipo",
+          "crear-externos",
+          "matriz",
+          "se-acredita",
+          "ver-equipo",
+          "registro-manual",
+          "revisar-registros",
+          "foto-propia",
+          "generar-lotes",
+          "entregar",
+          "certificados-fechas",
+          "certificados-descargar",
+          "validar-puerta",
+          "ver-accesos",
+          "auditoria"
+        ]
+      },
+      {
+        "id": "operador",
+        "etiqueta": "Operador de acreditaciones",
+        "ini": "OA",
+        "desc": "Entrega y gestiona operadores externos",
+        "puede": [
+          "resumen",
+          "resumen-informe",
+          "formularios",
+          "crear-externos",
+          "matriz",
+          "ver-equipo",
+          "registro-manual",
+          "revisar-registros",
+          "foto-propia",
+          "generar-lotes",
+          "entregar",
+          "certificados-descargar",
+          "validar-puerta",
+          "ver-accesos"
+        ]
+      },
+      {
+        "id": "externo",
+        "etiqueta": "Operador externo",
+        "ini": "OE",
+        "desc": "Registra acreditados de su delegación",
+        "puede": [
+          "registrar-su-gente",
+          "enlace",
+          "revisar-registros",
+          "eliminar-registro",
+          "foto-propia",
+          "avisos"
+        ]
+      },
+      {
+        "id": "invitado",
+        "etiqueta": "Persona invitada",
+        "ini": "PI",
+        "desc": "Se registra desde el enlace, sin iniciar sesión",
+        "puede": [
+          "registrarse-enlace"
+        ]
+      },
+      {
+        "id": "validador",
+        "etiqueta": "Validador",
+        "ini": "VA",
+        "desc": "Escanea y valida accesos",
+        "puede": [
+          "foto-propia",
+          "validar-puerta",
+          "ver-accesos"
+        ]
+      }
+    ],
+    "capacidades": [
+      {
+        "id": "resumen",
+        "etiqueta": "Ver el Resumen del evento (datos de hoy y todos los datos)",
+        "grupo": "Resumen de avance",
+        "origen": "HU-AC-01 · HU-AC-02"
+      },
+      {
+        "id": "resumen-informe",
+        "etiqueta": "Descargar el informe del Resumen",
+        "grupo": "Resumen de avance",
+        "origen": "HU-AC-06"
+      },
+      {
+        "id": "permisos-acceso",
+        "etiqueta": "Crear permisos de acceso: zonas y servicios, sedes y etiquetas",
+        "grupo": "Parametrización",
+        "origen": "Acta del 24-nov con Danna"
+      },
+      {
+        "id": "categorias",
+        "etiqueta": "Crear categorías: organización, siglas y color del carné",
+        "grupo": "Parametrización",
+        "origen": "Criterio de diseño"
+      },
+      {
+        "id": "tipos",
+        "etiqueta": "Configurar tipos de acreditado con sus permisos y topes",
+        "grupo": "Parametrización",
+        "origen": "Decisión del 26-nov con Danna",
+        "desc": "Los de la delegación llegan de inscripción y se editan; los del evento y de Naowee se crean aquí."
+      },
+      {
+        "id": "formularios",
+        "etiqueta": "Crear formularios de registro",
+        "grupo": "Parametrización",
+        "origen": "Matriz de Usuarios · fila «Formularios de registro»"
+      },
+      {
+        "id": "crear-equipo",
+        "etiqueta": "Crear gestores, operadores y validadores",
+        "grupo": "Usuarios",
+        "origen": "Aclaración del 25-nov con Danna"
+      },
+      {
+        "id": "crear-externos",
+        "etiqueta": "Crear operadores externos con cupos y formulario",
+        "grupo": "Usuarios",
+        "origen": "Aclaración del 25-nov con Danna"
+      },
+      {
+        "id": "matriz",
+        "etiqueta": "Ajustar qué puede hacer cada usuario (el operador, solo a su equipo)",
+        "grupo": "Usuarios",
+        "origen": "Matriz de Usuarios",
+        "desc": "El gestor, a todos; el operador, a su equipo."
+      },
+      {
+        "id": "se-acredita",
+        "etiqueta": "Marcar que un usuario también se acredita",
+        "grupo": "Usuarios",
+        "origen": "HU-AC-11"
+      },
+      {
+        "id": "ver-equipo",
+        "etiqueta": "Ver el perfil y la gestión de otros usuarios (el operador, solo su equipo)",
+        "grupo": "Usuarios",
+        "origen": "HU-AC-13",
+        "desc": "El gestor ve a todos menos a otros gestores; el operador, a externos y validadores."
+      },
+      {
+        "id": "registro-manual",
+        "etiqueta": "Registrar a mano a una persona con foto validada",
+        "grupo": "Registro",
+        "origen": "HU-AC-07"
+      },
+      {
+        "id": "registrar-su-gente",
+        "etiqueta": "Registrar a su gente hasta llenar sus cupos",
+        "grupo": "Registro",
+        "origen": "HU-AC-09"
+      },
+      {
+        "id": "enlace",
+        "etiqueta": "Compartir el enlace del formulario para registros masivos",
+        "grupo": "Registro",
+        "origen": "HU-AC-09"
+      },
+      {
+        "id": "registrarse-enlace",
+        "etiqueta": "Registrarse con el enlace, sin iniciar sesión",
+        "grupo": "Registro",
+        "origen": "HU-AC-09"
+      },
+      {
+        "id": "revisar-registros",
+        "etiqueta": "Revisar documentos y mandar a acreditar (el externo, solo los suyos)",
+        "grupo": "Registro",
+        "origen": "HU-AC-09",
+        "desc": "El externo, sus registros; gestor y operador abren los de cualquier externo."
+      },
+      {
+        "id": "eliminar-registro",
+        "etiqueta": "Eliminar un registro para liberar el cupo",
+        "grupo": "Registro",
+        "origen": "HU-AC-10"
+      },
+      {
+        "id": "foto-propia",
+        "etiqueta": "Cargar su propia foto, si también se acredita",
+        "grupo": "Registro",
+        "origen": "HU-AC-12 · HU-AC-13",
+        "desc": "Solo si también se acredita. Externo y validador en «Mi perfil»; gestor y operador en su perfil de «Usuarios»."
+      },
+      {
+        "id": "avisos",
+        "etiqueta": "Recibir avisos en la campana",
+        "grupo": "Registro",
+        "origen": "Criterio de diseño"
+      },
+      {
+        "id": "generar-lotes",
+        "etiqueta": "Generar y descargar lotes de carnés",
+        "grupo": "Entrega",
+        "origen": "Matriz de Usuarios · fila «Generar acreditaciones»"
+      },
+      {
+        "id": "entregar",
+        "etiqueta": "Entregar, inactivar y reactivar con comentario",
+        "grupo": "Entrega",
+        "origen": "HU-AC-08"
+      },
+      {
+        "id": "certificados-fechas",
+        "etiqueta": "Fijar fechas y generar lotes de certificados",
+        "grupo": "Entrega",
+        "origen": "Matriz de Usuarios · fila «Certificados de participación»",
+        "desc": "El operador lo tiene apagado de fábrica; el gestor se lo puede dar."
+      },
+      {
+        "id": "certificados-descargar",
+        "etiqueta": "Descargar certificados de participación",
+        "grupo": "Entrega",
+        "origen": "Matriz de Usuarios · fila «Certificados de participación»"
+      },
+      {
+        "id": "validar-puerta",
+        "etiqueta": "Escanear el carné y validar en la puerta",
+        "grupo": "Validación",
+        "origen": "HU-AC-14",
+        "desc": "Solo los permisos que tiene quien valida y también la persona."
+      },
+      {
+        "id": "ver-accesos",
+        "etiqueta": "Consultar las validaciones (el validador, solo las suyas)",
+        "grupo": "Validación",
+        "origen": "HU-AC-14",
+        "desc": "Gestor y operador ven todas; el validador, las suyas."
+      },
+      {
+        "id": "auditoria",
+        "etiqueta": "Consultar y descargar la auditoría del evento",
+        "grupo": "Auditoría",
+        "origen": "Criterio de diseño"
+      }
+    ],
     "apps": [
       {
         "id": "acreditaciones",
@@ -20,7 +272,15 @@ window.PROYECTOS = [
         "sdk": "stencil",
         "casos": "casos/acreditaciones.js",
         "web": {
-          "inicio": "../../../mobile/apps/acreditaciones/index.html"
+          "inicio": "../../../mobile/apps/acreditaciones/index.html",
+          "roles": [
+            "gestor",
+            "operador",
+            "externo",
+            "invitado",
+            "validador"
+          ],
+          "rolInicial": "gestor"
         },
         "pantallas": [
           {
@@ -28,122 +288,197 @@ window.PROYECTOS = [
             "titulo": "Resumen · datos de hoy",
             "query": {
               "vista": "hoy"
-            }
+            },
+            "roles": [
+              "gestor",
+              "operador"
+            ]
           },
           {
             "id": "todos",
             "titulo": "Resumen · todos los datos",
             "query": {
               "vista": "todos"
-            }
+            },
+            "roles": [
+              "gestor",
+              "operador"
+            ]
+          },
+          {
+            "id": "usuarios",
+            "titulo": "Usuarios",
+            "query": {
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "gestor",
+              "operador"
+            ],
+            "hash": "#/usuarios"
           },
           {
             "id": "permisos",
             "titulo": "Permisos de acceso",
             "query": {
-              "ruta": "/parametrization/access-permissions"
-            }
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "gestor"
+            ],
+            "hash": "#/permisos"
+          },
+          {
+            "id": "categorias",
+            "titulo": "Categorías",
+            "query": {
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "gestor"
+            ],
+            "hash": "#/categorias"
           },
           {
             "id": "tipos",
             "titulo": "Tipos de acreditados",
             "query": {
-              "ruta": "/parametrization/accredited-types"
-            }
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "gestor"
+            ],
+            "hash": "#/tipos"
+          },
+          {
+            "id": "formularios",
+            "titulo": "Formularios de registro",
+            "query": {
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "gestor",
+              "operador"
+            ],
+            "hash": "#/formularios"
           },
           {
             "id": "gestion",
             "titulo": "Gestión de acreditables",
             "query": {
-              "ruta": "/delivery/enabled"
-            }
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "gestor",
+              "operador"
+            ],
+            "hash": "#/habilitados"
           },
           {
             "id": "lista",
             "titulo": "Lista de acreditados",
             "query": {
-              "ruta": "/delivery/accredited"
-            }
-          },
-          {
-            "id": "evento",
-            "titulo": "Acreditados del evento",
-            "query": {
-              "ruta": "/delivery/event-accredited"
-            }
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "gestor",
+              "operador"
+            ],
+            "hash": "#/acreditados"
           },
           {
             "id": "lotes",
-            "titulo": "Lotes de acreditaciones",
+            "titulo": "Lotes de carnets",
             "query": {
-              "ruta": "/delivery/card-batches"
-            }
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "gestor",
+              "operador"
+            ],
+            "hash": "#/lotesgen"
           },
           {
-            "id": "historial",
-            "titulo": "Historial de movimientos",
+            "id": "certificados",
+            "titulo": "Certificados",
             "query": {
-              "ruta": "/delivery/history"
-            }
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "gestor",
+              "operador"
+            ],
+            "hash": "#/certgen"
           },
           {
-            "id": "validar",
-            "titulo": "Validar acceso",
+            "id": "auditoria",
+            "titulo": "Auditoría del evento",
             "query": {
-              "ruta": "/validation/validate"
-            }
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "gestor"
+            ],
+            "hash": "#/auditoria"
           },
           {
             "id": "accesos",
-            "titulo": "Lista de accesos",
+            "titulo": "Control de accesos",
             "query": {
-              "ruta": "/validation/access-control"
-            }
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "gestor",
+              "operador",
+              "validador"
+            ],
+            "hash": "#/accesos"
           },
           {
-            "id": "usuarios",
-            "titulo": "Usuarios",
-            "hash": "#/usuarios",
+            "id": "escanear",
+            "titulo": "Escanear y validar",
             "query": {
-              "r": "/delivery/enabled",
-              "rol": "gestor"
-            }
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "gestor",
+              "operador",
+              "validador"
+            ],
+            "hash": "#/validador"
           },
           {
             "id": "registros",
             "titulo": "Registros del operador externo",
-            "hash": "#/registros",
             "query": {
-              "r": "/delivery/enabled",
-              "rol": "externo"
-            }
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "externo"
+            ],
+            "hash": "#/registros"
           },
           {
             "id": "miperfil",
             "titulo": "Mi perfil del operador externo",
-            "hash": "#/miperfil",
             "query": {
-              "r": "/delivery/enabled",
-              "rol": "externo"
-            }
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "externo"
+            ],
+            "hash": "#/miperfil"
           },
           {
             "id": "perfilvalidador",
             "titulo": "Mi perfil del validador",
-            "hash": "#/perfilvalidador",
             "query": {
-              "r": "/delivery/enabled",
-              "rol": "validador"
-            }
-          },
-          {
-            "id": "escanear",
-            "titulo": "Escanear y validar (app del validador)",
-            "hash": "#/validador",
-            "query": {
-              "r": "/delivery/enabled",
-              "rol": "validador"
-            }
+              "r": "/delivery/enabled"
+            },
+            "roles": [
+              "validador"
+            ],
+            "hash": "#/perfilvalidador"
           }
         ]
       }
@@ -154,8 +489,9 @@ window.PROYECTOS = [
       "fases": [
         {
           "id": "f1",
-          "nombre": "Acreditaciones",
-          "titulo": "Del Resumen al módulo completo",
+          "nombre": "Fase 1",
+          "actual": true,
+          "titulo": "Resumen de avance (PROD-97)",
           "pestanas": [
             {
               "id": "para",
@@ -168,10 +504,6 @@ window.PROYECTOS = [
               "etiqueta": "Historias",
               "seccion": "historias",
               "grupos": [
-                "parametrizacion",
-                "entrega",
-                "validacion",
-                "externo",
                 "resumen"
               ],
               "junta": [
@@ -185,33 +517,22 @@ window.PROYECTOS = [
               "etiqueta": "Superficie",
               "seccion": "superficie",
               "grupos": [
-                "resumen",
-                "entrega",
-                "externo",
-                "perfil",
-                "parametrizacion",
-                "validacion",
-                "modulo"
+                "resumen"
               ]
             },
             {
-              "id": "flujos",
+              "id": "flujos-avance",
               "etiqueta": "Flujos",
               "seccion": "flujos",
-              "fuente": "docs/flujos.json"
+              "fuente": "docs/flujos-resumen.json"
             },
             {
               "id": "datos",
               "etiqueta": "Datos y reglas",
               "seccion": "datos",
-              "fuente": "docs/datos.json"
-            },
-            {
-              "id": "casos",
-              "etiqueta": "Casos del módulo",
-              "seccion": "casos",
+              "fuente": "docs/datos.json",
               "grupos": [
-                "modulo"
+                "resumen"
               ]
             },
             {
@@ -229,11 +550,144 @@ window.PROYECTOS = [
               "transversal": true
             }
           ]
+        },
+        {
+          "id": "f2",
+          "nombre": "Fase 2",
+          "titulo": "Módulo de acreditaciones",
+          "pestanas": [
+            {
+              "id": "para",
+              "etiqueta": "Para qué existe",
+              "seccion": "para",
+              "fuente": "docs/trabajos-modulo.json"
+            },
+            {
+              "id": "historias",
+              "etiqueta": "Historias",
+              "seccion": "historias",
+              "grupos": [
+                "parametrizacion",
+                "entrega",
+                "validacion",
+                "externo"
+              ],
+              "junta": [
+                {
+                  "seccion": "casos"
+                }
+              ]
+            },
+            {
+              "id": "superficie",
+              "etiqueta": "Superficie",
+              "seccion": "superficie",
+              "grupos": [
+                "parametrizacion",
+                "entrega",
+                "validacion",
+                "externo",
+                "perfil",
+                "modulo"
+              ]
+            },
+            {
+              "id": "flujos",
+              "etiqueta": "Flujos",
+              "seccion": "flujos",
+              "fuente": "docs/flujos-modulo.json"
+            },
+            {
+              "id": "datos",
+              "etiqueta": "Datos y reglas",
+              "seccion": "datos",
+              "fuente": "docs/datos.json",
+              "grupos": [
+                "parametrizacion",
+                "perfil",
+                "externo",
+                "gestion",
+                "validacion",
+                "auditoria"
+              ]
+            },
+            {
+              "id": "casos",
+              "etiqueta": "Casos del módulo",
+              "seccion": "casos",
+              "grupos": [
+                "modulo"
+              ]
+            },
+            {
+              "id": "sdk-app",
+              "etiqueta": "Demo → SDK App",
+              "url": "demo-sdk-app.html",
+              "final": true,
+              "transversal": true
+            }
+          ]
         }
       ]
     },
     "cambios": {
-      "pendiente": [],
+      "pendiente": [
+        {
+          "id": "CH-024",
+          "tipo": "ajuste",
+          "texto": "La documentación vuelve a dos fases con su selector: Fase 1 «Resumen de avance» (PROD-97) y Fase 2 «Módulo de acreditaciones»; cada pestaña muestra solo lo de su fase",
+          "ambito": "documentacion",
+          "detalle": "Las historias del refinamiento con Danna (HU-AC-07 a 14) quedan en la Fase 2 y los flujos se parten en uno por fase",
+          "donde": "Documentación › Fase 1 · Fase 2",
+          "fecha": "2026-12-10"
+        },
+        {
+          "id": "CH-025",
+          "tipo": "ajuste",
+          "texto": "El perfil se elige en «Ver como» del marco (gestor, operador, operador externo, persona invitada y validador); el avatar del encabezado queda solo informativo",
+          "donde": "Ver como · Encabezado",
+          "fecha": "2026-12-10"
+        },
+        {
+          "id": "CH-026",
+          "tipo": "arreglo",
+          "texto": "Las pantallas propias ocupan todo el ancho bajo el encabezado; filas del Resumen a 16 px, fila de evento clicable entera y aviso de foto del gestor en su fila de Usuarios",
+          "donde": "Shell · Resumen · Eventos · Usuarios",
+          "fecha": "2026-12-10"
+        },
+        {
+          "id": "CH-028",
+          "tipo": "nuevo",
+          "texto": "Mapa de roles en las dos fases y matriz de capacidades de los cinco perfiles, sacada de los permisos reales de la demo",
+          "ambito": "documentacion",
+          "detalle": "Fase 1: quién mueve a la persona entre los estados del Resumen. Fase 2: quién hace qué en cada etapa del módulo, con su propia pestaña «Para qué existe».",
+          "donde": "Documentación › Para qué existe · Roles",
+          "fecha": "2026-12-10"
+        },
+        {
+          "id": "CH-030",
+          "tipo": "ajuste",
+          "texto": "El panel lista las pantallas del menú actual, cada una solo para los perfiles que la ven (suman Categorías, Formularios, Certificados y Auditoría; salen Acreditados del evento, Historial y Validar acceso); ninguna fuerza el perfil",
+          "donde": "Panel › Pantallas · Documentación › Superficie",
+          "fecha": "2026-12-10"
+        },
+        {
+          "id": "CH-031",
+          "tipo": "ajuste",
+          "texto": "Datos y reglas pasa de 6 a 25 entidades: indicadores e informe del Resumen y todo el módulo, de permisos de acceso a auditoría; historias de un solo rol marcadas y Base técnica al día con los perfiles",
+          "ambito": "documentacion",
+          "donde": "Documentación › Datos y reglas · Historias · Base técnica",
+          "fecha": "2026-12-10"
+        },
+        {
+          "id": "CH-032",
+          "tipo": "arreglo",
+          "texto": "Capturas de la documentación regeneradas con la demo actual: 31, a resolución completa y en WebP, ya cargadas y sin animación a medias",
+          "ambito": "documentacion",
+          "donde": "Documentación › Superficie y Flujos",
+          "fecha": "2026-12-10"
+        }
+      ],
       "versiones": [
         {
           "version": "0.3.1",

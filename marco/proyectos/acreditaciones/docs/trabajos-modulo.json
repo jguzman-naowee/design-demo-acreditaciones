@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../motor/schema/docs/trabajos.schema.json",
+  "titulo": "Para qué existe",
+  "sub": "El módulo de acreditaciones contado en lo que cada rol tiene que lograr, del evento parametrizado a la puerta.",
+  "fondo": {
+    "titulo": "Un solo lugar para todo el ciclo del carné",
+    "texto": "Parametrizar el evento, registrar a quien se acredita, generar y entregar los carnés, emitir certificados y validar en la puerta, con quién hizo qué y cuándo. Cinco roles se reparten el trabajo; ninguno ve más de lo que le toca.",
+    "fuente": "Refinamiento con Danna (24, 25 y 26-nov y 9-dic-2026)"
+  },
+  "mapa": {
+    "titulo": "Quién hace qué en el módulo",
+    "sub": "Las etapas por las que pasa un evento en el módulo y lo que hace cada rol en cada una. Una celda vacía es que ese rol no interviene.",
+    "roles": [
+      {
+        "id": "gestor",
+        "etiqueta": "Gestor de acreditaciones"
+      },
+      {
+        "id": "operador",
+        "etiqueta": "Operador de acreditaciones"
+      },
+      {
+        "id": "externo",
+        "etiqueta": "Operador externo"
+      },
+      {
+        "id": "invitado",
+        "etiqueta": "Persona invitada"
+      },
+      {
+        "id": "validador",
+        "etiqueta": "Validador"
+      }
+    ],
+    "etapas": [
+      {
+        "id": "parametrizar",
+        "etiqueta": "Parametrizar el evento",
+        "grupo": "parametrizacion",
+        "hace": {
+          "gestor": "Crea permisos de acceso, categorías y tipos de acreditado con sus topes.",
+          "operador": "Crea formularios de registro."
+        }
+      },
+      {
+        "id": "equipo",
+        "etiqueta": "Armar el equipo",
+        "grupo": "perfil",
+        "hace": {
+          "gestor": "Crea operadores, validadores y externos, ajusta qué puede cada uno y marca quién también se acredita.",
+          "operador": "Crea operadores externos con cupos y formulario.",
+          "externo": "Recibe su acceso, sus cupos y su formulario.",
+          "validador": "Recibe su acceso y los permisos que puede validar."
+        }
+      },
+      {
+        "id": "registro",
+        "etiqueta": "Registrar personas",
+        "grupo": "externo",
+        "hace": {
+          "gestor": "Registra a mano al personal del evento, con foto.",
+          "operador": "Registra a mano al personal del evento, con foto.",
+          "externo": "Registra a su gente a mano o con el enlace; elimina registros para liberar cupo.",
+          "invitado": "Se registra con el enlace, sin iniciar sesión.",
+          "validador": "Si también se acredita, carga su foto en «Mi perfil»."
+        }
+      },
+      {
+        "id": "revision",
+        "etiqueta": "Revisar y mandar a acreditar",
+        "grupo": "externo",
+        "hace": {
+          "gestor": "Abre los registros de cualquier operador externo.",
+          "operador": "Abre los registros de cualquier operador externo.",
+          "externo": "Aprueba o rechaza cada documento; al aprobar todo, la persona pasa a acreditar.",
+          "invitado": "Si le rechazan un documento, lo vuelve a cargar."
+        }
+      },
+      {
+        "id": "carnes",
+        "etiqueta": "Generar y entregar carnés",
+        "grupo": "entrega",
+        "hace": {
+          "gestor": "Genera lotes por grupo, descarga el PDF y entrega con comentario; inactiva y reactiva.",
+          "operador": "Genera lotes por grupo, descarga el PDF y entrega con comentario; inactiva y reactiva.",
+          "externo": "Ya no puede eliminar a quien mandó a acreditar."
+        }
+      },
+      {
+        "id": "certificados",
+        "etiqueta": "Certificados de participación",
+        "grupo": "entrega",
+        "hace": {
+          "gestor": "Fija la fecha general y las excepciones por deporte; genera lotes de excepción.",
+          "operador": "Descarga los certificados; fijar fechas y generar, solo si el gestor se lo da."
+        }
+      },
+      {
+        "id": "puerta",
+        "etiqueta": "Validar en la puerta",
+        "grupo": "validacion",
+        "hace": {
+          "gestor": "Puede escanear y consulta todas las validaciones.",
+          "operador": "Puede escanear y consulta todas las validaciones.",
+          "validador": "Escanea el carné y valida solo lo que tiene asignado, con sus etiquetas y topes."
+        }
+      },
+      {
+        "id": "auditoria",
+        "etiqueta": "Auditar",
+        "grupo": "auditoria",
+        "hace": {
+          "gestor": "Consulta quién hizo qué en todas las fuentes y descarga el reporte."
+        }
+      }
+    ]
+  },
+  "trabajos": [
+    {
+      "id": "M1",
+      "titulo": "Dejar el evento listo para acreditar",
+      "cuando": "se prepara el evento",
+      "quiero": "definir permisos de acceso, categorías, tipos de acreditado y formularios de registro",
+      "para": "que cada carné diga a dónde entra la persona y qué servicios usa",
+      "bien": "Cada tipo trae sus permisos y topes, y la puerta los respeta sin configurarlos otra vez.",
+      "fuente": "Acta del 24-nov y decisión del 26-nov con Danna",
+      "vistas": [
+        "permisos",
+        "categorias",
+        "tipos",
+        "formularios"
+      ]
+    },
+    {
+      "id": "M2",
+      "titulo": "Repartir el trabajo sin perder el control",
+      "cuando": "registran y validan más personas de las que parametrizan",
+      "quiero": "crear usuarios por perfil y ajustar qué puede hacer cada uno",
+      "para": "delegar el registro y la puerta sin dar acceso a todo",
+      "bien": "El gestor ve y ajusta a todos; el operador, solo a su equipo.",
+      "fuente": "Aclaración del 25-nov con Danna",
+      "hu": [
+        "HU-AC-11",
+        "HU-AC-13"
+      ],
+      "vistas": [
+        "usuarios",
+        "perfil-usuario"
+      ]
+    },
+    {
+      "id": "M3",
+      "titulo": "Recibir a cada persona por el canal que le toca",
+      "cuando": "llega personal del evento que no viene de inscripción",
+      "quiero": "registrarlo a mano, por un operador externo o con un enlace público",
+      "para": "que nadie quede por fuera y nadie supere los cupos",
+      "bien": "La foto se valida sola y el operador externo no pasa de sus cupos.",
+      "fuente": "Ajustes con Danna, 9-dic-2026",
+      "hu": [
+        "HU-AC-07",
+        "HU-AC-09",
+        "HU-AC-10",
+        "HU-AC-12"
+      ],
+      "vistas": [
+        "gestion",
+        "registros-externo",
+        "mi-perfil"
+      ]
+    },
+    {
+      "id": "M4",
+      "titulo": "Entregar el carné con trazabilidad",
+      "cuando": "las personas ya están listas",
+      "quiero": "generar lotes por grupo, imprimirlos y entregarlos",
+      "para": "saber quién recibió qué y cuándo",
+      "bien": "Cada entrega, inactivación o reactivación queda con quién, cuándo y su comentario.",
+      "fuente": "HU-AC-08",
+      "hu": [
+        "HU-AC-08"
+      ],
+      "vistas": [
+        "gestion",
+        "lotes",
+        "lista"
+      ]
+    },
+    {
+      "id": "M5",
+      "titulo": "Dar el certificado de participación a tiempo",
+      "cuando": "termina la participación de cada deporte",
+      "quiero": "fijar una fecha general y excepciones por deporte",
+      "para": "que cada persona lo descargue desde su acreditación sin pedirlo",
+      "bien": "El certificado aparece en su fecha; las excepciones se generan antes por lote.",
+      "fuente": "Criterio de diseño",
+      "vistas": [
+        "certificados"
+      ]
+    },
+    {
+      "id": "M6",
+      "titulo": "Controlar el acceso en la puerta",
+      "cuando": "la persona llega a una zona o a un servicio",
+      "quiero": "escanear su carné y ver solo lo que puedo validar",
+      "para": "dejar pasar o negar con un motivo claro",
+      "bien": "Se respetan etiquetas y topes, y queda registrada la validación concedida o denegada.",
+      "fuente": "HU-AC-14",
+      "hu": [
+        "HU-AC-14"
+      ],
+      "vistas": [
+        "escanear",
+        "accesos",
+        "perfil-validador"
+      ]
+    },
+    {
+      "id": "M7",
+      "titulo": "Responder quién hizo qué",
+      "cuando": "hay un reclamo o una revisión del evento",
+      "quiero": "ver en un solo lugar los movimientos de acreditación, entrega, registro, validación, certificados y usuarios",
+      "para": "reconstruir la historia de una persona sin pedirla a cada equipo",
+      "bien": "Se filtra por persona, fuente, autor y fecha, y se descarga el reporte.",
+      "fuente": "Criterio de diseño",
+      "vistas": [
+        "auditoria"
+      ]
+    }
+  ]
+}

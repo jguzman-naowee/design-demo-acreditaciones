@@ -31,6 +31,7 @@
     {
       "id": "HU-AC-11",
       "grupo": "parametrizacion",
+      "rol": "gestor",
       "titulo": "Parametrizar que un usuario también se acredita",
       "como": "gestor",
       "quiero": "marcar a un usuario como persona que también se acredita en el evento",
@@ -159,6 +160,7 @@
     {
       "id": "HU-AC-14",
       "grupo": "validacion",
+      "rol": "validador",
       "titulo": "Ver mi perfil de validador como el de los demás",
       "como": "validador",
       "quiero": "ver mis datos de la plataforma con el mismo formato que los demás perfiles",
@@ -180,6 +182,7 @@
     {
       "id": "HU-AC-09",
       "grupo": "externo",
+      "rol": "externo",
       "titulo": "Registrar acreditados como operador externo",
       "como": "operador externo",
       "quiero": "registrar a las personas de mi delegación con el formulario que me asignó el gestor",
@@ -203,6 +206,7 @@
     {
       "id": "HU-AC-10",
       "grupo": "externo",
+      "rol": "externo",
       "titulo": "Eliminar un registro para liberar el cupo",
       "como": "operador externo",
       "quiero": "eliminar el registro de alguien que decidió no participar",

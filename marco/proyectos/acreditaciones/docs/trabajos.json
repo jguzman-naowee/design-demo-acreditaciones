@@ -7,6 +7,105 @@
     "texto": "Hoy el seguimiento de acreditaciones se lleva en una planilla que no coincide con la base (Baloncesto Juvenil: 167 en la planilla frente a 157 generadas reales) y no deja ver en qué paso se frena cada deporte ni quién debe destrabarlo.",
     "fuente": "PROD-97 · Resumen de acreditaciones"
   },
+  "mapa": {
+    "titulo": "Del inscrito al carné entregado",
+    "sub": "Cada columna es un estado que cuenta el Resumen; cada fila, lo que hace cada rol para mover a la persona al siguiente.",
+    "roles": [
+      {
+        "id": "gestor",
+        "etiqueta": "Gestor de acreditaciones"
+      },
+      {
+        "id": "operador",
+        "etiqueta": "Operador de acreditaciones"
+      },
+      {
+        "id": "externo",
+        "etiqueta": "Operador externo"
+      },
+      {
+        "id": "invitado",
+        "etiqueta": "Persona invitada"
+      },
+      {
+        "id": "validador",
+        "etiqueta": "Validador"
+      }
+    ],
+    "etapas": [
+      {
+        "id": "inscrito",
+        "etiqueta": "Inscrito",
+        "cuando": "La delegación, en inscripción; el personal del evento, en este módulo",
+        "hace": {
+          "gestor": "Registra a mano al personal del evento, con foto.",
+          "operador": "Registra a mano al personal del evento y crea operadores externos con cupos.",
+          "externo": "Registra a su gente a mano o con el enlace, hasta llenar sus cupos.",
+          "invitado": "Llena el formulario del enlace, sin iniciar sesión."
+        }
+      },
+      {
+        "id": "documentacion",
+        "etiqueta": "Por revisar documentación",
+        "cuando": "Lo destraba la delegación o el operador externo",
+        "hace": {
+          "gestor": "Ve en el Resumen cuántos faltan por deporte y delegación.",
+          "operador": "Abre y revisa los registros de cualquier operador externo.",
+          "externo": "Aprueba o rechaza cada documento, con motivo.",
+          "invitado": "Si le rechazan un documento, lo vuelve a cargar."
+        }
+      },
+      {
+        "id": "listo",
+        "etiqueta": "Listo sin acreditar",
+        "cuando": "Lo destraba Naowee",
+        "hace": {
+          "gestor": "Lo ve en «Gestión de acreditables», agrupado por delegación, deporte, categoría y rama.",
+          "operador": "Lo ve en «Gestión de acreditables», igual que el gestor.",
+          "externo": "Al aprobar todo, el registro pasa a «Enviado a acreditar».",
+          "validador": "Si también se acredita, carga su foto en «Mi perfil» y pasa solo."
+        }
+      },
+      {
+        "id": "generada",
+        "etiqueta": "Generada",
+        "cuando": "Acreditación activa",
+        "hace": {
+          "gestor": "Genera el lote del grupo (parte 1, parte 2…) a medida que llegan personas.",
+          "operador": "Genera lotes; puede inactivar y reactivar.",
+          "externo": "Ya no puede eliminar el registro: debe hablar con el coordinador."
+        }
+      },
+      {
+        "id": "impresa",
+        "etiqueta": "Impresa",
+        "cuando": "El carné está en un lote terminado",
+        "hace": {
+          "gestor": "Descarga el PDF del lote para imprimirlo.",
+          "operador": "Descarga el PDF del lote para imprimirlo."
+        }
+      },
+      {
+        "id": "entregada",
+        "etiqueta": "Entregada",
+        "cuando": "La acreditación tiene fecha de entrega",
+        "hace": {
+          "gestor": "Entrega por lote o por persona, con comentario opcional.",
+          "operador": "Entrega por lote o por persona, con comentario opcional."
+        }
+      },
+      {
+        "id": "puerta",
+        "etiqueta": "En la puerta",
+        "cuando": "No cuenta en el Resumen",
+        "hace": {
+          "gestor": "Puede escanear y consulta todas las validaciones.",
+          "operador": "Puede escanear y consulta todas las validaciones.",
+          "validador": "Escanea el carné y valida solo los permisos que tiene asignados."
+        }
+      }
+    ]
+  },
   "trabajos": [
     {
       "id": "T1",
