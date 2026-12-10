@@ -589,7 +589,7 @@ window.PROYECTOS = [
                 "validacion",
                 "externo",
                 "perfil",
-                "modulo"
+                "auditoria"
               ]
             },
             {
