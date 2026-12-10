@@ -22,6 +22,10 @@
       "titulo": "Operador externo"
     },
     {
+      "id": "auditoria",
+      "titulo": "Auditoría"
+    },
+    {
       "id": "perfil",
       "titulo": "Usuarios, Mi perfil y foto"
     }
@@ -467,6 +471,105 @@
       ],
       "hu": [
         "HU-AC-14"
+      ]
+    },
+    "categorias": {
+      "grupo": "parametrizacion",
+      "titulo": "Categorías de acreditación",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "categorias",
+      "para": "Define cada organización con sus siglas y su color: la franja del carné.",
+      "contiene": [
+        "Catálogo con siglas, color y cuántos tipos la usan",
+        "Vista previa de la franja"
+      ],
+      "acciones": [
+        "Crear una categoría",
+        "Editar siglas y color",
+        "Activar o inactivar"
+      ],
+      "estados": [
+        "Sin categorías",
+        "Con categorías"
+      ],
+      "hu": [
+        "HU-AC-17"
+      ]
+    },
+    "formularios": {
+      "grupo": "parametrizacion",
+      "titulo": "Formularios de registro",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "formularios",
+      "para": "Arma los formularios que usan los operadores externos para registrar a su gente.",
+      "contiene": [
+        "Catálogo con número de preguntas, última modificación y estado",
+        "Constructor de preguntas con vista previa en vivo"
+      ],
+      "acciones": [
+        "Nuevo formulario",
+        "Agregar pregunta (abierta, selector o archivo)",
+        "Validar con IA por documento",
+        "Editar, duplicar o inactivar"
+      ],
+      "estados": [
+        "Sin formularios",
+        "Con formularios"
+      ],
+      "hu": [
+        "HU-AC-19"
+      ]
+    },
+    "certificados": {
+      "grupo": "entrega",
+      "titulo": "Certificados de participación",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "certificados",
+      "para": "Programa cuándo se descargan los certificados y genera lotes antes de la fecha.",
+      "contiene": [
+        "Fechas de entrega general y por deporte",
+        "Lotes de generación manual",
+        "Certificados vigentes"
+      ],
+      "acciones": [
+        "Guardar fechas",
+        "Generar lote por deporte o individual",
+        "Descargar el lote"
+      ],
+      "estados": [
+        "Sin lotes",
+        "Con lotes en «Completado»"
+      ],
+      "hu": [
+        "HU-AC-25"
+      ]
+    },
+    "auditoria": {
+      "grupo": "auditoria",
+      "titulo": "Auditoría del evento",
+      "app": "acreditaciones",
+      "plataforma": "web",
+      "pantalla": "auditoria",
+      "para": "Reúne todo lo que pasó en el evento, quién lo hizo y cuándo.",
+      "contiene": [
+        "Cuatro tarjetas de resumen",
+        "Tabla de movimientos",
+        "Panel de filtros"
+      ],
+      "acciones": [
+        "Buscar por nombre o documento",
+        "Filtrar por fuente, autor, resultado, delegación, deporte, categoría, sexo y fecha",
+        "Descargar el reporte en CSV"
+      ],
+      "estados": [
+        "Sin filtros",
+        "Filtrado"
+      ],
+      "hu": [
+        "HU-AC-26"
       ]
     }
   }

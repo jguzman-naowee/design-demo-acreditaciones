@@ -144,6 +144,42 @@ window.PROYECTOS = [
               "r": "/delivery/enabled",
               "rol": "validador"
             }
+          },
+          {
+            "id": "categorias",
+            "titulo": "Categorías de acreditación",
+            "hash": "#/categorias",
+            "query": {
+              "r": "/delivery/enabled",
+              "rol": "gestor"
+            }
+          },
+          {
+            "id": "formularios",
+            "titulo": "Formularios de registro",
+            "hash": "#/formularios",
+            "query": {
+              "r": "/delivery/enabled",
+              "rol": "gestor"
+            }
+          },
+          {
+            "id": "certificados",
+            "titulo": "Certificados de participación",
+            "hash": "#/certgen",
+            "query": {
+              "r": "/delivery/enabled",
+              "rol": "gestor"
+            }
+          },
+          {
+            "id": "auditoria",
+            "titulo": "Auditoría del evento",
+            "hash": "#/auditoria",
+            "query": {
+              "r": "/delivery/enabled",
+              "rol": "gestor"
+            }
           }
         ]
       }
@@ -171,13 +207,9 @@ window.PROYECTOS = [
                 "parametrizacion",
                 "entrega",
                 "validacion",
+                "auditoria",
                 "externo",
                 "resumen"
-              ],
-              "junta": [
-                {
-                  "seccion": "casos"
-                }
               ]
             },
             {
@@ -191,7 +223,7 @@ window.PROYECTOS = [
                 "perfil",
                 "parametrizacion",
                 "validacion",
-                "modulo"
+                "auditoria"
               ]
             },
             {
@@ -205,14 +237,6 @@ window.PROYECTOS = [
               "etiqueta": "Datos y reglas",
               "seccion": "datos",
               "fuente": "docs/datos.json"
-            },
-            {
-              "id": "casos",
-              "etiqueta": "Casos del módulo",
-              "seccion": "casos",
-              "grupos": [
-                "modulo"
-              ]
             },
             {
               "id": "tecnica",
