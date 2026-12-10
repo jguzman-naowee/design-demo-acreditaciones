@@ -2,20 +2,20 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
-## Sin publicar
+## v0.4.0 · 2026-12-10
 
 ### Demo
 
-- `CH-030` **Ajuste**: El panel lista las pantallas del menú actual, cada una solo para los perfiles que la ven (suman Categorías, Formularios, Certificados y Auditoría; salen Acreditados del evento, Historial y Validar acceso); ninguna fuerza el perfil · **Dónde:** Panel › Pantallas · Documentación › Superficie · 2026-12-10
-- `CH-026` **Arreglo**: Las pantallas propias ocupan todo el ancho bajo el encabezado; filas del Resumen a 16 px, fila de evento clicable entera y aviso de foto del gestor en su fila de Usuarios · **Dónde:** Shell · Resumen · Eventos · Usuarios · 2026-12-10
-- `CH-025` **Ajuste**: El perfil se elige en «Ver como» del marco (gestor, operador, operador externo, persona invitada y validador); el avatar del encabezado queda solo informativo · **Dónde:** Ver como · Encabezado · 2026-12-10
+- `CH-030` **Ajuste**: El panel lista las pantallas del menú actual, cada una solo para los perfiles que la ven (suman Categorías, Formularios, Certificados y Auditoría; salen Acreditados del evento, Historial y Validar acceso); ninguna fuerza el perfil · **Dónde:** Panel › Pantallas · Documentación › Superficie · 2026-12-10 · código en GitHub: [c1a9cc0](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/c1a9cc0)
+- `CH-026` **Arreglo**: Las pantallas propias ocupan todo el ancho bajo el encabezado; filas del Resumen a 16 px, fila de evento clicable entera y aviso de foto del gestor en su fila de Usuarios · **Dónde:** Shell · Resumen · Eventos · Usuarios · 2026-12-10 · código en GitHub: [9491c02](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/9491c02)
+- `CH-025` **Ajuste**: El perfil se elige en «Ver como» del marco (gestor, operador, operador externo, persona invitada y validador); el avatar del encabezado queda solo informativo · **Dónde:** Ver como · Encabezado · 2026-12-10 · código en GitHub: [9491c02](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/9491c02)
 
 ### Documentación
 
-- `CH-032` **Arreglo**: Capturas de la documentación regeneradas con la demo actual: 31, a resolución completa y en WebP, ya cargadas y sin animación a medias · **Dónde:** Documentación › Superficie y Flujos · 2026-12-10
-- `CH-031` **Ajuste**: Datos y reglas pasa de 6 a 25 entidades: indicadores e informe del Resumen y todo el módulo, de permisos de acceso a auditoría; historias de un solo rol marcadas y Base técnica al día con los perfiles · **Dónde:** Documentación › Datos y reglas · Historias · Base técnica · 2026-12-10
-- `CH-028` **Nuevo**: Mapa de roles en las dos fases y matriz de capacidades de los cinco perfiles, sacada de los permisos reales de la demo — Fase 1: quién mueve a la persona entre los estados del Resumen. Fase 2: quién hace qué en cada etapa del módulo, con su propia pestaña «Para qué existe». · **Dónde:** Documentación › Para qué existe · Roles · 2026-12-10
-- `CH-024` **Ajuste**: La documentación vuelve a dos fases con su selector: Fase 1 «Resumen de avance» (PROD-97) y Fase 2 «Módulo de acreditaciones»; cada pestaña muestra solo lo de su fase — Las historias del refinamiento con Danna (HU-AC-07 a 14) quedan en la Fase 2 y los flujos se parten en uno por fase · **Dónde:** Documentación › Fase 1 · Fase 2 · 2026-12-10
+- `CH-032` **Arreglo**: Capturas de la documentación regeneradas con la demo actual: 31, a resolución completa y en WebP, ya cargadas y sin animación a medias · **Dónde:** Documentación › Superficie y Flujos · 2026-12-10 · código en GitHub: [2b05ac1](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/2b05ac1)
+- `CH-031` **Ajuste**: Datos y reglas pasa de 6 a 25 entidades: indicadores e informe del Resumen y todo el módulo, de permisos de acceso a auditoría; historias de un solo rol marcadas y Base técnica al día con los perfiles · **Dónde:** Documentación › Datos y reglas · Historias · Base técnica · 2026-12-10 · código en GitHub: [c1a9cc0](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/c1a9cc0)
+- `CH-028` **Nuevo**: Mapa de roles en las dos fases y matriz de capacidades de los cinco perfiles, sacada de los permisos reales de la demo — Fase 1: quién mueve a la persona entre los estados del Resumen. Fase 2: quién hace qué en cada etapa del módulo, con su propia pestaña «Para qué existe». · **Dónde:** Documentación › Para qué existe · Roles · 2026-12-10 · código en GitHub: [c1a9cc0](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/c1a9cc0)
+- `CH-024` **Ajuste**: La documentación vuelve a dos fases con su selector: Fase 1 «Resumen de avance» (PROD-97) y Fase 2 «Módulo de acreditaciones»; cada pestaña muestra solo lo de su fase — Las historias del refinamiento con Danna (HU-AC-07 a 14) quedan en la Fase 2 y los flujos se parten en uno por fase · **Dónde:** Documentación › Fase 1 · Fase 2 · 2026-12-10 · código en GitHub: [c1a9cc0](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/c1a9cc0)
 
 ## v0.3.1 · 2026-12-10
 

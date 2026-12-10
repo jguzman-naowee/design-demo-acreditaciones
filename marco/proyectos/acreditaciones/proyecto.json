@@ -623,64 +623,90 @@
     ]
   },
   "cambios": {
-    "pendiente": [
-      {
-        "id": "CH-024",
-        "tipo": "ajuste",
-        "texto": "La documentación vuelve a dos fases con su selector: Fase 1 «Resumen de avance» (PROD-97) y Fase 2 «Módulo de acreditaciones»; cada pestaña muestra solo lo de su fase",
-        "ambito": "documentacion",
-        "detalle": "Las historias del refinamiento con Danna (HU-AC-07 a 14) quedan en la Fase 2 y los flujos se parten en uno por fase",
-        "donde": "Documentación › Fase 1 · Fase 2",
-        "fecha": "2026-12-10"
-      },
-      {
-        "id": "CH-025",
-        "tipo": "ajuste",
-        "texto": "El perfil se elige en «Ver como» del marco (gestor, operador, operador externo, persona invitada y validador); el avatar del encabezado queda solo informativo",
-        "donde": "Ver como · Encabezado",
-        "fecha": "2026-12-10"
-      },
-      {
-        "id": "CH-026",
-        "tipo": "arreglo",
-        "texto": "Las pantallas propias ocupan todo el ancho bajo el encabezado; filas del Resumen a 16 px, fila de evento clicable entera y aviso de foto del gestor en su fila de Usuarios",
-        "donde": "Shell · Resumen · Eventos · Usuarios",
-        "fecha": "2026-12-10"
-      },
-      {
-        "id": "CH-028",
-        "tipo": "nuevo",
-        "texto": "Mapa de roles en las dos fases y matriz de capacidades de los cinco perfiles, sacada de los permisos reales de la demo",
-        "ambito": "documentacion",
-        "detalle": "Fase 1: quién mueve a la persona entre los estados del Resumen. Fase 2: quién hace qué en cada etapa del módulo, con su propia pestaña «Para qué existe».",
-        "donde": "Documentación › Para qué existe · Roles",
-        "fecha": "2026-12-10"
-      },
-      {
-        "id": "CH-030",
-        "tipo": "ajuste",
-        "texto": "El panel lista las pantallas del menú actual, cada una solo para los perfiles que la ven (suman Categorías, Formularios, Certificados y Auditoría; salen Acreditados del evento, Historial y Validar acceso); ninguna fuerza el perfil",
-        "donde": "Panel › Pantallas · Documentación › Superficie",
-        "fecha": "2026-12-10"
-      },
-      {
-        "id": "CH-031",
-        "tipo": "ajuste",
-        "texto": "Datos y reglas pasa de 6 a 25 entidades: indicadores e informe del Resumen y todo el módulo, de permisos de acceso a auditoría; historias de un solo rol marcadas y Base técnica al día con los perfiles",
-        "ambito": "documentacion",
-        "donde": "Documentación › Datos y reglas · Historias · Base técnica",
-        "fecha": "2026-12-10"
-      },
-      {
-        "id": "CH-032",
-        "tipo": "arreglo",
-        "texto": "Capturas de la documentación regeneradas con la demo actual: 31, a resolución completa y en WebP, ya cargadas y sin animación a medias",
-        "ambito": "documentacion",
-        "donde": "Documentación › Superficie y Flujos",
-        "fecha": "2026-12-10"
-      }
-    ],
+    "pendiente": [],
     "versiones": [
+      {
+        "version": "0.4.0",
+        "fecha": "2026-12-10",
+        "cambios": [
+          {
+            "id": "CH-024",
+            "tipo": "ajuste",
+            "texto": "La documentación vuelve a dos fases con su selector: Fase 1 «Resumen de avance» (PROD-97) y Fase 2 «Módulo de acreditaciones»; cada pestaña muestra solo lo de su fase",
+            "ambito": "documentacion",
+            "detalle": "Las historias del refinamiento con Danna (HU-AC-07 a 14) quedan en la Fase 2 y los flujos se parten en uno por fase",
+            "donde": "Documentación › Fase 1 · Fase 2",
+            "fecha": "2026-12-10",
+            "commits": [
+              "c1a9cc0"
+            ]
+          },
+          {
+            "id": "CH-025",
+            "tipo": "ajuste",
+            "texto": "El perfil se elige en «Ver como» del marco (gestor, operador, operador externo, persona invitada y validador); el avatar del encabezado queda solo informativo",
+            "donde": "Ver como · Encabezado",
+            "fecha": "2026-12-10",
+            "commits": [
+              "9491c02"
+            ]
+          },
+          {
+            "id": "CH-026",
+            "tipo": "arreglo",
+            "texto": "Las pantallas propias ocupan todo el ancho bajo el encabezado; filas del Resumen a 16 px, fila de evento clicable entera y aviso de foto del gestor en su fila de Usuarios",
+            "donde": "Shell · Resumen · Eventos · Usuarios",
+            "fecha": "2026-12-10",
+            "commits": [
+              "9491c02"
+            ]
+          },
+          {
+            "id": "CH-028",
+            "tipo": "nuevo",
+            "texto": "Mapa de roles en las dos fases y matriz de capacidades de los cinco perfiles, sacada de los permisos reales de la demo",
+            "ambito": "documentacion",
+            "detalle": "Fase 1: quién mueve a la persona entre los estados del Resumen. Fase 2: quién hace qué en cada etapa del módulo, con su propia pestaña «Para qué existe».",
+            "donde": "Documentación › Para qué existe · Roles",
+            "fecha": "2026-12-10",
+            "commits": [
+              "c1a9cc0"
+            ]
+          },
+          {
+            "id": "CH-030",
+            "tipo": "ajuste",
+            "texto": "El panel lista las pantallas del menú actual, cada una solo para los perfiles que la ven (suman Categorías, Formularios, Certificados y Auditoría; salen Acreditados del evento, Historial y Validar acceso); ninguna fuerza el perfil",
+            "donde": "Panel › Pantallas · Documentación › Superficie",
+            "fecha": "2026-12-10",
+            "commits": [
+              "c1a9cc0"
+            ]
+          },
+          {
+            "id": "CH-031",
+            "tipo": "ajuste",
+            "texto": "Datos y reglas pasa de 6 a 25 entidades: indicadores e informe del Resumen y todo el módulo, de permisos de acceso a auditoría; historias de un solo rol marcadas y Base técnica al día con los perfiles",
+            "ambito": "documentacion",
+            "donde": "Documentación › Datos y reglas · Historias · Base técnica",
+            "fecha": "2026-12-10",
+            "commits": [
+              "c1a9cc0"
+            ]
+          },
+          {
+            "id": "CH-032",
+            "tipo": "arreglo",
+            "texto": "Capturas de la documentación regeneradas con la demo actual: 31, a resolución completa y en WebP, ya cargadas y sin animación a medias",
+            "ambito": "documentacion",
+            "donde": "Documentación › Superficie y Flujos",
+            "fecha": "2026-12-10",
+            "commits": [
+              "2b05ac1"
+            ]
+          }
+        ]
+      },
       {
         "version": "0.3.1",
         "fecha": "2026-12-10",
