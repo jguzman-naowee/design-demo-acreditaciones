@@ -2,6 +2,10 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.21.3 · sin publicar
+
+- dev.mjs: una ruta interna de una app (`/web|mobile/apps/<app>/…`, sin extensión y que no existe) sirve el `index.html` de la app, como el `404.html` de Pages. Recargar el iframe en una ruta profunda ya no da 404. Lo traía una copia (Acreditaciones, `bd27c70`) y `update-motor` lo pisó.
+
 ## 1.21.2 · sin publicar
 
 - Roles: cada columna de la matriz de capacidades lleva el avatar del rol, el mismo del panel, sobre su nombre (DC-021).
