@@ -294,6 +294,9 @@
       "relaciones": [
         "Permiso → tipos de acreditado que lo reciben.",
         "Permiso → validadores que lo pueden validar."
+      ],
+      "hu": [
+        "HU-AC-16"
       ]
     },
     {
@@ -330,11 +333,15 @@
           "nombre": "Tope por etiqueta",
           "tipo": "regla",
           "obligatorio": "auto",
-          "desc": "Si el permiso tiene etiquetas, cada una lleva su tope y el general es opcional."
+          "desc": "Si el permiso tiene etiquetas, cada una lleva su tope y el general es opcional.",
+          "reglas": "Si hay tope general, la suma de los topes por etiqueta debe coincidir con él."
         }
       ],
       "relaciones": [
         "Tipo de acreditado × permiso → tope."
+      ],
+      "hu": [
+        "HU-AC-18"
       ]
     },
     {
@@ -366,6 +373,9 @@
       "relaciones": [
         "Categoría → tipos de acreditado: puede haber varios «Staff» de categorías distintas.",
         "Si cambian las siglas, los tipos que la usan las siguen."
+      ],
+      "hu": [
+        "HU-AC-17"
       ]
     },
     {
@@ -409,6 +419,9 @@
         "Tipo → categoría.",
         "Tipo → permisos con tope.",
         "Usuario que también se acredita → su tipo."
+      ],
+      "hu": [
+        "HU-AC-18"
       ]
     },
     {
@@ -457,6 +470,9 @@
       "relaciones": [
         "Formulario → operadores externos que lo usan.",
         "Respuesta de tipo archivo → documento por revisar."
+      ],
+      "hu": [
+        "HU-AC-19"
       ]
     },
     {
@@ -535,10 +551,12 @@
       "id": "usuario",
       "grupo": "perfil",
       "titulo": "Usuario de la plataforma",
-      "desc": "Quien entra al módulo. Es de la cuenta, no de un evento.",
+      "desc": "Quien entra al módulo. Es de cada evento: se gestiona dentro de él, en Parametrización › Usuarios.",
       "hu": [
         "HU-AC-11",
-        "HU-AC-13"
+        "HU-AC-13",
+        "HU-AC-20",
+        "HU-AC-21"
       ],
       "campos": [
         {
@@ -629,6 +647,10 @@
       ],
       "relaciones": [
         "Lo desmarcado se quita del menú y de las acciones del usuario."
+      ],
+      "hu": [
+        "HU-AC-20",
+        "HU-AC-21"
       ]
     },
     {
@@ -638,7 +660,8 @@
       "desc": "Tope de personas que puede registrar.",
       "hu": [
         "HU-AC-09",
-        "HU-AC-10"
+        "HU-AC-10",
+        "HU-AC-31"
       ],
       "campos": [
         {
@@ -667,7 +690,9 @@
       "desc": "Una persona que el operador externo registró, a mano o por el enlace.",
       "hu": [
         "HU-AC-09",
-        "HU-AC-10"
+        "HU-AC-10",
+        "HU-AC-29",
+        "HU-AC-30"
       ],
       "campos": [
         {
@@ -680,13 +705,14 @@
           "nombre": "Vía",
           "tipo": "lista",
           "obligatorio": "auto",
-          "desc": "Manual o enlace."
+          "desc": "Manual o enlace.",
+          "reglas": "El enlace abre el formulario sin iniciar sesión, vence a las 72 horas y se cierra al llenar los cupos."
         },
         {
           "nombre": "Estado",
           "tipo": "estado",
           "obligatorio": "auto",
-          "reglas": "Al aprobar todos los documentos pasa solo a «Enviado a acreditar».",
+          "reglas": "Con todos los documentos aprobados, «Enviar a acreditar» lo pasa a «Enviado a acreditar» y a Gestión de acreditables. Al rechazar un documento, la nota es obligatoria.",
           "desc": "Por revisar, Listo para acreditar, Rechazado o Enviado a acreditar."
         },
         {
@@ -726,6 +752,9 @@
           "obligatorio": "auto",
           "desc": "Rechazado, la persona lo vuelve a cargar y vuelve a «Pendiente»."
         }
+      ],
+      "hu": [
+        "HU-AC-29"
       ]
     },
     {
@@ -767,14 +796,16 @@
       "titulo": "Grupo de acreditables",
       "desc": "Personas con todo listo, juntas para generar sus carnés.",
       "hu": [
-        "HU-AC-07"
+        "HU-AC-07",
+        "HU-AC-22"
       ],
       "campos": [
         {
           "nombre": "Agrupación",
           "tipo": "regla",
           "obligatorio": "auto",
-          "desc": "Delegación + deporte + categoría + rama; o tipo + categoría para el personal del evento."
+          "desc": "Delegación + deporte + categoría + rama; o tipo + categoría para el personal del evento.",
+          "reglas": "Un grupo de más de 15 personas se pagina por dentro, de 15 en 15; «marcar todos» marca solo la página visible y «Generar lote» cuenta 0 y sale bloqueado hasta marcar a alguien."
         },
         {
           "nombre": "Origen",
@@ -793,7 +824,8 @@
       "titulo": "Acreditación de una persona",
       "desc": "Dos cosas independientes: si está activa y si ya se entregó.",
       "hu": [
-        "HU-AC-08"
+        "HU-AC-08",
+        "HU-AC-24"
       ],
       "campos": [
         {
@@ -830,7 +862,9 @@
       "titulo": "Lote de carnés",
       "desc": "El PDF con los carnés de un grupo.",
       "hu": [
-        "HU-AC-08"
+        "HU-AC-08",
+        "HU-AC-22",
+        "HU-AC-23"
       ],
       "campos": [
         {
@@ -891,9 +925,12 @@
           "nombre": "Estado del lote",
           "tipo": "estado",
           "obligatorio": "auto",
-          "reglas": "Un fallo es del sistema: se reintenta solo lo fallido.",
-          "desc": "Generando, completado o fallido."
+          "reglas": "Los certificados no llevan foto, así que no hay fallo de validación: todos salen en «Completado».",
+          "desc": "Generando o completado."
         }
+      ],
+      "hu": [
+        "HU-AC-25"
       ]
     },
     {
@@ -902,7 +939,9 @@
       "titulo": "Validación en la puerta",
       "desc": "Cada vez que se escanea un carné.",
       "hu": [
-        "HU-AC-14"
+        "HU-AC-14",
+        "HU-AC-27",
+        "HU-AC-28"
       ],
       "campos": [
         {
@@ -976,6 +1015,9 @@
       ],
       "relaciones": [
         "Movimiento → lote, registro o validación de origen."
+      ],
+      "hu": [
+        "HU-AC-26"
       ]
     }
   ]

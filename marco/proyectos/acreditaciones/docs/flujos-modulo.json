@@ -6,7 +6,14 @@
       "titulo": "Parametrización",
       "hu": [
         "HU-AC-11",
-        "HU-AC-13"
+        "HU-AC-13",
+        "HU-AC-15",
+        "HU-AC-16",
+        "HU-AC-17",
+        "HU-AC-18",
+        "HU-AC-19",
+        "HU-AC-20",
+        "HU-AC-21"
       ],
       "carriles": [
         {
@@ -69,7 +76,12 @@
       "hu": [
         "HU-AC-07",
         "HU-AC-08",
-        "HU-AC-12"
+        "HU-AC-12",
+        "HU-AC-22",
+        "HU-AC-23",
+        "HU-AC-24",
+        "HU-AC-25",
+        "HU-AC-26"
       ],
       "carriles": [
         {
@@ -231,7 +243,9 @@
       "id": "validacion",
       "titulo": "Validación en la puerta",
       "hu": [
-        "HU-AC-14"
+        "HU-AC-14",
+        "HU-AC-27",
+        "HU-AC-28"
       ],
       "carriles": [
         {
@@ -277,7 +291,11 @@
       "titulo": "Del registro al cupo liberado",
       "hu": [
         "HU-AC-09",
-        "HU-AC-10"
+        "HU-AC-10",
+        "HU-AC-29",
+        "HU-AC-30",
+        "HU-AC-31",
+        "HU-AC-32"
       ],
       "carriles": [
         {
