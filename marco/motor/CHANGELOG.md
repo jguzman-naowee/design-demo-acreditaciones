@@ -2,6 +2,35 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.21.2 · sin publicar
+
+- Roles: cada columna de la matriz de capacidades lleva el avatar del rol, el mismo del panel, sobre su nombre (DC-021).
+
+## 1.21.1 · sin publicar
+
+- Panel: el de Configuraciones mide 480 px (antes 360), en una sola variable `--pnl-w` que usan el panel y el corrimiento de la demo (DC-016 de Acreditaciones).
+- Panel: «Ver como» muestra todos los roles al expandirse, sin el tope de alto de foundations ni scroll interno (DC-018).
+- Portada: la lista «Entrar como» es alta, sin scroll interno (DC-020).
+- Portada: el filtro por plataforma solo sale si los proyectos cubren más de una. Una copia solo necesita `update-motor`.
+
+## 1.21.0 · sin publicar
+
+- Portada: `demo.json → portada: "siempre"` muestra la portada de proyectos al entrar por la raíz aunque haya un solo proyecto visible; sin el campo sigue la regla 8 (entrar directo). Una copia hace `update-motor`, agrega el campo y corre `registrar`.
+
+## 1.20.4 · sin publicar
+
+- Panel: el botón de recarga ahora recarga la app donde está, sin moverla de pantalla; con Mayús + clic además borra los datos guardados, como hacía antes.
+- Panel: «Inicio» lleva la app a su inicio con recarga completa, aunque solo cambie el `#`.
+- Demo: dónde quedó cada app (ruta, `?` y `#`, sin los parámetros del marco) va en la URL del marco (`ruta-web`, `ruta-mobile`), así que recargar el navegador vuelve a la misma pantalla, en web y en móvil, naveguen por `#` o por rutas (`pushState`). Cambiar de rol o escenario también conserva la pantalla. Para apps del mismo origen el marco la lee solo; las de otro origen siguen avisando con `demo-ruta`. Una copia solo necesita `update-motor`.
+
+## 1.20.3 · sin publicar
+
+- Panel: «Escenario» con más de tres opciones es una lista de botones de radio (`role="radiogroup"`, flechas para moverse y elegir) y conserva el icono; antes era una lista de botones con `aria-pressed` (DC-256, DC-258 de Juegos Nacionales).
+- Panel: con un solo rol, el perfil es una etiqueta fija (sin chevron, sin menú) en vez de un desplegable; con varios queda igual (DC-259).
+- Portada: el teléfono de la previa móvil usa los mismos radios y color de chasis que el del visor, con variables compartidas `--tel-r` y `--tel-r-pant` (DC-257). Una copia solo necesita `update-motor`.
+- Panel: con un solo rol, el perfil es un banner de texto fijo, sin borde, fondo ni sombra (DC-001 de Juegos Nacionales).
+- Esquema y panel: `apps[].escenarioInicial` (opcional) fija el escenario con el que abre la app; `?esc=` sigue mandando y, sin el campo, abre el primero. Así la lista del panel puede ir en orden cronológico sin cambiar el escenario de arranque (DC-002).
+
 ## 1.20.2 · sin publicar
 
 - Portada: con varios roles, «Entrar» vuelve a ser un solo botón que abre «Entrar como» con todos los roles; ya no entra por defecto con el primero (el botón dividido de 1.18.0 hacía que Admin fuera el rol por defecto). Con un solo rol sigue el botón normal. Una copia solo necesita `update-motor`.

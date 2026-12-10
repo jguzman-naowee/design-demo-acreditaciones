@@ -67,9 +67,6 @@ createServer((req, res) => {
   let f = normalize(join(raiz, decodeURIComponent(url.pathname)));
   if (!f.startsWith(raiz)) { res.writeHead(403); return res.end(); }
   if (existsSync(f) && statSync(f).isDirectory()) f = join(f, "index.html");
-  /* Rutas internas de la app (SPA): al recargar un iframe que quedó en /delivery/… se vuelve a servir su index.html, como hace Pages con 404.html. */
-  const sp = !existsSync(f) && /^(\/(?:mobile|web)\/apps\/[^/]+)\/(?:parametrization|delivery|validation|profile|audit)(?:\/|$)/.exec(url.pathname);
-  if (sp) f = normalize(join(raiz, sp[1], "index.html"));
   if (!existsSync(f)) { res.writeHead(404); return res.end("404"); }
   res.writeHead(200, { "content-type": MIME[extname(f)] || "application/octet-stream", "cache-control": "no-store" });
   res.end(readFileSync(f));
