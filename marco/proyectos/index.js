@@ -613,14 +613,6 @@ window.PROYECTOS = [
               ]
             },
             {
-              "id": "casos",
-              "etiqueta": "Casos del módulo",
-              "seccion": "casos",
-              "grupos": [
-                "modulo"
-              ]
-            },
-            {
               "id": "sdk-app",
               "etiqueta": "Demo → SDK App",
               "url": "demo-sdk-app.html",
