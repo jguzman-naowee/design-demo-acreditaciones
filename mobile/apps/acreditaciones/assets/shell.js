@@ -1,36 +1,18 @@
-// Marco de la demo, mismo diseño que la web de Metodólogos (NwtSidebar + encabezado + pie).
-// Es JS plano y no pasa por la compilación: navega con history.pushState, que el bundle ya intercepta.
+// Marco de la demo: nwt-sidebar y nwt-toolbar del SDK con la lógica de perfiles y permisos de la demo.
+// Es JS plano (sin compilar); navega con history.pushState, que el bundle ya intercepta.
 (() => {
   const base = window.__BASE__ || '';
   // El micro identifica el evento+fase con un `event_id` en cada llamada al gateway: se recuerda el último para las pantallas propias.
   try { const open0 = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u) { const x = /[?&]event_id=(\d+)/.exec(String(u)); if (x) window.__ACRED_EVENT_ID = +x[1]; return open0.apply(this, arguments); }; } catch (e) {}
   const root = document.documentElement;
   const KEY = 'naowee-acreditaciones-sidebar-collapsed';
-  let colapsado = false;
-  try { colapsado = localStorage.getItem(KEY) === '1'; } catch (e) {}
 
   const svg = (d, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const I = {
-    menu: svg('<path d="M4 6.5h16M4 12h16M4 17.5h16"/>', 26),
-    shield: svg('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>'),
-    key: svg('<circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17 12v3M20 12v2"/>'),
-    tags: svg('<path d="M3 12V4h8l9 9-8 8-9-9z"/><circle cx="7.5" cy="8.5" r="1.2"/>'),
-    chart: svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
-    users: svg('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><path d="M16 5.5a3 3 0 010 5.5M18 14.8c1.8.7 3 2.4 3.3 5.2"/>'),
-    list: svg('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'),
-    id: svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.5-1.5 1.5-2.2 2.5-2.2s2 .7 2.5 2.2M14 10h4M14 13.5h3"/>'),
-    box: svg('<path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),
-    clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
-    scan: svg('<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16"/>'),
-    door: svg('<path d="M14 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4"/><path d="M4 12h10M10 8l4 4-4 4"/>'),
-    out: svg('<path d="M10 4H6a1 1 0 00-1 1v14a1 1 0 001 1h4"/><path d="M14 8l4 4-4 4M18 12H9"/>'),
     bell: svg('<path d="M6 16V11a6 6 0 1112 0v5l1.5 2h-15L6 16z"/><path d="M10 20.5a2 2 0 004 0"/>', 26),
     down: svg('<path d="M6 9l6 6 6-6"/>'),
     edit: svg('<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>', 14),
-    doc: svg('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/>'),
-    valida: svg('<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'),
     check: svg('<path d="M20 6L9 17l-5-5"/>', 16),
-    swap: svg('<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>'),
   };
 
   // Sección → ítems [etiqueta, ruta, ícono, rutas hermanas que también la marcan].
@@ -100,27 +82,44 @@
   // El micro presta su `navigate` por el puente `host`: cambia de vista sin remontarse.
   const go = (p) => { const h = window.__ACRED_HOST__; if (h && h.navigate) h.navigate(p); else { history.pushState({}, '', base + p); window.dispatchEvent(new PopStateEvent('popstate')); } };
 
-  const host = document.createElement('aside'); host.className = 'ish-side'; host.setAttribute('aria-label', 'Navegación principal'); host.setAttribute('data-testid', 'web-menu');
-  const top = document.createElement('header'); top.className = 'ish-top'; top.setAttribute('data-testid', 'web-encabezado');
+  const host = document.createElement('nwt-sidebar');
+  host.className = 'ish-side'; host.setAttribute('data-testid', 'web-menu');
+  host.innerHTML = `<img class="ish-img" src="${base}/assets/logos/mindeporte.svg" alt="Ministerio del Deporte">`;
+  const top = document.createElement('nwt-toolbar');
+  top.className = 'ish-top'; top.setAttribute('data-testid', 'web-encabezado');
   const pie = document.createElement('div'); pie.className = 'ish-pie';
-  document.body.append(host, top, pie);
+  const main = document.createElement('div'); main.className = 'ish-main';
+  const app = document.getElementById('root');
+  document.body.append(host, main, pie); main.append(top, app);
+  // Bajo el breakpoint del SDK (1024) arranca compacto y no guarda el colapso; si no, el escritorio quedaría compacto.
+  if (innerWidth < 1024) host.defaultCollapsed = true; else host.persistKey = KEY;
   root.classList.add('con-shell');
 
-  const row = (m) => {
-    if (!m[1]) return `<span class="ish-row ish-row--static${m[2] ? '' : ' ish-row--noicon'}">${m[2] ? `<div class="ish-icon">${I[m[2]]}</div>` : ''}<span class="ish-lbl">${esc(m[0])}</span></span>`;
-    const act = onAny(m);
-    if (propia(m)) { const pt = (m[1] === '#miperfil' || m[1] === '#perfilvalidador' || (m[1] === '#usuarios' && (rol.id === 'gestor' || rol.id === 'operador'))) && window.ACRED_MIPERFIL && window.ACRED_MIPERFIL.pendiente(); return `<a class="ish-row${act ? ' on' : ''}" href="${m[1].replace('#', '#/')}" data-pantalla="${m[1].slice(1)}" title="${esc(m[0])}${pt ? ' · falta tu foto' : ''}" aria-label="${esc(m[0])}${pt ? ' (falta tu foto)' : ''}"${act ? ' aria-current="page"' : ''}>${act ? '<div class="ish-bar"></div>' : ''}<div class="ish-icon">${I[m[2]]}${pt ? '<span class="ish-dotp" aria-hidden="true"></span>' : ''}</div><span class="ish-lbl">${esc(m[0])}</span></a>`; }
-    return `<a class="ish-row${act ? ' on' : ''}" href="${base}${m[1]}" data-go="${m[1]}" title="${esc(m[0])}" aria-label="${esc(m[0])}"${act ? ' aria-current="page"' : ''}>${act ? '<div class="ish-bar"></div>' : ''}<div class="ish-icon">${I[m[2]]}</div><span class="ish-lbl">${esc(m[0])}</span></a>`;
-  };
+  // Íconos de la demo → nombres de foundations.
+  const ICO = { key: 'padlock-open', id: 'avatar', tags: 'categories', chart: 'sales', users: 'avatar', list: 'view-list', box: 'package', clock: 'history', scan: 'qr-code', door: 'privacy', doc: 'file', valida: 'to-agree', shield: 'privacy' };
+  // Ítem → {id,label,icon,route,active,section} del nwt-sidebar. Las pantallas propias se abren con «#/<id>».
   const pintar = () => {
-    root.classList.toggle('shell-colapsado', colapsado);
     pintarEvento();
     pintarPantalla();
-    host.innerHTML =
-      `<div class="ish-logo"><button type="button" class="ish-burger" data-act="colapsar" aria-label="${colapsado ? 'Expandir menú' : 'Colapsar menú'}" aria-pressed="${colapsado}">${I.menu}</button>` +
-        `<img class="ish-img" src="${base}/assets/logos/mindeporte.svg" alt="Ministerio del Deporte"></div>` +
-      `<nav class="ish-nav">${menu().map((g) => (g.s ? `<div class="ish-section">${esc(g.s)}</div>` : '') + g.c.map(row).join('')).join('')}</nav>`;
+    host.menus = menu().flatMap((g) => g.c.map((m, i) => ({
+      id: m[1] || m[0], label: m[0], icon: ICO[m[2]], section: i === 0 && g.s ? g.s.toUpperCase() : undefined,
+      route: !m[1] ? undefined : propia(m) ? location.pathname + location.search + m[1].replace('#', '#/') : base + m[1],
+      active: !!m[1] && onAny(m)
+    })));
+    requestAnimationFrame(puntos);
   };
+  // El SDK no trae aviso en el ítem: el puntito de «falta tu foto» se agrega sobre el ícono ya pintado.
+  const puntos = () => menu().flatMap((g) => g.c).forEach((m) => {
+    const pt = (m[1] === '#miperfil' || m[1] === '#perfilvalidador' || (m[1] === '#usuarios' && (rol.id === 'gestor' || rol.id === 'operador'))) && window.ACRED_MIPERFIL && window.ACRED_MIPERFIL.pendiente();
+    const a = pt && host.querySelector(`a[href$="${m[1].replace('#', '#/')}"]`), c = a && a.querySelector('.nwt-sidebar__menu__content');
+    if (c && !c.querySelector('.ish-dotp')) { c.insertAdjacentHTML('beforeend', '<span class="ish-dotp" aria-hidden="true"></span>'); a.title = m[0] + ' · falta tu foto'; }
+  });
+  host.addEventListener('nwtMenuClick', (e) => {
+    const id = e.detail && e.detail.id, m = menu().flatMap((g) => g.c).find((x) => (x[1] || x[0]) === id);
+    if (!m || !m[1]) return;
+    cerrar();
+    if (propia(m)) abrirPantalla(m[1].slice(1)); else if (rel() !== m[1]) go(m[1]); else { cerrarPantalla(); pintar(); }
+  });
   // Opción C: el evento activo como chip en el encabezado, en todas las vistas con evento elegido. «Cambiar» = volver al
   // selector de eventos (ruta «/»). Lee lo que el micro guarda al elegir; el micro no se toca.
   const pintarEvento = () => {
@@ -136,8 +135,7 @@
   const pintarTop = () => {
     top.innerHTML =
       `<button type="button" class="ish-evento" data-go="/" hidden></button>` +
-      `<div class="ish-brand"><img class="ish-img" src="${base}/assets/logos/mindeporte.svg" alt="Ministerio del Deporte"></div>` +
-      `<div class="ish-bellw"><button type="button" class="ish-bell" data-act="avisos" aria-haspopup="dialog" aria-expanded="false" aria-label="Notificaciones">${I.bell}${rol.id === 'externo' && window.ACRED_AVISOS && window.ACRED_AVISOS.n() ? `<span class="ish-bell__n">${window.ACRED_AVISOS.n()}</span>` : ''}</button>` +
+      `<div slot="actions" class="ish-actions"><div class="ish-bellw"><button type="button" class="ish-bell" data-act="avisos" aria-haspopup="dialog" aria-expanded="false" aria-label="Notificaciones">${I.bell}${rol.id === 'externo' && window.ACRED_AVISOS && window.ACRED_AVISOS.n() ? `<span class="ish-bell__n">${window.ACRED_AVISOS.n()}</span>` : ''}</button>` +
         `<div class="ish-dd ish-avisos" role="dialog" aria-label="Notificaciones" hidden>${rol.id === 'externo' && window.ACRED_AVISOS ? window.ACRED_AVISOS.html() : '<div class="ish-av__h"><h2>Notificaciones</h2></div><p>No tienes notificaciones.</p>'}</div></div>` +
       `<div class="ish-user"><button type="button" class="ish-chip" data-act="perfil" aria-haspopup="menu" aria-expanded="false" aria-label="Cambiar de perfil. Perfil actual: ${esc(rol.p)}, ${esc(rol.n)}">` +
         `<span class="ish-ava"><span class="ish-ring" style="background:${rol.bg};color:${rol.fg}">${rol.i}</span><span class="ish-dot"></span></span>` +
@@ -147,7 +145,7 @@
         ROLES.map((r) => `<button type="button" role="menuitemradio" aria-checked="${r === rol}" class="ish-dd-item ish-perfil${r === rol ? ' on' : ''}" data-rol="${r.id}">` +
           `<span class="ish-ring ish-ring--s" style="background:${r.bg};color:${r.fg}">${r.i}</span>` +
           `<span class="ish-perfil-txt"><b>${esc(r.p)}</b><small>${esc(r.n)} · ${esc(r.d)}</small></span>${I.check}</button>`).join('') +
-        `</div></div>`;
+        `</div></div></div>`;
     pintarEvento();
     pie.innerHTML = `<img src="${base}/assets/logos/naowee.svg" alt="Naowee" height="24"><span class="ish-sep" aria-hidden="true"></span><span>Todos los derechos reservados © 2026</span>`;
   };
@@ -212,10 +210,8 @@
     const r = t.closest('[data-rol]');
     if (r && top.contains(r)) { cerrar(); cambiarRol(r.dataset.rol); return; }
     const pan = t.closest('[data-pantalla]');
-    if (pan && host.contains(pan)) { e.preventDefault(); cerrar(); abrirPantalla(pan.dataset.pantalla); return; }
     const nav = t.closest('[data-go]');
-    if (nav && (host.contains(nav) || top.contains(nav))) { e.preventDefault(); cerrar(); if (rel() !== nav.dataset.go) go(nav.dataset.go); else { cerrarPantalla(); pintar(); } return; }
-    if (t.closest('[data-act=colapsar]')) { colapsado = !colapsado; try { localStorage.setItem(KEY, colapsado ? '1' : '0'); } catch (x) {} pintar(); return; }
+    if (nav && top.contains(nav)) { e.preventDefault(); cerrar(); if (rel() !== nav.dataset.go) go(nav.dataset.go); else { cerrarPantalla(); pintar(); } return; }
     const b = t.closest('[data-act=avisos],[data-act=perfil]');
     if (b && top.contains(b)) {
       const panel = b.nextElementSibling, abrir = panel.hidden;
@@ -248,6 +244,11 @@
   };
   new MutationObserver(() => { if (!pendiente) { pendiente = true; requestAnimationFrame(aplicarPermisos); } }).observe(root, { childList: true, subtree: true });
   window.addEventListener('popstate', pintar);
+  // El módulo pinta sus acciones principales con nwtTheme="negative" (rojo); la marca es primary. Se excluyen las destructivas.
+  const DESTRUCTIVO = /elimin|borr|anul|rechaz|quitar|revoc|cancelar|inactiv|inhabilit/i;
+  const unificar = () => document.querySelectorAll('.nwt-button[nwt-theme="negative"]').forEach((b) => { if (!DESTRUCTIVO.test(b.textContent)) b.setAttribute('nwt-theme', 'primary'); });
+  new MutationObserver(unificar).observe(document.body, { childList: true, subtree: true });
+  unificar();
   window.addEventListener('acred-ruta', pintar);
   pintar(); pintarTop();
   if ((rel() === '/' || rel() === '/index.html') && entraDirecto()) { const ini = () => { window.removeEventListener('acred-ruta', ini); if (rel() === '/' || rel() === '/index.html') entrar(); }; window.addEventListener('acred-ruta', ini); setTimeout(ini, 350); }

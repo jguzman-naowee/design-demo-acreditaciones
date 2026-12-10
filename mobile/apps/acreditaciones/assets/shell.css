@@ -1,60 +1,19 @@
-/* Marco de la demo con el diseño de Incentivos (sidebar 274px colapsable + header 88px + pie flotante).
-   Clases con prefijo `ish-` para no chocar con las del módulo. Independiente de la compilación: lo monta assets/shell.js. */
+/* Marco de la demo: nwt-sidebar y nwt-toolbar del SDK. Aquí solo lo que el SDK no cubre (fijarlos, correr el contenido y el selector de perfiles).
+   Clases `ish-` para no chocar con las del módulo; lo monta assets/shell.js. */
 :root{--ish-w:274px;--ish-wc:72px;--ish-h:88px;--ish-accent:var(--naotech-color-orange-700,#d74009);--ish-text:var(--naotech-color-gray-900,#282834);--ish-text2:var(--naotech-color-gray-700,#646587);--ish-border:var(--naotech-color-gray-200,#e7e9f3);--ish-border-dark:var(--naotech-color-gray-300,#d0d4e6);--ish-soft:var(--naotech-color-gray-400,#b4b9d4);--ish-hover:var(--naotech-color-gray-100,#f5f6fa);--ish-active:var(--naotech-color-orange-050,var(--ish-active));--ish-ok:var(--naotech-color-green-700,var(--ish-ok));--ish-font:var(--naotech-sdk-font-family-base),-apple-system,BlinkMacSystemFont,sans-serif}
 #sidebar{display:none!important}
-html.con-shell body{display:block;min-height:100vh;background:#fff}
-html.con-shell #root{position:relative;margin-left:var(--ish-w);padding-top:var(--ish-h);padding-bottom:76px;box-sizing:border-box;min-height:100vh;transition:margin-left .36s cubic-bezier(.32,.72,0,1)}
-html.con-shell.shell-colapsado #root{margin-left:var(--ish-wc)}
-html.con-shell:not(.shell-listo) #root,html.con-shell:not(.shell-listo) .ish-top,html.con-shell:not(.shell-listo) .ish-side{transition:none}
+html.con-shell body{display:flex;min-height:100vh;background:#fff}
+.ish-side{position:sticky;top:0;align-self:flex-start;flex:none;height:100vh;z-index:10}
+.ish-side .ish-img{height:var(--naotech-sizing-48);width:auto;display:block}
+.ish-side .nwt-sidebar__footer{display:none}
+.ish-main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+html.con-shell #root,.ish-pantalla{flex:1;min-width:0;padding-bottom:76px;box-sizing:border-box;min-height:calc(100vh - var(--ish-h))}
+html.con-shell #root{position:relative}
 
-/* Sidebar */
-.ish-side{position:fixed;z-index:10;top:0;left:0;bottom:0;width:var(--ish-w);background:#fff;border-right:1px solid var(--ish-border);display:flex;flex-direction:column;overflow:hidden;transition:width .36s cubic-bezier(.32,.72,0,1);font-family:var(--ish-font)}
-.ish-side *{box-sizing:border-box}
-.ish-logo{position:relative;z-index:1;background:#fff;height:var(--ish-h);display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--ish-border);flex-shrink:0}
-.ish-logo .ish-img:first-of-type{margin-left:auto}
-.ish-logo .ish-img:last-of-type{margin-right:auto}
-.ish-burger{background:none;border:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex-shrink:0;border-radius:6px;color:var(--ish-text);transition:background .15s,transform .2s}
-.ish-burger:hover{background:rgba(0,0,0,.06)}.ish-burger:active{transform:scale(.9)}
-.ish-burger svg{transition:transform .3s cubic-bezier(.4,0,.2,1)}
-.shell-colapsado .ish-burger svg{transform:rotate(180deg)}
-.ish-img{height:46px;width:auto;display:block;flex-shrink:0}
-.ish-sep{width:1px;height:36px;background:var(--ish-border);flex-shrink:0}
-.ish-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:20px 0 10px;display:flex;flex-direction:column;gap:6px}
-.ish-section{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--ish-soft);padding:0 28px;line-height:16px;margin:10px 0 6px}
-.ish-section:first-child{margin-top:0}
-.ish-row{display:flex;align-items:center;gap:12px;height:44px;padding:0 8px 0 0;border-radius:6px;cursor:pointer;margin:0 10px;position:relative;color:var(--ish-text);text-decoration:none;background:none;border:0;font:inherit;width:calc(100% - 20px);text-align:left;transition:background .12s,margin .28s cubic-bezier(.32,.72,0,1)}
-.ish-row:hover{background:var(--ish-hover)}
-.ish-row:focus-visible{outline:2px solid var(--ish-accent);outline-offset:2px}
-.ish-row .ish-icon{width:24px;height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-left:28px;color:var(--ish-text2);position:relative;z-index:1}
-.ish-row .ish-icon svg{width:22px;height:22px}
-.ish-row .ish-lbl{flex:1;font-size:14px;font-weight:600;color:var(--ish-text);white-space:nowrap;overflow:hidden;max-width:200px;opacity:1;transition:opacity .2s ease .18s,max-width .36s cubic-bezier(.32,.72,0,1) .04s}
-.ish-bar{position:absolute;left:-6px;top:8px;width:4px;height:28px;background:var(--ish-accent);border-radius:25px;animation:ishBar .42s cubic-bezier(.16,1,.3,1) both}
-@keyframes ishBar{0%{opacity:0;transform:translateX(-8px) scaleY(.2)}55%{opacity:1}100%{opacity:1;transform:none}}
-.ish-row.on,.ish-row.on:hover{background:transparent}
-.ish-row--static,.ish-row--static:hover{cursor:default;background:none}
-.ish-row--noicon .ish-lbl{margin-left:64px}
-.shell-colapsado .ish-row--noicon{display:none}
-.shell-colapsado .ish-row--static:hover::before{background:transparent}
-.ish-row.on .ish-lbl{color:var(--ish-accent)}
-.ish-row.on .ish-icon{color:var(--ish-accent)}
-.ish-bottom{padding:8px 0;border-top:1px solid var(--ish-border)}
-.ish-bottom .ish-icon{color:var(--ish-soft)}
-
-/* Colapsado */
-.shell-colapsado .ish-side{width:var(--ish-wc)}
-.shell-colapsado .ish-img,.shell-colapsado .ish-sep,.shell-colapsado .ish-section{display:none}
-.shell-colapsado .ish-logo{justify-content:center;padding:0}
-.shell-colapsado .ish-row{justify-content:center;padding:0;gap:0;background:transparent}
-.shell-colapsado .ish-row .ish-lbl{max-width:0;opacity:0;pointer-events:none;transition:opacity .14s ease,max-width .3s cubic-bezier(.32,.72,0,1) .04s}
-.shell-colapsado .ish-row .ish-icon{margin-left:0}
-.shell-colapsado .ish-row::before{content:'';position:absolute;left:50%;top:50%;width:40px;height:40px;border-radius:8px;transform:translate(-50%,-50%);background:transparent;pointer-events:none;transition:background .2s;z-index:0}
-.shell-colapsado .ish-row:hover::before{background:var(--ish-hover)}
-.shell-colapsado .ish-row.on::before{background:var(--ish-active)}
-.shell-colapsado .ish-bar{display:none}
 
 /* Header */
-.ish-top{box-sizing:border-box;position:fixed;z-index:9;top:0;right:0;left:var(--ish-w);height:var(--ish-h);display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:0 24px;background:#fff;border-bottom:1px solid var(--ish-border);transition:left .36s cubic-bezier(.32,.72,0,1);font-family:var(--ish-font)}
-html.shell-colapsado .ish-top{left:var(--ish-wc)}
+.ish-top{position:sticky;top:0;z-index:9;overflow:visible}
+.ish-actions{display:flex;align-items:center;gap:16px}
 .ish-top button{font:inherit;cursor:pointer}
 .ish-bellw,.ish-user{position:relative}
 .ish-bell{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ish-border);border-radius:50%;background:#fff;color:var(--ish-text2);transition:border-color .15s,transform .15s}
@@ -95,8 +54,8 @@ html.shell-colapsado .ish-top{left:var(--ish-wc)}
 .ish-pie{position:fixed;z-index:8;right:20px;bottom:16px;display:flex;align-items:center;gap:12px;height:44px;padding:0 18px;border:1px solid var(--ish-border);border-radius:999px;background:#fff;box-shadow:var(--naotech-shadow-small,0 1px 4px rgba(0,0,0,.08));font-size:13px;color:var(--ish-text2);pointer-events:none}
 .ish-pie img{height:24px;width:auto}.ish-pie .ish-sep{height:24px}
 
-@media (prefers-reduced-motion:reduce){.ish-side,.ish-top,html.con-shell #root,.ish-dd,.ish-bar{transition:none;animation:none}}
-@media (max-width:899px){.ish-side,.ish-top,.ish-pie{display:none}html.con-shell #root{margin-left:0;padding-top:0}}
+@media (prefers-reduced-motion:reduce){.ish-dd{animation:none}}
+@media (max-width:1023px){.ish-main{min-width:calc(100vw - var(--naotech-sizing-64))}}
 
 /* Cards de indicadores: geometría de la referencia de Incentivos (Revisión documental).
    Etiqueta arriba a la izquierda, ícono en baldosa arriba a la derecha, cifra y nota debajo, a todo el ancho.
@@ -128,12 +87,6 @@ html.con-shell .nwt-card__content:has(> [class*="__filters"] .nwt-pagination) > 
 html.con-shell .nwt-card__content > [class*="__filters"] > .nwt-pagination,
 html.con-shell .nwt-card__content > [class*="__filters"] > .nws-page-size{order:3;flex:0 0 100%;justify-content:flex-end}
 
-/* Selector de eventos (ruta «/»): sin panel lateral; los logos pasan al encabezado. Con un evento elegido el panel aparece. */
-.ish-brand{display:none;align-items:center;gap:14px;margin-right:auto}
-html.shell-sin-panel .ish-brand{display:flex}
-html.shell-sin-panel .ish-side{display:none}
-html.shell-sin-panel .ish-top{left:0}
-html.con-shell.shell-sin-panel #root{margin-left:0}
 
 /* Opción C · el evento activo como chip en el encabezado. El selector «Evento · Fase / Cambiar» del micro se esconde; si la
    barra trae el retrato de la pantalla (contadores de Auditoría) se queda con eso, y si no, desaparece entera. */
@@ -149,11 +102,8 @@ html.con-shell .nws-event-bar:not(:has(.nwt-detail-group)){display:none}
 
 /* Pantallas propias de la demo: ocupan el lugar de #root (que se oculta) con el mismo marco. */
 html.pantalla-propia #root{display:none}
-.ish-pantalla{position:relative;margin-left:var(--ish-w);padding-top:var(--ish-h);padding-bottom:76px;box-sizing:border-box;min-height:100vh;transition:margin-left .36s cubic-bezier(.32,.72,0,1)}
+.ish-pantalla{position:relative}
 .ish-pantalla[hidden]{display:none}
-html.shell-colapsado .ish-pantalla{margin-left:var(--ish-wc)}
-html.shell-sin-panel .ish-pantalla{margin-left:0}
-@media (max-width:899px){.ish-pantalla{margin-left:0;padding-top:0}}
 
 /* Fondo de los modales (DC-005): azul oscuro al 45 %, en lugar del naranja del tema. Aplica también a los modales propios. */
 html.con-shell .nwt-modal__backdrop{background:#002B5B73}
@@ -180,4 +130,5 @@ html.con-shell .nwt-app__body > section[class*="nws-"] > [class$="__content"] > 
 html.con-shell .nwt-app__body > section[class*="nws-"] > [class$="__content"] > .nwt-card > .nwt-card__body{flex:1;display:flex;flex-direction:column}
 html.con-shell .nwt-app__body > section[class*="nws-"] > [class$="__content"] > .nwt-card .nwt-card__content{flex:1}
 html.con-shell .nwt-app__body > section[class*="nws-"] > [class$="__content"] > .nwt-card .nwt-card__content{align-content:flex-start}
-.ish-nav > *{flex-shrink:0}
+.ish-side .nwt-sidebar__menu__content{position:relative}
+.ish-dotp{position:absolute;top:0;left:var(--naotech-sizing-16);width:var(--naotech-sizing-10);height:var(--naotech-sizing-10);border-radius:50%;background:var(--naotech-color-red-600);border:2px solid #fff;box-sizing:content-box}
