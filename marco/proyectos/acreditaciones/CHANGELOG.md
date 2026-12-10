@@ -2,6 +2,12 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## v0.3.1 · 2026-12-10
+
+### Demo
+
+- `CH-023` **Ajuste**: Se integra el PR #3 de Isa (documentación por casos, Gestión paginada, pantallas del módulo); el menú y el encabezado vuelven a ser nwt-sidebar y nwt-toolbar del SDK con la lógica de perfiles y permisos · **Dónde:** Shell · 2026-12-10 · código en GitHub: [40fba5a](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/40fba5a)
+
 ## v0.3.0 · 2026-12-09
 
 ### Demo

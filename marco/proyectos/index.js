@@ -236,6 +236,22 @@ window.PROYECTOS = [
       "pendiente": [],
       "versiones": [
         {
+          "version": "0.3.1",
+          "fecha": "2026-12-10",
+          "cambios": [
+            {
+              "id": "CH-023",
+              "tipo": "ajuste",
+              "texto": "Se integra el PR #3 de Isa (documentación por casos, Gestión paginada, pantallas del módulo); el menú y el encabezado vuelven a ser nwt-sidebar y nwt-toolbar del SDK con la lógica de perfiles y permisos",
+              "donde": "Shell",
+              "fecha": "2026-12-10",
+              "commits": [
+                "40fba5a"
+              ]
+            }
+          ]
+        },
+        {
           "version": "0.3.0",
           "fecha": "2026-12-09",
           "cambios": [
