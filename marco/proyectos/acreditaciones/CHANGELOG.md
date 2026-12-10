@@ -2,6 +2,15 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## v0.5.0 · 2026-12-10
+
+### Documentación
+
+- `CH-037` **Nuevo**: Historias de todo el módulo: 18 nuevas (HU-AC-15 a 32), de la entrada por rol a la auditoría, cada una con su recorrido — Escritas por Isa a partir de su informe «Historias y casos de uso»; suma el grupo «Auditoría del evento» · **Dónde:** Documentación › Fase 2 › Historias · **Documentado en:** HU-AC-15, HU-AC-16, HU-AC-17, HU-AC-18, HU-AC-19, HU-AC-20, HU-AC-21, HU-AC-22, HU-AC-23, HU-AC-24, HU-AC-25, HU-AC-26, HU-AC-27, HU-AC-28, HU-AC-29, HU-AC-30, HU-AC-31, HU-AC-32 · 2026-12-10 · código en GitHub: [bb7504b](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/bb7504b), [d103489](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/d103489)
+- `CH-036` **Ajuste**: Sale la pestaña «Casos del módulo»: sus tres recorridos cortos quedan cubiertos por los de cada historia · **Dónde:** Documentación › Fase 2 · 2026-12-10 · código en GitHub: [d103489](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/d103489)
+- `CH-035` **Ajuste**: Datos y reglas y Flujos enlazan las historias nuevas y suman las reglas del informe: paginado de 15, topes por etiqueta, enlace de 72 horas, «Enviar a acreditar» y certificados sin «Fallido» — Los usuarios quedan como de cada evento, según HU-AC-20 · **Dónde:** Documentación › Fase 2 › Datos y reglas · Flujos · 2026-12-10 · código en GitHub: [6b40cfe](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/6b40cfe)
+- `CH-034` **Ajuste**: Superficie: Categorías, Formularios, Certificados y Auditoría con su ficha completa; Auditoría en su propio grupo · **Dónde:** Documentación › Fase 2 › Superficie · 2026-12-10 · código en GitHub: [944d1a2](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/944d1a2)
+
 ## v0.4.0 · 2026-12-10
 
 ### Demo
