@@ -1,72 +1,99 @@
 {
-  "fecha": "2026-12-07",
-  "escala": 0.5,
+  "fecha": "2026-12-10",
+  "escala": 1,
   "items": {
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Faccredited&marco=1 @1280x800": {
-      "img": "47993c26a9f0.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=externo&r=%2Fdelivery%2Fenabled&marco=1#/miperfil @1280x800": {
+      "img": "7893ea2fe93e.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Faccredited&marco=1 @1440x900": {
-      "img": "740aaedb162d.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=externo&r=%2Fdelivery%2Fenabled&marco=1#/miperfil @1440x900": {
+      "img": "7a0fdd6e9ebf.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fcard-batches&marco=1 @1280x800": {
-      "img": "6b6240270f7b.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=externo&r=%2Fdelivery%2Fenabled&marco=1#/registros @1280x800": {
+      "img": "c2aa5f60c97a.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fcard-batches&marco=1 @1440x900": {
-      "img": "34f097b41691.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=externo&r=%2Fdelivery%2Fenabled&marco=1#/registros @1440x900": {
+      "img": "d88dbbc696ae.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fenabled&marco=1 @1280x800": {
-      "img": "09efde7efe9d.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/acreditados @1280x800": {
+      "img": "51243c2bf0da.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fenabled&marco=1 @1440x900": {
-      "img": "8db1dc145199.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/acreditados @1440x900": {
+      "img": "29ae5da66514.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fevent-accredited&marco=1 @1280x800": {
-      "img": "9dd09c8763fe.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/auditoria @1280x800": {
+      "img": "50061a6500a4.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fevent-accredited&marco=1 @1440x900": {
-      "img": "5d5b135a57cc.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/auditoria @1440x900": {
+      "img": "c09fa31cfeda.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fhistory&marco=1 @1280x800": {
-      "img": "57b3af205b12.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/categorias @1280x800": {
+      "img": "f0891647c5a2.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fdelivery%2Fhistory&marco=1 @1440x900": {
-      "img": "46ff8eabd0ca.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/certgen @1280x800": {
+      "img": "03615910773f.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fparametrization%2Faccess-permissions&marco=1 @1280x800": {
-      "img": "f625fbae73de.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/formularios @1280x800": {
+      "img": "3b5b0161fd02.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fparametrization%2Faccess-permissions&marco=1 @1440x900": {
-      "img": "dc22cd7e53c7.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/habilitados @1280x800": {
+      "img": "fd0d595fa33a.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fparametrization%2Faccredited-types&marco=1 @1280x800": {
-      "img": "3529988d79d8.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/habilitados @1440x900": {
+      "img": "1653717c475f.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fparametrization%2Faccredited-types&marco=1 @1440x900": {
-      "img": "66d719801368.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/lotesgen @1280x800": {
+      "img": "bb4366fb0885.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fvalidation%2Faccess-control&marco=1 @1280x800": {
-      "img": "79479da1f0f4.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/lotesgen @1440x900": {
+      "img": "21768c9faacf.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fvalidation%2Faccess-control&marco=1 @1440x900": {
-      "img": "64fd5516afb1.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/permisos @1280x800": {
+      "img": "d7087e68dfde.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fvalidation%2Fvalidate&marco=1 @1280x800": {
-      "img": "afa1a7499130.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/permisos @1440x900": {
+      "img": "8e01c8e531d5.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?ruta=%2Fvalidation%2Fvalidate&marco=1 @1440x900": {
-      "img": "20c29896aab9.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/tipos @1280x800": {
+      "img": "374a97250279.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?vista=hoy&marco=1 @1280x800": {
-      "img": "1f2889de2688.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/tipos @1440x900": {
+      "img": "89f685a23bb7.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?vista=hoy&marco=1 @1440x900": {
-      "img": "8aa4ac275ca1.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/usuarios @1280x800": {
+      "img": "fa495c297d45.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?vista=todos&marco=1 @1280x800": {
-      "img": "49edb61f5f0c.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&r=%2Fdelivery%2Fenabled&marco=1#/usuarios @1440x900": {
+      "img": "066771e3e9bb.webp"
     },
-    "../mobile/apps/acreditaciones/index.html?vista=todos&marco=1 @1440x900": {
-      "img": "7686254b3865.jpg"
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&vista=hoy&marco=1 @1280x800": {
+      "img": "e823fbcf69de.webp"
+    },
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&vista=hoy&marco=1 @1440x900": {
+      "img": "04df3abb2946.webp"
+    },
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&vista=todos&marco=1 @1280x800": {
+      "img": "5aedb81f0301.webp"
+    },
+    "../mobile/apps/acreditaciones/index.html?rol=gestor&vista=todos&marco=1 @1440x900": {
+      "img": "ce41fbde5fc5.webp"
+    },
+    "../mobile/apps/acreditaciones/index.html?rol=validador&r=%2Fdelivery%2Fenabled&marco=1#/accesos @1280x800": {
+      "img": "c31fe8167682.webp"
+    },
+    "../mobile/apps/acreditaciones/index.html?rol=validador&r=%2Fdelivery%2Fenabled&marco=1#/accesos @1440x900": {
+      "img": "db2def3d8530.webp"
+    },
+    "../mobile/apps/acreditaciones/index.html?rol=validador&r=%2Fdelivery%2Fenabled&marco=1#/perfilvalidador @1280x800": {
+      "img": "a3351f2625fa.webp"
+    },
+    "../mobile/apps/acreditaciones/index.html?rol=validador&r=%2Fdelivery%2Fenabled&marco=1#/perfilvalidador @1440x900": {
+      "img": "8b9ce5d05f19.webp"
+    },
+    "../mobile/apps/acreditaciones/index.html?rol=validador&r=%2Fdelivery%2Fenabled&marco=1#/validador @1280x800": {
+      "img": "1f42b0b4bfd5.webp"
+    },
+    "../mobile/apps/acreditaciones/index.html?rol=validador&r=%2Fdelivery%2Fenabled&marco=1#/validador @1440x900": {
+      "img": "498bab5f7845.webp"
     }
   }
 }
