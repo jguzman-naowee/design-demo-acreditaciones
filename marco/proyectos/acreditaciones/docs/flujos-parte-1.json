@@ -1,0 +1,173 @@
+{
+  "$schema": "../../../motor/schema/docs/flujos.schema.json",
+  "flujos": [
+    {
+      "id": "parte-1",
+      "titulo": "Parte 1 · Parametrización",
+      "hu": [
+        "HU-AC-11",
+        "HU-AC-13",
+        "HU-AC-15",
+        "HU-AC-16",
+        "HU-AC-17",
+        "HU-AC-18",
+        "HU-AC-19",
+        "HU-AC-20",
+        "HU-AC-21"
+      ],
+      "carriles": [
+        {
+          "id": "gestor",
+          "titulo": "Gestor · deja listo el evento",
+          "rol": "gestor"
+        },
+        {
+          "id": "operador",
+          "titulo": "Operador · apoya con formularios y externos",
+          "rol": "operador"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "a1",
+          "carril": "gestor",
+          "t": "Entra al evento y ve su menú",
+          "camino": "principal",
+          "vista": "resumen-hoy",
+          "hu": [
+            "HU-AC-15"
+          ],
+          "d": "Cada rol ve solo lo suyo: el gestor, Parametrización, Entrega, Validaciones y Auditoría. Al cambiar de perfil la pantalla se actualiza."
+        },
+        {
+          "id": "a2",
+          "carril": "gestor",
+          "t": "Crea los permisos de acceso: zonas y servicios",
+          "de": "a1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "permisos",
+          "hu": [
+            "HU-AC-16"
+          ],
+          "d": "Zona: indicativo único y sedes, sin ícono. Servicio: ícono obligatorio y etiquetas (desayuno, almuerzo…). Cuántas veces se usa no se define aquí."
+        },
+        {
+          "id": "a3",
+          "carril": "gestor",
+          "t": "Define las categorías",
+          "de": "a2",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "categorias",
+          "hu": [
+            "HU-AC-17"
+          ],
+          "d": "Nombre, siglas únicas y color: forman la franja al pie del carné."
+        },
+        {
+          "id": "a4",
+          "carril": "gestor",
+          "t": "Configura los tipos de acreditado y su validación",
+          "de": "a3",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "tipos",
+          "hu": [
+            "HU-AC-18"
+          ],
+          "d": "Cada tipo lleva categoría, al menos un permiso y su validación: «Cuenta con validación» y tope por etiqueta, en total o por día. Los de la delegación llegan «Por configurar»: solo se editan.",
+          "tec": "La validación se fija por tipo, no por permiso. Si hay tope general, los topes por etiqueta deben sumar lo mismo."
+        },
+        {
+          "id": "a5",
+          "carril": "gestor",
+          "t": "Arma los formularios de registro",
+          "de": "a4",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "formularios",
+          "hu": [
+            "HU-AC-19"
+          ],
+          "d": "Editor con vista previa en vivo: preguntas abiertas, selectores y archivos; documentos preestablecidos con «Validar con IA» opcional."
+        },
+        {
+          "id": "a6",
+          "carril": "gestor",
+          "t": "Crea los usuarios del evento",
+          "de": "a5",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "usuarios",
+          "hu": [
+            "HU-AC-20"
+          ],
+          "d": "Tres pasos: correo, datos y rol con permisos. Solo se crean operador, externo y validador. El externo lleva tipos, cupos y formulario obligatorio."
+        },
+        {
+          "id": "a7",
+          "carril": "gestor",
+          "t": "Revisa el perfil de un usuario",
+          "de": "a6",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "perfil-usuario",
+          "hu": [
+            "HU-AC-21"
+          ],
+          "d": "Datos, acceso, permisos, historial paginado y, si es externo, sus registros y documentos. Desde ahí lo inactiva o activa."
+        },
+        {
+          "id": "a8",
+          "carril": "gestor",
+          "t": "Marca «También se acredita»",
+          "de": "a7",
+          "camino": "aparte",
+          "vista": "usuarios",
+          "hu": [
+            "HU-AC-11"
+          ],
+          "d": "Interruptor para gestor, operador o validador; el tipo de acreditado es obligatorio.",
+          "tec": "Se guarda seAcredita y el tipo propio por evento en el usuario."
+        },
+        {
+          "id": "a9",
+          "carril": "gestor",
+          "t": "Carga la foto de gestor y operador desde Usuarios",
+          "de": "a8",
+          "camino": "aparte",
+          "vista": "usuarios",
+          "hu": [
+            "HU-AC-13"
+          ],
+          "d": "Quienes no tienen «Mi perfil» la cargan desde su perfil en Usuarios; mientras falta, un «1» y un punto rojo."
+        },
+        {
+          "id": "o1",
+          "carril": "operador",
+          "t": "Crea formularios y operadores externos",
+          "camino": "principal",
+          "vista": "formularios",
+          "hu": [
+            "HU-AC-19",
+            "HU-AC-20"
+          ],
+          "d": "El operador puede armar formularios y crear solo operadores externos, con sus cupos y formulario. No crea roles ni tipos de acreditado."
+        }
+      ],
+      "cruces": [
+        {
+          "de": "gestor:a5",
+          "a": "operador:o1",
+          "et": "Formulario disponible"
+        },
+        {
+          "de": "operador:o1",
+          "a": "gestor:a7",
+          "et": "Aparece en Usuarios"
+        }
+      ]
+    }
+  ]
+}

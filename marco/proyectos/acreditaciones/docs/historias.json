@@ -117,6 +117,7 @@
     {
       "id": "HU-AC-19",
       "grupo": "parametrizacion",
+      "rol": "gestor",
       "titulo": "Armar los formularios de registro",
       "como": "gestor u operador de acreditaciones",
       "quiero": "construir formularios con sus preguntas y ver cómo quedan",
@@ -139,6 +140,7 @@
     {
       "id": "HU-AC-20",
       "grupo": "parametrizacion",
+      "rol": "gestor",
       "titulo": "Crear usuarios del evento con su rol, sus tipos y sus cupos",
       "como": "gestor de acreditaciones",
       "quiero": "crear a las personas que trabajan en el evento y darles lo que necesitan",
@@ -161,6 +163,7 @@
     {
       "id": "HU-AC-21",
       "grupo": "parametrizacion",
+      "rol": "gestor",
       "titulo": "Ver y gestionar el perfil de un usuario",
       "como": "gestor u operador de acreditaciones",
       "quiero": "abrir el perfil de una persona del evento",
@@ -204,6 +207,7 @@
     {
       "id": "HU-AC-13",
       "grupo": "parametrizacion",
+      "rol": "gestor",
       "titulo": "Gestionar la foto de gestor y operador desde Usuarios",
       "como": "gestor u operador de acreditaciones que también se acredita",
       "quiero": "cargar mi foto desde mi perfil en «Usuarios»",
@@ -226,6 +230,7 @@
     {
       "id": "HU-AC-07",
       "grupo": "entrega",
+      "rol": "gestor",
       "titulo": "Registrar manualmente a una persona del evento con foto validada",
       "como": "gestor o operador de acreditaciones",
       "quiero": "registrar a mano a alguien del personal del evento y cargar su foto",
@@ -254,6 +259,7 @@
     {
       "id": "HU-AC-22",
       "grupo": "entrega",
+      "rol": "gestor",
       "titulo": "Generar lotes de carnés desde Gestión de acreditables",
       "como": "gestor u operador de acreditaciones",
       "quiero": "marcar a quién acreditar y generar su lote",
@@ -277,6 +283,7 @@
     {
       "id": "HU-AC-23",
       "grupo": "entrega",
+      "rol": "gestor",
       "titulo": "Consultar los lotes de carnés y su trazabilidad",
       "como": "gestor u operador de acreditaciones",
       "quiero": "ver los lotes generados y qué pasó con cada uno",
@@ -298,6 +305,7 @@
     {
       "id": "HU-AC-24",
       "grupo": "entrega",
+      "rol": "gestor",
       "titulo": "Gestionar la lista de acreditados y actuar en bloque",
       "como": "gestor u operador de acreditaciones",
       "quiero": "ver a las personas acreditadas, filtrarlas y marcarlas como entregadas o inactivas",
@@ -319,6 +327,7 @@
     {
       "id": "HU-AC-08",
       "grupo": "entrega",
+      "rol": "gestor",
       "titulo": "Dejar un comentario al entregar, inactivar o reactivar",
       "como": "gestor o operador de acreditaciones",
       "quiero": "dejar un comentario al marcar acreditaciones como entregadas, inactivarlas o reactivarlas",
@@ -377,6 +386,7 @@
     {
       "id": "HU-AC-25",
       "grupo": "entrega",
+      "rol": "gestor",
       "titulo": "Programar y generar los certificados de participación",
       "como": "gestor u operador de acreditaciones",
       "quiero": "definir cuándo se entregan los certificados y generarlos antes si hace falta",
@@ -399,6 +409,7 @@
     {
       "id": "HU-AC-27",
       "grupo": "validacion",
+      "rol": "validador",
       "titulo": "Escanear un carné y validar un servicio",
       "como": "validador",
       "quiero": "leer el QR de un carné y registrar el uso de un servicio",
@@ -421,6 +432,7 @@
     {
       "id": "HU-AC-28",
       "grupo": "validacion",
+      "rol": "gestor",
       "titulo": "Consultar el control de accesos y descargar el reporte",
       "como": "gestor u operador de acreditaciones",
       "quiero": "ver todas las validaciones del evento",
@@ -576,6 +588,7 @@
     {
       "id": "HU-AC-31",
       "grupo": "externo",
+      "rol": "externo",
       "titulo": "Respetar el tope de cupos del operador externo",
       "como": "gestor de acreditaciones",
       "quiero": "ponerle un máximo de personas a cada operador externo",
@@ -619,6 +632,7 @@
     {
       "id": "HU-AC-01",
       "grupo": "resumen",
+      "rol": "gestor",
       "titulo": "Ver el avance con los datos de hoy (opción A)",
       "texto": "Ver cuántas acreditaciones hay generadas y entregadas por deporte, rol y delegación, con los datos que ya existen en la plataforma.",
       "criterios": [
@@ -642,6 +656,7 @@
     {
       "id": "HU-AC-02",
       "grupo": "resumen",
+      "rol": "gestor",
       "titulo": "Ver el recorrido del inscrito al carné entregado (opción B)",
       "texto": "Ver en qué paso va cada persona, desde el cupo hasta el carné entregado, para saber dónde se frena cada deporte.",
       "criterios": [
@@ -662,6 +677,7 @@
     {
       "id": "HU-AC-03",
       "grupo": "resumen",
+      "rol": "gestor",
       "titulo": "Saber quién destraba cada pendiente",
       "texto": "Separar los pendientes por responsable para que cada uno sepa qué le toca.",
       "criterios": [
@@ -680,6 +696,7 @@
     {
       "id": "HU-AC-04",
       "grupo": "resumen",
+      "rol": "gestor",
       "titulo": "Filtrar por fase, delegación y rol",
       "texto": "Acotar el Resumen a una fase, una delegación o un rol sin salir de la pantalla.",
       "criterios": [
@@ -709,6 +726,7 @@
     {
       "id": "HU-AC-05",
       "grupo": "resumen",
+      "rol": "gestor",
       "titulo": "Ver el detalle de un deporte",
       "texto": "Abrir un deporte para ver su avance por rol.",
       "criterios": [
@@ -732,6 +750,7 @@
     {
       "id": "HU-AC-06",
       "grupo": "resumen",
+      "rol": "gestor",
       "titulo": "Descargar el informe",
       "texto": "Llevarse el Resumen a una hoja de cálculo con los filtros aplicados.",
       "criterios": [

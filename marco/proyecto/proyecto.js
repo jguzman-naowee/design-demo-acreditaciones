@@ -1067,17 +1067,16 @@
       (pasos.length ? "<details><summary>Ver los pasos</summary><ol class=\"pasos\">" + pasos.map((s) => "<li>" + esc(s.body) + "</li>").join("") + "</ol></details>" : "") +
       (c.falta ? M.pendiente(c.falta) : "") + "</div>";
   }
+  let cargaHu = 0;
   function secHistorias(d, dst, cat, t, cs) {
     const hs = d.historias || [], gs = d.grupos || [], vs = (cat && cat.vistas) || {};
     if (!hs.length) { dst.innerHTML = M.vacio("Sin historias"); return; }
     const rs = roles.filter((r) => hs.some((h) => h.rol === r.id));
     if (S.hRol && !rs.some((r) => r.id === S.hRol)) S.hRol = "";
-    const vis = hs.filter((h) => !S.hRol || !h.rol || h.rol === S.hRol);
     const gT = t && t.grupos && t.grupos.length ? t.grupos : null;
     const casos = cs ? cs.filter((c) => !gT || !c.grupo || gT.includes(c.grupo)) : [];
     const casosDe = (h) => casos.filter((c) => c.id === h.id || (c.hu || []).includes(h.id));
     const deRol = (c) => !S.hRol || rolesApp(apps.find((a) => a.id === c.app)).some((r) => r.id === S.hRol);
-    const sueltos = casos.filter((c) => !hs.some((h) => casosDe(h).includes(c)) && deRol(c));
     const crit = (c) => "<li>" + esc(Array.isArray(c) ? "Dado " + c[0] + ", cuando " + c[1] + ", entonces " + c[2] : c) + "</li>";
     const jira = (k) => (M.DEMO.jira ? '<a class="nwt-textlink" href="' + esc(M.DEMO.jira.replace(/\/?$/, "/") + k) + '" target="_blank" rel="noopener">' + esc(k) + " ↗</a>" : "<code>" + esc(k) + "</code>");
     const ir = (h) => (h.vistas || []).filter((id) => vs[id]).map((id) => M.boton(esc(vs[id].titulo || id), { variante: "quiet", attrs: { "data-vista": id, "nwt-size": "small" } })).concat((h.pantallas || []).map((id) => {
@@ -1091,22 +1090,29 @@
       ((h.criterios || []).length ? '<h4>Criterios de aceptación</h4><ul>' + h.criterios.map(crit).join("") + "</ul>" : "") +
       ((h.adjuntos || []).length ? '<p class="mu">Adjuntos: ' + h.adjuntos.map(esc).join(" · ") + "</p>" : "") +
       (h.jira || ir(h) ? '<div class="acts">' + (h.jira ? jira(h.jira) : "") + ir(h) + "</div>" : "") + casosDe(h).map(recorridoCaso).join("") + "</article>";
+    const cuerpo = () => {
+    const vis = hs.filter((h) => !S.hRol || !h.rol || h.rol === S.hRol);
+    const sueltos = casos.filter((c) => !hs.some((h) => casosDe(h).includes(c)) && deRol(c));
     const orden = gs.map((g) => g.id).concat([...new Set(vis.map((h) => h.grupo || ""))].filter((g) => !gs.some((x) => x.id === g)));
-    const bloques = orden.map((g) => { const xs = vis.filter((h) => (h.grupo || "") === g); if (!xs.length) return "";
+    return orden.map((g) => { const xs = vis.filter((h) => (h.grupo || "") === g); if (!xs.length) return "";
       const tit = (gs.find((x) => x.id === g) || {}).titulo || (g ? g : "Sin grupo");
       return M.tarjeta(xs.map(art).join(""), { tag: "section", cabeza: "<h2>" + esc(tit) + ' <span class="mu">· ' + xs.length + "</span></h2>" }); }).join("") +
       (sueltos.length ? M.tarjeta(sueltos.map((c) => '<article class="hu-doc"><header>' + M.insignia(esc(c.id), "neutral", { variante: "quiet", clase: "num" }) + "<h3>" + esc(c.titulo) + "</h3></header>" + recorridoCaso(c) + "</article>").join(""),
         { tag: "section", cabeza: '<h2>Otros recorridos <span class="mu">· ' + sueltos.length + '</span></h2><p class="mu">Casos de la demo que no cuelgan de una historia.</p>' }) : "");
+    };
     const o = d.origen || {}, nr = casos.length;
     dst.innerHTML = '<div class="wrap sec-doc"><div class="sec-cab"><h1 class="titulo">Historias de usuario</h1>' +
       (o.detalle || o.sincronizado || nr ? '<p class="mu">' + esc(o.detalle || "") + (o.sincronizado ? " · Al " + esc(o.sincronizado) : "") + (nr ? (o.detalle || o.sincronizado ? " · " : "") + nr + (nr === 1 ? " recorrido" : " recorridos") + " para correr en la demo" : "") + "</p>" : "") +
-      (rs.length > 1 ? '<div class="ancho">' + M.segmento("Rol", [["", "Todos"]].concat(rs.map((r) => [r.id, esc(r.etiqueta)])), S.hRol || "", (x) => ({ "data-hrol": x[0] })) + "</div>" : "") +
-      "</div>" + bloques + "</div>";
+      (rs.length > 1 ? '<div class="ancho" style="max-width:none;width:fit-content">' + M.segmento("Rol", [["", "Todos"]].concat(rs.map((r) => [r.id, esc(r.etiqueta)])), S.hRol || "", (x) => ({ "data-hrol": x[0] })) + "</div>" : "") +
+      "</div><div class=\"hu-cuerpo\" style=\"display:contents\">" + cuerpo() + "</div></div>";
     M.indicadores(dst);
     dst.onclick = (e) => {
       const b = e.target.closest("button");
       if (!b) return;
-      if (b.dataset.hrol != null) { S.hRol = b.dataset.hrol; secHistorias(d, dst, cat, t, cs); }
+      /* Cambia solo la lista: el segmento se queda y su píldora se desliza, sin volver a pintar el encabezado. */
+      if (b.dataset.hrol != null) { S.hRol = b.dataset.hrol; M.activarSegmento(b.closest(".nwt-tag-group"), (x) => x.dataset.hrol === S.hRol); M.indicadores(dst); const cu = $(".hu-cuerpo", dst), ya = ++cargaHu;
+        cu.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:72px 0" role="status" aria-live="polite"><div class="nwt-spinner"></div><span class="mu">Filtrando historias…</span></div>';
+        setTimeout(() => { if (ya === cargaHu && cu.isConnected) cu.innerHTML = cuerpo(); }, 800); }
       else if (b.dataset.correr) { const [ap, id] = b.dataset.correr.split("|"); if (ap !== S.app) { S.app = ap; ajustarApp(false); } S.caso = id; mostrar("demo"); }
       else if (b.dataset.vista) abrirEnDemo(vs[b.dataset.vista]);
       else if (b.dataset.ir) { const [ap, ps, r] = b.dataset.ir.split(":"); abrirEnDemo({ app: ap, pantalla: ps, rol: r }); }

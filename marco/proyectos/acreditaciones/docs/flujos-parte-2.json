@@ -1,0 +1,476 @@
+{
+  "$schema": "../../../motor/schema/docs/flujos.schema.json",
+  "flujos": [
+    {
+      "id": "parte-2",
+      "titulo": "Parte 2 · Entrega y validación",
+      "hu": [
+        "HU-AC-07",
+        "HU-AC-08",
+        "HU-AC-09",
+        "HU-AC-10",
+        "HU-AC-12",
+        "HU-AC-14",
+        "HU-AC-22",
+        "HU-AC-23",
+        "HU-AC-24",
+        "HU-AC-25",
+        "HU-AC-26",
+        "HU-AC-27",
+        "HU-AC-28",
+        "HU-AC-29",
+        "HU-AC-30",
+        "HU-AC-31",
+        "HU-AC-32"
+      ],
+      "carriles": [
+        {
+          "id": "invitado",
+          "titulo": "Persona invitada · sin inicio de sesión"
+        },
+        {
+          "id": "externo",
+          "titulo": "Operador externo · registra y manda a acreditar",
+          "rol": "externo"
+        },
+        {
+          "id": "persona",
+          "titulo": "Persona que también se acredita"
+        },
+        {
+          "id": "plataforma",
+          "titulo": "Plataforma · valida la foto sola"
+        },
+        {
+          "id": "gestor",
+          "titulo": "Gestor u operador · entrega",
+          "rol": "operador"
+        },
+        {
+          "id": "validador",
+          "titulo": "Validador · en la puerta",
+          "rol": "validador"
+        },
+        {
+          "id": "control",
+          "titulo": "Gestor · controla y audita",
+          "rol": "gestor"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "i1",
+          "carril": "invitado",
+          "t": "Abre el enlace de registro",
+          "camino": "principal",
+          "hu": [
+            "HU-AC-30"
+          ],
+          "d": "Ve hasta cuándo vale (72 horas); el formulario es el del operador que lo invitó; país fijo Colombia."
+        },
+        {
+          "id": "i2",
+          "carril": "invitado",
+          "t": "Envía sus documentos",
+          "de": "i1",
+          "camino": "principal",
+          "rel": "accion",
+          "hu": [
+            "HU-AC-30"
+          ],
+          "d": "«Enviar documentos» se habilita con todo lo obligatorio y la política de datos aceptada. Llega al operador como «Por revisar», vía «Enlace»."
+        },
+        {
+          "id": "x1",
+          "carril": "externo",
+          "t": "Registra a una persona a mano",
+          "camino": "principal",
+          "vista": "registros-externo",
+          "hu": [
+            "HU-AC-09"
+          ],
+          "d": "Con el formulario que le asignó el gestor. Cada registro nace «Por revisar»; solo ve lo que él registró."
+        },
+        {
+          "id": "x2",
+          "carril": "externo",
+          "t": "Comparte el enlace y revisa los documentos",
+          "de": "x1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "registros-externo",
+          "hu": [
+            "HU-AC-29"
+          ],
+          "d": "Aprueba o rechaza cada documento (nota obligatoria al rechazar) con vista previa y zoom. El enlace vence a las 72 horas."
+        },
+        {
+          "id": "x3",
+          "carril": "externo",
+          "t": "Envía a acreditar",
+          "de": "x2",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "registros-externo",
+          "hu": [
+            "HU-AC-29"
+          ],
+          "d": "Solo con todos los documentos aprobados; la persona pasa a Gestión de acreditables."
+        },
+        {
+          "id": "x4",
+          "carril": "externo",
+          "t": "Elimina un registro y libera el cupo",
+          "de": "x3",
+          "camino": "aparte",
+          "vista": "registros-externo",
+          "hu": [
+            "HU-AC-10"
+          ],
+          "d": "Solo antes de mandarlo a acreditar; después debe hablar con el coordinador."
+        },
+        {
+          "id": "x5",
+          "carril": "externo",
+          "t": "Llena sus cupos: se bloquean registro y enlace",
+          "de": "x4",
+          "camino": "aparte",
+          "vista": "registros-externo",
+          "hu": [
+            "HU-AC-31"
+          ],
+          "d": "Eliminar libera el cupo; ampliarlo lo hace el gestor desde Usuarios."
+        },
+        {
+          "id": "x6",
+          "carril": "externo",
+          "t": "Recibe notificaciones y completa su perfil",
+          "de": "x5",
+          "camino": "aparte",
+          "vista": "mi-perfil",
+          "hu": [
+            "HU-AC-32"
+          ],
+          "d": "La campana avisa que ya puede registrar, que cargaron un documento o que completó cupos."
+        },
+        {
+          "id": "p1",
+          "carril": "persona",
+          "t": "Ve el aviso: falta su foto",
+          "camino": "principal",
+          "vista": "mi-perfil",
+          "hu": [
+            "HU-AC-12"
+          ],
+          "d": "Punto rojo en «Mi perfil» (o en «Usuarios» para gestor y operador)."
+        },
+        {
+          "id": "p2",
+          "carril": "persona",
+          "t": "Sube su foto",
+          "de": "p1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "mi-perfil",
+          "hu": [
+            "HU-AC-12"
+          ]
+        },
+        {
+          "id": "s1",
+          "carril": "plataforma",
+          "t": "Valida la foto",
+          "camino": "principal",
+          "d": "JPG o PNG, máx. 5 MB, lado mínimo 300 px y de frente. Estados: Por cargar, Validando, Foto válida o Rechazada (con motivo).",
+          "tec": "En la demo es una simulación en el navegador (1,3 s). El servicio real no existe todavía."
+        },
+        {
+          "id": "s2",
+          "carril": "plataforma",
+          "t": "Si cumple, la manda a acreditar",
+          "de": "s1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "gestion",
+          "hu": [
+            "HU-AC-12"
+          ],
+          "d": "Aparece en Gestión de acreditables con la vía «Mi perfil». No vuelve a cambiar la foto."
+        },
+        {
+          "id": "s3",
+          "carril": "plataforma",
+          "t": "Si ya estaba registrada con foto, la muestra cargada",
+          "de": "s2",
+          "camino": "aparte",
+          "d": "Se reconoce por documento o correo."
+        },
+        {
+          "id": "g1",
+          "carril": "gestor",
+          "t": "Registra a mano a quien llega el día del evento",
+          "camino": "principal",
+          "vista": "gestion",
+          "hu": [
+            "HU-AC-07"
+          ],
+          "d": "«Nuevo acreditado» solo para personal del evento, con foto validada."
+        },
+        {
+          "id": "g2",
+          "carril": "gestor",
+          "t": "Revisa Gestión de acreditables",
+          "de": "g1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "gestion",
+          "hu": [
+            "HU-AC-22"
+          ],
+          "d": "Aterriza personal de la delegación (con documentos aprobados), del evento (por externo o formulario) y a mano. Agrupa por delegación, deporte, categoría y rama."
+        },
+        {
+          "id": "g3",
+          "carril": "gestor",
+          "t": "Genera el lote y se descarga el PDF",
+          "de": "g2",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "gestion",
+          "hu": [
+            "HU-AC-22"
+          ],
+          "d": "Grupos de más de 15 se paginan de a 15; «marcar todos» marca la página visible; «Generar lote (n)» sale bloqueado con 0. Las personas pasan a la lista de acreditados."
+        },
+        {
+          "id": "g4",
+          "carril": "gestor",
+          "t": "Consulta los lotes y su trazabilidad",
+          "de": "g3",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "lotes",
+          "hu": [
+            "HU-AC-23"
+          ],
+          "d": "Parte N, quién generó, descargó y entregó. Con todas las activas entregadas, el lote pasa a Entregado."
+        },
+        {
+          "id": "g5",
+          "carril": "gestor",
+          "t": "Entrega, inactiva o reactiva",
+          "de": "g4",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "lista",
+          "hu": [
+            "HU-AC-24",
+            "HU-AC-08"
+          ],
+          "d": "Una a una o en bloque. Comentario opcional de hasta 250 caracteres, que queda en la persona y en la traza. Entregada sigue activa; una inactiva se reactiva antes de entregarse."
+        },
+        {
+          "id": "g6",
+          "carril": "gestor",
+          "t": "Programa y genera certificados",
+          "de": "g5",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "certificados",
+          "hu": [
+            "HU-AC-25"
+          ],
+          "d": "Fecha general, excepciones por deporte y generación manual por lote o individual."
+        },
+        {
+          "id": "v1",
+          "carril": "validador",
+          "t": "Escanea el carné y valida un servicio",
+          "camino": "principal",
+          "vista": "escanear",
+          "hu": [
+            "HU-AC-27"
+          ],
+          "d": "Solo ve el permiso que tiene asignado y que la persona también tiene; foto, nombre, tipo y vigencia; etiquetas con su tope."
+        },
+        {
+          "id": "v2",
+          "carril": "validador",
+          "t": "Intento fallido: queda con su motivo",
+          "de": "v1",
+          "camino": "aparte",
+          "vista": "escanear",
+          "hu": [
+            "HU-AC-27"
+          ],
+          "d": "Fuera de fecha o tope alcanzado: no hay botón y se guarda «Validación no exitosa»."
+        },
+        {
+          "id": "v3",
+          "carril": "validador",
+          "t": "Ve su perfil de validador",
+          "de": "v2",
+          "camino": "aparte",
+          "vista": "perfil-validador",
+          "hu": [
+            "HU-AC-14"
+          ],
+          "d": "Igual que los demás; «Mi foto» solo si también se acredita."
+        },
+        {
+          "id": "c1",
+          "carril": "control",
+          "t": "Consulta el control de accesos",
+          "camino": "principal",
+          "vista": "accesos",
+          "hu": [
+            "HU-AC-28"
+          ],
+          "d": "Filtros por permiso, etiqueta y fecha; cada lectura con persona, servicio, tope y quién validó. Descarga CSV."
+        },
+        {
+          "id": "c2",
+          "carril": "control",
+          "t": "Consulta la auditoría del evento",
+          "de": "c1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "auditoria",
+          "hu": [
+            "HU-AC-26"
+          ],
+          "d": "Solo del gestor: acreditados, validados y todo movimiento, con filtros y reporte.",
+          "tec": "Datos de ejemplo: el servicio no existe todavía."
+        }
+      ],
+      "cruces": [
+        {
+          "de": "invitado:i2",
+          "a": "externo:x2",
+          "et": "Por revisar"
+        },
+        {
+          "de": "externo:x3",
+          "a": "gestor:g2",
+          "et": "Llega a acreditar"
+        },
+        {
+          "de": "persona:p2",
+          "a": "plataforma:s1"
+        },
+        {
+          "de": "gestor:g1",
+          "a": "plataforma:s1",
+          "et": "Misma validación"
+        },
+        {
+          "de": "plataforma:s2",
+          "a": "gestor:g2",
+          "et": "Llega a acreditar"
+        },
+        {
+          "de": "gestor:g5",
+          "a": "validador:v1",
+          "et": "Carné entregado"
+        },
+        {
+          "de": "validador:v1",
+          "a": "control:c1",
+          "et": "Queda registrado"
+        }
+      ]
+    },
+    {
+      "id": "avance",
+      "titulo": "Resumen de avance",
+      "hu": [
+        "HU-AC-01",
+        "HU-AC-02",
+        "HU-AC-03"
+      ],
+      "carriles": [
+        {
+          "id": "revisa",
+          "titulo": "Quien sigue el avance"
+        },
+        {
+          "id": "delegacion",
+          "titulo": "Delegación · destraba «Por revisar documentación»"
+        },
+        {
+          "id": "naowee",
+          "titulo": "Naowee · destraba «Listos sin acreditar»"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "r1",
+          "carril": "revisa",
+          "t": "Abre el Resumen con los datos de hoy",
+          "camino": "principal",
+          "vista": "resumen-hoy",
+          "d": "Entra directo a Juegos Intercolegiados 2026: la demo no tiene selector de evento.",
+          "tec": "Opción A: total de acreditaciones filtrado por deporte, delegación, rol y estado.",
+          "hu": [
+            "HU-AC-01"
+          ]
+        },
+        {
+          "id": "r2",
+          "carril": "revisa",
+          "t": "Cambia a «Con todos los datos»",
+          "de": "r1",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Con todos los datos",
+          "vista": "resumen-todos",
+          "d": "Ve el recorrido completo con cupo y separa los pendientes por responsable.",
+          "tec": "Opción B: necesita un servicio que reúna reglas de competencia, inscripción y documentos. ?vista=hoy|todos manda sobre lo guardado.",
+          "hu": [
+            "HU-AC-02",
+            "HU-AC-03"
+          ]
+        },
+        {
+          "id": "r3",
+          "carril": "revisa",
+          "t": "Filtra por fase, delegación o rol",
+          "de": "r2",
+          "camino": "aparte",
+          "vista": "resumen-todos",
+          "d": "Arranca en el total y se recalcula al elegir un rol. En Regional Atletismo la unidad es la prueba.",
+          "hu": [
+            "HU-AC-04"
+          ]
+        },
+        {
+          "id": "d1",
+          "carril": "delegacion",
+          "t": "Completa la documentación",
+          "camino": "principal",
+          "d": "Fuera de la demo: pasa en la inscripción, antes del módulo de acreditaciones."
+        },
+        {
+          "id": "n1",
+          "carril": "naowee",
+          "t": "Emite, imprime y entrega el carné",
+          "camino": "principal",
+          "vista": "lotes",
+          "d": "Generada: acreditación activa. Impresa: el carné está en un lote terminado. Entregada: tiene fecha de entrega."
+        }
+      ],
+      "cruces": [
+        {
+          "de": "revisa:r2",
+          "a": "delegacion:d1",
+          "et": "Por revisar documentación"
+        },
+        {
+          "de": "revisa:r2",
+          "a": "naowee:n1",
+          "et": "Listos sin acreditar"
+        }
+      ]
+    }
+  ]
+}
