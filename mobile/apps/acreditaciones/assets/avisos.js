@@ -29,4 +29,6 @@
   document.addEventListener('click', (e) => { if (!e.target.closest('[data-av-leidas]')) return; const d = sembrar(); d.items.forEach((i) => { i.l = 1; }); guarda(d); refrescar(); });
   window.ACRED_AVISOS = { lista, n, html, agrega, refrescar };
   window.dispatchEvent(new Event('acred-avisos'));
+  // shell.js pinta el encabezado una vez y antes que este archivo: sin esto la campana del externo queda vacía.
+  if (window.__ACRED_ROL__ && window.__ACRED_ROL__() === 'externo') refrescar();
 })();

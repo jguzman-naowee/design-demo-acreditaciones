@@ -208,7 +208,12 @@
   // El micro avisa por `acred-ruta` cada vez que cambia de pantalla; los redirects (replaceState) se cubren acá.
   history.replaceState = (...a) => { replace(...a); pintar(); };
   // Enlace directo a una pantalla propia (#/usuarios, #/registros…): el micro redirige al cargar y borra el hash; se vuelve a abrir.
-  if (window.__HASH__) { const h = window.__HASH__; [700, 1500].forEach((ms) => setTimeout(() => { if (location.hash !== h && h.slice(2) !== (location.hash || '').slice(2)) { try { abrirPantalla(h.slice(2)); } catch (e) {} } }, ms)); }
+  // Si antes de eso ya se fue a otra pantalla (un perfil, el menú), no se la devuelve a la del enlace.
+  if (window.__HASH__) {
+    const h = window.__HASH__, push = history.pushState.bind(history); let fue = false;
+    history.pushState = (...a) => { if (!String(a[2] || '').endsWith(h)) fue = true; return push(...a); };
+    [700, 1500].forEach((ms) => setTimeout(() => { if (!fue && location.hash !== h && h.slice(2) !== (location.hash || '').slice(2)) { try { abrirPantalla(h.slice(2)); } catch (e) {} } }, ms));
+  }
   window.addEventListener('acred-permisos', pintar);
   window.addEventListener('acred-avisos', pintar);
   // Botones y acciones del micro (descargar, editar, inhabilitar, crear) según la matriz: se ocultan los que el rol no tiene.
