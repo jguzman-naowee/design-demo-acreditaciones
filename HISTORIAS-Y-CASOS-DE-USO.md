@@ -1,10 +1,12 @@
 # Acreditaciones · Historias y casos de uso
 
-Todo lo que se ha definido para el módulo de acreditaciones, desde el primer relato (4-nov-2026) hasta hoy (10-dic-2026). Está ordenado por lo que hace cada persona, no por fecha. Al final hay una cronología y la lista de reglas que cambiaron en el camino.
+Todo lo que se ha definido para el módulo de acreditaciones, desde el primer relato (4-nov-2026) hasta hoy (11-dic-2026). Está dividido en dos partes que siguen el orden real del trabajo: **Parte 1, parametrización** (dejar el evento listo) y **Parte 2, entrega y validación** (acreditar, entregar el carné y controlar la puerta). Cada parte trae su recorrido, sus casos de uso y sus reglas.
 
 **Cómo se lee.** Cada caso de uso (`CU`) dice quién lo hace, qué pasa y qué reglas lo gobiernan. `HU-AC-xx` apunta a la historia de usuario equivalente en la documentación del marco (`marco/proyectos/acreditaciones/docs/historias.json`), que trae los criterios de aceptación. Los casos sin `HU-AC` son origen o contexto que todavía no tienen historia propia.
 
 **Fuentes.** Relato inicial de Isa (4-nov) · ticket PROD-97 (épica PROD-98, Acreditaciones JIN) y el artefacto de Jorge (Resumen, opciones A y B) · reunión con Danna del 24-nov, sus audios de WhatsApp del 25-nov y la foto de roles · Figma «Acreditaciones» · las revisiones con Danna y los ajustes de Isa a lo largo del refinamiento · la revisión del 9-dic.
+
+---
 
 ---
 
@@ -24,6 +26,8 @@ En los eventos deportivos se acreditan las personas que participan: deportistas,
 
 
 Es la razón de que los permisos se dividan en **zonas** (llevan número) y **servicios** (llevan ícono) y de que cada tipo de acreditado tenga una **categoría** con siglas y color: es la franja con siglas al pie del carné.
+
+---
 
 ---
 
@@ -64,36 +68,31 @@ Un coordinador de voluntarios sigue siendo un tipo de acreditado; si además reg
 
 ---
 
-## 3. Casos de uso
+---
 
-### A. Entrada y navegación
+## Parte 1 · Parametrización
+
+**Qué resuelve.** Dejar el evento listo para acreditar: que cada carné diga a dónde entra la persona y qué servicios usa, y que cada quien tenga el acceso que le toca. Termina cuando hay usuarios con su rol y formulario, y los tipos de acreditado tienen categoría, permisos y validación.
+
+**Quién.** Gestor de acreditaciones (todo). El operador de acreditaciones apoya con formularios y crea operadores externos.
+
+**Recorrido** (orden que aclaró Danna; los catálogos se crean antes de que el tipo los use):
+
+1. Entra al evento y ve su menú (CU-A1).
+2. Crea los **permisos** de acceso: zonas y servicios (CU-P2).
+3. Define las **categorías** con sus siglas y color (CU-P3).
+4. Configura los **tipos de acreditado** y su validación; completa los de la delegación (CU-P4, CU-P9).
+5. Arma los **formularios** de registro (CU-P5).
+6. Crea los **usuarios** del evento y revisa su perfil (CU-P1, CU-P6).
+7. Marca quién **también se acredita** y carga la foto de gestor y operador (CU-P7, CU-P8).
+
+
+### Entrada y navegación
 
 **CU-A1 · Entrar y ver solo lo que mi rol permite** · `HU-AC-15`
 Cada rol ve su menú: el gestor, Parametrización, Entrega, Validaciones y Auditoría; el operador, la Entrega y los operadores externos; el externo, Registros y Mi perfil; el validador, Escanear y validar. Cambiar de perfil actualiza la pantalla (no se queda la del rol anterior).
 
-### B. Resumen de avance (PROD-97)
-
-El ticket pedía mostrar el avance de las acreditaciones; **Jorge hizo dos vistas** y la demo trae las dos.
-
-**CU-R1 · Ver el avance con los datos de hoy (opción A)** · `HU-AC-01`
-Generadas, entregadas y por revisar documentación por deporte, rol y delegación. Se construye ya con lo que existe.
-
-**CU-R2 · Ver el recorrido del inscrito al carné entregado (opción B)** · `HU-AC-02`
-Cupo → Inscritos → Por revisar documentación → Listos sin acreditar → Generadas → Impresas → Entregadas. Necesita un servicio que reúna competencia, inscripción y documentos, que todavía no existe. Las cifras son ilustrativas.
-
-**CU-R3 · Saber quién destraba cada pendiente** · `HU-AC-03`
-«Por revisar documentación» le toca a la delegación; «Listos sin acreditar» le toca a Naowee.
-
-**CU-R4 · Filtrar por fase, delegación y rol** · `HU-AC-04`
-Dos filtros de rol: **«Rol con deporte»** (deportistas, personal de apoyo y cualquier rol que en la inscripción vincule un deporte) y **«Rol sin deporte»** (personal Naowee, logístico, voluntarios, médico; personal de misión se quitó). El personal de apoyo se elige en dos pasos dentro del mismo selector, sin un segundo desplegable. Cambia la unidad (deporte → prueba) según la fase.
-
-**CU-R5 · Ver el detalle de un deporte** · `HU-AC-05`
-Tabla que se despliega por deporte, con detalle por rol. Los roles sin deporte llevan una tarjeta general con el cupo.
-
-**CU-R6 · Descargar el informe** · `HU-AC-06`
-CSV con «;» que abre bien en Excel; el botón naranja va arriba a la derecha, frente al nombre del evento y su etiqueta «Activo».
-
-### C. Parametrización (la hace el gestor)
+### Parametrización (la hace el gestor)
 
 El orden de configuración que aclaró Danna: **1)** crear el tipo de acreditado, **2)** darle sus permisos, **3)** definir el registro (manual, o externo por formulario y operador externo).
 
@@ -121,7 +120,58 @@ Un gestor, operador o validador que también se acredita lleva el interruptor «
 **CU-P8 · Foto de gestor y operador desde Usuarios** · `HU-AC-13`
 Quienes no tienen «Mi perfil» cargan su foto desde su perfil en Usuarios. Mientras falta, la sección lleva un «1» y el ítem Usuarios un puntito rojo. Un gestor ve el estado de la foto de otro pero no la carga.
 
-### D. Entrega de acreditaciones
+**CU-P9 · Completar y retirar los tipos de acreditado de la delegación** · *sin historia aún*
+Los tipos del personal de la delegación (deportista, docente entrenador, docente asistente, auxiliar de discapacidad…) llegan «Por configurar» desde Inscripción → Promoción → Documentación. El gestor no los crea: **los edita** para darles categoría, permisos y validación (CU-P4) y, terminado el evento o cuando ya no aplican, **los inactiva**. Mientras estén «Por configurar», las personas de ese tipo no pueden generarse en la Parte 2.
+
+### Reglas de la Parte 1
+
+1. Orden de configuración: primero los permisos y las categorías, luego el tipo de acreditado que los usa, y al final el registro (manual, o externo por formulario y operador externo). *Danna lo planteó como «tipo → permisos → registro»; en pantalla el tipo exige al menos un permiso y una categoría ya creados.*
+2. Los tipos de la delegación vienen de otros módulos, entran «Por configurar» y no se crean aquí.
+3. Zona = número único, sin ícono. Servicio = ícono obligatorio, sin número.
+4. La categoría del tipo es obligatoria y da la franja con siglas del carné.
+5. **La validación (tope por número, fecha o ambos, por etiqueta) se parametriza por tipo, no por permiso.** Si hay tope general, los topes por etiqueta suman.
+6. Los roles van escalados; el superior puede hacer lo del inferior y ve la trazabilidad.
+
+---
+
+## Parte 2 · Entrega y validación
+
+**Qué resuelve.** Que las personas se registren por el canal que les toca, que su foto y documentos estén validados, que el carné se genere, se entregue con trazabilidad y se valide en la puerta. Cierra con el control de accesos y la auditoría.
+
+**Quién.** Operador externo y persona invitada (registro), gestor u operador (generar y entregar), validador (puerta), gestor (control y auditoría).
+
+**Recorrido:**
+
+1. La persona **llega** por una de cuatro vías: delegación (otros módulos), operador externo, enlace público o registro manual el día del evento (CU-X1, CU-X6, CU-E1, CU-E6).
+2. El operador externo **revisa documentos** y manda a acreditar; la plataforma valida la foto (CU-X2, CU-E1).
+3. En **Gestión de acreditables** se agrupa y se genera el **lote** (CU-E2).
+4. Se consultan los **lotes** y la lista de acreditados; se **entrega, inactiva o reactiva** con comentario (CU-E3 a CU-E5).
+5. Se **programan los certificados** de participación (CU-E7).
+6. En la puerta, el validador **escanea el carné** y valida un servicio; todo intento queda guardado (CU-V1, CU-V3).
+7. El gestor **controla los accesos** y **audita** el evento (CU-V2, CU-U1).
+
+
+### Registro: operador externo y persona invitada
+
+**CU-X1 · Registrar acreditados** · `HU-AC-09`
+Cuando recién entra no hay nada; ve su estado de cupos. Registra a mano con el formulario que el gestor le asignó, o comparte un **enlace** que abre ese formulario sin iniciar sesión. Cada registro nace «Por revisar». La tabla se separa por estado: Por revisar, Listos, Rechazados, Enviados. Solo ve lo que él registró.
+
+**CU-X2 · Compartir el enlace y revisar documentos** · `HU-AC-29`
+El enlace vence a las 72 horas. El detalle muestra los documentos con estado, vista previa con zoom, aprobar o rechazar (la nota es obligatoria al rechazar) e historial. Con todo aprobado, el botón es «Enviar a acreditar» y la persona pasa a Gestión de acreditables. Si no están correctos no puede mandar a acreditar.
+
+**CU-X3 · Eliminar un registro y liberar el cupo** · `HU-AC-10`
+Alguien de las 20 personas decide no participar: se elimina para liberar el cupo, **solo antes de mandarlo a acreditar**. Después, hay que hablar con el coordinador. Pide confirmación y llega un aviso.
+
+**CU-X4 · Respetar el tope de cupos** · `HU-AC-31`
+Si el operador tiene un máximo y lo llena, se bloquea «Registrar acreditado» **y** el enlace. Eliminar libera el cupo; ampliar lo hace el gestor desde Usuarios.
+
+**CU-X5 · Notificaciones y Mi perfil del operador externo** · `HU-AC-32`
+La campana avisa que ya puede registrar, que alguien cargó un documento, que completó sus cupos… «Mi perfil» tiene el mismo formato que los demás; su puntito rojo avisa que le falta la foto.
+
+**CU-X6 · Registrarme desde el enlace** · `HU-AC-30` (persona invitada, sin inicio de sesión)
+Ve hasta cuándo vale el enlace; el formulario es el que el gestor le asignó al operador que invitó; país fijo Colombia; «Enviar documentos» se habilita con todo lo obligatorio y la política de datos aceptada. El registro le llega al operador como «Por revisar», vía «Enlace».
+
+### Entrega de acreditaciones
 
 **Gestión de acreditables.** Aquí aterriza lo que ya está listo para generar:
 
@@ -158,7 +208,7 @@ Operador externo o validador que también se acredita: carga su foto, la platafo
 **CU-E7 · Programar y generar certificados de participación** · `HU-AC-25`
 Una sola vista con fechas, lotes de generación manual y certificados vigentes (dos pestañas porque al final serán muchísimos). Con **fecha general**, todas las personas del evento descargan su certificado ese día. Un deporte puede tener **su propia fecha** (excepción, antes o después). Quien lo necesita antes (por ejemplo natación) lo **genera a mano**, por deporte o individual, lo descarga y lo envía. El gestor define fechas y genera; el operador puede o no, según los permisos de su rol. El botón del perfil público solo aparece cuando llega la fecha. Los certificados no traen foto, así que se quitó el estado de fallo: todos salen «Completado».
 
-### E. Validación en la puerta
+### Validación en la puerta
 
 **CU-V1 · Escanear un carné y validar un servicio** · `HU-AC-27`
 Ejemplo guía: un voluntario asignado a validar desayunos de deportistas en el comedor del hotel abre la app, escanea el QR y el app muestra a la persona. **Solo le sale el permiso que él tiene asignado** y que la persona también tiene. Muestra foto, nombre, tipo de acreditado y vigencia; cada servicio con sus etiquetas y su tope; si ya se alcanzó, no hay botón y queda el motivo. Queda trazabilidad, también de los intentos fallidos («Validación no exitosa» con motivo). La demo abre un celular con cámara «escaneando» y pasa a la app. Gestor, operador y validador pueden escanear y ver sus propias validaciones.
@@ -169,32 +219,12 @@ Gestor y operador ven todo lo que se validó: filtros de buscador, permiso, etiq
 **CU-V3 · Mi perfil de validador** · `HU-AC-14`
 Se ve igual que el de los demás; la app con carnés de ejemplo se movió a «Escanear y validar». «Mi foto» solo si el validador también se acredita.
 
-### F. Operador externo
-
-**CU-X1 · Registrar acreditados** · `HU-AC-09`
-Cuando recién entra no hay nada; ve su estado de cupos. Registra a mano con el formulario que el gestor le asignó, o comparte un **enlace** que abre ese formulario sin iniciar sesión. Cada registro nace «Por revisar». La tabla se separa por estado: Por revisar, Listos, Rechazados, Enviados. Solo ve lo que él registró.
-
-**CU-X2 · Compartir el enlace y revisar documentos** · `HU-AC-29`
-El enlace vence a las 72 horas. El detalle muestra los documentos con estado, vista previa con zoom, aprobar o rechazar (la nota es obligatoria al rechazar) e historial. Con todo aprobado, el botón es «Enviar a acreditar» y la persona pasa a Gestión de acreditables. Si no están correctos no puede mandar a acreditar.
-
-**CU-X3 · Eliminar un registro y liberar el cupo** · `HU-AC-10`
-Alguien de las 20 personas decide no participar: se elimina para liberar el cupo, **solo antes de mandarlo a acreditar**. Después, hay que hablar con el coordinador. Pide confirmación y llega un aviso.
-
-**CU-X4 · Respetar el tope de cupos** · `HU-AC-31`
-Si el operador tiene un máximo y lo llena, se bloquea «Registrar acreditado» **y** el enlace. Eliminar libera el cupo; ampliar lo hace el gestor desde Usuarios.
-
-**CU-X5 · Notificaciones y Mi perfil del operador externo** · `HU-AC-32`
-La campana avisa que ya puede registrar, que alguien cargó un documento, que completó sus cupos… «Mi perfil» tiene el mismo formato que los demás; su puntito rojo avisa que le falta la foto.
-
-**CU-X6 · Registrarme desde el enlace** · `HU-AC-30` (persona invitada, sin inicio de sesión)
-Ve hasta cuándo vale el enlace; el formulario es el que el gestor le asignó al operador que invitó; país fijo Colombia; «Enviar documentos» se habilita con todo lo obligatorio y la política de datos aceptada. El registro le llega al operador como «Por revisar», vía «Enlace».
-
-### G. Auditoría
+### Auditoría
 
 **CU-U1 · Consultar la auditoría del evento** · `HU-AC-26`
 Solo del gestor. Reúne los datos de las demás vistas: acreditados, validados y todo movimiento, con quién y cuándo. Tarjetas tipo dashboard con generadas, entregadas, inactivas y validaciones exitosas (con filtros, pasan a ser las de lo que se ve). Se busca por nombre o documento y filtra por fuente, autor, resultado, delegación, deporte, categoría, sexo y fecha. Ejemplo guía: «el estado de validación de un deportista de fútbol prejuvenil masculino de Atlántico». Descarga de reporte general o filtrado.
 
-### H. Transversales
+### Transversales
 
 - **Mensajes y alertas** con los componentes del SDK (`naowee-message`: informativo, positivo, caution, negative); confirmaciones en la **esquina inferior derecha**; errores de campo recién al pulsar Siguiente.
 - **Eventos con marca propia**: Intercolegiados (logo, portada, colores) y el perfil público con el banner del evento y, al escanear en celular, versión móvil.
@@ -202,24 +232,43 @@ Solo del gestor. Reúne los datos de las demás vistas: acreditados, validados y
 
 ---
 
-## 4. Reglas de negocio, en una lista
+### Reglas de la Parte 2
 
-1. El tipo de acreditado se crea antes que sus permisos; los permisos antes que el registro.
-2. Los tipos de la delegación vienen de otros módulos, entran «Por configurar» y no se crean aquí.
-3. Zona = número único, sin ícono. Servicio = ícono obligatorio, sin número.
-4. La categoría del tipo es obligatoria y da la franja con siglas del carné.
-5. **La validación (tope por número, fecha o ambos, por etiqueta) se parametriza por tipo, no por permiso.** Si hay tope general, los topes por etiqueta suman.
-6. Solo pasa a «habilitado» quien no tiene documentos rechazados; los documentos de deportistas se aprueban en otro módulo.
-7. Los roles van escalados; el superior puede hacer lo del inferior y ve la trazabilidad.
-8. El operador externo no acredita ni entrega: solo manda a acreditar, y solo con documentos aprobados.
-9. Un registro de operador externo se borra únicamente antes de mandarlo a acreditar.
-10. El enlace de registro público vence a las 72 horas y se cierra si se llenan los cupos.
-11. La foto se valida con las mismas reglas en todas partes: JPG/PNG, 5 MB, 300 px, de frente.
-12. Una persona que ya estaba registrada y tiene foto, la ve cargada; se reconoce por documento o correo.
-13. Entregada ≠ inactiva: entregada sigue activa. Una inactiva debe reactivarse antes de entregarse.
-14. El comentario al entregar, inactivar o reactivar es opcional y de hasta 250 caracteres.
-15. Un grupo de más de 15 personas se pagina por dentro; «marcar todos» cuenta solo la página visible; el botón de lote cuenta 0 y se bloquea hasta marcar.
-16. Un validador solo ve los servicios que tiene asignados y que el carné también tiene.
-17. Todo intento de validación (exitoso o no) queda guardado.
-18. Los certificados se habilitan por fecha general, con excepciones por deporte y generación manual.
+1. Solo pasa a «habilitado» quien no tiene documentos rechazados; los documentos de deportistas se aprueban en otro módulo.
+2. El operador externo no acredita ni entrega: solo manda a acreditar, y solo con documentos aprobados.
+3. Un registro de operador externo se borra únicamente antes de mandarlo a acreditar.
+4. El enlace de registro público vence a las 72 horas y se cierra si se llenan los cupos.
+5. La foto se valida con las mismas reglas en todas partes: JPG/PNG, 5 MB, 300 px, de frente.
+6. Una persona que ya estaba registrada y tiene foto, la ve cargada; se reconoce por documento o correo.
+7. Entregada ≠ inactiva: entregada sigue activa. Una inactiva debe reactivarse antes de entregarse.
+8. El comentario al entregar, inactivar o reactivar es opcional y de hasta 250 caracteres.
+9. Un grupo de más de 15 personas se pagina por dentro; «marcar todos» cuenta solo la página visible; el botón de lote cuenta 0 y se bloquea hasta marcar.
+10. Un validador solo ve los servicios que tiene asignados y que el carné también tiene.
+11. Todo intento de validación (exitoso o no) queda guardado.
+12. Los certificados se habilitan por fecha general, con excepciones por deporte y generación manual.
 
+---
+
+## Anexo · Fase 1: Resumen de avance (PROD-97)
+
+No es de ninguna de las dos partes: es la vista de seguimiento que pidió el ticket y que consume lo que producen ambas.
+
+El ticket pedía mostrar el avance de las acreditaciones; **Jorge hizo dos vistas** y la demo trae las dos.
+
+**CU-R1 · Ver el avance con los datos de hoy (opción A)** · `HU-AC-01`
+Generadas, entregadas y por revisar documentación por deporte, rol y delegación. Se construye ya con lo que existe.
+
+**CU-R2 · Ver el recorrido del inscrito al carné entregado (opción B)** · `HU-AC-02`
+Cupo → Inscritos → Por revisar documentación → Listos sin acreditar → Generadas → Impresas → Entregadas. Necesita un servicio que reúna competencia, inscripción y documentos, que todavía no existe. Las cifras son ilustrativas.
+
+**CU-R3 · Saber quién destraba cada pendiente** · `HU-AC-03`
+«Por revisar documentación» le toca a la delegación; «Listos sin acreditar» le toca a Naowee.
+
+**CU-R4 · Filtrar por fase, delegación y rol** · `HU-AC-04`
+Dos filtros de rol: **«Rol con deporte»** (deportistas, personal de apoyo y cualquier rol que en la inscripción vincule un deporte) y **«Rol sin deporte»** (personal Naowee, logístico, voluntarios, médico; personal de misión se quitó). El personal de apoyo se elige en dos pasos dentro del mismo selector, sin un segundo desplegable. Cambia la unidad (deporte → prueba) según la fase.
+
+**CU-R5 · Ver el detalle de un deporte** · `HU-AC-05`
+Tabla que se despliega por deporte, con detalle por rol. Los roles sin deporte llevan una tarjeta general con el cupo.
+
+**CU-R6 · Descargar el informe** · `HU-AC-06`
+CSV con «;» que abre bien en Excel; el botón naranja va arriba a la derecha, frente al nombre del evento y su etiqueta «Activo».

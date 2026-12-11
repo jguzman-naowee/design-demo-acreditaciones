@@ -11,6 +11,8 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Documentación
 
+- `CH-042` **Arreglo**: El filtro de roles de Historias muestra una carga breve al cambiar, no se corta el último botón y no repinta el selector · **Dónde:** Documentación › Historias · 2026-12-11
+- `CH-041` **Ajuste**: La documentación se divide en Parte 1 (Parametrización) y Parte 2 (Entrega y validación); el Resumen de avance cierra la Parte 2 — Los flujos se rehacen completos en dos archivos, con todas las historias y sus casos, y las historias sin rol pasan a tener uno · **Dónde:** Documentación › Parte 1 · Parte 2 · 2026-12-11
 - `CH-040` **Arreglo**: Los 32 recorridos corren de punta a punta: cada paso espera su pantalla y resalta lo que describe. — Se rehicieron HU-AC-13, 14 y 15. HU-AC-18 elige zonas concretas, HU-AC-22 resalta los encabezados de grupo y HU-AC-30 la carga de la foto. · 2026-12-11 · código en GitHub: [f398a16](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/f398a16)
 
 ## v0.5.0 · 2026-12-10

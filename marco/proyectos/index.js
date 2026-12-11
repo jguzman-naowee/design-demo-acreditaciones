@@ -489,22 +489,22 @@ window.PROYECTOS = [
       "fases": [
         {
           "id": "f1",
-          "nombre": "Fase 1",
+          "nombre": "Parte 1",
           "actual": true,
-          "titulo": "Resumen de avance (PROD-97)",
+          "titulo": "Parametrización",
           "pestanas": [
             {
               "id": "para",
               "etiqueta": "Para qué existe",
               "seccion": "para",
-              "fuente": "docs/trabajos.json"
+              "fuente": "docs/trabajos-modulo.json"
             },
             {
               "id": "historias",
               "etiqueta": "Historias",
               "seccion": "historias",
               "grupos": [
-                "resumen"
+                "parametrizacion"
               ],
               "junta": [
                 {
@@ -517,14 +517,15 @@ window.PROYECTOS = [
               "etiqueta": "Superficie",
               "seccion": "superficie",
               "grupos": [
-                "resumen"
+                "parametrizacion",
+                "perfil"
               ]
             },
             {
-              "id": "flujos-avance",
+              "id": "flujos",
               "etiqueta": "Flujos",
               "seccion": "flujos",
-              "fuente": "docs/flujos-resumen.json"
+              "fuente": "docs/flujos-parte-1.json"
             },
             {
               "id": "datos",
@@ -532,7 +533,8 @@ window.PROYECTOS = [
               "seccion": "datos",
               "fuente": "docs/datos.json",
               "grupos": [
-                "resumen"
+                "parametrizacion",
+                "perfil"
               ]
             },
             {
@@ -553,25 +555,19 @@ window.PROYECTOS = [
         },
         {
           "id": "f2",
-          "nombre": "Fase 2",
-          "titulo": "Módulo de acreditaciones",
+          "nombre": "Parte 2",
+          "titulo": "Entrega y validación",
           "pestanas": [
-            {
-              "id": "para",
-              "etiqueta": "Para qué existe",
-              "seccion": "para",
-              "fuente": "docs/trabajos-modulo.json"
-            },
             {
               "id": "historias",
               "etiqueta": "Historias",
               "seccion": "historias",
               "grupos": [
-                "parametrizacion",
                 "entrega",
                 "validacion",
+                "externo",
                 "auditoria",
-                "externo"
+                "resumen"
               ],
               "junta": [
                 {
@@ -584,19 +580,18 @@ window.PROYECTOS = [
               "etiqueta": "Superficie",
               "seccion": "superficie",
               "grupos": [
-                "parametrizacion",
                 "entrega",
                 "validacion",
                 "externo",
-                "perfil",
-                "auditoria"
+                "auditoria",
+                "resumen"
               ]
             },
             {
               "id": "flujos",
               "etiqueta": "Flujos",
               "seccion": "flujos",
-              "fuente": "docs/flujos-modulo.json"
+              "fuente": "docs/flujos-parte-2.json"
             },
             {
               "id": "datos",
@@ -604,13 +599,19 @@ window.PROYECTOS = [
               "seccion": "datos",
               "fuente": "docs/datos.json",
               "grupos": [
-                "parametrizacion",
-                "perfil",
                 "externo",
                 "gestion",
                 "validacion",
-                "auditoria"
+                "auditoria",
+                "resumen"
               ]
+            },
+            {
+              "id": "tecnica",
+              "etiqueta": "Base técnica",
+              "seccion": "tecnica",
+              "fuente": "docs/tecnica.json",
+              "final": true
             },
             {
               "id": "sdk-app",
@@ -654,6 +655,23 @@ window.PROYECTOS = [
           "commits": [
             "f398a16"
           ]
+        },
+        {
+          "id": "CH-041",
+          "tipo": "ajuste",
+          "texto": "La documentación se divide en Parte 1 (Parametrización) y Parte 2 (Entrega y validación); el Resumen de avance cierra la Parte 2",
+          "ambito": "documentacion",
+          "detalle": "Los flujos se rehacen completos en dos archivos, con todas las historias y sus casos, y las historias sin rol pasan a tener uno",
+          "donde": "Documentación › Parte 1 · Parte 2",
+          "fecha": "2026-12-11"
+        },
+        {
+          "id": "CH-042",
+          "tipo": "arreglo",
+          "texto": "El filtro de roles de Historias muestra una carga breve al cambiar, no se corta el último botón y no repinta el selector",
+          "ambito": "documentacion",
+          "donde": "Documentación › Historias",
+          "fecha": "2026-12-11"
         }
       ],
       "versiones": [
