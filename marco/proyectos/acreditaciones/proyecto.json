@@ -616,7 +616,38 @@
     ]
   },
   "cambios": {
-    "pendiente": [],
+    "pendiente": [
+      {
+        "id": "CH-038",
+        "tipo": "arreglo",
+        "texto": "Los recorridos del operador externo y del validador entran con su rol, sin importar el perfil elegido en «Ver como».",
+        "detalle": "Antes corrían como gestor y mostraban otra pantalla (HU-AC-09, 10, 12, 14, 29 y 31).",
+        "fecha": "2026-12-11",
+        "commits": [
+          "3fa992e"
+        ]
+      },
+      {
+        "id": "CH-039",
+        "tipo": "arreglo",
+        "texto": "La campana del operador externo muestra el número de notificaciones sin leer y su lista.",
+        "fecha": "2026-12-11",
+        "commits": [
+          "3fa992e"
+        ]
+      },
+      {
+        "id": "CH-040",
+        "tipo": "arreglo",
+        "texto": "Los 32 recorridos corren de punta a punta: cada paso espera su pantalla y resalta lo que describe.",
+        "ambito": "documentacion",
+        "detalle": "Se rehicieron HU-AC-13, 14 y 15. HU-AC-18 elige zonas concretas, HU-AC-22 resalta los encabezados de grupo y HU-AC-30 la carga de la foto.",
+        "fecha": "2026-12-11",
+        "commits": [
+          "f398a16"
+        ]
+      }
+    ],
     "versiones": [
       {
         "version": "0.5.0",

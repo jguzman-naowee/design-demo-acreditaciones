@@ -2,6 +2,17 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## Sin publicar
+
+### Demo
+
+- `CH-039` **Arreglo**: La campana del operador externo muestra el número de notificaciones sin leer y su lista. · 2026-12-11 · código en GitHub: [3fa992e](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/3fa992e)
+- `CH-038` **Arreglo**: Los recorridos del operador externo y del validador entran con su rol, sin importar el perfil elegido en «Ver como». — Antes corrían como gestor y mostraban otra pantalla (HU-AC-09, 10, 12, 14, 29 y 31). · 2026-12-11 · código en GitHub: [3fa992e](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/3fa992e)
+
+### Documentación
+
+- `CH-040` **Arreglo**: Los 32 recorridos corren de punta a punta: cada paso espera su pantalla y resalta lo que describe. — Se rehicieron HU-AC-13, 14 y 15. HU-AC-18 elige zonas concretas, HU-AC-22 resalta los encabezados de grupo y HU-AC-30 la carga de la foto. · 2026-12-11 · código en GitHub: [f398a16](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/f398a16)
+
 ## v0.5.0 · 2026-12-10
 
 ### Documentación
