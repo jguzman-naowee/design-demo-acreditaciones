@@ -6,7 +6,7 @@ window.CASOS = [
     plataforma: "web",
     grupo: "resumen",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=hoy", body: "El Resumen abre en Juegos Intercolegiados 2026, con los datos que ya existen en la plataforma (opción A)." },
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=hoy&rolCaso=gestor", body: "El Resumen abre en Juegos Intercolegiados 2026, con los datos que ya existen en la plataforma (opción A)." },
       { t: "note", sel: ".nws-summary__stats", body: "Los totales del evento: cuántas acreditaciones hay generadas, por revisar documentación y entregadas." },
       { t: "note", sel: ".rsa-leg", body: "La barra y la tabla usan tres estados: Entregadas, Generadas sin entregar y Por revisar documentación." },
       { t: "note", sel: ".nws-summary__table", body: "Cada deporte muestra cuántas generadas tiene, cuántas por revisar documentación y su avance de entrega." }
@@ -19,7 +19,7 @@ window.CASOS = [
     plataforma: "web",
     grupo: "resumen",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=hoy", body: "El Resumen arranca en el total del evento." },
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=hoy&rolCaso=gestor", body: "El Resumen arranca en el total del evento." },
       { t: "note", sel: "[data-f=\"fase\"]", body: "Fase y Delegación acotan todas las cifras. En Regional Atletismo la unidad pasa de deporte a prueba." },
       { t: "click", sel: "[data-dd=\"toggle\"]", body: "El filtro de rol separa a los deportistas del personal de apoyo." },
       { t: "click", sel: "[data-pick=\"ATHLETE\"]", body: "Al elegir Deportista, los totales y la tabla se recalculan solo para ese rol." },
@@ -34,7 +34,7 @@ window.CASOS = [
     plataforma: "web",
     grupo: "resumen",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=hoy", body: "La tabla lista los deportes del evento." },
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=hoy&rolCaso=gestor", body: "La tabla lista los deportes del evento." },
       { t: "click", sel: "[data-open=\"Bádminton\"]", body: "Cada deporte se despliega con su avance por rol." },
       { t: "note", sel: ".nws-summary__detail", body: "El detalle reparte las acreditaciones del deporte entre sus roles." },
       { t: "click", sel: "[data-page=\"next\"]", body: "La tabla se pagina de a cinco deportes." }
@@ -47,7 +47,7 @@ window.CASOS = [
     plataforma: "web",
     grupo: "resumen",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=todos", body: "Con todos los datos (opción B), el Resumen sigue a cada persona desde el cupo hasta el carné entregado." },
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=todos&rolCaso=gestor", body: "Con todos los datos (opción B), el Resumen sigue a cada persona desde el cupo hasta el carné entregado." },
       { t: "note", sel: ".nws-summary__stats", body: "Los totales del recorrido: cupos, inscritos, por revisar documentación, listos sin acreditar, generadas, impresas y entregadas." },
       { t: "note", sel: ".nws-summary__table", body: "Cada deporte muestra en qué paso se queda su gente." }
     ],
@@ -59,7 +59,7 @@ window.CASOS = [
     plataforma: "web",
     grupo: "resumen",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=todos", body: "Los pendientes se separan por responsable." },
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=todos&rolCaso=gestor", body: "Los pendientes se separan por responsable." },
       { t: "note", sel: ".rsa-leg", body: "«Por revisar documentación» le toca a la delegación: falta documentación. «Listos sin acreditar» le toca a Naowee: falta emitir la acreditación." }
     ],
     falta: "La demo no muestra a quién se avisa ni cómo se pide."
@@ -70,7 +70,7 @@ window.CASOS = [
     plataforma: "web",
     grupo: "resumen",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=hoy", body: "El informe se lleva lo que se ve, con los filtros aplicados." },
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?vista=hoy&rolCaso=gestor", body: "El informe se lleva lo que se ve, con los filtros aplicados." },
       { t: "note", sel: "[data-dl]", body: "«Descargar informe» baja un CSV separado por «;» que abre bien en Excel; el nombre dice de qué vista salió." }
     ],
     falta: "No pulsa el botón: dispararía una descarga."
@@ -81,7 +81,7 @@ window.CASOS = [
     plataforma: "web",
     grupo: "entrega",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/habilitados", body: "Gestión de acreditables: aquí se registra a mano al personal del evento." },
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/habilitados", body: "Gestión de acreditables: aquí se registra a mano al personal del evento." },
       { t: "click", sel: "[data-nuevo]", body: "«Nuevo acreditado» abre el formulario del registro manual." },
       { t: "note", sel: ".ish-foto", body: "La foto es obligatoria. La plataforma la valida sola: JPG o PNG, hasta 5 MB, de frente y con lado mínimo de 300 px." },
       { t: "note", sel: "[data-crear]", body: "Mientras la foto esté por cargar o rechazada, «Crear» no envía el formulario." }
@@ -94,8 +94,8 @@ window.CASOS = [
     plataforma: "web",
     grupo: "entrega",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/acreditados", body: "La lista de acreditados trae las acciones masivas." },
-      { t: "click", sel: "[data-amarca]", body: "Se marca una acreditación." },
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/acreditados", body: "La lista de acreditados trae las acciones masivas." },
+      { t: "click", sel: "#ish-pantalla[data-id=\"acreditados\"] [data-amarca]", body: "Se marca una acreditación." },
       { t: "click", sel: "[data-acciones]", body: "«Acciones» muestra Marcar como entregadas, Inactivar y Reactivar." },
       { t: "click", sel: "[data-inactivar-sel]", body: "Inactivar abre el modal con el icono rojo de estado." },
       { t: "note", sel: "[data-coment]", body: "El comentario es opcional, de hasta 250 caracteres. Queda en la persona y en el lote." }
@@ -108,8 +108,8 @@ window.CASOS = [
     plataforma: "web",
     grupo: "externo",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=externo#/registros", body: "El operador externo registra a las personas de su delegación." },
-      { t: "note", sel: "[data-nuevo]", body: "«Registrar acreditado» usa el formulario que le asignó el gestor, hasta llenar sus cupos." },
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=externo#/registros", body: "El operador externo registra a las personas de su delegación." },
+      { t: "note", sel: "#ish-pantalla[data-id=\"registros\"] [data-nuevo]", body: "«Registrar acreditado» usa el formulario que le asignó el gestor, hasta llenar sus cupos." },
       { t: "click", sel: "[data-nuevo]", body: "Se abre el formulario. En la demo, un doble clic sobre «Registrar» lo llena con una persona de ejemplo." },
       { t: "note", sel: "[data-crear]", body: "«Registrar» se habilita al completar los campos obligatorios y la foto." }
     ],
@@ -121,9 +121,9 @@ window.CASOS = [
     plataforma: "web",
     grupo: "externo",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=externo#/registros", body: "La tabla de registros del operador externo." },
-      { t: "note", sel: ".nws-access-permissions__header", body: "Cada registro trae un icono de eliminar mientras la persona no se haya mandado a acreditar. Eliminar libera el cupo." },
-      { t: "note", sel: "[data-nuevo]", body: "Si ya la mandó a acreditar, el icono sale deshabilitado y debe hablar con el coordinador." }
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=externo#/registros", body: "La tabla de registros del operador externo." },
+      { t: "note", sel: "#ish-pantalla[data-id=\"registros\"] .nws-access-permissions__header", body: "Aquí quedan las personas que registra. Cada fila trae un icono de eliminar mientras no la haya mandado a acreditar; antes de borrar, pide confirmación." },
+      { t: "note", sel: ".ish-ext-cupos", body: "Eliminar devuelve el cupo a este contador. Si ya la mandó a acreditar, el icono sale deshabilitado y debe hablar con el coordinador." }
     ],
     falta: "El operador de ejemplo empieza sin registros: hay que registrar a alguien para ver el icono. No elimina nada para no cambiar los datos de ejemplo."
   },
@@ -133,8 +133,8 @@ window.CASOS = [
     plataforma: "web",
     grupo: "parametrizacion",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/usuarios", body: "El gestor parametriza usuarios." },
-      { t: "note", sel: "table, .nwt-datatable", body: "La lista de usuarios con su rol y estado." }
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/usuarios", body: "El gestor parametriza usuarios." },
+      { t: "note", sel: "#ish-pantalla[data-id=\"usuarios\"] .nwt-datatable", body: "La lista de usuarios con su rol y estado." }
     ],
     falta: "El interruptor está en el paso «Acreditación» del modal de creación; el recorrido no abre el modal."
   },
@@ -144,7 +144,7 @@ window.CASOS = [
     plataforma: "web",
     grupo: "entrega",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=externo#/miperfil", body: "«Mi perfil» del operador externo." },
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=externo#/miperfil", body: "«Mi perfil» del operador externo." },
       { t: "note", sel: ".ish-pf-nav", body: "El menú tiene «Perfil» y, en «Para acreditarme», «Mi foto» con un «1» mientras falte la foto." },
       { t: "note", sel: ".ish-foto", body: "Al subirla, la plataforma la valida; si cumple, la persona pasa sola a «Gestión de acreditables» y el campo se bloquea." }
     ],
@@ -156,10 +156,14 @@ window.CASOS = [
     plataforma: "web",
     grupo: "parametrizacion",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/usuarios", body: "Gestor y operador no tienen «Mi perfil» en el panel: su foto se gestiona desde su perfil en «Usuarios»." },
-      { t: "note", sel: "table, .nwt-datatable", body: "Se abre el perfil de la persona; si se acredita, tiene la sección «Foto» y el panel marca «Usuarios» con un puntito si falta." }
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/usuarios", body: "Gestor y operador no tienen «Mi perfil» en el panel: su perfil se abre desde «Usuarios»." },
+      { t: "note", sel: "#ish-pantalla[data-id=\"usuarios\"] .nwt-datatable", body: "Danna Arrieta es la gestora del evento y también se acredita." },
+      { t: "click", sel: "[data-perfil][aria-label*=\"Danna\"]", body: "Abrimos su perfil." },
+      { t: "note", sel: ".ish-pf-nav", body: "Como se acredita, su perfil suma «Foto» en «Para acreditarse», con un «1» mientras falte." },
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=operador#/usuarios", body: "Ahora como operador de acreditaciones, que también se acredita." },
+      { t: "note", sel: ".ish-side.hydrated .ish-dotp", body: "Mientras le falte la foto, el ítem «Usuarios» del panel lleva un puntito rojo." }
     ],
-    falta: "El recorrido no abre el perfil de un usuario."
+    falta: "No carga la foto para no cambiar los datos de ejemplo."
   },
   {
     id: "HU-AC-14",
@@ -167,9 +171,11 @@ window.CASOS = [
     plataforma: "web",
     grupo: "validacion",
     steps: [
-      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=validador#/perfilvalidador", body: "El validador ve su perfil con el mismo formato que los demás." },
-      { t: "note", sel: ".ish-pf-nav", body: "Perfil y, si también se acredita, «Mi foto»." },
-      { t: "note", sel: ".ish-pf-main", body: "Mis datos, con los servicios que valida. La app del celular está en «Escanear y validar»." }
+      { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=validador#/perfilvalidador", body: "El validador ve su perfil con el mismo formato que los demás." },
+      { t: "note", sel: ".ish-pf-nav", body: "Perfil y, como también se acredita, «Mi foto», con un «1» mientras falte." },
+      { t: "note", sel: ".ish-pf-main", body: "Si le falta la foto, entra directo a «Mi foto»: sigue las mismas reglas que la del operador externo." },
+      { t: "click", sel: "[data-mp-sec=\"perfil\"]", body: "Pasamos a «Perfil»." },
+      { t: "note", sel: ".ish-pf-main", body: "Sus datos, con los servicios que valida. La app del celular está en «Escanear y validar»." }
     ],
     falta: ""
   },
@@ -181,18 +187,48 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?reset=1&rol=gestor",
-        "body": "Entramos como un usuario que llega por primera vez al módulo."
+        "url": "../../../mobile/apps/acreditaciones/index.html?reset=1&rolCaso=gestor",
+        "body": "Entramos como gestor, por primera vez al módulo."
       },
       {
         "t": "note",
-        "sel": ".ish-side",
+        "sel": ".nws-event-entry__card",
+        "body": "Primero se elige el evento: solo salen los que tienen acreditación configurada. El operador de acreditaciones entra directo si tiene uno solo; si tiene dos o más, elige aquí."
+      },
+      {
+        "t": "goto",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor",
+        "body": "Ya dentro de Juegos Intercolegiados."
+      },
+      {
+        "t": "note",
+        "sel": ".ish-side.hydrated",
         "body": "El gestor ve todo: Parametrización, Entrega, Validaciones y Auditoría."
       },
       {
         "t": "note",
-        "sel": ".ish-user",
-        "body": "El avatar solo dice quién está. El perfil se cambia en «Ver como» del marco: cada rol es una persona distinta y, al cambiarlo, la pantalla se actualiza a lo que ve ese rol. El operador externo (con «Registros» y «Mi perfil») y el validador entran directo a su evento asignado, sin lista de eventos; el gestor vuelve a la lista de eventos. El operador de acreditaciones también, salvo que tenga 2 o más eventos: entonces elige. Su menú solo muestra lo que su rol permite."
+        "sel": "nwt-toolbar.hydrated .ish-user",
+        "body": "El avatar solo dice quién está. El perfil se cambia en «Ver como» del marco: cada rol es una persona distinta y, al cambiarlo, la pantalla se actualiza a lo que ve ese rol."
+      },
+      {
+        "t": "goto",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=externo#/registros",
+        "body": "El operador externo entra directo a su evento asignado, sin lista de eventos."
+      },
+      {
+        "t": "note",
+        "sel": ".ish-side.hydrated",
+        "body": "Su menú solo trae Registros y Mi perfil."
+      },
+      {
+        "t": "goto",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=validador",
+        "body": "El validador también entra directo a su evento."
+      },
+      {
+        "t": "note",
+        "sel": ".ish-side.hydrated",
+        "body": "Y solo ve sus validaciones, la app para escanear y Mi perfil."
       }
     ],
     "falta": "Los nombres de los roles son provisionales."
@@ -205,12 +241,12 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/permisos",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/permisos",
         "body": "Abrimos «Permisos de acceso» en Parametrización."
       },
       {
         "t": "note",
-        "sel": ".nwt-tabs__list",
+        "sel": "#ish-pantalla[data-id=\"permisos\"] .nwt-tabs__list",
         "body": "Los permisos se dividen en dos pestañas con su conteo: Zonas y Servicios. Se busca por nombre, indicativo o etiqueta y se filtra por estado."
       },
       {
@@ -259,12 +295,12 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/categorias",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/categorias",
         "body": "Abrimos «Categorías» en Parametrización."
       },
       {
         "t": "note",
-        "sel": ".ish-perms .nwt-datatable",
+        "sel": "#ish-pantalla[data-id=\"categorias\"] .nwt-datatable",
         "body": "Cada categoría es una organización (Comité Organizador, Ministerio del Deporte…) con sus siglas y un color: es la franja con siglas al pie de la acreditación. Muestra cuántos tipos la usan."
       },
       {
@@ -303,12 +339,12 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/tipos",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/tipos",
         "body": "Abrimos «Tipos de acreditados» en Parametrización."
       },
       {
         "t": "note",
-        "sel": ".ish-perms .nwt-datatable",
+        "sel": "#ish-pantalla[data-id=\"tipos\"] .nwt-datatable",
         "body": "Cada tipo tiene su padre (Personal de la delegación, Personal del evento o Personal Naowee), su categoría, sus permisos y cuántos de ellos llevan validación."
       },
       {
@@ -339,7 +375,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "[data-cat]",
-        "body": "La categoría es obligatoria: elegimos la que acabamos de crear."
+        "body": "La categoría es obligatoria: sale de las que se definieron en «Categorías»."
       },
       {
         "t": "click",
@@ -348,13 +384,13 @@ window.CASOS = [
       },
       {
         "t": "click",
-        "sel": "[data-opt^=\"pm|\"]",
-        "body": "Elegimos el servicio que creamos en Permisos de acceso."
+        "sel": "[data-opt=\"pm|21\"]",
+        "body": "Elegimos un permiso: la zona «Área V.I.P»."
       },
       {
         "t": "click",
-        "sel": "[data-opt^=\"pm|\"]",
-        "body": "Y la zona de ejemplo."
+        "sel": "[data-opt=\"pm|23\"]",
+        "body": "Y otro: «Área de alimentación y campo de entrenamiento»."
       },
       {
         "t": "click",
@@ -372,12 +408,12 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/formularios",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/formularios",
         "body": "Abrimos «Formularios de registro» en Parametrización."
       },
       {
         "t": "note",
-        "sel": ".ish-perms .nwt-datatable",
+        "sel": "#ish-pantalla[data-id=\"formularios\"] .nwt-datatable",
         "body": "El catálogo con el número de preguntas, la última modificación (con quién la hizo) y el estado. Solo los formularios activos se ofrecen al crear un operador externo."
       },
       {
@@ -436,12 +472,12 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/usuarios",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/usuarios",
         "body": "Abrimos «Usuarios» dentro del evento."
       },
       {
         "t": "note",
-        "sel": ".ish-perms .nwt-datatable",
+        "sel": "#ish-pantalla[data-id=\"usuarios\"] .nwt-datatable",
         "body": "Cada usuario tiene un rol (gestor, operador de acreditaciones, operador externo o validador), lo que puede hacer en este evento y su vigencia."
       },
       {
@@ -465,12 +501,12 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/usuarios",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/usuarios",
         "body": "La tabla de usuarios del evento."
       },
       {
         "t": "note",
-        "sel": ".ish-perms .nwt-datatable",
+        "sel": "#ish-pantalla[data-id=\"usuarios\"] .nwt-datatable",
         "body": "El gestor ve a todos los usuarios del evento; el operador de acreditaciones, a los externos y validadores. El ojo abre el perfil."
       },
       {
@@ -500,7 +536,7 @@ window.CASOS = [
       },
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/usuarios",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/usuarios",
         "body": "Volvemos a la lista para ver el perfil de un gestor."
       },
       {
@@ -524,12 +560,12 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/habilitados",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/habilitados",
         "body": "Abrimos «Gestión de acreditables» en Entrega."
       },
       {
         "t": "note",
-        "sel": ".ish-entrega",
+        "sel": "#ish-pantalla[data-id=\"habilitados\"] .ish-grupo",
         "body": "Solo salen personas con todo listo: la delegación llega de inscripción y documentación aprobada; el personal del evento, por operador externo, formulario o registro manual. Sin documentos no aparece. Están agrupadas por delegación, deporte, categoría y rama, o por tipo y categoría."
       },
       {
@@ -539,12 +575,12 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "[data-lote^=\"E|Voluntario\"]",
+        "sel": "[data-grupo^=\"E|Voluntario\"] .ish-grupo__t",
         "body": "Un grupo muy grande, como Voluntarios con 100 personas, se pagina por dentro, de 15 en 15, sin afectar a los demás grupos. La casilla del título marca solo las personas de esa página y lo marcado se conserva al cambiar de página; el lote lleva lo que esté marcado."
       },
       {
         "t": "note",
-        "sel": "[data-lote^=\"D|Magdalena\"]",
+        "sel": "[data-grupo^=\"D|Magdalena\"] .ish-grupo__t",
         "body": "Cada grupo muestra cuántos están listos y cuántos faltan: hoy llegaron 3 de 12 y el lunes llega el resto. Se genera el lote de lo que ya está listo y se marca."
       },
       {
@@ -573,12 +609,12 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/lotesgen",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/lotesgen",
         "body": "Abrimos «Lotes de carnets» en Entrega."
       },
       {
         "t": "click",
-        "sel": "[data-abrir]",
+        "sel": "#ish-pantalla[data-id=\"lotesgen\"] [data-abrir]",
         "body": "Abrimos el primer lote."
       },
       {
@@ -607,12 +643,12 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/acreditados",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/acreditados",
         "body": "Abrimos la «Lista de acreditados»."
       },
       {
         "t": "note",
-        "sel": ".ish-entrega .nwt-datatable",
+        "sel": "#ish-pantalla[data-id=\"acreditados\"] .nwt-datatable",
         "body": "En la lista de acreditados los filtros están en el botón «Filtros», un panel que se despliega. Cada fila tiene su estado (Activa, Entregada o Inactiva) y un solo ícono, el perfil de acreditación: abre el perfil público de la persona (el mismo que se ve al escanear su QR), con el carnet. El número de lote es un enlace que abre el lote."
       },
       {
@@ -651,7 +687,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/certgen",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/certgen",
         "body": "Abrimos «Certificados» en Entrega."
       },
       {
@@ -700,7 +736,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=validador#/validador",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=validador#/validador",
         "body": "La app del validador."
       },
       {
@@ -759,7 +795,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/accesos",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/accesos",
         "body": "Abrimos «Control de accesos» en Validaciones."
       },
       {
@@ -783,7 +819,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=gestor#/auditoria",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=gestor#/auditoria",
         "body": "Abrimos «Auditoría del evento»."
       },
       {
@@ -847,7 +883,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=externo#/registros",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=externo#/registros",
         "body": "Entramos como operador externo: solo ve «Registros»."
       },
       {
@@ -891,7 +927,7 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": ".sub",
+        "sel": "h1",
         "body": "El formulario es el que el gestor le asignó al operador: aquí, «Registro de voluntarios»."
       },
       {
@@ -936,7 +972,7 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "input[type=file]",
+        "sel": "label.sub-b",
         "body": "Sube la foto tipo documento, con fondo blanco."
       }
     ],
@@ -950,7 +986,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=externo#/registros",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=externo#/registros",
         "body": "Entramos como operador externo con un tope de cupos."
       },
       {
@@ -969,17 +1005,17 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=externo#/registros",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=externo#/registros",
         "body": "Entramos como operador externo."
       },
       {
         "t": "note",
-        "sel": ".ish-bell",
+        "sel": "nwt-toolbar.hydrated .ish-bell",
         "body": "La campana muestra cuántas notificaciones tiene sin leer."
       },
       {
         "t": "click",
-        "sel": ".ish-bell",
+        "sel": "nwt-toolbar.hydrated .ish-bell",
         "body": "Se abren: qué pasó, el detalle y cuándo."
       },
       {
@@ -989,7 +1025,7 @@ window.CASOS = [
       },
       {
         "t": "goto",
-        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rol=externo#/miperfil",
+        "url": "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=externo#/miperfil",
         "body": "Y su «Mi perfil»: el operador externo también es una persona que se acredita."
       },
       {
@@ -999,7 +1035,7 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": ".ish-side .ish-dotp",
+        "sel": ".ish-side.hydrated .ish-dotp",
         "body": "El puntito rojo avisa que le falta cargar su foto. Solo lo ven quienes, además de su rol, se parametrizaron como acreditados en «Usuarios» (gestor, validador y operador externo)."
       }
     ],
