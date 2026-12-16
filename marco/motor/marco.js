@@ -185,9 +185,10 @@
         return false;
       };
       const leer = () => {
-        raiz.style.setProperty("--marco-zona-superior", barra.offsetHeight + "px");
+        const z = parseFloat(fr.style.zoom) || 1; // la barra se mide fuera del zoom; la app la necesita en sus px
+        raiz.style.setProperty("--marco-zona-superior", Math.round(barra.offsetHeight / z) + "px");
         const inf = caja.querySelector(".tel-hbar");
-        if (inf) raiz.style.setProperty("--marco-zona-inferior", inf.offsetHeight + "px");
+        if (inf) raiz.style.setProperty("--marco-zona-inferior", Math.round(inf.offsetHeight / z) + "px");
         const v = raiz.getAttribute("data-barra-estado") || (doc.body && doc.body.getAttribute("data-barra-estado"));
         caja.dataset.estado = v === "claro" || (v !== "oscuro" && oscuroPorFondo()) ? "claro" : "oscuro";
       };
@@ -205,7 +206,9 @@
 
   const plataformas = (p) => ["web", "mobile"].filter((k) => (p.apps || []).some((a) => a[k]));
   const insigniaPlat = (k) => (k === "web" ? insignia("Web", "informative") : insignia("Móvil", "secondary"));
+  /* Estados de una app (apps[].estado): el catálogo vive aquí para que todas las demos digan lo mismo. */
+  const ESTADOS = { revision: { etiqueta: "En revisión de producto + QA", gris: true } };
   const badges = (ks) => (ks.length ? '<span class="fila">' + ks.map(insigniaPlat).join("") + "</span>" : "");
 
-  window.Marco = { esc, ICON, TEL, DEMO, PROYECTOS: window.PROYECTOS || [], header, plataformas, badges, boton, botonIcono, insignia, segmento, activarSegmento, selector, menu, pestanas, activarPestana, vacio, pendiente, tarjeta, divisor, migas, indicadores };
+  window.Marco = { esc, ESTADOS, ICON, TEL, DEMO, PROYECTOS: window.PROYECTOS || [], header, plataformas, badges, boton, botonIcono, insignia, segmento, activarSegmento, selector, menu, pestanas, activarPestana, vacio, pendiente, tarjeta, divisor, migas, indicadores };
 })();

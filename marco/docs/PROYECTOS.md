@@ -73,6 +73,7 @@ Es la única fuente del proyecto. El marco no lee nada más.
 | `capacidades[]` | no | Catálogo de lo que un rol puede: `id`, `etiqueta`. |
 | `apps[].id` | sí | Kebab-case, único en el proyecto. |
 | `apps[].nombre` | no | Texto en el selector de app. |
+| `apps[].estado` | no | Estado en la portada (catálogo `Marco.ESTADOS`). `revision`: «En revisión de producto + QA», previa en grises y píldora que late. |
 | `apps[].sdk` | **sí** (regla 24) | `original` (como viene) · `react` · `stencil`. Lo nuevo, `stencil`. `registrar` avisa si falta. |
 | `apps[].rolInicial` | no | Rol con el que abre la app. Sin él, **Público**. |
 | `apps[].escenarioParam` | no | Parámetro de query del escenario. Por defecto `hoy`. |
@@ -191,6 +192,10 @@ window.CASOS = [
 - `abrir` (en `note` o `click`): selector que se pulsa **solo si `sel` todavía no está**, con alternativas `a || b` (un panel lateral, un menú, una pestaña).
 - `plataforma`: `"web"` o `"mobile"`. Sin ella, vale para la plataforma elegida.
 - `grupo` (opcional): la sección `casos` de una fase con `grupos` muestra solo los suyos.
+- `rol` (opcional): id del rol con que corre; «Correr en la demo» lo pone en «Ver como». Sin él, si la app tiene un solo rol, vale ese.
+- `hu` (opcional): ids de las historias que recorre; en Casos son enlaces a su historia.
+- `flujo` (opcional): id del flujo que recorre; en Casos abre la pestaña de Flujos que lo contiene.
+- `resumen` (opcional): una línea con lo que demuestra; sale en la lista y en el detalle.
 - Con `?dev=1` el modo dev da el selector de lo que se pulsa. Los pasos se prueban en un iframe del mismo origen, **por http** (no `file://`).
 
 ## Documentación
