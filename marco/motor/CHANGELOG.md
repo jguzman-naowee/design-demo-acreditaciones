@@ -2,6 +2,46 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.25.0 · sin publicar
+
+- Full page view: la web llena la ventana aunque haya un «Ancho» fijo (1280, Full HD); antes quedaba centrada con el ancho y el zoom del escenario chico. Pedido de la demo del Comité Olímpico.
+- Casos: la vista se reordena para entenderse sin abrir cada caso. Lista agrupada por rol (o por app si los casos no traen rol), con filtros de Rol y App, y en cada caso su resumen, app, número de pasos, plataforma y si tiene pendiente. El detalle fijo a la derecha dice qué recorre paso a paso (Abre · Pulsa · Mira), enlaza a sus historias y a su flujo, y el botón dice con qué rol corre.
+- Casos: campos opcionales `rol`, `hu`, `flujo` y `resumen` (ver `docs/PROYECTOS.md` › Casos). «Correr en la demo» pone el rol del caso en «Ver como», también desde los recorridos de Historias. Pedido de la demo del Comité Olímpico.
+
+## 1.24.2 · sin publicar
+
+- Cambios: «Abrir en la demo» abre el cambio dentro del marco (app, plataforma y ruta, con el teléfono), no la app suelta en otra pestaña. Cmd/Ctrl-clic sigue abriéndola aparte; si `ver` no es el inicio de una app, queda como antes. Pedido de Juegos Nacionales.
+
+## 1.24.1 · sin publicar
+
+- Visor: con «Tamaño real» activo, el botón cambia a «Ajustar» para volver al teléfono escalado.
+
+## 1.24.0 · sin publicar
+
+- Teléfono: la app móvil se maqueta a **375 × 812** (antes 390 × 844) y se escala para entrar en la ventana; igual en la portada, en la documentación y en el visor `mobile/`. Regla 26 y `check-telefono` pasan a 375.
+- Visor: botón «Tamaño real» junto a «Full page view». Muestra el teléfono a 1:1 (con scroll si no cabe), para juzgar tamaños de letra; se recuerda en la URL con `real=1`. Pedido de Juegos Nacionales: escalado, 14 px se veían como 11.
+- Barras del teléfono: `--marco-zona-superior` e `--marco-zona-inferior` llegan a la app en sus px, descontando el zoom; antes quedaban cortas con el teléfono achicado.
+
+## 1.23.0 · sin publicar
+
+- Portada: las apps pueden declarar `estado` en `proyecto.json` (catálogo en `Marco.ESTADOS`). El primero es `revision`: la previa de la tarjeta pasa a grises y lleva la píldora «En revisión de producto + QA», que late (quieta con reducir movimiento). DC-340 de Juegos Nacionales.
+
+## 1.22.2 · sin publicar
+
+- Panel: se quita el botón «Mapa de flujos del rol» (DC-333 de Juegos Nacionales). El mapa sigue en Documentación › Flujos.
+
+## 1.22.1 · sin publicar
+
+- Flujos: un nodo sin plataforma (solo ruta) sigue al resto del flujo y ya no lo devuelve a escritorio; el flujo es móvil si tiene vistas móviles y ninguna web.
+
+## 1.22.0 · sin publicar
+
+- Documentación: una vista con `plataforma: "mobile"` se previsualiza a tamaño de teléfono (390 × 844, el ancho del marco) en Superficie y en Flujos, y no estirada a 1280 × 800 o 1440 × 900. Superficie la muestra en tarjeta vertical; un flujo de solo vistas móviles usa nodos verticales de 220 px. `npm run capturas` toma esos mismos tamaños: una copia hace `update-motor` y vuelve a correr las capturas.
+
+## 1.21.4 · sin publicar
+
+- Demo: «Abrir en pestaña nueva» abre el marco en Full page view (`?modo=presentar`), con la ruta, el rol y el escenario del momento, y ya no la app suelta (DC-331 de Juegos Nacionales). La app suelta sigue en los enlaces de Anexos.
+
 ## 1.21.3 · sin publicar
 
 - dev.mjs: una ruta interna de una app (`/web|mobile/apps/<app>/…`, sin extensión y que no existe) sirve el `index.html` de la app, como el `404.html` de Pages. Recargar el iframe en una ruta profunda ya no da 404. Lo traía una copia (Acreditaciones, `bd27c70`) y `update-motor` lo pisó.
