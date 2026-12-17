@@ -33,7 +33,7 @@
         "properties": {
           "id": { "type": "string" },
           "grupo": { "type": "string" },
-          "rol": { "type": "string", "description": "Id del rol; sin él, vale para todos." },
+          "rol": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" }, "minItems": 1 }], "description": "Id del rol, o lista de ids si la historia sirve a varios; sin él, vale para todos." },
           "titulo": { "type": "string" },
           "como": { "type": "string" },
           "quiero": { "type": "string" },

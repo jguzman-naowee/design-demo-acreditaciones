@@ -2,6 +2,29 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.27.0 · sin publicar
+
+- Historias: `rol` acepta un id o una lista de ids (`["externo", "validador"]`) para la historia que sirve a varios roles. El filtro, el conteo, la etiqueta y los botones a pantallas la tratan igual. Pedido de la demo de Acreditaciones (PR #4 de Isa, regla 20).
+- Casos: paso nuevo `select` («Elige»), que elige una opción de un desplegable por su texto (`opcion`) o su `value` y dispara `input` y `change`. Antes el reproductor solo pulsaba y resaltaba, y la demo de Acreditaciones lo resolvía con un clic que no era de una persona.
+- Historias: al cambiar de rol se repinta solo la lista; el segmento se queda y su píldora se desliza. Con muchos roles el segmento crece con su contenido, porque con el tope de 560 px se cortaba el último botón. Viene del mismo PR; la espera artificial de 800 ms que traía no se adopta.
+- Casos: el archivo de recorridos se pide sin caché. Antes, después de publicar, el navegador seguía corriendo los recorridos viejos.
+
+## 1.26.2 · sin publicar
+
+- Para qué existe: se quita el subtítulo bajo el título, en todas las apps. Pedido de la demo del Comité Olímpico.
+- Casos: en cada paso del detalle el tipo (Pulsa, Escribe…) va arriba y el texto debajo, no a los lados.
+- Casos: el detalle pegado a la derecha no pasa del alto de la ventana y se desplaza por dentro; antes lo de abajo quedaba cortado e inalcanzable.
+- Casos: la lista ya no lleva la etiqueta «Muestra parcial» ni su explicación; lo que la demo no muestra sigue en el aviso del detalle. Pedido de la demo del Comité Olímpico.
+
+## 1.26.1 · sin publicar
+
+- Trabajos (Para qué existe): en cada tarjeta el rótulo (Cuando, Quiero, Para…) va arriba y su texto debajo, no a los lados. Pedido de la demo del Comité Olímpico.
+
+## 1.26.0 · sin publicar
+
+- Roles: la matriz de capacidades cambia «Sí/No» por íconos (✓ verde, ✗ rojo, guion gris para «No aplica») con cebra por grupo, y muestra también las capacidades que ningún rol tiene. Campo opcional `capacidades[].aplica`. Pedido de la demo del Comité Olímpico.
+- Casos: el detalle recupera sus estilos (llevaba dos atributos `class` y el segundo se perdía), con pasos numerados y más aire; «Con pendiente» pasa a «Muestra parcial», con su explicación arriba, y el aviso del detalle dice «Lo que la demo no muestra».
+
 ## 1.25.0 · sin publicar
 
 - Full page view: la web llena la ventana aunque haya un «Ancho» fijo (1280, Full HD); antes quedaba centrada con el ancho y el zoom del escenario chico. Pedido de la demo del Comité Olímpico.

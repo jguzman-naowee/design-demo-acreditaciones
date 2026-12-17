@@ -68,6 +68,15 @@
         const nav = waitLoad(T, 1200);
         el.click(); await nav; hideFx();
       }
+      /* select: elige por texto visible («opcion») o por «value», como lo haría una persona en el desplegable. */
+      if (st.t === "select") {
+        const o = [].find.call(el.options || [], (x) => (st.value != null ? x.value === String(st.value) : x.text.trim() === String(st.opcion || "").trim()));
+        if (!o) throw new Error("No hay la opción «" + (st.opcion != null ? st.opcion : st.value) + "» en «" + st.sel + "».");
+        await sleep(RM ? 0 : 450);
+        const Ev = (el.ownerDocument.defaultView || window).Event;
+        el.value = o.value; el.dispatchEvent(new Ev("input", { bubbles: true })); el.dispatchEvent(new Ev("change", { bubbles: true }));
+        await sleep(RM ? 0 : 300); hideFx();
+      }
     }
 
     const paint = () => cfg.paint({ caso: S.caso, i: S.i, n: S.caso ? S.caso.steps.length : 0, busy: S.busy, mode: S.mode });
