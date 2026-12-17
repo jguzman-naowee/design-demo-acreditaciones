@@ -664,6 +664,75 @@
         "ambito": "documentacion",
         "donde": "Documentación › Historias",
         "fecha": "2026-12-11"
+      },
+      {
+        "id": "CH-043",
+        "tipo": "nuevo",
+        "texto": "El operador externo registra varios tipos con un cupo y un formulario por cada uno; el enlace pregunta primero cómo se registra la persona",
+        "ambito": "demo",
+        "detalle": "Antes tenía un solo cupo y un solo formulario para todos sus tipos. Ahora, al crear o editar el usuario, cada tipo lleva el suyo; «Registrar acreditado» pregunta el tipo y el enlace público abre con «¿Cómo te estás registrando?»",
+        "donde": "Usuarios › Rol y permisos · Registros · Enlace de registro",
+        "hu": [
+          "HU-AC-20",
+          "HU-AC-09",
+          "HU-AC-29",
+          "HU-AC-30",
+          "HU-AC-31"
+        ],
+        "fecha": "2026-12-16"
+      },
+      {
+        "id": "CH-044",
+        "tipo": "ajuste",
+        "texto": "Al crear un usuario, doble clic sobre «Siguiente» rellena el paso con datos de prueba",
+        "ambito": "demo",
+        "donde": "Usuarios › Nuevo usuario",
+        "hu": [
+          "HU-AC-20"
+        ],
+        "fecha": "2026-12-16"
+      },
+      {
+        "id": "CH-045",
+        "tipo": "ajuste",
+        "texto": "Operador externo con Voluntarios (solo foto) y Médicos (foto y certificación laboral): el tipo se elige en un desplegable dentro del formulario, a mano y por enlace",
+        "ambito": "demo",
+        "donde": "Registros · Enlace de registro",
+        "hu": [
+          "HU-AC-29"
+        ],
+        "fecha": "2026-12-17"
+      },
+      {
+        "id": "CH-046",
+        "tipo": "nuevo",
+        "texto": "Caso del operador externo con varios tipos de acreditado: formulario y cupo por tipo, un solo enlace con desplegable «Tipo de persona», cupos con barras, columna «Tipo» en la revisión y perfil con tipo y formulario bloqueados; documentado en los flujos y en el md",
+        "ambito": "demo",
+        "donde": "Usuarios · Registros · Enlace de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-17"
+      },
+      {
+        "id": "CH-047",
+        "tipo": "ajuste",
+        "texto": "Historias: la HU-AC-12 (foto desde Mi perfil) ya no sale a la persona invitada; cada historia puede servir a varios roles",
+        "ambito": "documentacion",
+        "hu": [
+          "HU-AC-12"
+        ],
+        "fecha": "2026-12-17"
+      },
+      {
+        "id": "CH-048",
+        "tipo": "ajuste",
+        "texto": "HU-AC-19 Armar formularios: criterios y recorrido explican el caso de varios tipos (un formulario por tipo, asignación por operador, un solo enlace con selector de tipo y registros juntos en la revisión)",
+        "ambito": "documentacion",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-17"
       }
     ],
     "versiones": [

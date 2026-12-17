@@ -45,6 +45,11 @@
         "El operador de acreditaciones entra a su evento sin lista, salvo que tenga dos o más: entonces elige.",
         "El operador externo (Registros y Mi perfil) y el validador entran directo a su evento asignado.",
         "Cambiar de perfil actualiza la pantalla a lo que ve ese rol."
+      ],
+      "rol": [
+        "gestor",
+        "externo",
+        "validador"
       ]
     },
     {
@@ -120,15 +125,21 @@
       "rol": "gestor",
       "titulo": "Armar los formularios de registro",
       "como": "gestor u operador de acreditaciones",
-      "quiero": "construir formularios con sus preguntas y ver cómo quedan",
-      "para": "que cada operador externo registre a su gente con las preguntas correctas",
+      "quiero": "construir formularios con sus preguntas y ver cómo quedan, uno por cada tipo de persona que se va a registrar",
+      "para": "que cada operador externo registre a su gente con las preguntas y los documentos que le corresponden a cada tipo",
       "criterios": [
         "El catálogo muestra el número de preguntas, la última modificación (con quién) y el estado; solo los activos se ofrecen al crear un operador externo.",
         "«Nuevo formulario» abre una vista de página: constructor a la izquierda y vista previa en vivo a la derecha.",
         "Hay tres tipos de pregunta: respuesta abierta, selector y archivo; cada una obligatoria u opcional, con subtítulo, reordenable y colapsable.",
         "Un archivo puede ser libre o un documento preestablecido (foto tipo documento, documento de identidad, certificado médico, carta o aval).",
         "«Validar con IA» es opcional y se decide por documento; la vista previa lo marca.",
-        "Se puede editar, duplicar o inactivar."
+        "Se puede editar, duplicar o inactivar.",
+        "Cada formulario sirve a un tipo de persona y se asigna después, tipo por tipo, al crear al operador externo (HU-AC-20). Un mismo operador puede registrar varios tipos, cada uno con su formulario.",
+        "Ejemplo: «Registro de voluntarios» pide los datos básicos y solo la foto del documento; «Registro de médicos» pide además especialidad, registro médico y la certificación laboral (PDF).",
+        "Lo que se pide a cada tipo lo deciden las preguntas de archivo del formulario: el documento preestablecido de cada archivo define qué debe subir la persona y qué se valida.",
+        "El operador externo comparte un solo enlace para todos sus tipos: la persona invitada elige su tipo en el desplegable «Tipo de persona» y el enlace le muestra el formulario de ese tipo (y lo mismo al registrar a mano).",
+        "Los registros de todos los tipos llegan juntos a la lista de revisión del operador, cada uno marcado con su tipo.",
+        "Un formulario ya asignado a un operador no cambia en su perfil, porque los registros hechos dependen de él; para usar otro formulario se inactiva al operador y se crea uno nuevo."
       ],
       "vistas": [
         "formularios"
@@ -150,8 +161,10 @@
         "Paso 1: se pide el correo para verificarlo; si la plataforma ya conoce a la persona, rellena sus datos y la invita.",
         "Paso 2: el nombre va en cuatro campos (primer nombre y primer apellido obligatorios); la vigencia es opcional.",
         "Paso 3: rol y permisos. El gestor crea todos los roles; el operador de acreditaciones solo crea operadores externos.",
-        "El operador externo lleva su tipo de acreditado, los tipos que puede registrar, sus cupos (opcionales) y su formulario (obligatorio).",
-        "Al crear, el usuario recibe sus credenciales por correo; inactivar quita el acceso."
+        "El operador externo lleva su tipo de acreditado y los tipos que puede registrar; cada tipo trae su propio cupo (opcional) y su propio formulario (obligatorio).",
+        "Con varios tipos, cada uno se parametriza aparte: por ejemplo, 20 voluntarios con datos básicos y foto, y 10 médicos con, además, certificación laboral.",
+        "Al crear, el usuario recibe sus credenciales por correo; inactivar quita el acceso.",
+        "Atajo solo de demo: doble clic sobre «Siguiente» rellena el paso en el que estás (correo, datos o rol y tipos) con datos de prueba."
       ],
       "vistas": [
         "usuarios"
@@ -381,6 +394,10 @@
       "pantallas": [
         "miperfil",
         "perfilvalidador"
+      ],
+      "rol": [
+        "externo",
+        "validador"
       ]
     },
     {
@@ -504,9 +521,10 @@
       "quiero": "registrar a las personas de mi delegación con el formulario que me asignó el gestor",
       "para": "que lleguen a revisión sin pasar por el coordinador",
       "criterios": [
-        "El formulario lo asigna el gestor en «Usuarios»; sin formulario, el botón avisa que aún no hay uno.",
+        "El formulario lo asigna el gestor en «Usuarios», uno por cada tipo que puede registrar; sin formulario, el botón avisa que aún no hay uno.",
+        "Con más de un tipo, «Registrar acreditado» abre el formulario con un desplegable «Tipo de persona» que muestra cuántos cupos quedan de cada uno; al elegir uno aparece su formulario y se puede cambiar de tipo.",
         "Se registra a mano o compartiendo un enlace de registro que abre el formulario sin iniciar sesión.",
-        "Cada operador tiene un tope de cupos (en la demo, 20); al llenarlos se bloquea el registro manual y el enlace.",
+        "Cada tipo tiene su tope de cupos (en la demo, 20 para el operador de ejemplo); al llenar un tipo se bloquea ese tipo, y al llenarlos todos se bloquea el registro manual y el enlace.",
         "Cada registro nace «Por revisar», con sus documentos puestos en revisión.",
         "La tabla se separa por estado: Por revisar, Listos, Rechazados y Enviados.",
         "Solo ve los registros que hizo él: no ve a las personas que se registraron con su propio «Mi perfil».",
@@ -556,7 +574,7 @@
       "para": "mandar a acreditar solo a quien tiene todo en regla",
       "criterios": [
         "Si no hay registros, puede registrar a mano o compartir un enlace para que se registren ellos mismos.",
-        "El enlace abre el formulario del gestor sin iniciar sesión y vence a las 72 horas.",
+        "El enlace abre el formulario del gestor sin iniciar sesión y vence a las 72 horas; el operador comparte un solo enlace aunque registre varios tipos.",
         "El resumen cuenta los registros por revisar, listos para acreditar, rechazados y enviados.",
         "El detalle muestra los documentos con su estado, la previsualización con zoom, aprobar o rechazar y el historial.",
         "Para rechazar un documento, la nota con el motivo es obligatoria; el registro pasa a «Rechazados».",
@@ -579,7 +597,8 @@
       "para": "quedar registrada para acreditarme",
       "criterios": [
         "Arriba se ve hasta cuándo es válido el enlace; vencido, avisa que pida uno nuevo.",
-        "El formulario es el que el gestor le asignó al operador que me invitó.",
+        "Si el operador registra varios tipos, arriba del formulario veo el desplegable «Tipo de persona»; al elegir uno aparecen los datos y documentos de ese tipo (por ejemplo, Voluntarios pide solo la foto y Médicos pide la foto y la certificación laboral) y puedo cambiar de tipo cuando quiera; un tipo con el cupo lleno sale deshabilitado.",
+        "El formulario es el que el gestor le asignó al operador para ese tipo.",
         "Los segundos nombres y apellidos son opcionales; el país va fijo: Colombia.",
         "«Enviar documentos» se habilita cuando todo lo obligatorio está listo y se acepta la política de datos.",
         "Al enviar, recibo la confirmación y el registro le llega al operador como «Por revisar», con la vía «Enlace»."
@@ -594,11 +613,11 @@
       "quiero": "ponerle un máximo de personas a cada operador externo",
       "para": "controlar cuántas personas registra cada uno",
       "criterios": [
-        "Junto a «Registrar acreditado» se ve cuántos cupos lleva: «Cupos: 0 de 1».",
-        "Al llegar al tope, «Registrar acreditado» queda bloqueado y el aviso lo dice.",
-        "Con los cupos completos, el enlace también se cierra y quien lo abre no puede enviar el formulario.",
-        "Eliminar un registro libera el cupo, solo antes de mandarlo a acreditar.",
-        "Para ampliar el tope, el gestor edita los cupos en «Usuarios»."
+        "Junto a «Registrar acreditado» se ve cuántos cupos lleva: «Cupos: 0 de 1»; con varios tipos, uno por tipo («Voluntarios: 12 de 20 · Médicos: 3 de 10»).",
+        "Al llegar al tope de un tipo, ese tipo ya no se puede registrar; con todos los tipos llenos, «Registrar acreditado» queda bloqueado y el aviso lo dice.",
+        "Con todos los cupos completos, el enlace también se cierra y quien lo abre no puede enviar el formulario; si solo se llenó un tipo, ese tipo sale sin cupo en el enlace.",
+        "Eliminar un registro libera el cupo de su tipo, solo antes de mandarlo a acreditar.",
+        "Para ampliar un tope, el gestor edita los cupos de cada tipo en «Usuarios»."
       ],
       "vistas": [
         "registros-externo"

@@ -110,7 +110,9 @@ window.CASOS = [
     steps: [
       { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=externo#/registros", body: "El operador externo registra a las personas de su delegación." },
       { t: "note", sel: "#ish-pantalla[data-id=\"registros\"] [data-nuevo]", body: "«Registrar acreditado» usa el formulario que le asignó el gestor, hasta llenar sus cupos." },
-      { t: "click", sel: "[data-nuevo]", body: "Se abre el formulario. En la demo, un doble clic sobre «Registrar» lo llena con una persona de ejemplo." },
+      { t: "click", sel: "[data-nuevo]", body: "Se abre «Registrar acreditado». Como este operador registra dos tipos, lo primero es elegir el tipo de persona." },
+      { t: "click", sel: "[data-tipo-sel]", body: "Al elegir «Médicos» aparece su formulario: datos básicos, especialidad, registro médico, foto y certificación laboral. Con «Voluntarios» solo pediría la foto. Se puede cambiar de tipo cuando se quiera." },
+      { t: "note", sel: ".ish-ext-form", body: "En la demo, un doble clic sobre «Registrar» llena el formulario con una persona de ejemplo." },
       { t: "note", sel: "[data-crear]", body: "«Registrar» se habilita al completar los campos obligatorios y la foto." }
     ],
     falta: "No llena el formulario: el doble clic de «Registrar» es un atajo de la demo."
@@ -460,6 +462,21 @@ window.CASOS = [
         "t": "note",
         "sel": "[data-q$=\"|doc\"]",
         "body": "Elegimos «Documento de identidad». Los documentos preestablecidos (foto tipo documento, documento de identidad, certificado médico, carta o aval) le dicen al back qué documento llega. «Libre» deja un archivo cualquiera."
+      },
+      {
+        "t": "note",
+        "sel": ".ish-prev",
+        "body": "Un formulario por tipo de persona. «Registro de voluntarios» pide los datos básicos y solo la foto del documento; «Registro de médicos» agrega especialidad, registro médico y la certificación laboral (PDF). Lo que pide cada tipo lo definen sus preguntas de archivo."
+      },
+      {
+        "t": "note",
+        "sel": ".ish-prev",
+        "body": "El formulario se asigna después, tipo por tipo, al crear al operador externo (Usuarios): cada tipo lleva su cupo y su formulario, y un mismo operador puede tener varios."
+      },
+      {
+        "t": "note",
+        "sel": ".ish-prev",
+        "body": "El operador comparte un solo enlace. La persona elige su tipo en el desplegable «Tipo de persona» y el enlace le muestra el formulario de ese tipo; así los registros de todos los tipos llegan juntos a la lista de revisión, cada uno con su tipo."
       }
     ],
     "falta": "No guarda el formulario."
@@ -992,7 +1009,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": ".ish-ext-cupos",
-        "body": "Junto a «Registrar acreditado» se ve cuántos cupos lleva usados. Al llegar al tope, el registro a mano se bloquea y el enlace público se cierra; eliminar un registro libera el cupo."
+        "body": "La card «Cupos de registro» muestra una barra por tipo. Un tipo que llega a su tope sale deshabilitado; con todos llenos se bloquean el registro a mano y el enlace público. Eliminar un registro libera el cupo de su tipo."
       }
     ],
     "falta": "No llena los cupos: hacerlo exige registrar a una persona con el formulario."

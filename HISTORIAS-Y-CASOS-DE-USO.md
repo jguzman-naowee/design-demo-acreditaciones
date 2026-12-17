@@ -97,7 +97,7 @@ Cada rol ve su menú: el gestor, Parametrización, Entrega, Validaciones y Audit
 El orden de configuración que aclaró Danna: **1)** crear el tipo de acreditado, **2)** darle sus permisos, **3)** definir el registro (manual, o externo por formulario y operador externo).
 
 **CU-P1 · Crear usuarios del evento** · `HU-AC-20`
-Tres pasos. **Correo primero**: si la plataforma ya conoce a la persona, rellena sus datos y le manda la invitación; si no, se escribe y se siguen llenando datos. **Datos** en cuatro campos de nombre (solo primer nombre y primer apellido obligatorios), tipo y número de documento, vigencia opcional. **Rol y permisos**. El operador externo lleva su tipo de acreditado, los tipos que puede registrar, sus **cupos** (opcionales) y su **formulario** (obligatorio; si no hay ninguno creado, no se puede seguir). Los permisos por defecto del externo son registrar, revisar (aprobar o rechazar documentos), mandar a acreditar y crear un enlace para registros masivos. Solo se crean operador, externo y validador desde aquí; el gestor se lista pero no se crea. Al crear, el usuario recibe sus credenciales por correo.
+Tres pasos. **Correo primero**: si la plataforma ya conoce a la persona, rellena sus datos y le manda la invitación; si no, se escribe y se siguen llenando datos. **Datos** en cuatro campos de nombre (solo primer nombre y primer apellido obligatorios), tipo y número de documento, vigencia opcional. **Rol y permisos**. El operador externo lleva su tipo de acreditado y los tipos que puede registrar; **cada tipo trae su propio cupo** (opcional) **y su propio formulario** (obligatorio; si no hay ninguno creado, no se puede seguir). Así, un mismo operador puede registrar 20 voluntarios con datos básicos y foto, y 10 médicos que además llevan una certificación laboral. Los permisos por defecto del externo son registrar, revisar (aprobar o rechazar documentos), mandar a acreditar y crear un enlace para registros masivos. Solo se crean operador, externo y validador desde aquí; el gestor se lista pero no se crea. Al crear, el usuario recibe sus credenciales por correo.
 
 **CU-P2 · Permisos de acceso: zonas y servicios** · `HU-AC-16`
 Dos pestañas. **Zona**: nombre, descripción opcional, indicativo o número **único**, sedes (obligatorio), etiquetas; sin ícono. **Servicio**: igual pero con **ícono obligatorio** en lugar del indicativo. Las etiquetas (desayuno, almuerzo, cena, merienda) se escriben y se agregan al vuelo. Cuántas veces se usa un permiso **no se define aquí**: se define por tipo de acreditado.
@@ -154,7 +154,7 @@ Los tipos del personal de la delegación (deportista, docente entrenador, docent
 ### Registro: operador externo y persona invitada
 
 **CU-X1 · Registrar acreditados** · `HU-AC-09`
-Cuando recién entra no hay nada; ve su estado de cupos. Registra a mano con el formulario que el gestor le asignó, o comparte un **enlace** que abre ese formulario sin iniciar sesión. Cada registro nace «Por revisar». La tabla se separa por estado: Por revisar, Listos, Rechazados, Enviados. Solo ve lo que él registró.
+Cuando recién entra no hay nada; ve su estado de cupos. Registra a mano con el formulario que el gestor le asignó **para cada tipo** (si tiene varios, el formulario abre con un desplegable «Tipo de persona» que muestra los cupos libres de cada uno; al elegir uno aparece su formulario y puede cambiar de tipo en cualquier momento), o comparte **un solo enlace** que abre el formulario sin iniciar sesión. Cada registro nace «Por revisar». La tabla se separa por estado: Por revisar, Listos, Rechazados, Enviados. Solo ve lo que él registró.
 
 **CU-X2 · Compartir el enlace y revisar documentos** · `HU-AC-29`
 El enlace vence a las 72 horas. El detalle muestra los documentos con estado, vista previa con zoom, aprobar o rechazar (la nota es obligatoria al rechazar) e historial. Con todo aprobado, el botón es «Enviar a acreditar» y la persona pasa a Gestión de acreditables. Si no están correctos no puede mandar a acreditar.
@@ -163,13 +163,24 @@ El enlace vence a las 72 horas. El detalle muestra los documentos con estado, vi
 Alguien de las 20 personas decide no participar: se elimina para liberar el cupo, **solo antes de mandarlo a acreditar**. Después, hay que hablar con el coordinador. Pide confirmación y llega un aviso.
 
 **CU-X4 · Respetar el tope de cupos** · `HU-AC-31`
-Si el operador tiene un máximo y lo llena, se bloquea «Registrar acreditado» **y** el enlace. Eliminar libera el cupo; ampliar lo hace el gestor desde Usuarios.
+El tope es **por tipo**. Al llenar uno, ese tipo ya no se puede registrar (sale deshabilitado en la pregunta del enlace y en el registro a mano); cuando se llenan **todos**, se bloquea «Registrar acreditado» **y** el enlace. Eliminar libera el cupo de su tipo; ampliar lo hace el gestor desde Usuarios. El operador ve sus cupos por tipo («Voluntarios 12 de 20 · Médicos 3 de 10»).
 
 **CU-X5 · Notificaciones y Mi perfil del operador externo** · `HU-AC-32`
 La campana avisa que ya puede registrar, que alguien cargó un documento, que completó sus cupos… «Mi perfil» tiene el mismo formato que los demás; su puntito rojo avisa que le falta la foto.
 
 **CU-X6 · Registrarme desde el enlace** · `HU-AC-30` (persona invitada, sin inicio de sesión)
-Ve hasta cuándo vale el enlace; el formulario es el que el gestor le asignó al operador que invitó; país fijo Colombia; «Enviar documentos» se habilita con todo lo obligatorio y la política de datos aceptada. El registro le llega al operador como «Por revisar», vía «Enlace».
+Ve hasta cuándo vale el enlace. Si el operador registra varios tipos, lo primero que ve es el desplegable **«Tipo de persona»** dentro del formulario (los tipos con el cupo lleno salen deshabilitados): al elegir uno aparece el formulario de ese tipo y puede cambiarlo cuando quiera; con un solo tipo, entra directo al formulario. País fijo Colombia; «Enviar documentos» se habilita con todo lo obligatorio y la política de datos aceptada. El registro le llega al operador como «Por revisar», vía «Enlace».
+
+### Caso: operador externo con varios tipos de acreditado (formulario distinto por tipo)
+
+Un mismo operador externo puede registrar tipos con requisitos distintos y con topes distintos, con **un solo enlace**.
+
+1. **El gestor arma los formularios** (`HU-AC-19`, «Formularios de registro»): «Registro de voluntarios» (datos básicos y solo la foto del documento) y «Registro de médicos» (además especialidad, registro médico y certificación laboral en PDF).
+2. **El gestor crea al operador externo** (`HU-AC-20`, Usuarios → Nuevo usuario, paso 3): en la card «Tipos que puede registrar» cada fila es una regla: **Tipo + Cupo (opcional) + Formulario (obligatorio)**. «+ Agregar tipo» suma filas; siempre debe quedar al menos una y un tipo no se repite. Ejemplo: Voluntarios · 20 · Registro de voluntarios, y Médicos · 10 · Registro de médicos. No hay tope total, solo por tipo. Los permisos del rol no se muestran: vienen con él.
+3. **Un perfil ya creado no cambia de tipo ni de formulario** (`HU-AC-21`): los registros hechos dependen de ellos. Solo se puede ajustar el cupo, y únicamente el gestor. Para cambiar un tipo o un formulario se inactiva al operador y se crea otro.
+4. **El operador registra a mano** (`HU-AC-09`): «Registrar acreditado» abre el formulario con el desplegable «Tipo de persona»; al elegir uno aparece su formulario y puede cambiar de tipo (los campos se limpian).
+5. **El operador comparte un solo enlace** (`HU-AC-29`). **La persona invitada** (`HU-AC-30`) abre el enlace, elige su tipo en el desplegable y ve el formulario de ese tipo: Voluntarios, solo la foto; Médicos, la foto y la certificación laboral. Cada documento pasa por «Cargando…», queda «Cargado» y se puede quitar. «Enviar formulario» se habilita solo con el tipo elegido, todo lo obligatorio cargado y la política de datos aceptada.
+6. **El operador revisa y envía** (`HU-AC-29`, `HU-AC-31`): en Registros ve la card «Cupos de registro» (una barra por tipo), la columna «Tipo» en la tabla, el tipo en el detalle de «Revisar» y en los avisos al enviar («como Médicos»), para saber a quién envía. Al llenar el cupo de un tipo, ese tipo sale deshabilitado; con todos llenos se bloquean el registro y el enlace.
 
 ### Entrega de acreditaciones
 
@@ -228,7 +239,7 @@ Solo del gestor. Reúne los datos de las demás vistas: acreditados, validados y
 
 - **Mensajes y alertas** con los componentes del SDK (`naowee-message`: informativo, positivo, caution, negative); confirmaciones en la **esquina inferior derecha**; errores de campo recién al pulsar Siguiente.
 - **Eventos con marca propia**: Intercolegiados (logo, portada, colores) y el perfil público con el banner del evento y, al escanear en celular, versión móvil.
-- **Atajo solo de demo**: doble clic sobre «Registrar» llena el formulario con una persona de ejemplo.
+- **Atajo solo de demo**: doble clic sobre «Registrar» llena el formulario con una persona de ejemplo; doble clic sobre «Siguiente», al crear un usuario, rellena ese paso con datos de prueba.
 
 ---
 
@@ -237,7 +248,7 @@ Solo del gestor. Reúne los datos de las demás vistas: acreditados, validados y
 1. Solo pasa a «habilitado» quien no tiene documentos rechazados; los documentos de deportistas se aprueban en otro módulo.
 2. El operador externo no acredita ni entrega: solo manda a acreditar, y solo con documentos aprobados.
 3. Un registro de operador externo se borra únicamente antes de mandarlo a acreditar.
-4. El enlace de registro público vence a las 72 horas y se cierra si se llenan los cupos.
+4. El enlace de registro público vence a las 72 horas y se cierra si se llenan los cupos de todos los tipos. El operador comparte un solo enlace aunque registre varios tipos.
 5. La foto se valida con las mismas reglas en todas partes: JPG/PNG, 5 MB, 300 px, de frente.
 6. Una persona que ya estaba registrada y tiene foto, la ve cargada; se reconoce por documento o correo.
 7. Entregada ≠ inactiva: entregada sigue activa. Una inactiva debe reactivarse antes de entregarse.

@@ -90,7 +90,7 @@
           "hu": [
             "HU-AC-19"
           ],
-          "d": "Editor con vista previa en vivo: preguntas abiertas, selectores y archivos; documentos preestablecidos con «Validar con IA» opcional."
+          "d": "Editor con vista previa en vivo: preguntas abiertas, selectores y archivos; documentos preestablecidos con «Validar con IA» opcional. Cada formulario sirve a un tipo de persona: «Registro de voluntarios» pide los datos básicos y solo la foto del documento; «Registro de médicos» pide además especialidad, registro médico y la certificación laboral (PDF)."
         },
         {
           "id": "a6",
@@ -103,20 +103,33 @@
           "hu": [
             "HU-AC-20"
           ],
-          "d": "Tres pasos: correo, datos y rol con permisos. Solo se crean operador, externo y validador. El externo lleva tipos, cupos y formulario obligatorio."
+          "d": "Tres pasos: correo, datos y rol con permisos. Solo se crean operador, externo y validador. Al elegir «Operador externo» aparece la card «Tipos que puede registrar» (ver el paso siguiente). Sus permisos (registrar, revisar, aprobar o rechazar, mandar a acreditar y crear enlace) vienen con el rol y no se muestran. Atajo de demo: doble clic en «Siguiente» rellena el paso con datos de prueba."
+        },
+        {
+          "id": "a6b",
+          "carril": "gestor",
+          "t": "Asigna a cada tipo su formulario y su cupo",
+          "de": "a6",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "usuarios",
+          "hu": [
+            "HU-AC-20"
+          ],
+          "d": "Caso: un operador externo que registra varios tipos de acreditado con requisitos distintos (por ejemplo 20 voluntarios que solo suben la foto y 10 médicos que suben además la certificación laboral). En la card «Tipos que puede registrar» cada fila es una regla: Tipo + Cupo (opcional, «Sin límite» si se deja vacío) + Formulario (obligatorio). «+ Agregar tipo» suma otra fila; la ✕ quita una (siempre debe quedar al menos una) y un tipo ya elegido no se repite en las demás. Hay un tope por tipo, no un total. Ejemplo: Voluntarios · 20 · Registro de voluntarios; Médicos · 10 · Registro de médicos. El operador externo recibe UN solo enlace para todos los tipos: el formulario que ve cada persona depende del tipo que elija."
         },
         {
           "id": "a7",
           "carril": "gestor",
           "t": "Revisa el perfil de un usuario",
-          "de": "a6",
+          "de": "a6b",
           "camino": "principal",
           "rel": "accion",
           "vista": "perfil-usuario",
           "hu": [
             "HU-AC-21"
           ],
-          "d": "Datos, acceso, permisos, historial paginado y, si es externo, sus registros y documentos. Desde ahí lo inactiva o activa."
+          "d": "Datos, acceso, historial paginado y, si es externo, la card «Tipos que registra» (tipo, cupo y formulario uno al lado del otro) con sus registros y documentos. Un perfil ya creado no cambia su tipo ni su formulario, porque los registros hechos dependen de ellos: solo se puede ampliar o reducir el cupo, y únicamente el gestor. Para cambiar un tipo o un formulario se inactiva a ese operador y se crea otro. El perfil del externo no muestra la sección «Permisos»: el rol ya los trae."
         },
         {
           "id": "a8",
@@ -153,7 +166,7 @@
             "HU-AC-19",
             "HU-AC-20"
           ],
-          "d": "El operador puede armar formularios y crear solo operadores externos, con sus cupos y formulario. No crea roles ni tipos de acreditado."
+          "d": "El operador puede armar formularios y crear solo operadores externos, con sus tipos, cupos y formulario por tipo. No crea roles ni tipos de acreditado."
         }
       ],
       "cruces": [

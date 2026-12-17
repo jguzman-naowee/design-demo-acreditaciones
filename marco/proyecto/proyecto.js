@@ -415,7 +415,9 @@
   }
   const hayHist = () => !!(P.docs && P.docs.historias);
   const sinTitulo = (id, cuerpo) => '<section class="g" id="p-' + id + '">' + cuerpo + "</section>";
-  const histRol = () => ((hist && hist.historias) || []).filter((h) => !S.rol || !h.rol || h.rol === S.rol);
+  /* «rol» de una historia: un id o una lista de ids (la que sirve a varios roles). Sin rol, sirve a todos. */
+  const rolesHU = (h) => [].concat(h.rol || []);
+  const histRol = () => ((hist && hist.historias) || []).filter((h) => !S.rol || !h.rol || rolesHU(h).includes(S.rol));
 
   function seccTabs() {
     const np = pantallasDe(appActual()).length, nh = hayHist() ? (hist && !hist.cargando && !hist.error ? histRol().length : "") : null;
@@ -1138,7 +1140,7 @@
   function secHistorias(d, dst, cat, t, cs) {
     const hs = d.historias || [], gs = d.grupos || [], vs = (cat && cat.vistas) || {};
     if (!hs.length) { dst.innerHTML = M.vacio("Sin historias"); return; }
-    const rs = roles.filter((r) => hs.some((h) => h.rol === r.id));
+    const rs = roles.filter((r) => hs.some((h) => rolesHU(h).includes(r.id)));
     if (S.hRol && !rs.some((r) => r.id === S.hRol)) S.hRol = "";
     if (S.irHU) S.hRol = ""; /* llegar a una HU desde Casos: sin filtro que la esconda */
     const gT = t && t.grupos && t.grupos.length ? t.grupos : null;
@@ -1150,16 +1152,16 @@
     const ir = (h) => (h.vistas || []).filter((id) => vs[id]).map((id) => M.boton(esc(vs[id].titulo || id), { variante: "quiet", attrs: { "data-vista": id, "nwt-size": "small" } })).concat((h.pantallas || []).map((id) => {
       const [ap, ps] = id.includes(":") ? id.split(":") : [(apps.find((a) => (a.pantallas || []).some((x) => x.id === id)) || {}).id, id];
       const a = apps.find((x) => x.id === ap), p = a && (a.pantallas || []).find((x) => x.id === ps);
-      return p ? M.boton(esc((p.codigo ? p.codigo + " · " : "") + p.titulo), { variante: "quiet", attrs: { "data-ir": ap + ":" + ps + ":" + (h.rol || ""), "nwt-size": "small" } }) : "";
+      return p ? M.boton(esc((p.codigo ? p.codigo + " · " : "") + p.titulo), { variante: "quiet", attrs: { "data-ir": ap + ":" + ps + ":" + (rolesHU(h)[0] || ""), "nwt-size": "small" } }) : "";
     })).join("");
     const art = (h) => '<article class="hu-doc" id="hu-' + esc(h.id) + '"><header>' + M.insignia(esc(h.id), "primary", { variante: "quiet", clase: "num" }) + "<h3>" + esc(h.titulo) + "</h3>" +
-      (h.rol ? '<span class="mu">' + esc(nomRol(h.rol)) + "</span>" : "") + "</header>" +
+      (h.rol ? '<span class="mu">' + esc(rolesHU(h).map(nomRol).join(" · ")) + "</span>" : "") + "</header>" +
       (h.como || h.quiero || h.para ? "<p>" + esc([h.como && "Como " + h.como, h.quiero && "quiero " + h.quiero, h.para && "para " + h.para].filter(Boolean).join(", ")) + ".</p>" : h.texto ? "<p>" + esc(h.texto) + "</p>" : "") +
       ((h.criterios || []).length ? '<h4>Criterios de aceptación</h4><ul>' + h.criterios.map(crit).join("") + "</ul>" : "") +
       ((h.adjuntos || []).length ? '<p class="mu">Adjuntos: ' + h.adjuntos.map(esc).join(" · ") + "</p>" : "") +
       (h.jira || ir(h) ? '<div class="acts">' + (h.jira ? jira(h.jira) : "") + ir(h) + "</div>" : "") + casosDe(h).map(recorridoCaso).join("") + "</article>";
     const cuerpo = () => {
-    const vis = hs.filter((h) => !S.hRol || !h.rol || h.rol === S.hRol);
+    const vis = hs.filter((h) => !S.hRol || !h.rol || rolesHU(h).includes(S.hRol));
     const sueltos = casos.filter((c) => !hs.some((h) => casosDe(h).includes(c)) && deRol(c));
     const orden = gs.map((g) => g.id).concat([...new Set(vis.map((h) => h.grupo || ""))].filter((g) => !gs.some((x) => x.id === g)));
     return orden.map((g) => { const xs = vis.filter((h) => (h.grupo || "") === g); if (!xs.length) return "";

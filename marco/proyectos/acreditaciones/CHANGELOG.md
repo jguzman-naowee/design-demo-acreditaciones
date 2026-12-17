@@ -6,11 +6,17 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
+- `CH-046` **Nuevo**: Caso del operador externo con varios tipos de acreditado: formulario y cupo por tipo, un solo enlace con desplegable «Tipo de persona», cupos con barras, columna «Tipo» en la revisión y perfil con tipo y formulario bloqueados; documentado en los flujos y en el md · **Dónde:** Usuarios · Registros · Enlace de registro · **Documentado en:** HU-AC-19 · 2026-12-17
+- `CH-045` **Ajuste**: Operador externo con Voluntarios (solo foto) y Médicos (foto y certificación laboral): el tipo se elige en un desplegable dentro del formulario, a mano y por enlace · **Dónde:** Registros · Enlace de registro · **Documentado en:** HU-AC-29 · 2026-12-17
+- `CH-044` **Ajuste**: Al crear un usuario, doble clic sobre «Siguiente» rellena el paso con datos de prueba · **Dónde:** Usuarios › Nuevo usuario · **Documentado en:** HU-AC-20 · 2026-12-16
+- `CH-043` **Nuevo**: El operador externo registra varios tipos con un cupo y un formulario por cada uno; el enlace pregunta primero cómo se registra la persona — Antes tenía un solo cupo y un solo formulario para todos sus tipos. Ahora, al crear o editar el usuario, cada tipo lleva el suyo; «Registrar acreditado» pregunta el tipo y el enlace público abre con «¿Cómo te estás registrando?» · **Dónde:** Usuarios › Rol y permisos · Registros · Enlace de registro · **Documentado en:** HU-AC-20, HU-AC-09, HU-AC-29, HU-AC-30, HU-AC-31 · 2026-12-16
 - `CH-039` **Arreglo**: La campana del operador externo muestra el número de notificaciones sin leer y su lista. · 2026-12-11 · código en GitHub: [3fa992e](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/3fa992e)
 - `CH-038` **Arreglo**: Los recorridos del operador externo y del validador entran con su rol, sin importar el perfil elegido en «Ver como». — Antes corrían como gestor y mostraban otra pantalla (HU-AC-09, 10, 12, 14, 29 y 31). · 2026-12-11 · código en GitHub: [3fa992e](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/3fa992e)
 
 ### Documentación
 
+- `CH-048` **Ajuste**: HU-AC-19 Armar formularios: criterios y recorrido explican el caso de varios tipos (un formulario por tipo, asignación por operador, un solo enlace con selector de tipo y registros juntos en la revisión) · **Documentado en:** HU-AC-19 · 2026-12-17
+- `CH-047` **Ajuste**: Historias: la HU-AC-12 (foto desde Mi perfil) ya no sale a la persona invitada; cada historia puede servir a varios roles · **Documentado en:** HU-AC-12 · 2026-12-17
 - `CH-042` **Arreglo**: El filtro de roles de Historias muestra una carga breve al cambiar, no se corta el último botón y no repinta el selector · **Dónde:** Documentación › Historias · 2026-12-11
 - `CH-041` **Ajuste**: La documentación se divide en Parte 1 (Parametrización) y Parte 2 (Entrega y validación); el Resumen de avance cierra la Parte 2 — Los flujos se rehacen completos en dos archivos, con todas las historias y sus casos, y las historias sin rol pasan a tener uno · **Dónde:** Documentación › Parte 1 · Parte 2 · 2026-12-11
 - `CH-040` **Arreglo**: Los 32 recorridos corren de punta a punta: cada paso espera su pantalla y resalta lo que describe. — Se rehicieron HU-AC-13, 14 y 15. HU-AC-18 elige zonas concretas, HU-AC-22 resalta los encabezados de grupo y HU-AC-30 la carga de la foto. · 2026-12-11 · código en GitHub: [f398a16](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/f398a16)

@@ -600,16 +600,16 @@
           "desc": "Externo: su tipo de acreditado y al menos un tipo que gestiona. Validador: al menos un permiso que valida."
         },
         {
-          "nombre": "Cupos",
+          "nombre": "Cupo por tipo",
           "tipo": "número",
           "obligatorio": "opc",
-          "desc": "Solo operador externo."
+          "desc": "Solo operador externo: un cupo por cada tipo que puede registrar. Vacío, sin límite."
         },
         {
-          "nombre": "Formulario",
+          "nombre": "Formulario por tipo",
           "tipo": "lista",
           "obligatorio": "req",
-          "desc": "Solo operador externo.",
+          "desc": "Solo operador externo: un formulario por cada tipo que puede registrar.",
           "reglas": "Si no hay formularios, primero hay que crear uno."
         }
       ],
@@ -657,7 +657,7 @@
       "id": "cupo-externo",
       "grupo": "externo",
       "titulo": "Cupos del operador externo",
-      "desc": "Tope de personas que puede registrar.",
+      "desc": "Tope de personas que puede registrar, por cada tipo de acreditado.",
       "hu": [
         "HU-AC-09",
         "HU-AC-10",
@@ -665,10 +665,10 @@
       ],
       "campos": [
         {
-          "nombre": "Cupos",
+          "nombre": "Cupo por tipo",
           "tipo": "número",
           "obligatorio": "opc",
-          "reglas": "Al llegar al tope se bloquea el registro manual y el enlace. Eliminar un registro libera un cupo.",
+          "reglas": "Al llegar al tope de un tipo se bloquea ese tipo; con todos llenos se bloquea el registro manual y el enlace. Eliminar un registro libera un cupo de su tipo.",
           "desc": "En la demo, 20 para el operador de ejemplo."
         },
         {
@@ -696,17 +696,23 @@
       ],
       "campos": [
         {
+          "nombre": "Tipo de acreditado",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "desc": "Con qué tipo se registró la persona: define el formulario que llenó y el cupo que cuenta."
+        },
+        {
           "nombre": "Respuestas",
           "tipo": "formulario",
           "obligatorio": "req",
-          "desc": "Las del formulario asignado."
+          "desc": "Las del formulario del tipo elegido."
         },
         {
           "nombre": "Vía",
           "tipo": "lista",
           "obligatorio": "auto",
           "desc": "Manual o enlace.",
-          "reglas": "El enlace abre el formulario sin iniciar sesión, vence a las 72 horas y se cierra al llenar los cupos."
+          "reglas": "Un solo enlace por operador: abre el formulario sin iniciar sesión, trae un desplegable «Tipo de persona» para elegir con qué tipo se registra (cada tipo con su formulario), vence a las 72 horas y se cierra al llenarse los cupos de todos los tipos."
         },
         {
           "nombre": "Estado",

@@ -66,19 +66,31 @@
           "hu": [
             "HU-AC-30"
           ],
-          "d": "Ve hasta cuándo vale (72 horas); el formulario es el del operador que lo invitó; país fijo Colombia."
+          "d": "Abre el enlace del operador, sin iniciar sesión: arriba ve hasta cuándo vale (72 horas). Si el operador registra más de un tipo, el formulario abre solo con el desplegable «Tipo de persona» (Voluntarios, Médicos…): aún no hay datos, documentos ni política. Un tipo con el cupo lleno sale deshabilitado; si se llenan todos, el enlace muestra «El formulario no está disponible». Con un solo tipo entra directo al formulario."
         },
         {
-          "id": "i2",
+          "id": "i1b",
           "carril": "invitado",
-          "t": "Envía sus documentos",
+          "t": "Elige su tipo y llena el formulario de ese tipo",
           "de": "i1",
           "camino": "principal",
           "rel": "accion",
           "hu": [
             "HU-AC-30"
           ],
-          "d": "«Enviar documentos» se habilita con todo lo obligatorio y la política de datos aceptada. Llega al operador como «Por revisar», vía «Enlace»."
+          "d": "Al elegir el tipo cambian el título y lo que se pide, sin recargar la página: Voluntarios pide los datos básicos y solo la foto del documento; Médicos pide además especialidad, registro médico y la certificación laboral (PDF). Puede cambiar de tipo cuando quiera (los campos y archivos se limpian, porque es otro formulario). Cada documento pasa por «Cargando…» con la barra de progreso, queda «Cargado» y se puede quitar con la ✕. Aparece la casilla de la política de datos; el país va fijo (Colombia) y el campo «Registro médico» acepta guiones."
+        },
+        {
+          "id": "i2",
+          "carril": "invitado",
+          "t": "Envía sus documentos",
+          "de": "i1b",
+          "camino": "principal",
+          "rel": "accion",
+          "hu": [
+            "HU-AC-30"
+          ],
+          "d": "«Enviar formulario» se habilita solo con el tipo elegido, todos los datos y documentos obligatorios y la política de datos aceptada; si falta algo, queda bloqueado. Al enviar, recibe la confirmación y el registro llega al operador como «Por revisar», vía «Enlace» y con su tipo."
         },
         {
           "id": "x1",
@@ -89,20 +101,34 @@
           "hu": [
             "HU-AC-09"
           ],
-          "d": "Con el formulario que le asignó el gestor. Cada registro nace «Por revisar»; solo ve lo que él registró."
+          "d": "«Registrar acreditado» abre el formulario con un desplegable «Tipo de persona» (con varios tipos): al elegir uno aparece el formulario de ese tipo y puede cambiarlo cuando quiera. Cada registro nace «Por revisar»; solo ve lo que él registró."
+        },
+        {
+          "id": "x1b",
+          "carril": "externo",
+          "t": "Ve a qué tipo pertenece cada registro",
+          "de": "x1",
+          "camino": "principal",
+          "rel": "accion",
+          "vista": "registros-externo",
+          "hu": [
+            "HU-AC-29",
+            "HU-AC-31"
+          ],
+          "d": "La pantalla Registros reúne los conteos por estado y la card «Cupos de registro» con una barra por tipo («Voluntarios 5 de 20 · Médicos 3 de 10»). En la tabla, la columna «Tipo» dice a quién se va a acreditar cada persona (solo sale si el operador tiene más de un tipo); el detalle de «Revisar» muestra el tipo junto al nombre, y los avisos al enviar dicen «como Médicos». Así sabe a quién envía, venga por enlace o a mano."
         },
         {
           "id": "x2",
           "carril": "externo",
           "t": "Comparte el enlace y revisa los documentos",
-          "de": "x1",
+          "de": "x1b",
           "camino": "principal",
           "rel": "accion",
           "vista": "registros-externo",
           "hu": [
             "HU-AC-29"
           ],
-          "d": "Aprueba o rechaza cada documento (nota obligatoria al rechazar) con vista previa y zoom. El enlace vence a las 72 horas."
+          "d": "Un solo enlace aunque registre varios tipos. Aprueba o rechaza cada documento (nota obligatoria al rechazar) con vista previa y zoom. El enlace vence a las 72 horas."
         },
         {
           "id": "x3",
@@ -132,14 +158,14 @@
         {
           "id": "x5",
           "carril": "externo",
-          "t": "Llena sus cupos: se bloquean registro y enlace",
+          "t": "Llena el cupo de un tipo, o todos",
           "de": "x4",
           "camino": "aparte",
           "vista": "registros-externo",
           "hu": [
             "HU-AC-31"
           ],
-          "d": "Eliminar libera el cupo; ampliarlo lo hace el gestor desde Usuarios."
+          "d": "Cada tipo lleva su cupo: la barra del tipo se llena y, al completarse, ese tipo sale deshabilitado (a mano y en el enlace); con todos llenos se bloquean el registro y el enlace. Eliminar libera el cupo de su tipo; ampliarlo lo hace el gestor desde Usuarios."
         },
         {
           "id": "x6",
