@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "cd marco && RAIZ=.. node scripts/dev.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "assets": "node scripts/versionar-assets.mjs",
+    "assets:check": "node scripts/versionar-assets.mjs --check"
   }
 }
