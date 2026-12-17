@@ -116,7 +116,7 @@
           "hu": [
             "HU-AC-20"
           ],
-          "d": "Caso: un operador externo que registra varios tipos de acreditado con requisitos distintos (por ejemplo 20 voluntarios que solo suben la foto y 10 médicos que suben además la certificación laboral). En la card «Tipos que puede registrar» cada fila es una regla: Tipo + Cupo (opcional, «Sin límite» si se deja vacío) + Formulario (obligatorio). «+ Agregar tipo» suma otra fila; la ✕ quita una (siempre debe quedar al menos una) y un tipo ya elegido no se repite en las demás. Hay un tope por tipo, no un total. Ejemplo: Voluntarios · 20 · Registro de voluntarios; Médicos · 10 · Registro de médicos. El operador externo recibe UN solo enlace para todos los tipos: el formulario que ve cada persona depende del tipo que elija."
+          "d": "Caso: un operador externo que registra varios tipos de acreditado con requisitos distintos (por ejemplo 20 voluntarios que solo suben la foto y 10 médicos que suben además la certificación laboral). En la card «Tipos que puede registrar» cada fila es una regla: Tipo + Cupo (opcional, «Sin límite» si se deja vacío) + Formulario (obligatorio). «+ Agregar tipo» suma otra fila; la ✕ quita una (siempre debe quedar al menos una) y un tipo ya elegido no se repite en las demás. Hay un tope por tipo, no un total. Ejemplo: Voluntario · 20 · Registro de voluntarios; Personal médico · 10 · Registro de médicos. Un formulario no se repite entre tipos: el operador externo recibe un enlace por formulario y quien lo abre queda con ese tipo, sin elegir. El formulario se publica cuando ya tiene un operador asignado; sin él, sigue en borrador."
         },
         {
           "id": "a7",

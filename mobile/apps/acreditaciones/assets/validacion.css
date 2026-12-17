@@ -770,6 +770,11 @@ html.con-shell .ish-perms .nwt-card__content > .nwt-datatable{margin-top:0}
 .ish-ext-c{min-width:0}
 .ish-ext-copiado{margin:-4px 0 0;color:#1f8923;min-height:16px}
 .ish-ext-url .nwt-icon-button{flex:none}
+/* Un enlace por formulario: nombre y tipo arriba, la URL debajo; en el modal del operador y en su perfil. */
+.ish-ext-enl{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid var(--naotech-app-color-200);text-align:left}
+.ish-ext-enl__cab{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.ish-ext-enl__cab small{color:var(--naotech-app-color-700);font-size:13px}
+.ish-reg .ish-ext-enl{padding:12px 0 0}
 @media (max-width:700px){.ish-ext-campos{grid-template-columns:minmax(0,1fr)}}
 
 /* Encabezado de detalle: ruta, título y «Volver a la lista» a la derecha */
@@ -1946,7 +1951,7 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 .ish-reg-x:disabled{opacity:.35;cursor:not-allowed}
 @media (max-width:760px){.ish-reg-h{display:none}.ish-reg-fila{grid-template-columns:1fr 40px}.ish-reg-c--t{grid-column:1}.ish-reg-x{grid-column:2;grid-row:1}.ish-reg-c--c,.ish-reg-c--f{grid-column:1 / -1}}
 .ish-tp-lista{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.ish-tp-op{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:12px 16px;border:1px solid var(--naotech-app-color-300,#d9dbe9);border-radius:12px;background:#fff;font:inherit;text-align:left;cursor:pointer}
+.ish-tp-op{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:12px 16px;border:1px solid var(--naotech-app-color-300,#d9dbe9);border-radius:12px;background:var(--naotech-color-white-alpha-100);font:inherit;text-align:left;cursor:pointer}
 .ish-tp-op:hover:not(:disabled){border-color:var(--naotech-theme-color-700,#c84b22)}
 .ish-tp-op:focus-visible{outline:2px solid var(--naotech-theme-color-700,#c84b22);outline-offset:2px}
 .ish-tp-op small{color:var(--naotech-app-color-700,#6e7191)}
@@ -1961,7 +1966,7 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 @media (max-width:760px){.ish-reg-fila--ro{grid-template-columns:1fr}.ish-reg-fila--ro .ish-reg-c--c,.ish-reg-fila--ro .ish-reg-c--f{grid-column:auto}}
 .ish-reg-x[hidden],.ish-reg-add[hidden]{display:none}
 
-.ish-cupos{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;padding:14px 24px;border:1px solid var(--ish-border);border-radius:20px;background:#fff;white-space:normal;font-weight:400;color:var(--ish-text)}
+.ish-cupos{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;padding:14px 24px;border:1px solid var(--ish-border);border-radius:20px;background:var(--naotech-color-white-alpha-100);white-space:normal;font-weight:400;color:var(--ish-text)}
 .ish-cupos__h{font:600 14px/1.2 var(--ish-font);color:var(--ish-text)}
 .ish-cupos__g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px}
 .ish-cupo{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -1970,7 +1975,7 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 .ish-cupo small{font:400 12px/1.2 var(--ish-font);color:var(--naotech-color-gray-500)}
 .ish-cupo.lleno .nwt-progress-bar{--pvt-progress-fill:#b42318}.ish-cupo.lleno .ish-cupo__t b{color:#b42318}
 
-.ish-ext-resumen{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch;margin:0 0 20px;border:1px solid var(--ish-border);border-radius:20px;background:#fff;overflow:hidden}
+.ish-ext-resumen{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch;margin:0 0 20px;border:1px solid var(--ish-border);border-radius:20px;background:var(--naotech-color-white-alpha-100);overflow:hidden}
 .ish-ext-resumen .ish-ext-kpis{margin:0;border:0;border-radius:0;background:transparent;align-self:center;grid-template-columns:repeat(3,minmax(0,1fr));padding:18px 8px}
 .ish-ext-resumen .ish-cupos{margin:0;border:0;border-radius:0;border-left:1px solid var(--ish-border);justify-content:center;padding:16px 24px;gap:8px}
 .ish-ext-resumen .ish-cupos__g{grid-template-columns:1fr;gap:10px}

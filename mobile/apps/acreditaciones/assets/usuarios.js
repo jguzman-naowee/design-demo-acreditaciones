@@ -88,10 +88,10 @@
     // Demo ya sembrada con 1 cupo: se sube a 20 para poder registrar varias personas y probar «Eliminar».
     if (D.usuarios) {
       D.usuarios.forEach((x) => { if (x.perfil === 'externo' && x.nombre === 'Isa Pabon' && +x.cupos === 1) x.cupos = 20; });
-      // Isa Pabon (demo) pasa a registrar dos tipos —voluntarios y médicos—, cada uno con su cupo y su formulario.
+      // Isa Pabon (demo) pasa a registrar dos tipos —Voluntario y Personal médico—, cada uno con su cupo y su formulario.
       const isa = D.usuarios.find((x) => x.perfil === 'externo' && x.nombre === 'Isa Pabon'), ce = Object.keys((isa && isa.eventos) || {})[0];
-      if (isa && (!isa.reg || isa.demoV !== 2) && ce) { const T = S.tipos[ce] || [], v = T.find((r) => /^voluntarios$/i.test(r.nombre)), dl = T.find((r) => /^m[eé]dicos$/i.test(r.nombre));
-        if (v && dl) { isa.eventos[ce] = [v.code, dl.code]; isa.reg = { [v.code]: { cupo: 20, form: 'f1' }, [dl.code]: { cupo: 10, form: 'f4' } }; isa.formulario = ''; isa.cupos = null; isa.demoV = 2; guardar(); } }
+      if (isa && (!isa.reg || isa.demoV !== 3) && ce) { const T = S.tipos[ce] || [], v = T.find((r) => /^voluntario$/i.test(r.nombre)), dl = T.find((r) => /^personal m[eé]dico$/i.test(r.nombre));
+        if (v && dl) { isa.eventos[ce] = [v.code, dl.code]; isa.reg = { [v.code]: { cupo: 20, form: 'f1' }, [dl.code]: { cupo: 10, form: 'f4' } }; isa.formulario = ''; isa.cupos = null; isa.demoV = 3; guardar(); } }
       return;
     }
     const ev = S.eventos[0], codEv = ev && ev.code, tipos = (S.tipos[codEv] || []).map((r) => r.code);
@@ -100,7 +100,7 @@
     const mk = (id, nombre, correo, pf, eventos, extra) => Object.assign({ tipoDoc: 'CC', doc: `1020300${String(id).padStart(3, '0')}`, propios: {}, id, nombre, correo, desde: '2026-11-01', hasta: '2026-12-31', perfil: pf, activo: true, eventos, perm: preset(pf, S.permisos), creado: '2026-11-01' }, extra || {});
     const propio = (S.tipos[codEv] || []).find((r) => /coord/i.test(r.nombre)) || vol;
     const c = mk(2, 'Isa Pabon', 'isa.pabon@demo.co', 'externo', codEv ? { [codEv]: vol ? [vol.code] : [] } : {}, propio ? { propios: { [codEv]: propio.code }, formulario: '', cupos: null } : {});
-    const prn = (S.tipos[codEv] || []).find((r) => /^voluntarios$/i.test(r.nombre)), dlg = (S.tipos[codEv] || []).find((r) => /^m[eé]dicos$/i.test(r.nombre)); if (prn && dlg && codEv) { c.eventos[codEv] = [prn.code, dlg.code]; c.reg = { [prn.code]: { cupo: 20, form: 'f1' }, [dlg.code]: { cupo: 10, form: 'f4' } }; } else c.reg = vol ? { [vol.code]: { cupo: 20, form: 'f1' } } : {};
+    const prn = (S.tipos[codEv] || []).find((r) => /^voluntario$/i.test(r.nombre)), dlg = (S.tipos[codEv] || []).find((r) => /^personal m[eé]dico$/i.test(r.nombre)); if (prn && dlg && codEv) { c.eventos[codEv] = [prn.code, dlg.code]; c.reg = { [prn.code]: { cupo: 20, form: 'f1' }, [dlg.code]: { cupo: 10, form: 'f4' } }; } else c.reg = vol ? { [vol.code]: { cupo: 20, form: 'f1' } } : {};
     const v = mk(4, 'Esteban Mora', 'esteban.mora@demo.co', 'validador', codEv ? { [codEv]: [] } : {});
     v.perm.valida = alim ? [alim.id] : [];
     const gSeed = mk(1, 'Danna Arrieta', 'danna.arrieta@demo.co', 'gestor', null, propio ? { seAcredita: true, propios: { [codEv]: propio.code } } : {}); c.seAcredita = true; const tV = (S.tipos[codEv] || []).find((r) => /log[ií]stic|apoyo|voluntari/i.test(r.nombre)) || (S.tipos[codEv] || []).find((r) => !/deportista|atleta|delegad/i.test(r.nombre)) || vol; if (tV) { v.seAcredita = true; v.propios = { [codEv]: tV.code }; }
@@ -114,7 +114,10 @@
     const T = S.tipos[codEv] || [], por = (re, i) => T.find((r) => re.test(r.nombre)) || T[i] || T[0];
     const prensa = por(/^prensa/i, 1), cprensa = por(/cuerpo de prensa/i, 1), deleg = por(/delegado/i, 1), entre = por(/entrenador|docente/i, 3), l = lista();
     const nuevo = (nombre, correo, tipoPropio, registra, form) => { if (l.some((u) => u.nombre === nombre)) return; const nid = Math.max(0, ...l.map((x) => x.id)) + 1; l.push({ propios: tipoPropio ? { [codEv]: tipoPropio.code } : {}, id: nid, tipoDoc: 'CC', doc: `1020300${String(nid).padStart(3, '0')}`, nombre, correo, desde: '2026-11-01', hasta: '2026-12-31', perfil: 'externo', activo: true, eventos: { [codEv]: registra.filter(Boolean).map((r) => r.code) }, perm: preset('externo', S.permisos), creado: '2026-11-02', formulario: form }); };
-    nuevo('Marcela Ríos Salazar', 'marcela.rios@demo.co', cprensa, [prensa, cprensa], 'f2');
+    nuevo('Marcela Ríos Salazar', 'marcela.rios@demo.co', cprensa, [prensa], 'f2');
+    // Un formulario sirve a un solo tipo (el enlace es por formulario): Marcela registra solo Prensa, también en lo ya guardado.
+    const mar = l.find((u) => u.nombre === 'Marcela Ríos Salazar');
+    if (mar && !mar.reg && prensa) { mar.eventos[codEv] = [prensa.code]; mar.reg = { [prensa.code]: { cupo: 0, form: 'f2' } }; mar.formulario = ''; }
     nuevo('Camilo Duarte Ibáñez', 'camilo.duarte@demo.co', deleg, [deleg, entre], 'f3');
     // Camilo registra dos tipos con cupos y formularios distintos: delegados (20, con aval) y entrenadores (10, solo datos básicos).
     const cam = l.find((u) => u.nombre === 'Camilo Duarte Ibáñez');
@@ -241,7 +244,8 @@
     if (al === 'externo') { const fs = filasDe(f, ev); if (!fs.some((r) => r.code)) { if ((S.tipos[ev] || []).length) e['tp:' + ev] = 'Agrega al menos un tipo de acreditado.'; } else fs.forEach((r, i) => { if (!r.code) e['rt:' + i] = 'Selecciona el tipo o quita la fila.'; }); }
     if (al === 'externo') {
       if (!formularios().length) e.form = 'Primero crea un formulario de registro.';
-      else filasDe(f, ev).forEach((r, i) => { if (!r.code) return; if (!r.form) e['rf:' + i] = 'Selecciona el formulario de este tipo.'; if (String(r.cupo || '').trim() !== '' && !(+r.cupo >= 1)) e['rc:' + i] = 'El cupo debe ser 1 o más.'; });
+      // Un formulario, un tipo: el enlace es por formulario y por él sabe qué tipo registra la persona.
+      else filasDe(f, ev).forEach((r, i, l) => { if (!r.code) return; if (!r.form) e['rf:' + i] = 'Selecciona el formulario de este tipo.'; else if (l.findIndex((x) => x.code && x.form === r.form) < i) e['rf:' + i] = 'Este formulario ya lo usa otro tipo: cada tipo lleva el suyo.'; if (String(r.cupo || '').trim() !== '' && !(+r.cupo >= 1)) e['rc:' + i] = 'El cupo debe ser 1 o más.'; });
     }
     if (al === 'permisos' && !f.perm.valida.length) e.valida = 'Selecciona al menos un permiso que valida.';
     return e;
@@ -320,7 +324,7 @@
   const sincFilas = (f, ev) => { const l = filasDe(f, ev).filter((r) => r.code); f.eventos[ev] = l.map((r) => r.code); f.reg = Object.fromEntries(l.map((r) => [r.code, { cupo: r.cupo, form: r.form }])); };
   const selT = (rotulo, attrs, opciones, valor, ph, dis) => `<div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label ish-lbl-sr">${rotulo}</label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select class="ish-sel__in" aria-label="${esc(rotulo)}" ${attrs}${dis ? ' disabled' : ''}><option value=""${valor ? '' : ' selected'} disabled>${esc(ph)}</option>${opciones.map(([v, n]) => `<option value="${esc(v)}"${valor === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div>`;
   const regFilas = (code, f) => {
-    const bloq = !!(M && M.modo === 'editar'), todos = S.tipos[code] || [], l = filasDe(f, code), fl = formularios().map((x) => [x.id, x.nombre]), usados = l.map((r) => r.code).filter(Boolean);
+    const bloq = !!(M && M.modo === 'editar'), todos = S.tipos[code] || [], l = filasDe(f, code), fl = formularios().map((x) => [x.id, x.estado === 'BORRADOR' ? x.nombre + ' (borrador)' : x.nombre]), usados = l.map((r) => r.code).filter(Boolean);
     const fila = (r, i) => { const op = todos.filter((x) => x.code === r.code || !usados.includes(x.code)).map((x) => [x.code, x.nombre]);
       return `<div class="ish-reg-fila"><div class="ish-reg-c ish-reg-c--t">${selT('Tipo de acreditado', `data-rtipo="${i}" data-key="rt-${i}"`, op, r.code, 'Selecciona un tipo', bloq)}${er('rt:' + i)}</div>` +
         `<div class="ish-reg-c ish-reg-c--c"><div class="nwt-text-field"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label ish-lbl-sr">Cupo</label><div class="nwt-input-box__control"><input class="nwt-text-field__input" type="number" value="${esc(r.cupo || '')}" data-rcupo="${i}" data-key="rc-${i}" min="1" step="1" inputmode="numeric" placeholder="Sin límite" aria-label="Cupo de ${esc(r.code ? nombreTipo(code, r.code) : 'este tipo')}"></div></div></div></div>${er('rc:' + i)}</div>` +

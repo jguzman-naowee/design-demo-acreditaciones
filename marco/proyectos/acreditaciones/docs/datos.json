@@ -286,9 +286,10 @@
           "obligatorio": "opc"
         },
         {
-          "nombre": "Activo",
-          "tipo": "sí / no",
-          "obligatorio": "auto"
+          "nombre": "Estado",
+          "tipo": "Borrador / Publicado / Inactivo",
+          "obligatorio": "auto",
+          "reglas": "Nace en borrador; se publica solo si un operador externo activo lo tiene asignado y vuelve a borrador si lo pierde. Solo uno publicado da enlace."
         }
       ],
       "relaciones": [
@@ -668,7 +669,7 @@
           "nombre": "Cupo por tipo",
           "tipo": "número",
           "obligatorio": "opc",
-          "reglas": "Al llegar al tope de un tipo se bloquea ese tipo; con todos llenos se bloquea el registro manual y el enlace. Eliminar un registro libera un cupo de su tipo.",
+          "reglas": "Al llegar al tope de un tipo se bloquea ese tipo y se cierra el enlace de su formulario; con todos llenos se bloquea el registro manual. Eliminar un registro libera un cupo de su tipo.",
           "desc": "En la demo, 20 para el operador de ejemplo."
         },
         {
@@ -712,7 +713,7 @@
           "tipo": "lista",
           "obligatorio": "auto",
           "desc": "Manual o enlace.",
-          "reglas": "Un solo enlace por operador: abre el formulario sin iniciar sesión, trae un desplegable «Tipo de persona» para elegir con qué tipo se registra (cada tipo con su formulario), vence a las 72 horas y se cierra al llenarse los cupos de todos los tipos."
+          "reglas": "Un enlace por operador y formulario: abre ese formulario sin iniciar sesión y registra con su tipo, sin elegir. Solo existe si el formulario está publicado; vence a las 72 horas y se cierra cuando su tipo llena el cupo."
         },
         {
           "nombre": "Estado",

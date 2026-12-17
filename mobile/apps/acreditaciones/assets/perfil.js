@@ -37,6 +37,7 @@
     flecha: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
     atras: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
     descarga: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>',
+    copiar: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>',
     ojo: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'
   };
 
@@ -135,6 +136,12 @@
         `<small class="ish-ayuda">Cada tipo lleva su cupo y su formulario.</small></div>` +
         `<div class="ish-reg-h ish-reg-h--ro" aria-hidden="true"><span>Tipo</span><span>Cupo</span><span>Formulario</span></div>` +
         cs.map((c) => `<div class="ish-reg-fila ish-reg-fila--ro"><div class="ish-reg-c">${ro(nombreTipo(c))}</div><div class="ish-reg-c">${cupoC(c)}</div><div class="ish-reg-c">${ro(formNombre(rg[c].form))}</div></div>`).join('') + `</div></div></div></div></div>`);
+      // Un enlace por formulario, el mismo que ve el operador: el gestor también lo copia, por ejemplo para publicarlo en una página web.
+      const ex = window.ACRED_EXTERNO, ls = !ed && ex && ex.enlacesDe ? ex.enlacesDe(u.nombre) : [];
+      if (ls.length) ps.push(`<div class="ish-pf-c ish-pf-c--full"><div class="nwt-card ish-reg-card" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content"><div class="ish-reg"><div class="ish-reg-top"><b class="ish-reg-tit">Enlaces de registro</b><small class="ish-ayuda">Uno por formulario: quien lo abre se registra directo como ese tipo.</small></div>` +
+        ls.map((x, i) => `<div class="ish-ext-enl"><div class="ish-ext-enl__cab"><b>${esc(x.fo ? x.fo.nombre : nombreTipo(x.tp.code))}</b><small>${esc(nombreTipo(x.tp.code))}</small></div>` + (x.e && !x.lleno
+          ? `<div class="ish-ext-url"><input type="text" readonly value="${esc(ex.urlEnlace(x.e))}" data-url aria-label="Enlace de ${esc(x.fo.nombre)}"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="large"><button type="button" class="nwt-icon-button__content" aria-label="Copiar enlace de ${esc(x.fo.nombre)}" title="Copiar enlace" data-pf-copiar data-key="pfc-${i}"><div class="nwt-icon">${SVG.copiar}</div></button></span></div>`
+          : `<p class="nwt-smalltext-font-regular ish-cert-sub">${esc(ex.motivoEnl(x))}</p>`) + '</div>').join('') + `</div></div></div></div></div>`);
     }
     if (u.perfil === 'validador') ps.push(campo('Permisos que valida', esc(((u.perm && u.perm.valida) || []).map(nombrePerm).join(', '))));
     if (u.perfil === 'operador') ps.push(campo('Tipos que gestiona', esc(tipos.length ? tipos.join(', ') : 'Todos los tipos')));
@@ -210,6 +217,7 @@
       return;
     }
     if (!activo() || !cont.contains(e.target)) return;
+    if ((b = q('[data-pf-copiar]'))) { const inp2 = b.closest('.ish-ext-url').querySelector('[data-url]'); inp2.select(); try { navigator.clipboard.writeText(inp2.value); } catch (x) {} return aviso('¡Enlace copiado!'); }
     if (q('[data-raiz]')) { e.preventDefault(); S.edit = false; S.pila = []; return irA('usuarios'); }
     if (q('[data-lista]')) { e.preventDefault(); S.edit = false; const p = S.pila.pop(); if (p) return window.ACRED_PERFIL.abrir(p.id, p.sec, null, true); return irA('usuarios'); }
     if ((b = q('[data-ir]'))) { const u = usuario(); return window.ACRED_PERFIL.abrir(Number(b.dataset.ir), 'gestion', { id: u.id, nombre: u.nombre, sec: S.sec }); }

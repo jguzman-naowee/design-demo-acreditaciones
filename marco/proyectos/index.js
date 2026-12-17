@@ -666,30 +666,6 @@ window.PROYECTOS = [
           "fecha": "2026-12-11"
         },
         {
-          "id": "CH-042",
-          "tipo": "arreglo",
-          "texto": "El filtro de roles de Historias muestra una carga breve al cambiar, no se corta el último botón y no repinta el selector",
-          "ambito": "documentacion",
-          "donde": "Documentación › Historias",
-          "fecha": "2026-12-11"
-        },
-        {
-          "id": "CH-043",
-          "tipo": "nuevo",
-          "texto": "El operador externo registra varios tipos con un cupo y un formulario por cada uno; el enlace pregunta primero cómo se registra la persona",
-          "ambito": "demo",
-          "detalle": "Antes tenía un solo cupo y un solo formulario para todos sus tipos. Ahora, al crear o editar el usuario, cada tipo lleva el suyo; «Registrar acreditado» pregunta el tipo y el enlace público abre con «¿Cómo te estás registrando?»",
-          "donde": "Usuarios › Rol y permisos · Registros · Enlace de registro",
-          "hu": [
-            "HU-AC-20",
-            "HU-AC-09",
-            "HU-AC-29",
-            "HU-AC-30",
-            "HU-AC-31"
-          ],
-          "fecha": "2026-12-16"
-        },
-        {
           "id": "CH-044",
           "tipo": "ajuste",
           "texto": "Al crear un usuario, doble clic sobre «Siguiente» rellena el paso con datos de prueba",
@@ -699,28 +675,6 @@ window.PROYECTOS = [
             "HU-AC-20"
           ],
           "fecha": "2026-12-16"
-        },
-        {
-          "id": "CH-045",
-          "tipo": "ajuste",
-          "texto": "Operador externo con Voluntarios (solo foto) y Médicos (foto y certificación laboral): el tipo se elige en un desplegable dentro del formulario, a mano y por enlace",
-          "ambito": "demo",
-          "donde": "Registros · Enlace de registro",
-          "hu": [
-            "HU-AC-29"
-          ],
-          "fecha": "2026-12-17"
-        },
-        {
-          "id": "CH-046",
-          "tipo": "nuevo",
-          "texto": "Caso del operador externo con varios tipos de acreditado: formulario y cupo por tipo, un solo enlace con desplegable «Tipo de persona», cupos con barras, columna «Tipo» en la revisión y perfil con tipo y formulario bloqueados; documentado en los flujos y en el md",
-          "ambito": "demo",
-          "donde": "Usuarios · Registros · Enlace de registro",
-          "hu": [
-            "HU-AC-19"
-          ],
-          "fecha": "2026-12-17"
         },
         {
           "id": "CH-047",
@@ -733,12 +687,78 @@ window.PROYECTOS = [
           "fecha": "2026-12-17"
         },
         {
-          "id": "CH-048",
+          "id": "CH-051",
           "tipo": "ajuste",
-          "texto": "HU-AC-19 Armar formularios: criterios y recorrido explican el caso de varios tipos (un formulario por tipo, asignación por operador, un solo enlace con selector de tipo y registros juntos en la revisión)",
+          "texto": "Las 100 personas de ejemplo (Voluntario) muestran en su carné y en el validador las zonas de su tipo: alimentación y campo de entrenamiento, y transporte",
+          "ambito": "demo",
+          "donde": "Entrega · Lotes y carnés",
+          "hu": [
+            "HU-AC-22"
+          ],
+          "fecha": "2026-12-17"
+        },
+        {
+          "id": "CH-052",
+          "tipo": "nuevo",
+          "texto": "El operador externo registra varios tipos, cada uno con su cupo y su formulario: Voluntario (solo foto) y Personal médico (foto y certificación laboral)",
+          "ambito": "demo",
+          "detalle": "Antes tenía un solo cupo y un solo formulario para todos sus tipos. A mano elige el tipo en «Registrar acreditado»; la revisión trae la columna «Tipo» y una barra de cupo por tipo. Voluntario es el mismo tipo de las 100 personas de ejemplo (MINDEP) y los dos llevan permisos de zona.",
+          "donde": "Usuarios › Rol y permisos · Registros",
+          "hu": [
+            "HU-AC-20",
+            "HU-AC-09",
+            "HU-AC-31"
+          ],
+          "fecha": "2026-12-17"
+        },
+        {
+          "id": "CH-053",
+          "tipo": "nuevo",
+          "texto": "Enlace de registro por formulario: cada formulario publicado tiene su propio enlace, que abre directo ese formulario sin elegir tipo; lo copian el operador externo y el gestor, desde el perfil del operador",
+          "ambito": "demo",
+          "detalle": "Pedido de Danna: elegir el tipo en el enlace producía inscripciones erradas, y el enlace también se publica en páginas web. Cuando un tipo llena su cupo se cierra el enlace de su formulario y los demás siguen abiertos.",
+          "donde": "Registros › Enlaces de registro · Usuarios › Perfil · Enlace de registro",
+          "hu": [
+            "HU-AC-29",
+            "HU-AC-30",
+            "HU-AC-21"
+          ],
+          "fecha": "2026-12-17"
+        },
+        {
+          "id": "CH-054",
+          "tipo": "nuevo",
+          "texto": "Formularios de registro con estado Borrador, Publicado o Inactivo: solo se publica si un operador externo lo tiene asignado; si no, una alerta lo avisa y sigue en borrador",
+          "ambito": "demo",
+          "detalle": "Al crearlo queda en borrador y, si pierde a su operador, vuelve a borrador. Un operador no puede usar el mismo formulario para dos tipos, porque el enlace del formulario es el que dice el tipo.",
+          "donde": "Parametrización › Formularios de registro · Usuarios",
+          "hu": [
+            "HU-AC-19",
+            "HU-AC-20"
+          ],
+          "fecha": "2026-12-17"
+        },
+        {
+          "id": "CH-055",
+          "tipo": "ajuste",
+          "texto": "Enlace de registro: los desplegables del formulario toman del SDK la etiqueta, el foco, el error y el asterisco de obligatorio",
+          "ambito": "demo",
+          "donde": "Enlace de registro",
+          "hu": [
+            "HU-AC-30"
+          ],
+          "fecha": "2026-12-17"
+        },
+        {
+          "id": "CH-056",
+          "tipo": "ajuste",
+          "texto": "Historias HU-AC-19, 29, 30 y 31, flujos, casos de uso y modelo de datos explican el enlace por formulario, los estados del formulario y el caso de varios tipos",
           "ambito": "documentacion",
           "hu": [
-            "HU-AC-19"
+            "HU-AC-19",
+            "HU-AC-29",
+            "HU-AC-30",
+            "HU-AC-31"
           ],
           "fecha": "2026-12-17"
         }

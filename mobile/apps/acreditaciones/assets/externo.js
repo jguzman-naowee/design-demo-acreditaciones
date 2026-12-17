@@ -18,29 +18,34 @@
   const guarda = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (x) {} };
   // De quién son los registros: el operador externo ve los suyos; el gestor y el operador de acreditaciones pueden abrir los de otra persona.
   const dueno = () => ((window.__ACRED_ROL__ && window.__ACRED_ROL__()) !== 'externo' && window.__EXT_OWNER__) || quien();
-  const usuario = () => { try { const d = JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null'); return d && (d.usuarios || []).find((x) => x.nombre === dueno()); } catch (x) { return null; } };
+  const usuario = (n = dueno()) => { try { const d = JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null'); return d && (d.usuarios || []).find((x) => x.nombre === n); } catch (x) { return null; } };
   const formDe = (id) => { const l = window.ACRED_FORMS ? window.ACRED_FORMS.lista() : []; return l.find((f) => f.id === id) || null; };
   const nomTipo = (c) => { const r = (((window.__ACRED_ESTADO__ || {}).roles) || []).find((x) => x.code === c); return r ? String(r.role_name || c).replace(/\s*\([^)]*\)\s*$/, '') : (c || 'Registro'); };
   // Cada tipo que el operador puede registrar lleva SU cupo (0 = sin límite) y SU formulario. Lo guardado antes con un solo cupo y un solo
   // formulario se lee como el mismo valor para todos los tipos.
-  // Isa Pabon (demo) registra Voluntarios (cupo 20, solo foto) y Médicos (cupo 10, foto y certificación laboral).
+  // Isa Pabon (demo) registra Voluntario (cupo 20, solo foto) y Personal médico (cupo 10, foto y certificación laboral).
   // Aquí se crean esos dos tipos en el evento si no existen.
+  const TIPOS_DEMO = [['9d2f0a2b-0000-4000-8000-0000000000b1', 'Voluntario', 'VOLUNTARIO', 'MINDEP'], ['9d2f0a2b-0000-4000-8000-0000000000b2', 'Personal médico', 'PERSONAL_MEDICO', 'COJNJ']];
   const tiposDemo = () => {
     const est = window.__ACRED_ESTADO__; if (!est || !est.roles) return; let n = false;
-    [['9d2f0a2b-0000-4000-8000-0000000000a1', 'Voluntarios', 'VOLUNTARIOS', 'PER'], ['9d2f0a2b-0000-4000-8000-0000000000a2', 'Médicos', 'MEDICOS', 'PER']].forEach(([code, nombre, rc, sub], i) => {
+    // «Voluntarios» y «Médicos» (a1, a2) duplicaban al Voluntario de las 100 personas: se quitan de lo ya guardado.
+    for (let i = est.roles.length - 1; i >= 0; i--) if (/-0000000000a[12]$/.test(est.roles[i].code)) { est.roles.splice(i, 1); n = true; }
+    const aps = est.accessPermissions || [], ya = est.roles.flatMap((r) => r.permissions || []);
+    const permisos = [23, 24].map((id, k) => { const p = aps.find((x) => x.id === id), m = ya.find((x) => x.permission_id === id); return p && Object.assign({ permission_id: id, permission_name: p.name, has_limit: !!p.has_limit }, m, { order: k + 1 }); }).filter(Boolean);
+    TIPOS_DEMO.forEach(([code, nombre, rc, cat], i) => {
       if (est.roles.some((r) => r.code === code)) return;
-      est.roles.push({ code, id: 90 + i, role_name: nombre, role_code: rc, platform_role: 'MISSION_STAFF', platform_subrole: sub, event_id: 7, is_active: true, permissions: [], acred_categoria: 'COJNJ' }); n = true;
+      est.roles.push({ code, id: 90 + i, role_name: nombre, role_code: rc, platform_role: 'MISSION_STAFF', platform_subrole: 'PER', event_id: 7, is_active: true, permissions: permisos.map((p) => Object.assign({}, p)), acred_categoria: cat }); n = true;
     });
     if (n) { try { window.__ACRED_PERSISTIR__ && window.__ACRED_PERSISTIR__(); } catch (x) {} }
   };
   const roles = () => { tiposDemo(); return (((window.__ACRED_ESTADO__ || {}).roles) || []); };
-  const demoReg = () => { const v = roles().find((r) => /^voluntarios$/i.test(r.role_name)), d = roles().find((r) => /^m[eé]dicos$/i.test(r.role_name)); const o = {}; if (v) o[v.code] = { cupo: 20, form: 'f1' }; if (d) o[d.code] = { cupo: 10, form: 'f4' }; return o; };
-  const cfgTipos = () => {
-    let u = usuario();
-    if (!u && dueno() === 'Isa Pabon') { const dr = demoReg(); return Object.keys(dr).length ? Object.keys(dr).map((c) => ({ code: c, nombre: nomTipo(c), cupo: dr[c].cupo, form: dr[c].form })) : [{ code: '', nombre: 'Registro', cupo: 20, form: 'f1' }]; }
+  const demoReg = () => { const v = roles().find((r) => r.code === TIPOS_DEMO[0][0]), d = roles().find((r) => r.code === TIPOS_DEMO[1][0]); const o = {}; if (v) o[v.code] = { cupo: 20, form: 'f1' }; if (d) o[d.code] = { cupo: 10, form: 'f4' }; return o; };
+  const cfgTipos = (n = dueno()) => {
+    let u = usuario(n);
+    if (!u && n === 'Isa Pabon') { const dr = demoReg(); return Object.keys(dr).length ? Object.keys(dr).map((c) => ({ code: c, nombre: nomTipo(c), cupo: dr[c].cupo, form: dr[c].form })) : [{ code: '', nombre: 'Registro', cupo: 20, form: 'f1' }]; }
     if (!u) return [];
     // Datos de Isa guardados antes de este cambio (un solo tipo, sin «reg»): se lee con sus dos tipos de ejemplo.
-    if (u.nombre === 'Isa Pabon' && (!u.reg || u.demoV !== 2)) { const dr = demoReg(), ks = Object.keys(dr); if (ks.length) return ks.map((c) => ({ code: c, nombre: nomTipo(c), cupo: dr[c].cupo, form: dr[c].form })); }
+    if (u.nombre === 'Isa Pabon' && (!u.reg || u.demoV !== 3)) { const dr = demoReg(), ks = Object.keys(dr); if (ks.length) return ks.map((c) => ({ code: c, nombre: nomTipo(c), cupo: dr[c].cupo, form: dr[c].form })); }
     const codes = [...new Set(Object.values(u.eventos || {}).flat())], r0 = u.reg || {};
     if (!codes.length) return [{ code: '', nombre: 'Registro', cupo: +u.cupos || 0, form: u.formulario || 'f1' }];
     return codes.map((c) => ({ code: c, nombre: nomTipo(c), cupo: r0[c] ? +r0[c].cupo || 0 : +u.cupos || 0, form: (r0[c] ? r0[c].form : u.formulario) || 'f1' }));
@@ -62,7 +67,19 @@
   const fechaCorta = (t) => { const d = new Date(t), p = (n) => String(n).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`; };
   const base = () => window.__BASE__ || '';
   const urlEnlace = (e) => `${location.origin}${base()}/registro.html?t=${e.token}`;
-  const enlaceVigente = () => { const d = lee(); return (d.enlaces || []).slice().reverse().find((e) => e.expira > Date.now()) || null; };
+  // Un enlace por formulario (pedido de Danna, PR #4): quien lo abre se registra directo como el tipo de ese formulario, sin elegir.
+  // Solo se genera si el formulario está publicado; el gestor lo ve y lo copia desde el perfil del operador.
+  const enlacesDe = (n = dueno(), nuevos) => {
+    const d = lee(); d.enlaces = d.enlaces || []; let cambio = false;
+    const l = cupos(n).tipos.map((tp) => {
+      const fo = formDe(tp.form), est = fo ? (window.ACRED_FORMS ? window.ACRED_FORMS.estado(fo.id) : 'PUBLICADO') : 'BORRADOR';
+      let e = !nuevos && d.enlaces.slice().reverse().find((x) => x.por === n && x.formId === tp.form && x.expira > Date.now() && (x.tipos || []).length === 1 && x.tipos[0].code === tp.code);
+      if (!e && fo && est === 'PUBLICADO') { const snap = { nombre: fo.nombre, descripcion: fo.descripcion || '', preguntas: fo.preguntas }; e = { token: Math.random().toString(36).slice(2, 10), creado: Date.now(), expira: Date.now() + HORAS * 3600000, formId: fo.id, form: snap, tipos: [{ code: tp.code, nombre: tp.nombre, formId: fo.id, form: snap }], por: n }; d.enlaces.push(e); cambio = true; }
+      return { tp, fo, est: est === 'PUBLICADO' ? '' : est, e: est === 'PUBLICADO' ? e : null, lleno: tp.lleno };
+    });
+    if (cambio) guarda(d); return l;
+  };
+  const motivoEnl = (x) => (!x.fo ? 'Aún no tiene formulario asignado.' : x.est === 'INACTIVO' ? 'Inactivo: el gestor lo retiró del catálogo.' : x.est ? 'En borrador: el gestor aún no lo publica.' : 'Cupo lleno: este enlace ya no recibe registros.');
   const crearRegistro = (d, f, via, resp, archivosSub) => {
     const ps = preguntasDe(f), dq = docQ(ps), tq = tipoDocQ(ps);
     d.seq++; const r = { id: 'r' + d.seq, nombre: nombresQ(ps).map((q) => String(resp[q.uid] || '').trim()).filter(Boolean).join(' ') || 'Sin nombre', doc: String((dq && resp[dq.uid]) || '').trim(), tipoDoc: (tq && resp[tq.uid]) || 'CC', via, formId: f.id, creado: ahora(), resp, enviado: false,
@@ -94,7 +111,7 @@
   const sembrar = () => {
     const cs = cfgTipos(), c1 = cs[0], f = formulario(); if (!f) return;
     if (!lee().registros.some((r) => (r.usuario || 'Isa Pabon') === dueno())) sembrarPara(dueno(), f, GENTE, ['P', 'P', 'P', 'E', 'R'], undefined, c1 && c1.code);
-    // Isa también registra médicos, con otro formulario (f4: foto y certificación laboral): se siembran 3 registros de ese segundo tipo.
+    // Isa también registra Personal médico, con otro formulario (f4: foto y certificación laboral): se siembran 3 registros de ese segundo tipo.
     const c2 = cs[1], f2 = c2 && formDe(c2.form), d = lee();
     if (dueno() === 'Isa Pabon' && c2 && f2 && !d.isa2) { d.isa2 = true; guarda(d); sembrarPara('Isa Pabon', f2, [['Ricardo', 'Salazar Toro', '1050607701', 'Manual'], ['Mónica', 'Duque Ayala', '1050607702', 'Enlace'], ['Esteban', 'Ruiz Cano', '1050607703', 'Enlace']], ['P', 'E', 'P'], undefined, c2.code); }
   };
@@ -114,16 +131,16 @@
     sembrarPara('Camilo Duarte Ibáñez', f3, [['Wilson', 'Barrera Núñez', '1030402201', 'Manual'], ['Yeimy Paola', 'Cortés León', '1030402202', 'Enlace'], ['Edwin', 'Montoya Parra', '1030402203', 'Manual'], ['Karen Julieth', 'Sosa Rey', '1030402204', 'Enlace']], ['E', 'P', 'E', 'R']);
     camilo2();
   };
-  window.ACRED_EXTERNO = { sembrar, sembrarOtros, tiposDemo, abrirDe: (nombre, id) => { window.__EXT_OWNER__ = nombre; window.__EXT_OPEN__ = id || null; history.pushState(null, '', location.pathname + location.search + '#/registros'); window.dispatchEvent(new PopStateEvent('popstate')); } };
+  window.ACRED_EXTERNO = { sembrar, sembrarOtros, tiposDemo, enlacesDe: (n) => enlacesDe(n), urlEnlace, motivoEnl, abrirDe: (nombre, id) => { window.__EXT_OWNER__ = nombre; window.__EXT_OPEN__ = id || null; history.pushState(null, '', location.pathname + location.search + '#/registros'); window.dispatchEvent(new PopStateEvent('popstate')); } };
 
   // ── Estado de la vista ─────────────────────────────────────────────────────
   const S = { tab: 'POR_REVISAR', fe: '', pv: true, nt: {}, q: '', pag: 1, sel: {}, det: '', dsel: '', dtab: 'doc', dr: {}, dsl: {}, zoom: 100, aviso: '' };
   let cont = null, modalEl = null, M = null, opener = null, tAv = null;
-  const lista = () => lee().registros.filter((r) => !r.propio && (r.usuario || 'Isa Pabon') === dueno());
+  const lista = (n = dueno()) => lee().registros.filter((r) => !r.propio && (r.usuario || 'Isa Pabon') === n);
   // Cupos: tope opcional de personas que el operador puede registrar (a mano o por enlace); al llenarlos se bloquea el registro.
   // Isa Pabon (la persona de ejemplo) trae 20 cupos aunque «Usuarios» no se haya abierto aún y su registro no exista.
-  const cupos = () => {
-    const cs = cfgTipos(), ls = lista(), tipos = cs.map((c) => { const n = ls.filter((r) => tipoReg(r, cs) === c.code).length; return { code: c.code, nombre: c.nombre, form: c.form, max: c.cupo, n, lleno: c.cupo > 0 && n >= c.cupo, libres: c.cupo > 0 ? Math.max(0, c.cupo - n) : null }; });
+  const cupos = (n = dueno()) => {
+    const cs = cfgTipos(n), ls = lista(n), tipos = cs.map((c) => { const n = ls.filter((r) => tipoReg(r, cs) === c.code).length; return { code: c.code, nombre: c.nombre, form: c.form, max: c.cupo, n, lleno: c.cupo > 0 && n >= c.cupo, libres: c.cupo > 0 ? Math.max(0, c.cupo - n) : null }; });
     const limitados = tipos.filter((x) => x.max > 0);
     return { tipos, max: limitados.length === tipos.length ? limitados.reduce((s, x) => s + x.max, 0) : 0, n: limitados.reduce((s, x) => s + x.n, 0), lleno: tipos.length > 0 && tipos.every((x) => x.lleno) };
   };
@@ -145,7 +162,7 @@
   // ── Lista ──────────────────────────────────────────────────────────────────
   const ajeno = () => dueno() !== quien(), usuarioId = () => { try { return ((JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null') || {}).usuarios || []).find((x) => x.nombre === dueno()).id; } catch (x) { return 0; } };
   const cabecera = (f) => `<div class="nws-access-permissions__header"><div class="nws-access-permissions__description">${ajeno() ? `<nav class="ish-crumb" aria-label="Ruta"><a href="#" data-al-perfil data-key="alperfil">${esc(dueno())}</a>${SVG_FL}<b aria-current="page">Registros</b></nav>` : ''}<span class="nwt-h5-font-bold">${ajeno() ? 'Registros de ' + esc(dueno()) : 'Registros'}</span><small class="nwt-smalltext-font-regular">${ajeno() ? 'Personas que registró' : 'Personas que registras'} para el evento${f ? (cfgTipos().length > 1 ? ' con el formulario de cada tipo' : ` con el formulario «${esc(f.nombre)}»`) : ''}. Revisa su documentación${ajeno() ? '' : ' y mándalas a acreditar'}.</small></div>` +
-    `<div class="nws-access-permissions__actions"><span class="ish-guardado" role="status" aria-live="polite">${esc(S.aviso)}</span>${btn('mute', 'data-enlace data-key="enlace"', 'Enlace de registro')}${btn('loud', `data-nuevo data-key="nuevo"${cupos().lleno ? ' disabled' : ''}`, '+ Registrar acreditado')}${ajeno() ? `<a href="#" class="ish-atras" data-al-perfil data-key="alperfil2">${SVG_ATRAS}Volver al perfil</a>` : ''}</div></div>`;
+    `<div class="nws-access-permissions__actions"><span class="ish-guardado" role="status" aria-live="polite">${esc(S.aviso)}</span>${btn('mute', 'data-enlace data-key="enlace"', 'Enlaces de registro')}${btn('loud', `data-nuevo data-key="nuevo"${cupos().lleno ? ' disabled' : ''}`, '+ Registrar acreditado')}${ajeno() ? `<a href="#" class="ish-atras" data-al-perfil data-key="alperfil2">${SVG_ATRAS}Volver al perfil</a>` : ''}</div></div>`;
   const vacio = (f) => `<div class="nwt-card" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content"><div class="ish-ext-vacio"><span class="ish-ext-vacio__i">${SVG_LINK.replace('width="18" height="18"', 'width="32" height="32"')}</span><h3>Aún no has registrado a nadie</h3><p>Registra a tus acreditados a mano con el formulario de cada tipo que te asignó el gestor, o comparte un enlace para que se registren ellos mismos, sin iniciar sesión.</p></div></div></div></div>`;
   // Cupos por tipo: una barra de progreso del SDK por cada tipo (cuántos lleva registrados y cuántos le quedan).
   const cuposCard = () => {
@@ -269,13 +286,15 @@
     const d = lee(), r = crearRegistro(d, m.f, 'Manual', m.resp, m.arch); r.usuario = dueno(); r.tipo = m.tipo; guarda(d); if (window.ACRED_AVISOS) { const tp = cupos().tipos.find((x) => x.code === m.tipo); if (tp && tp.lleno && m.multi && !cupos().lleno) window.ACRED_AVISOS.agrega('Completaste el cupo de ' + tp.nombre, 'Ya no puedes registrar más de ese tipo; los demás siguen disponibles.'); window.ACRED_AVISOS.agrega('Registraste a ' + r.nombre, 'Quedó «Por revisar»: revisa sus documentos y mándalo a acreditar.'); if (cupos().lleno) window.ACRED_AVISOS.agrega('Completaste tus cupos', 'Ya no puedes registrar a más personas ni recibir registros por enlace.'); } cerrar(); S.tab = tabDe(estadoDe(r)); S.fe = ''; S.sel = {}; dibuja();
     exito('Registro creado', `${esc(r.nombre)} quedó registrada${r.docs.length ? ' y sus documentos están <b>por revisar</b>' : ''}.`);
   };
-  const abrirEnlace = (btnEl, nuevo) => {
-    opener = btnEl; let e = enlaceVigente();
-    const snap = cfgTipos().map((c) => { const fo = formDe(c.form) || formulario(); return fo ? { code: c.code, nombre: c.nombre, formId: fo.id, form: { nombre: fo.nombre, descripcion: fo.descripcion || '', preguntas: fo.preguntas } } : null; }).filter(Boolean), firma = (l) => (l || []).map((x) => x.code + ':' + x.formId).join(',');
-    if (!e || nuevo || firma(e.tipos) !== firma(snap)) { const f = formulario(); if (!f || !snap.length) return aviso('El gestor aún no te asignó un formulario.'); const d = lee(); e = { token: Math.random().toString(36).slice(2, 10), creado: Date.now(), expira: Date.now() + HORAS * 3600000, formId: f.id, form: { nombre: f.nombre, descripcion: f.descripcion || '', preguntas: f.preguntas }, tipos: snap, por: dueno() }; d.enlaces.push(e); guarda(d); }
-    const hrs = Math.max(1, Math.round((e.expira - Date.now()) / 3600000));
-    montar(modalBase(`<div class="ish-ext-enlace"><p class="ish-conf">Comparte este enlace con quien quieras registrar. ${(e.tipos || []).length > 1 ? `Quien lo abra elige primero cómo se registra (${e.tipos.map((x) => `<b>${esc(x.nombre)}</b>`).join(' o ')}) y ve el formulario de ese tipo. Sin iniciar sesión.` : `Abre el formulario <b>${esc(e.form.nombre)}</b> sin iniciar sesión.`}</p>${cupos().lleno ? '<div class="nwt-alert nwt-alert--visible ish-alerta" nwt-theme="negative" nwt-variant="quiet" role="alert"><div class="nwt-alert__content"><div class="nwt-alert__icon"><div class="nwt-icon"><i class="naotech-icon-info"></i></div></div><span class="nwt-alert__label">Tus cupos están completos: el enlace ya no recibe registros.</span></div></div>' : ''}<div class="ish-ext-url"><input type="text" readonly value="${esc(urlEnlace(e))}" data-url data-key="url" aria-label="Enlace de registro"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="large"><button type="button" class="nwt-icon-button__content" aria-label="Copiar enlace" title="Copiar enlace" data-copiar data-key="copiar"><div class="nwt-icon">${SVG_COPY}</div></button></span></div><p class="nwt-smalltext-font-regular ish-cert-sub">Válido hasta ${fechaCorta(e.expira)} (expira en ${hrs} horas) Cada persona que lo use queda en "Por revisar".</p><p class="nwt-smalltext-font-regular ish-ext-copiado" role="status" aria-live="polite"></p></div>`,
-      btn('quiet', 'data-nuevo-enlace data-key="nuevoenl"', 'Generar uno nuevo') + `<a class="nwt-button" nwt-variant="loud" nwt-size="large" href="${esc(urlEnlace(e))}" target="_blank" rel="noopener" data-key="abrirenl"><span class="nwt-button__content">Abrir enlace</span></a>`, 'Enlace de registro', true), 'copiar');
+  const SVG_ABRIR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  const filaEnl = (x, i) => `<div class="ish-ext-enl"><div class="ish-ext-enl__cab"><b>${esc(x.fo ? x.fo.nombre : x.tp.nombre)}</b><small>${esc(x.tp.nombre)}</small></div>` + (x.e && !x.lleno
+    ? `<div class="ish-ext-url"><input type="text" readonly value="${esc(urlEnlace(x.e))}" data-url data-key="url-${i}" aria-label="Enlace de ${esc(x.fo.nombre)}"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="large"><button type="button" class="nwt-icon-button__content" aria-label="Copiar enlace de ${esc(x.fo.nombre)}" title="Copiar enlace" data-copiar data-key="copiar-${i}"><div class="nwt-icon">${SVG_COPY}</div></button></span><span class="nwt-icon-button" nwt-variant="mute" nwt-size="large"><a class="nwt-icon-button__content" href="${esc(urlEnlace(x.e))}" target="_blank" rel="noopener" aria-label="Abrir enlace de ${esc(x.fo.nombre)}" title="Abrir enlace"><div class="nwt-icon">${SVG_ABRIR}</div></a></span></div>`
+    : `<p class="nwt-smalltext-font-regular ish-cert-sub">${esc(motivoEnl(x))}</p>`) + '</div>';
+  const abrirEnlace = (btnEl, nuevos) => {
+    opener = btnEl; const ls = enlacesDe(dueno(), nuevos); if (!ls.some((x) => x.fo)) return aviso('El gestor aún no te asignó un formulario.');
+    const vivos = ls.filter((x) => x.e && !x.lleno), vence = vivos.length ? Math.min(...vivos.map((x) => x.e.expira)) : 0, hrs = Math.max(1, Math.round((vence - Date.now()) / 3600000));
+    montar(modalBase(`<div class="ish-ext-enlace"><p class="ish-conf">Cada formulario tiene su propio enlace: quien lo abre se registra directo como ese tipo, sin iniciar sesión. Puedes enviarlo o publicarlo en una página web.</p>${ls.map(filaEnl).join('')}${vivos.length ? `<p class="nwt-smalltext-font-regular ish-cert-sub">Válidos hasta ${fechaCorta(vence)} (expiran en ${hrs} horas). Cada persona que lo use queda en "Por revisar".</p>` : ''}<p class="nwt-smalltext-font-regular ish-ext-copiado" role="status" aria-live="polite"></p></div>`,
+      btn('quiet', 'data-nuevo-enlace data-key="nuevoenl"', 'Generar enlaces nuevos') + btn('loud', 'data-cerrar data-key="cerrarenl"', 'Listo', 'large'), ls.length > 1 ? 'Enlaces de registro' : 'Enlace de registro', true), vivos.length ? 'copiar-' + ls.indexOf(vivos[0]) : 'cerrarenl');
   };
   const mandar = (ids) => {
     const f = ids.map(por).filter(Boolean); if (!f.length) return;
@@ -345,7 +364,7 @@
       if ((b = q('[data-confirma-mandar]'))) return confirmaMandar(b);
       if ((b = q('[data-confirma-eliminar]'))) return confirmaEliminar(b);
       if ((b = q('[data-confirma-rev]'))) return confirmaRev(b);
-      if ((b = q('[data-copiar]'))) { const u = modalEl.querySelector('[data-url]'); u.select(); try { navigator.clipboard.writeText(u.value); } catch (x) {} b.querySelector('.nwt-icon').innerHTML = CHK; b.title = '¡Enlace copiado!'; const nt = modalEl.querySelector('.ish-ext-copiado'); if (nt) nt.textContent = '¡Enlace copiado!'; return; }
+      if ((b = q('[data-copiar]'))) { const u = b.closest('.ish-ext-url').querySelector('[data-url]'); u.select(); try { navigator.clipboard.writeText(u.value); } catch (x) {} b.querySelector('.nwt-icon').innerHTML = CHK; b.title = '¡Enlace copiado!'; const nt = modalEl.querySelector('.ish-ext-copiado'); if (nt) nt.textContent = '¡Enlace copiado!'; return; }
       if (q('[data-nuevo-enlace]')) { cerrar(); return abrirEnlace(document.activeElement, true); }
       return;
     }
@@ -409,12 +428,6 @@
     if (t.matches('[data-bq]')) { S.q = t.value; S.pag = 1; const p = t.selectionStart; dibujarL(); const n = cont.querySelector('[data-bq]'); if (n) { n.focus(); n.setSelectionRange(p, p); } }
     else if (t.matches('[data-nota]')) { S.nt[t.dataset.nota] = t.value; const dr = S.dr[t.dataset.nota]; if (dr && dr.e === 'RECHAZADO') { dr.nota = t.value; dr.err = false; const w = t.closest('.ish-ext-nota'); if (w) w.classList.remove('bad'); } }
   });
-  // Recorrido guiado: el reproductor del marco solo sabe hacer clic. Un clic NO humano (isTrusted=false) sobre el desplegable de tipo, aún vacío, elige «Médicos» para que se vea su formulario. Una persona no lo dispara.
-  document.addEventListener('click', (e) => {
-    const t = e.target; if (e.isTrusted || !modalEl || !modalEl.contains(t) || !t.matches || !t.matches('select[data-tipo-sel]') || t.value) return;
-    const o = [...t.options].find((x) => x.value && !x.disabled && /m[eé]dic/i.test(x.text)) || [...t.options].find((x) => x.value && !x.disabled);
-    if (o) { t.value = o.value; cambiarTipo(o.value); }
-  }, true);
   document.addEventListener('change', (e) => {
     const t = e.target;
     if (modalEl && modalEl.contains(t) && t.matches('select[data-tipo-sel]')) { cambiarTipo(t.value); return; }

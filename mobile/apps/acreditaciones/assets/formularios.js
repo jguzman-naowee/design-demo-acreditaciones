@@ -43,17 +43,23 @@
     Object.assign(nuevaQ('abierta'), { texto: 'Especialidad', req: true }), Object.assign(nuevaQ('abierta'), { texto: 'Registro médico', req: true }),
     Object.assign(nuevaQ('archivo'), { texto: 'Foto tipo documento, fondo blanco', req: true, tipos: ['jpg', 'png'], doc: 'foto' }), Object.assign(nuevaQ('archivo'), { texto: 'Certificación laboral', req: true, tipos: ['pdf'], mb: 10 })];
   const semilla = () => [
-    { id: 'f1', nombre: 'Registro de voluntarios', activo: true, creado: '2026-11-01', modificadoPor: 'Danna Arrieta', preguntas: preguntasVoluntarios() },
-    { id: 'f2', nombre: 'Registro de prensa', activo: true, creado: '2026-11-01', modificadoPor: 'Danna Arrieta', preguntas: preguntasPrensa() },
-    { id: 'f3', nombre: 'Registro de delegados y entrenadores', activo: true, creado: '2026-11-02', modificadoPor: 'Danna Arrieta', preguntas: preguntasLogistica() },
-    { id: 'f4', nombre: 'Registro de médicos', activo: true, creado: '2026-11-03', modificadoPor: 'Danna Arrieta', preguntas: preguntasMedicos() }
+    { id: 'f1', publicado: true, nombre: 'Registro de voluntarios', activo: true, creado: '2026-11-01', modificadoPor: 'Danna Arrieta', preguntas: preguntasVoluntarios() },
+    { id: 'f2', publicado: true, nombre: 'Registro de prensa', activo: true, creado: '2026-11-01', modificadoPor: 'Danna Arrieta', preguntas: preguntasPrensa() },
+    { id: 'f3', publicado: true, nombre: 'Registro de delegados y entrenadores', activo: true, creado: '2026-11-02', modificadoPor: 'Danna Arrieta', preguntas: preguntasLogistica() },
+    { id: 'f4', publicado: true, nombre: 'Registro de médicos', activo: true, creado: '2026-11-03', modificadoPor: 'Danna Arrieta', preguntas: preguntasMedicos() }
   ];
   // Formularios guardados antes de acotar los tipos de archivo a PDF, JPG y PNG: «imagen» pasa a JPG y PNG; Word y Excel se descartan.
-  const migra = (l) => { let cambio = false; const f3v = l.find((f) => f.id === 'f3' && (f.preguntas || []).some((q) => q.texto === 'Empresa o proveedor')); if (f3v) { f3v.nombre = 'Registro de delegados y entrenadores'; f3v.preguntas = preguntasLogistica(); cambio = true; } const f2v = l.find((f) => f.id === 'f2' && (f.preguntas || []).some((q) => q.texto === 'Nombre completo')); if (f2v) { f2v.preguntas = preguntasPrensa(); cambio = true; } if (!l.some((f) => f.id === 'f3')) { l.push({ id: 'f3', nombre: 'Registro de delegados y entrenadores', activo: true, creado: '2026-11-02', modificadoPor: 'Danna Arrieta', preguntas: preguntasLogistica() }); cambio = true; } { const f4m = l.find((f) => f.id === 'f4'), rm = f4m && (f4m.preguntas || []).find((q) => q.texto === 'Registro médico' && q.formato === 'numero'); if (rm) { rm.formato = 'texto'; cambio = true; } } if (!l.some((f) => f.id === 'f4')) { l.push({ id: 'f4', nombre: 'Registro de médicos', activo: true, creado: '2026-11-03', modificadoPor: 'Danna Arrieta', preguntas: preguntasMedicos() }); cambio = true; } if (cambio) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (x) {} } const v = l.find((f) => f.id === 'f1' && (f.preguntas || []).some((q) => q.texto === 'Talla de camiseta' || (q.texto === 'Ciudad' && !q.geo))); if (v) { v.preguntas = preguntasVoluntarios(); v.modificadoPor = 'Danna Arrieta'; try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (x) {} } l.forEach((f) => (f.preguntas || []).forEach((q) => { if (q.tipos) q.tipos = [...new Set(q.tipos.flatMap((t) => (t === 'imagen' ? ['jpg', 'png'] : [t])).filter((t) => ARCH.some((a) => a[0] === t)))]; })); return l; };
+  const migra = (l) => { let cambio = false; const f3v = l.find((f) => f.id === 'f3' && (f.preguntas || []).some((q) => q.texto === 'Empresa o proveedor')); if (f3v) { f3v.nombre = 'Registro de delegados y entrenadores'; f3v.preguntas = preguntasLogistica(); cambio = true; } const f2v = l.find((f) => f.id === 'f2' && (f.preguntas || []).some((q) => q.texto === 'Nombre completo')); if (f2v) { f2v.preguntas = preguntasPrensa(); cambio = true; } if (!l.some((f) => f.id === 'f3')) { l.push({ id: 'f3', publicado: true, nombre: 'Registro de delegados y entrenadores', activo: true, creado: '2026-11-02', modificadoPor: 'Danna Arrieta', preguntas: preguntasLogistica() }); cambio = true; } { const f4m = l.find((f) => f.id === 'f4'), rm = f4m && (f4m.preguntas || []).find((q) => q.texto === 'Registro médico' && q.formato === 'numero'); if (rm) { rm.formato = 'texto'; cambio = true; } } if (!l.some((f) => f.id === 'f4')) { l.push({ id: 'f4', publicado: true, nombre: 'Registro de médicos', activo: true, creado: '2026-11-03', modificadoPor: 'Danna Arrieta', preguntas: preguntasMedicos() }); cambio = true; } if (cambio) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (x) {} } const v = l.find((f) => f.id === 'f1' && (f.preguntas || []).some((q) => q.texto === 'Talla de camiseta' || (q.texto === 'Ciudad' && !q.geo))); if (v) { v.preguntas = preguntasVoluntarios(); v.modificadoPor = 'Danna Arrieta'; try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (x) {} } l.forEach((f) => (f.preguntas || []).forEach((q) => { if (q.tipos) q.tipos = [...new Set(q.tipos.flatMap((t) => (t === 'imagen' ? ['jpg', 'png'] : [t])).filter((t) => ARCH.some((a) => a[0] === t)))]; })); return l; };
   const lista = () => { try { let l = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!l) { l = semilla(); localStorage.setItem(KEY, JSON.stringify(l)); } return migra(l); } catch (x) { return semilla(); } };
   const guardaLista = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); return true; } catch (x) { return false; } };
   const persona = () => (window.__ACRED_PERSONA__ ? window.__ACRED_PERSONA__() : 'Danna Arrieta');
-  window.ACRED_FORMS = { lista, activos: () => lista().filter((f) => f.activo !== false).map((f) => ({ id: f.id, nombre: f.nombre })) };
+  // Recibe registros por enlace solo si está publicado y un operador externo activo lo tiene asignado (pedido de Danna, PR #4).
+  // Sin «Usuarios» guardado aún valen los operadores de ejemplo, que tienen asignados los cuatro formularios.
+  const formsDe = (u) => { if (u.nombre === 'Isa Pabon' && (!u.reg || u.demoV !== 3)) return ['f1', 'f4']; const ks = Object.keys(u.reg || {}); return ks.length ? ks.map((k) => u.reg[k].form) : [u.formulario || 'f1']; };
+  const vinculado = (id) => { let us = null; try { us = (JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null') || {}).usuarios; } catch (x) {} return us ? us.some((u) => u.perfil === 'externo' && u.activo !== false && formsDe(u).includes(id)) : ['f1', 'f2', 'f3', 'f4'].includes(id); };
+  const estadoDe = (f) => (f.activo === false ? 'INACTIVO' : f.publicado !== false && vinculado(f.id) ? 'PUBLICADO' : 'BORRADOR');
+  const ESTADO_F = { PUBLICADO: ['Publicado', 'positive'], BORRADOR: ['Borrador', 'informative'], INACTIVO: ['Inactivo', 'neutral'] };
+  window.ACRED_FORMS = { lista, estado: (id) => { const f = lista().find((x) => x.id === id); return f ? estadoDe(f) : 'BORRADOR'; }, activos: () => lista().filter((f) => f.activo !== false).map((f) => ({ id: f.id, nombre: f.nombre, estado: estadoDe(f) })) };
 
   const S = { q: '', estado: 'todos', pag: 1, menu: null, modal: null, aviso: '' };
   let cont = null, modalEl = null, opener = null;
@@ -62,17 +68,19 @@
 
   // ── Listado ────────────────────────────────────────────────────────────────
   const svg = (d) => `<svg class="ish-mi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICO_PUB = svg('<path d="M12 19V5M6 11l6-6 6 6"/>'), ICO_BORR = svg('<path d="M12 5v14M6 13l6 6 6-6"/>');
   const ICO_COPIA = svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>');
-  const filtrados = () => { const q = sinTildes(S.q.trim()); return lista().filter((f) => (S.estado === 'todos' || (S.estado === 'activo') === (f.activo !== false)) && (!q || sinTildes(f.nombre).includes(q))); };
+  const filtrados = () => { const q = sinTildes(S.q.trim()); return lista().filter((f) => (S.estado === 'todos' || S.estado === estadoDe(f).toLowerCase()) && (!q || sinTildes(f.nombre).includes(q))); };
   const filaHTML = (f) => {
-    const act = f.activo !== false, ab = S.menu === f.id, ICO = UI().ICO;
+    const act = f.activo !== false, est = estadoDe(f), [et, eth] = ESTADO_F[est], ab = S.menu === f.id, ICO = UI().ICO;
     return `<tr class="nwt-datatable__record"><td class="nwt-datatable__cell nwt-width-xs-35"><span class="nwt-text-font-medium">${esc(f.nombre)}</span></td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-15"><span>${(f.preguntas || []).length}</span></td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-20"><div class="ish-cel"><span>${esc(fecha(f.modificado || f.creado))}</span><small class="ish-sub">${esc(f.modificadoPor || 'Danna Arrieta')}</small></div></td>` +
-      `<td class="nwt-datatable__cell nwt-width-xs-15 ish-c"><span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${act ? 'positive' : 'neutral'}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${act ? 'Activo' : 'Inactivo'}</div></div></span></td>` +
+      `<td class="nwt-datatable__cell nwt-width-xs-15 ish-c"><div class="ish-cel"><span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${eth}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${et}</div></div></span>${act && !vinculado(f.id) ? '<small class="ish-sub">Sin operador externo</small>' : ''}</div></td>` +
       `<td class="nwt-datatable__cell nwt-datatable__cell--actions nwt-align-right ish-acc"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" aria-label="Acciones de ${esc(f.nombre)}" aria-haspopup="menu" aria-expanded="${ab}" data-menu="${esc(f.id)}" data-key="m-${esc(f.id)}"><div class="nwt-icon"><i class="naotech-icon-overflow-menu-vertical"></i></div></button></span>` +
       (ab ? `<div class="ish-menu" role="menu"><button type="button" role="menuitem" data-editar="${esc(f.id)}" data-key="ed-${esc(f.id)}">${ICO.editar}<span>Editar</span></button>` +
         `<button type="button" role="menuitem" data-duplicar="${esc(f.id)}">${ICO_COPIA}<span>Duplicar</span></button>` +
+        (act ? `<button type="button" role="menuitem" data-publicar="${esc(f.id)}">${est === 'PUBLICADO' ? ICO_BORR : ICO_PUB}<span>${est === 'PUBLICADO' ? 'Pasar a borrador' : 'Publicar'}</span></button>` : '') +
         `<button type="button" role="menuitem" class="${act ? 'ish-peligro' : ''}" data-estado="${esc(f.id)}">${act ? ICO.inactivar : ICO.activar}<span>${act ? 'Inactivar' : 'Activar'}</span></button></div>` : '') + `</td></tr>`;
   };
   // El aviso («Formulario creado»…) es una confirmación pasajera: se quita solo a los 4 s.
@@ -90,14 +98,14 @@
       : UI().vacioHTML(!!(S.q || S.estado !== 'todos'), 'Aún no hay formularios. Crea el primero.', 'Ningún formulario coincide con la búsqueda.');
     cont.innerHTML =
       `<section class="nws-access-permissions ish-perms"><div class="nws-access-permissions__header"><div class="nws-access-permissions__description"><span class="nwt-h5-font-bold">Formularios de registro</span>` +
-      `<small class="nwt-smalltext-font-regular">Los formularios que usan los operadores externos para registrar acreditados. Se asignan al crear el operador en «Usuarios».</small></div>` +
+      `<small class="nwt-smalltext-font-regular">Los formularios que usan los operadores externos para registrar acreditados. Se asignan al crear el operador en «Usuarios» y solo los publicados reciben registros por enlace.</small></div>` +
       `<div class="nws-access-permissions__actions"><span class="ish-guardado" role="status" aria-live="polite">${esc(S.aviso)}</span><button type="button" class="nwt-button" nwt-variant="loud" nwt-size="medium" data-nuevo data-key="nuevo"><span class="nwt-button__content"><div class="nwt-icon nwt-button__icon"><i class="naotech-icon-add"></i></div>Nuevo formulario</span></button></div></div>` +
       `<div class="nwt-card nws-access-permissions__catalog" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content">` +
       `<div class="ish-filtros"><div class="ish-busca"><div class="nwt-searchbox"><div class="nwt-input-box"><div class="nwt-input-box__content"><div class="nwt-input-box__control"><div class="nwt-searchbox__container"><div class="nwt-icon"><i class="naotech-icon-search"></i></div>` +
-      `<input class="nwt-searchbox__input" placeholder="Buscar formulario" type="text" value="${esc(S.q)}" data-buscar data-key="buscar" aria-label="Buscar formularios"></div></div></div></div></div></div>${UI().filtroEstado(S.estado)}</div>${cuerpo}</div></div></div></section>`;
+      `<input class="nwt-searchbox__input" placeholder="Buscar formulario" type="text" value="${esc(S.q)}" data-buscar data-key="buscar" aria-label="Buscar formularios"></div></div></div></div></div></div>${UI().filtroEstado(S.estado, [['todos', 'Todos'], ['publicado', 'Publicado'], ['borrador', 'Borrador'], ['inactivo', 'Inactivo']])}</div>${cuerpo}</div></div></div></section>`;
     // Lo que el rol no tiene marcado en la matriz se quita.
     if (!pu('crear')) cont.querySelectorAll('[data-nuevo]').forEach((e) => e.remove());
-    if (!pu('editar')) cont.querySelectorAll('[data-editar]').forEach((e) => e.remove());
+    if (!pu('editar')) cont.querySelectorAll('[data-editar], [data-publicar]').forEach((e) => e.remove());
     if (!pu('crear')) cont.querySelectorAll('[data-duplicar]').forEach((e) => e.remove());
     if (!pu('inhabilitar')) cont.querySelectorAll('[data-estado]').forEach((e) => e.remove());
     if (!pu('editar') && !pu('crear') && !pu('inhabilitar')) cont.querySelectorAll('[data-menu]').forEach((e) => { (e.closest('.nwt-icon-button') || e).remove(); });
@@ -250,9 +258,9 @@
   const guardarEditor = () => {
     const m = S.modal, f = m.f, edita = m.modo === 'editar', nombre = f.nombre.trim();
     const l = lista(), datos = { nombre, descripcion: (f.descripcion || '').trim(), preguntas: f.preguntas.map((q) => ({ ...q, texto: q.texto.trim(), opciones: q.opciones.map((o) => o.trim()).filter(Boolean), mb: Math.max(1, +q.mb || 5) })), modificado: hoy(), modificadoPor: persona() };
-    if (edita) Object.assign(l.find((x) => x.id === m.id), datos); else l.push({ id: 'f' + Date.now(), activo: true, creado: hoy(), ...datos });
+    if (edita) Object.assign(l.find((x) => x.id === m.id), datos); else l.push({ id: 'f' + Date.now(), activo: true, publicado: false, creado: hoy(), ...datos });
     if (!guardaLista(l)) return toast(false, 'No se pudo guardar', 'El formulario no se guardó. Inténtalo de nuevo.');
-    volver(); toast(true, edita ? 'Cambios guardados' : 'Formulario creado', edita ? `«${nombre}» se actualizó.` : `«${nombre}» ya está en el catálogo.`);
+    volver(); toast(true, edita ? 'Cambios guardados' : 'Formulario creado', edita ? `«${nombre}» se actualizó.` : `«${nombre}» queda en borrador: asígnalo a un operador externo y publícalo.`);
   };
 
   // ── Eventos ────────────────────────────────────────────────────────────────
@@ -285,7 +293,10 @@
     if (q('[data-nuevo]')) return abrir('crear');
     if ((b = q('[data-menu]'))) { const id = b.dataset.menu, cerrando = S.menu === id; S.menu = cerrando ? null : id; dibujar(); return; }
     if ((b = q('[data-editar]'))) return abrir('editar', lista().find((x) => x.id === b.dataset.editar));
-    if ((b = q('[data-duplicar]'))) { const o = lista().find((x) => x.id === b.dataset.duplicar); S.menu = null; dibujar(); return confirmaAccion('Duplicar formulario', `¿Quieres duplicar «${o.nombre}»? Se crea una copia activa que puedes editar.`, 'Duplicar', () => { const l = lista(); l.push({ ...copia(o), id: 'f' + Date.now(), nombre: 'Copia de ' + o.nombre, activo: true, creado: hoy(), modificado: hoy(), modificadoPor: persona() }); guardaLista(l); dibujar(); toast(true, 'Formulario duplicado', `«Copia de ${o.nombre}» ya está en el catálogo.`); }); }
+    if ((b = q('[data-duplicar]'))) { const o = lista().find((x) => x.id === b.dataset.duplicar); S.menu = null; dibujar(); return confirmaAccion('Duplicar formulario', `¿Quieres duplicar «${o.nombre}»? Se crea una copia en borrador que puedes editar.`, 'Duplicar', () => { const l = lista(); l.push({ ...copia(o), id: 'f' + Date.now(), nombre: 'Copia de ' + o.nombre, activo: true, publicado: false, creado: hoy(), modificado: hoy(), modificadoPor: persona() }); guardaLista(l); dibujar(); toast(true, 'Formulario duplicado', `«Copia de ${o.nombre}» ya está en el catálogo.`); }); }
+    if ((b = q('[data-publicar]'))) { const l = lista(), o = l.find((x) => x.id === b.dataset.publicar), pub = estadoDe(o) === 'PUBLICADO'; S.menu = null;
+      if (!pub && !vinculado(o.id)) { o.publicado = false; guardaLista(l); dibujar(); return toast(false, 'Falta un operador externo', `Para publicar «${o.nombre}», asígnalo antes a un operador externo en «Usuarios». Queda en borrador.`); }
+      o.publicado = !pub; o.modificado = hoy(); o.modificadoPor = persona(); guardaLista(l); dibujar(); return toast(true, pub ? 'Formulario en borrador' : 'Formulario publicado', pub ? `«${o.nombre}» deja de recibir registros por enlace.` : `Los enlaces de «${o.nombre}» ya reciben registros.`); }
     if ((b = q('[data-estado]'))) { const l = lista(), o = l.find((x) => x.id === b.dataset.estado); o.activo = o.activo === false; o.modificado = hoy(); o.modificadoPor = persona(); guardaLista(l); S.menu = null; dibujar(); return toast(true, o.activo ? 'Formulario activo' : 'Formulario inactivo', `«${o.nombre}» ${o.activo ? 'ya se ofrece al crear operadores externos.' : 'dejó de ofrecerse al crear operadores externos.'}`); }
     if (S.menu != null && !q('.ish-menu')) { S.menu = null; dibujar(); }
   };
