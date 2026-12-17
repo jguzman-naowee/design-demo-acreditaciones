@@ -88,7 +88,7 @@
     // Demo ya sembrada con 1 cupo: se sube a 20 para poder registrar varias personas y probar «Eliminar».
     if (D.usuarios) {
       D.usuarios.forEach((x) => { if (x.perfil === 'externo' && x.nombre === 'Isa Pabon' && +x.cupos === 1) x.cupos = 20; });
-      // Isa Pabon (demo) pasa a registrar dos tipos —voluntarios y delegados— cada uno con su cupo y su formulario.
+      // Isa Pabon (demo) pasa a registrar dos tipos —voluntarios y médicos—, cada uno con su cupo y su formulario.
       const isa = D.usuarios.find((x) => x.perfil === 'externo' && x.nombre === 'Isa Pabon'), ce = Object.keys((isa && isa.eventos) || {})[0];
       if (isa && (!isa.reg || isa.demoV !== 2) && ce) { const T = S.tipos[ce] || [], v = T.find((r) => /^voluntarios$/i.test(r.nombre)), dl = T.find((r) => /^m[eé]dicos$/i.test(r.nombre));
         if (v && dl) { isa.eventos[ce] = [v.code, dl.code]; isa.reg = { [v.code]: { cupo: 20, form: 'f1' }, [dl.code]: { cupo: 10, form: 'f4' } }; isa.formulario = ''; isa.cupos = null; isa.demoV = 2; guardar(); } }

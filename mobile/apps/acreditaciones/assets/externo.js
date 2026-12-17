@@ -23,8 +23,8 @@
   const nomTipo = (c) => { const r = (((window.__ACRED_ESTADO__ || {}).roles) || []).find((x) => x.code === c); return r ? String(r.role_name || c).replace(/\s*\([^)]*\)\s*$/, '') : (c || 'Registro'); };
   // Cada tipo que el operador puede registrar lleva SU cupo (0 = sin límite) y SU formulario. Lo guardado antes con un solo cupo y un solo
   // formulario se lee como el mismo valor para todos los tipos.
-  // La persona de ejemplo (Isa Pabon) registra dos tipos con cupo y formulario propios: voluntarios (20, solo foto) y médicos (10, foto y certificación laboral).
-  // Tipos de ejemplo del evento para el caso de dos tipos con formulario distinto: Voluntarios (solo foto) y Médicos (foto y certificación laboral).
+  // Isa Pabon (demo) registra Voluntarios (cupo 20, solo foto) y Médicos (cupo 10, foto y certificación laboral).
+  // Aquí se crean esos dos tipos en el evento si no existen.
   const tiposDemo = () => {
     const est = window.__ACRED_ESTADO__; if (!est || !est.roles) return; let n = false;
     [['9d2f0a2b-0000-4000-8000-0000000000a1', 'Voluntarios', 'VOLUNTARIOS', 'PER'], ['9d2f0a2b-0000-4000-8000-0000000000a2', 'Médicos', 'MEDICOS', 'PER']].forEach(([code, nombre, rc, sub], i) => {
@@ -94,7 +94,7 @@
   const sembrar = () => {
     const cs = cfgTipos(), c1 = cs[0], f = formulario(); if (!f) return;
     if (!lee().registros.some((r) => (r.usuario || 'Isa Pabon') === dueno())) sembrarPara(dueno(), f, GENTE, ['P', 'P', 'P', 'E', 'R'], undefined, c1 && c1.code);
-    // Isa también registra delegados, con otro formulario (documento y aval): se siembran 3 registros de ese segundo tipo.
+    // Isa también registra médicos, con otro formulario (f4: foto y certificación laboral): se siembran 3 registros de ese segundo tipo.
     const c2 = cs[1], f2 = c2 && formDe(c2.form), d = lee();
     if (dueno() === 'Isa Pabon' && c2 && f2 && !d.isa2) { d.isa2 = true; guarda(d); sembrarPara('Isa Pabon', f2, [['Ricardo', 'Salazar Toro', '1050607701', 'Manual'], ['Mónica', 'Duque Ayala', '1050607702', 'Enlace'], ['Esteban', 'Ruiz Cano', '1050607703', 'Enlace']], ['P', 'E', 'P'], undefined, c2.code); }
   };
