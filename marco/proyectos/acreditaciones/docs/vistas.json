@@ -266,24 +266,28 @@
       "pantalla": "registros",
       "para": "Registrar a las personas de la delegación, revisar su estado y liberar cupos.",
       "contiene": [
-        "Tarjeta de cupos usados",
+        "Tarjeta «Cupos de registro»: una barra por tipo",
         "Pestañas por estado: Por revisar, Listos, Rechazados y Enviados",
-        "Tabla de registros con icono de eliminar"
+        "Tabla de registros con su tipo e icono de eliminar"
       ],
       "acciones": [
-        "Registrar acreditado (formulario asignado; doble clic llena un ejemplo)",
-        "Enlace de registro",
-        "Eliminar registro (libera el cupo)",
+        "Registrar acreditado (con varios tipos, desplegable «Tipo de persona»; doble clic llena un ejemplo)",
+        "Enlaces de registro: uno por formulario, con copiar y abrir; «Generar enlaces nuevos»",
+        "Eliminar registro (libera el cupo de su tipo)",
         "Abrir el detalle"
       ],
       "estados": [
-        "Cupos llenos (se bloquea el registro)",
+        "Un tipo lleno (se bloquea ese tipo y se cierra el enlace de su formulario)",
+        "Todos los cupos llenos (se bloquea el registro)",
+        "Formulario en borrador o inactivo (su enlace no está disponible)",
         "Eliminar habilitado (aún no se manda a acreditar)",
         "Eliminar deshabilitado (ya enviada: hablar con el coordinador)"
       ],
       "hu": [
         "HU-AC-09",
-        "HU-AC-10"
+        "HU-AC-10",
+        "HU-AC-29",
+        "HU-AC-31"
       ],
       "rol": "externo"
     },
@@ -297,6 +301,7 @@
       "contiene": [
         "Lista de usuarios con rol y estado",
         "Modal de creación en pasos: datos, evento y permisos, acreditación",
+        "Operador externo: card «Tipos que puede registrar», con tipo, cupo y formulario por fila",
         "Punto rojo junto al nombre del gestor si le falta la foto"
       ],
       "acciones": [
@@ -307,11 +312,14 @@
       ],
       "estados": [
         "Sin tipo de acreditado: no se guarda",
-        "Se acredita: muestra la sección «Foto» en su perfil"
+        "Se acredita: muestra la sección «Foto» en su perfil",
+        "Formulario repetido entre tipos: no se guarda",
+        "Formulario en borrador: se marca «(borrador)» en el selector"
       ],
       "hu": [
         "HU-AC-11",
-        "HU-AC-13"
+        "HU-AC-13",
+        "HU-AC-20"
       ],
       "rol": "gestor"
     },
@@ -325,11 +333,13 @@
       "contiene": [
         "Encabezado con nombre, rol, tipo de acreditado y estado",
         "Menú: Perfil, Para acreditarse › Foto, Otras cosas › Historial",
-        "Sección «Foto» con el campo de foto"
+        "Sección «Foto» con el campo de foto",
+        "Operador externo: card «Enlaces de registro», uno por formulario"
       ],
       "acciones": [
         "Cargar mi foto (solo en mi propio perfil)",
         "Ver el estado de la foto de otra persona",
+        "Copiar el enlace de un formulario del operador externo",
         "Editar",
         "Inactivar o activar"
       ],
@@ -338,7 +348,9 @@
         "Foto válida: enviada a acreditar"
       ],
       "hu": [
-        "HU-AC-13"
+        "HU-AC-13",
+        "HU-AC-21",
+        "HU-AC-29"
       ],
       "rol": "gestor"
     },
@@ -455,18 +467,23 @@
       "pantalla": "formularios",
       "para": "Arma los formularios que usan los operadores externos para registrar a su gente.",
       "contiene": [
-        "Catálogo con número de preguntas, última modificación y estado",
+        "Catálogo con número de preguntas, última modificación y estado: Borrador, Publicado o Inactivo («Sin operador externo» si no tiene uno)",
+        "Filtro por estado",
         "Constructor de preguntas con vista previa en vivo"
       ],
       "acciones": [
-        "Nuevo formulario",
+        "Nuevo formulario (nace en borrador)",
         "Agregar pregunta (abierta, selector o archivo)",
         "Validar con IA por documento",
+        "Publicar o pasar a borrador",
         "Editar, duplicar o inactivar"
       ],
       "estados": [
         "Sin formularios",
-        "Con formularios"
+        "Borrador",
+        "Publicado",
+        "Inactivo",
+        "Alerta «Falta un operador externo» al publicar sin operador"
       ],
       "hu": [
         "HU-AC-19"

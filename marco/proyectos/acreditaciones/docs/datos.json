@@ -463,17 +463,21 @@
           "desc": "PDF, JPG o PNG, con tamaño máximo."
         },
         {
-          "nombre": "Activo",
-          "tipo": "sí / no",
-          "obligatorio": "auto"
+          "nombre": "Estado",
+          "tipo": "estado",
+          "obligatorio": "auto",
+          "desc": "Borrador, Publicado o Inactivo.",
+          "reglas": "Nace en borrador. Solo se publica si un operador externo activo lo tiene asignado; si lo pierde, vuelve a borrador. Inactivo sale del catálogo y no da enlace."
         }
       ],
       "relaciones": [
         "Formulario → operadores externos que lo usan.",
-        "Respuesta de tipo archivo → documento por revisar."
+        "Respuesta de tipo archivo → documento por revisar.",
+        "Formulario publicado → un enlace de registro por cada operador que lo usa."
       ],
       "hu": [
-        "HU-AC-19"
+        "HU-AC-19",
+        "HU-AC-20"
       ]
     },
     {
@@ -611,7 +615,7 @@
           "tipo": "lista",
           "obligatorio": "req",
           "desc": "Solo operador externo: un formulario por cada tipo que puede registrar.",
-          "reglas": "Si no hay formularios, primero hay que crear uno."
+          "reglas": "Si no hay formularios, primero hay que crear uno. Un formulario no se repite entre los tipos de un operador; en el selector, los que están en borrador se marcan así."
         }
       ],
       "relaciones": [
@@ -732,6 +736,55 @@
       "relaciones": [
         "Registro → operador dueño.",
         "Registro enviado → persona en «Gestión de acreditables»."
+      ]
+    },
+    {
+      "id": "enlace",
+      "grupo": "externo",
+      "titulo": "Enlace de registro",
+      "desc": "La dirección pública con la que una persona se registra sola en el formulario de un operador externo.",
+      "hu": [
+        "HU-AC-21",
+        "HU-AC-29",
+        "HU-AC-30",
+        "HU-AC-31"
+      ],
+      "campos": [
+        {
+          "nombre": "Formulario",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "desc": "Uno por enlace: abre directo ese formulario."
+        },
+        {
+          "nombre": "Operador externo",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "desc": "Recibe los registros como «Por revisar», con la vía «Enlace»."
+        },
+        {
+          "nombre": "Tipo de acreditado",
+          "tipo": "lista",
+          "obligatorio": "auto",
+          "desc": "El que lleva ese formulario en el operador: la persona no lo elige."
+        },
+        {
+          "nombre": "Vence",
+          "tipo": "fecha",
+          "obligatorio": "auto",
+          "desc": "72 horas después de generarlo; «Generar enlaces nuevos» crea otros."
+        },
+        {
+          "nombre": "Disponible",
+          "tipo": "regla",
+          "obligatorio": "auto",
+          "reglas": "Solo con el formulario publicado, el operador activo y cupo libre en su tipo. Si no, la página dice que el formulario no está disponible.",
+          "desc": "Lo copian el operador y el gestor, desde el perfil del operador."
+        }
+      ],
+      "relaciones": [
+        "Enlace → formulario y operador externo.",
+        "Registro por enlace → cupo del tipo del formulario."
       ]
     },
     {

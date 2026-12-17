@@ -109,10 +109,10 @@ Nombre + siglas + color, que forman la franja al pie del carné (COJNJ, MINDEP�
 Cada tipo tiene padre, categoría (obligatoria), al menos un permiso y su validación. Un permiso con etiquetas las trae todas elegidas y se quitan las que no aplican. **La validación se fija por tipo, no por permiso** («Cuenta con validación» + tope por etiqueta, en total o por día): los periodistas reciben una merienda, los deportistas todas las comidas. Si hay un tope general, la suma de los topes por etiqueta debe coincidir.
 
 **CU-P5 · Armar formularios de registro** · `HU-AC-19`
-No es un Google Forms: un editor sencillo con vista previa en vivo. Preguntas abiertas (texto, párrafo, número, fecha), selectores (una o varias opciones) y archivos (PDF, JPG, PNG, con tope de MB), con subtítulo, obligatoria u opcional, reordenables. Hay **documentos preestablecidos** (foto tipo documento, documento de identidad, certificado médico, carta o aval) para que el back sepa qué documento llega, con **«Validar con IA»** opcional por documento. El formulario del operador externo pide: primer y segundo nombre, primer y segundo apellido, tipo y número de documento, foto fondo blanco, fecha de nacimiento, ciudad y departamento.
+No es un Google Forms: un editor sencillo con vista previa en vivo. Preguntas abiertas (texto, párrafo, número, fecha), selectores (una o varias opciones) y archivos (PDF, JPG, PNG, con tope de MB), con subtítulo, obligatoria u opcional, reordenables. Hay **documentos preestablecidos** (foto tipo documento, documento de identidad, certificado médico, carta o aval) para que el back sepa qué documento llega, con **«Validar con IA»** opcional por documento. El formulario del operador externo pide: primer y segundo nombre, primer y segundo apellido, tipo y número de documento, foto fondo blanco, fecha de nacimiento, ciudad y departamento. Cada formulario está en **Borrador, Publicado o Inactivo**: nace en borrador y solo se publica si un operador externo activo lo tiene asignado.
 
 **CU-P6 · Ver y gestionar el perfil de un usuario** · `HU-AC-21`
-Un perfil por persona con datos, acceso y permisos, un solo «Editar», historial paginado (qué hizo, cuándo, quién) y, si es operador externo, sus registros y el detalle de documentos. Desde ahí se inactiva o activa. Es donde el gestor ve lo que hacen los usuarios menores.
+Un perfil por persona con datos, acceso y permisos, un solo «Editar», historial paginado (qué hizo, cuándo, quién) y, si es operador externo, sus registros, el detalle de documentos y sus **enlaces de registro**, uno por formulario, que el gestor copia. Desde ahí se inactiva o activa. Es donde el gestor ve lo que hacen los usuarios menores.
 
 **CU-P7 · Parametrizar que un usuario también se acredita** · `HU-AC-11`
 Un gestor, operador o validador que también se acredita lleva el interruptor «También se acredita en el evento» y es obligatorio elegir su tipo de acreditado.
@@ -131,6 +131,7 @@ Los tipos del personal de la delegación (deportista, docente entrenador, docent
 4. La categoría del tipo es obligatoria y da la franja con siglas del carné.
 5. **La validación (tope por número, fecha o ambos, por etiqueta) se parametriza por tipo, no por permiso.** Si hay tope general, los topes por etiqueta suman.
 6. Los roles van escalados; el superior puede hacer lo del inferior y ve la trazabilidad.
+7. Un formulario solo se publica si un operador externo activo lo tiene asignado, y vuelve a borrador si lo pierde. Un operador no usa el mismo formulario para dos tipos: el enlace del formulario es el que dice el tipo.
 
 ---
 

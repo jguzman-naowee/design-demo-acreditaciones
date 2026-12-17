@@ -145,7 +145,7 @@ window.PROYECTOS = [
       },
       {
         "id": "crear-externos",
-        "etiqueta": "Crear operadores externos con cupos y formulario",
+        "etiqueta": "Crear operadores externos con un cupo y un formulario por tipo",
         "grupo": "Usuarios",
         "origen": "Aclaración del 25-nov con Danna"
       },
@@ -183,7 +183,7 @@ window.PROYECTOS = [
       },
       {
         "id": "enlace",
-        "etiqueta": "Compartir el enlace del formulario para registros masivos",
+        "etiqueta": "Compartir el enlace de cada formulario para registros masivos",
         "grupo": "Registro",
         "origen": "HU-AC-09"
       },
@@ -752,10 +752,12 @@ window.PROYECTOS = [
         {
           "id": "CH-056",
           "tipo": "ajuste",
-          "texto": "Historias HU-AC-19, 29, 30 y 31, flujos, casos de uso y modelo de datos explican el enlace por formulario, los estados del formulario y el caso de varios tipos",
+          "texto": "Historias, vistas, modelo de datos y resúmenes de roles explican el enlace por formulario, los estados del formulario y el caso de varios tipos; el enlace de registro es una entidad del modelo de datos",
           "ambito": "documentacion",
           "hu": [
             "HU-AC-19",
+            "HU-AC-20",
+            "HU-AC-21",
             "HU-AC-29",
             "HU-AC-30",
             "HU-AC-31"

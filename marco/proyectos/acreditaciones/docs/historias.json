@@ -135,7 +135,7 @@
         "Hay tres tipos de pregunta: respuesta abierta, selector y archivo; cada una obligatoria u opcional, con subtítulo, reordenable y colapsable.",
         "Un archivo puede ser libre o un documento preestablecido (foto tipo documento, documento de identidad, certificado médico, carta o aval).",
         "«Validar con IA» es opcional y se decide por documento; la vista previa lo marca.",
-        "Se puede editar, duplicar o inactivar.",
+        "Se puede editar, duplicar, publicar o pasar a borrador, e inactivar; el catálogo se filtra por estado.",
         "Cada formulario sirve a un tipo de persona y se asigna después, tipo por tipo, al crear al operador externo (HU-AC-20). Un mismo operador puede registrar varios tipos, cada uno con su formulario.",
         "Ejemplo: «Registro de voluntarios» pide los datos básicos y solo la foto del documento; «Registro de médicos» pide además especialidad, registro médico y la certificación laboral (PDF).",
         "Lo que se pide a cada tipo lo deciden las preguntas de archivo del formulario: el documento preestablecido de cada archivo define qué debe subir la persona y qué se valida.",
@@ -164,6 +164,7 @@
         "Paso 2: el nombre va en cuatro campos (primer nombre y primer apellido obligatorios); la vigencia es opcional.",
         "Paso 3: rol y permisos. El gestor crea todos los roles; el operador de acreditaciones solo crea operadores externos.",
         "El operador externo lleva su tipo de acreditado y los tipos que puede registrar; cada tipo trae su propio cupo (opcional) y su propio formulario (obligatorio).",
+        "Un formulario no se repite entre los tipos de un operador, porque su enlace es el que dice el tipo; en el selector, los formularios en borrador se marcan «(borrador)».",
         "Con varios tipos, cada uno se parametriza aparte: por ejemplo, 20 voluntarios con datos básicos y foto, y 10 médicos con, además, certificación laboral.",
         "Al crear, el usuario recibe sus credenciales por correo; inactivar quita el acceso.",
         "Atajo solo de demo: doble clic sobre «Siguiente» rellena el paso en el que estás (correo, datos o rol y tipos) con datos de prueba."
@@ -188,6 +189,7 @@
         "Arriba va quién es: rol, tipo de acreditado, estado, evento, vigencia y correo.",
         "«Perfil» junta datos, acceso y permisos; un solo «Editar» los vuelve campos y casillas, y cancelar no guarda nada.",
         "Un operador externo muestra además sus «Registros» con conteos y filtros, y el detalle de documentos.",
+        "El perfil de un operador externo muestra sus «Enlaces de registro», uno por formulario publicado, para copiarlos; el formulario que está en borrador, inactivo o con el cupo lleno dice por qué no da enlace.",
         "En «Otras cosas», el historial paginado: qué hizo, cuándo y quién. Se inactiva o activa desde ahí.",
         "Un gestor u operador no tiene pestaña de equipo: solo «Perfil» e «Historial»."
       ],
@@ -600,10 +602,11 @@
       "para": "quedar registrada para acreditarme",
       "criterios": [
         "Arriba se ve hasta cuándo es válido el enlace; vencido, avisa que pida uno nuevo.",
+        "Si el formulario no está publicado, su operador ya no lo tiene o su tipo llenó el cupo, la página dice que el formulario no está disponible; un enlace viejo con varios tipos pide el nuevo.",
         "El enlace es de un formulario: entro directo a él, sin elegir tipo (por ejemplo, el de Voluntario pide solo la foto y el de Personal médico pide la foto y la certificación laboral).",
         "El formulario es el que el gestor le asignó al operador para ese tipo.",
         "Los segundos nombres y apellidos son opcionales; el país va fijo: Colombia.",
-        "«Enviar documentos» se habilita cuando todo lo obligatorio está listo y se acepta la política de datos.",
+        "«Enviar formulario» se habilita cuando todo lo obligatorio está listo y se acepta la política de datos.",
         "Al enviar, recibo la confirmación y el registro le llega al operador como «Por revisar», con la vía «Enlace»."
       ]
     },

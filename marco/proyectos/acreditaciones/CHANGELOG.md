@@ -17,7 +17,7 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Documentación
 
-- `CH-056` **Ajuste**: Historias HU-AC-19, 29, 30 y 31, flujos, casos de uso y modelo de datos explican el enlace por formulario, los estados del formulario y el caso de varios tipos · **Documentado en:** HU-AC-19, HU-AC-29, HU-AC-30, HU-AC-31 · 2026-12-17
+- `CH-056` **Ajuste**: Historias, vistas, modelo de datos y resúmenes de roles explican el enlace por formulario, los estados del formulario y el caso de varios tipos; el enlace de registro es una entidad del modelo de datos · **Documentado en:** HU-AC-19, HU-AC-20, HU-AC-21, HU-AC-29, HU-AC-30, HU-AC-31 · 2026-12-17
 - `CH-047` **Ajuste**: Historias: la HU-AC-12 (foto desde Mi perfil) ya no sale a la persona invitada; cada historia puede servir a varios roles · **Documentado en:** HU-AC-12 · 2026-12-17
 - `CH-041` **Ajuste**: La documentación se divide en Parte 1 (Parametrización) y Parte 2 (Entrega y validación); el Resumen de avance cierra la Parte 2 — Los flujos se rehacen completos en dos archivos, con todas las historias y sus casos, y las historias sin rol pasan a tener uno · **Dónde:** Documentación › Parte 1 · Parte 2 · 2026-12-11
 - `CH-040` **Arreglo**: Los 32 recorridos corren de punta a punta: cada paso espera su pantalla y resalta lo que describe. — Se rehicieron HU-AC-13, 14 y 15. HU-AC-18 elige zonas concretas, HU-AC-22 resalta los encabezados de grupo y HU-AC-30 la carga de la foto. · 2026-12-11 · código en GitHub: [f398a16](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/f398a16)

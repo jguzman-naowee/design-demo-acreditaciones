@@ -165,7 +165,7 @@ main>*,.fin{animation:dentro .35s ease-out both}
     });
   }
   function sinCupos() { try { return estadoTipos().every(function (x) { return x.lleno; }); } catch (er) { return false; } }
-  if (sinCupos()) return fin(true, 'El formulario no está disponible', 'El formulario ya no esta disponible para mas registros.');
+  if (sinCupos()) return fin(true, 'El formulario no está disponible', 'El formulario ya no está disponible para más registros.');
   if (e.expira < Date.now()) return fin(true, 'Este enlace ya venció', 'Los enlaces de registro duran 72 horas. Pídele uno nuevo a quien te lo envió.');
   var COL = window.ACRED_COL || {}; var hrs = Math.max(1, Math.round((e.expira - Date.now()) / 3600000)), f = null, ps = [], resp = {}, arch = {}, acepta = false, ver = false, tipoSel = null, datos = [], docs = [], subiendo = {};
   var fv = new Date(e.expira), valido = p2(fv.getDate()) + '/' + p2(fv.getMonth() + 1) + '/' + fv.getFullYear();
@@ -232,7 +232,7 @@ main>*,.fin{animation:dentro .35s ease-out both}
       ver = true; pinta(null, 'todo');
       var p1 = app.querySelector('.f.bad, .ish-sel.bad, .doc-falta, .ck-falta'); if (p1) p1.scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
-    } if (estadoTipos().filter(function (x) { return x.t.code === tipoSel.code; }).every(function (x) { return x.lleno; })) return fin(true, 'El formulario no está disponible', 'El formulario ya no esta disponible para mas registros.'); b.disabled = true; b.textContent = 'Enviando…';
+    } if (estadoTipos().filter(function (x) { return x.t.code === tipoSel.code; }).every(function (x) { return x.lleno; })) return fin(true, 'El formulario no está disponible', 'El formulario ya no está disponible para más registros.'); b.disabled = true; b.textContent = 'Enviando…';
     setTimeout(function () {
       var x = lee(), dq = docQ(), tq = tipoDocQ(); x.seq++;
       var nombre = nombresQ().map(function (q) { return String(resp[q.uid] || '').trim(); }).filter(Boolean).join(' ') || 'Sin nombre', who = nombre;
