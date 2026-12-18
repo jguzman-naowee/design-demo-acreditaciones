@@ -285,7 +285,7 @@
         NOTA(".ish-ext-cupos", "La barra de Voluntario pasa a 1 de 20. Cuando un tipo llega a su tope sale deshabilitado y el enlace de su formulario se cierra; con todos llenos se bloquea el registro."),
         NOTA(".ish-tipo-pill", "En la lista de revisión cada persona lleva su tipo, para saber a quién se envía."),
         CLIC("[data-enlace]", "«Enlaces de registro»."),
-        NOTA(".ish-ext-enlace", "Un enlace por formulario: el de voluntarios y el de médicos, cada uno con «Copiar» y «Abrir». Quien abre uno entra directo a ese formulario y queda con su tipo, sin elegir."),
+        NOTA(".ish-ext-enlace", "Un enlace por formulario: el de voluntarios y el de médicos, cada uno con «Copiar» dentro del campo. Quien abre uno entra directo a ese formulario y queda con su tipo, sin elegir."),
         CLIC("#ish-modal-externo .nwt-modal__close", "Cerramos."),
         NOTA(".ish-ext-del", "Si alguien decide no participar, se elimina su registro con el ícono de basura y el cupo queda libre. Solo se puede antes de mandarla a acreditar; después hay que hablar con el coordinador."),
         CLIC("[data-eliminar]", "Eliminamos el registro."),

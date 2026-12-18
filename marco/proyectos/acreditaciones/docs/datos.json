@@ -717,7 +717,7 @@
           "tipo": "lista",
           "obligatorio": "auto",
           "desc": "Manual o enlace.",
-          "reglas": "Un enlace por operador y formulario: abre ese formulario sin iniciar sesión y registra con su tipo, sin elegir. Solo existe si el formulario está publicado; vence a las 72 horas y se cierra cuando su tipo llena el cupo."
+          "reglas": "Un enlace por operador y formulario: abre ese formulario sin iniciar sesión y registra con su tipo, sin elegir. Solo existe si el formulario está publicado; se cierra cuando su tipo llena el cupo. La vigencia (hoy 72 horas en el dato) se define con desarrollo: la meta es que no venza y se actualice solo."
         },
         {
           "nombre": "Estado",
@@ -772,7 +772,7 @@
           "nombre": "Vence",
           "tipo": "fecha",
           "obligatorio": "auto",
-          "desc": "72 horas después de generarlo; «Generar enlaces nuevos» crea otros."
+          "desc": "Hoy 72 horas después de generarlo (a definir con desarrollo: la meta es que no venza); «Generar enlaces nuevos» crea otros. La demo no la muestra."
         },
         {
           "nombre": "Disponible",

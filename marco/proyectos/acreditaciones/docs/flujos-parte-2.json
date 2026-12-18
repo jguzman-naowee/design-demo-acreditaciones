@@ -66,7 +66,7 @@
           "hu": [
             "HU-AC-30"
           ],
-          "d": "Abre el enlace de un formulario, sin iniciar sesión: arriba ve hasta cuándo vale (72 horas) y entra directo a ese formulario, sin elegir tipo. Si el formulario ya no está publicado, su operador ya no lo tiene o su tipo llenó el cupo, el enlace muestra «El formulario no está disponible»."
+          "d": "Abre el enlace de un formulario, sin iniciar sesión: entra directo a ese formulario, sin elegir tipo. Si el formulario ya no está publicado, su operador ya no lo tiene o su tipo llenó el cupo, el enlace muestra «El formulario no está disponible»."
         },
         {
           "id": "i1b",
@@ -128,7 +128,7 @@
           "hu": [
             "HU-AC-29"
           ],
-          "d": "Un enlace por formulario, que copia y comparte; el gestor ve los mismos en su perfil. Aprueba o rechaza cada documento (nota obligatoria al rechazar) con vista previa y zoom. El enlace vence a las 72 horas."
+          "d": "Un enlace por formulario, que copia y comparte; el gestor ve los mismos en su perfil. Aprueba o rechaza cada documento (nota obligatoria al rechazar) con vista previa y zoom. La vigencia del enlace se define con desarrollo (la meta es que no venza y se actualice solo); la demo no muestra fechas de vencimiento en «Enlaces de registro»."
         },
         {
           "id": "x3",

@@ -763,6 +763,28 @@ window.PROYECTOS = [
             "HU-AC-31"
           ],
           "fecha": "2026-12-17"
+        },
+        {
+          "id": "CH-057",
+          "tipo": "ajuste",
+          "texto": "Enlaces de registro con diseño de lista y «Copiar» dentro del campo (pop-up y perfil), sin fechas de vigencia en la demo; el perfil permite agregar tipos y quitar los que no tienen registros; catálogo de formularios con columna «Sin asignar»; documentado en el md, historias, flujos, datos y vistas",
+          "ambito": "demo",
+          "donde": "Registros › Enlaces de registro · Usuarios › Perfil · Formularios de registro",
+          "hu": [
+            "HU-AC-19"
+          ],
+          "fecha": "2026-12-18"
+        },
+        {
+          "id": "CH-058",
+          "tipo": "ajuste",
+          "texto": "Formularios: al crearlos quedan en borrador y se publican solos cuando se asignan a un operador externo; documentado en el md, historias, flujos y vistas",
+          "ambito": "demo",
+          "donde": "Formularios de registro · Usuarios",
+          "hu": [
+            "HU-AC-19"
+          ],
+          "fecha": "2026-12-18"
         }
       ],
       "versiones": [

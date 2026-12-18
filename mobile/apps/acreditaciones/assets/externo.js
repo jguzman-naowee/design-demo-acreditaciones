@@ -131,7 +131,7 @@
     sembrarPara('Camilo Duarte Ibáñez', f3, [['Wilson', 'Barrera Núñez', '1030402201', 'Manual'], ['Yeimy Paola', 'Cortés León', '1030402202', 'Enlace'], ['Edwin', 'Montoya Parra', '1030402203', 'Manual'], ['Karen Julieth', 'Sosa Rey', '1030402204', 'Enlace']], ['E', 'P', 'E', 'R']);
     camilo2();
   };
-  window.ACRED_EXTERNO = { sembrar, sembrarOtros, tiposDemo, enlacesDe: (n) => enlacesDe(n), urlEnlace, motivoEnl, abrirDe: (nombre, id) => { window.__EXT_OWNER__ = nombre; window.__EXT_OPEN__ = id || null; history.pushState(null, '', location.pathname + location.search + '#/registros'); window.dispatchEvent(new PopStateEvent('popstate')); } };
+  window.ACRED_EXTERNO = { sembrar, sembrarOtros, tiposDemo, nRegistros: (n, code) => { const x = cupos(n).tipos.find((y) => y.code === code); return x ? x.n : 0; }, enlacesDe: (n) => enlacesDe(n), urlEnlace, motivoEnl, abrirDe: (nombre, id) => { window.__EXT_OWNER__ = nombre; window.__EXT_OPEN__ = id || null; history.pushState(null, '', location.pathname + location.search + '#/registros'); window.dispatchEvent(new PopStateEvent('popstate')); } };
 
   // ── Estado de la vista ─────────────────────────────────────────────────────
   const S = { tab: 'POR_REVISAR', fe: '', pv: true, nt: {}, q: '', pag: 1, sel: {}, det: '', dsel: '', dtab: 'doc', dr: {}, dsl: {}, zoom: 100, aviso: '' };
@@ -286,14 +286,15 @@
     const d = lee(), r = crearRegistro(d, m.f, 'Manual', m.resp, m.arch); r.usuario = dueno(); r.tipo = m.tipo; guarda(d); if (window.ACRED_AVISOS) { const tp = cupos().tipos.find((x) => x.code === m.tipo); if (tp && tp.lleno && m.multi && !cupos().lleno) window.ACRED_AVISOS.agrega('Completaste el cupo de ' + tp.nombre, 'Ya no puedes registrar más de ese tipo; los demás siguen disponibles.'); window.ACRED_AVISOS.agrega('Registraste a ' + r.nombre, 'Quedó «Por revisar»: revisa sus documentos y mándalo a acreditar.'); if (cupos().lleno) window.ACRED_AVISOS.agrega('Completaste tus cupos', 'Ya no puedes registrar a más personas ni recibir registros por enlace.'); } cerrar(); S.tab = tabDe(estadoDe(r)); S.fe = ''; S.sel = {}; dibuja();
     exito('Registro creado', `${esc(r.nombre)} quedó registrada${r.docs.length ? ' y sus documentos están <b>por revisar</b>' : ''}.`);
   };
-  const SVG_ABRIR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
-  const filaEnl = (x, i) => `<div class="ish-ext-enl"><div class="ish-ext-enl__cab"><b>${esc(x.fo ? x.fo.nombre : x.tp.nombre)}</b><small>${esc(x.tp.nombre)}</small></div>` + (x.e && !x.lleno
-    ? `<div class="ish-ext-url"><input type="text" readonly value="${esc(urlEnlace(x.e))}" data-url data-key="url-${i}" aria-label="Enlace de ${esc(x.fo.nombre)}"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="large"><button type="button" class="nwt-icon-button__content" aria-label="Copiar enlace de ${esc(x.fo.nombre)}" title="Copiar enlace" data-copiar data-key="copiar-${i}"><div class="nwt-icon">${SVG_COPY}</div></button></span><span class="nwt-icon-button" nwt-variant="mute" nwt-size="large"><a class="nwt-icon-button__content" href="${esc(urlEnlace(x.e))}" target="_blank" rel="noopener" aria-label="Abrir enlace de ${esc(x.fo.nombre)}" title="Abrir enlace"><div class="nwt-icon">${SVG_ABRIR}</div></a></span></div>`
-    : `<p class="nwt-smalltext-font-regular ish-cert-sub">${esc(motivoEnl(x))}</p>`) + '</div>';
+  // Mismo diseño que los enlaces del perfil: una fila por formulario, con «Copiar» dentro del campo.
+  const filaEnl = (x, i) => { const ok = x.e && !x.lleno, nom = x.fo ? x.fo.nombre : x.tp.nombre;
+    return `<div class="ish-enl"><div class="ish-enl__cab"><b>${esc(nom)}</b><span class="ish-tipo-pill">${esc(x.tp.nombre)}</span><span class="ish-enl__est${ok ? '' : ' off'}">${ok ? 'Recibiendo registros' : esc(x.lleno ? 'Cupo completo' : x.est === 'INACTIVO' ? 'Inactivo' : x.est ? 'En borrador' : 'Sin formulario')}</span></div>` +
+      `<div class="ish-ext-url ish-enl__campo${ok ? '' : ' off'}"><span class="ish-enl__ic" aria-hidden="true">${SVG_LINK}</span><input type="text" readonly value="${ok ? esc(urlEnlace(x.e)) : esc(motivoEnl(x))}" ${ok ? `data-url data-key="url-${i}" ` : 'disabled '}aria-label="Enlace de ${esc(nom)}">` +
+      `<button type="button" class="nwt-button" nwt-variant="quiet" nwt-size="small" aria-label="Copiar enlace de ${esc(nom)}" data-copiar data-key="copiar-${i}"${ok ? '' : ' disabled'}><span class="nwt-button__content"><span class="nwt-icon">${SVG_COPY}</span><span data-lbl>Copiar</span></span></button></div></div>`; };
   const abrirEnlace = (btnEl, nuevos) => {
     opener = btnEl; const ls = enlacesDe(dueno(), nuevos); if (!ls.some((x) => x.fo)) return aviso('El gestor aún no te asignó un formulario.');
-    const vivos = ls.filter((x) => x.e && !x.lleno), vence = vivos.length ? Math.min(...vivos.map((x) => x.e.expira)) : 0, hrs = Math.max(1, Math.round((vence - Date.now()) / 3600000));
-    montar(modalBase(`<div class="ish-ext-enlace"><p class="ish-conf">Cada formulario tiene su propio enlace: quien lo abre se registra directo como ese tipo, sin iniciar sesión. Puedes enviarlo o publicarlo en una página web.</p>${ls.map(filaEnl).join('')}${vivos.length ? `<p class="nwt-smalltext-font-regular ish-cert-sub">Válidos hasta ${fechaCorta(vence)} (expiran en ${hrs} horas). Cada persona que lo use queda en "Por revisar".</p>` : ''}<p class="nwt-smalltext-font-regular ish-ext-copiado" role="status" aria-live="polite"></p></div>`,
+    const vivos = ls.filter((x) => x.e && !x.lleno);
+    montar(modalBase(`<div class="ish-ext-enlace"><p class="ish-enl__desc">Estos son los enlaces de tus formularios. Cópialos y compártelos para empezar a recibir registros.</p>${ls.map(filaEnl).join('')}<p class="nwt-smalltext-font-regular ish-ext-copiado" role="status" aria-live="polite"></p></div>`,
       btn('quiet', 'data-nuevo-enlace data-key="nuevoenl"', 'Generar enlaces nuevos') + btn('loud', 'data-cerrar data-key="cerrarenl"', 'Listo', 'large'), ls.length > 1 ? 'Enlaces de registro' : 'Enlace de registro', true), vivos.length ? 'copiar-' + ls.indexOf(vivos[0]) : 'cerrarenl');
   };
   const mandar = (ids) => {
@@ -364,7 +365,7 @@
       if ((b = q('[data-confirma-mandar]'))) return confirmaMandar(b);
       if ((b = q('[data-confirma-eliminar]'))) return confirmaEliminar(b);
       if ((b = q('[data-confirma-rev]'))) return confirmaRev(b);
-      if ((b = q('[data-copiar]'))) { const u = b.closest('.ish-ext-url').querySelector('[data-url]'); u.select(); try { navigator.clipboard.writeText(u.value); } catch (x) {} b.querySelector('.nwt-icon').innerHTML = CHK; b.title = '¡Enlace copiado!'; const nt = modalEl.querySelector('.ish-ext-copiado'); if (nt) nt.textContent = '¡Enlace copiado!'; return; }
+      if ((b = q('[data-copiar]'))) { const u = b.closest('.ish-ext-url').querySelector('[data-url]'); u.select(); try { navigator.clipboard.writeText(u.value); } catch (x) {} b.querySelector('.nwt-icon').innerHTML = CHK; const lb = b.querySelector('[data-lbl]'); if (lb) lb.textContent = 'Copiado'; b.title = '¡Enlace copiado!'; const nt = modalEl.querySelector('.ish-ext-copiado'); if (nt) nt.textContent = '¡Enlace copiado!'; return; }
       if (q('[data-nuevo-enlace]')) { cerrar(); return abrirEnlace(document.activeElement, true); }
       return;
     }

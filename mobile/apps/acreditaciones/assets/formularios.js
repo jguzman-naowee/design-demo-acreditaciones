@@ -73,10 +73,11 @@
   const filtrados = () => { const q = sinTildes(S.q.trim()); return lista().filter((f) => (S.estado === 'todos' || S.estado === estadoDe(f).toLowerCase()) && (!q || sinTildes(f.nombre).includes(q))); };
   const filaHTML = (f) => {
     const act = f.activo !== false, est = estadoDe(f), [et, eth] = ESTADO_F[est], ab = S.menu === f.id, ICO = UI().ICO;
-    return `<tr class="nwt-datatable__record"><td class="nwt-datatable__cell nwt-width-xs-35"><span class="nwt-text-font-medium">${esc(f.nombre)}</span></td>` +
-      `<td class="nwt-datatable__cell nwt-width-xs-15"><span>${(f.preguntas || []).length}</span></td>` +
+    return `<tr class="nwt-datatable__record"><td class="nwt-datatable__cell nwt-width-xs-30"><span class="nwt-text-font-medium">${esc(f.nombre)}</span></td>` +
+      `<td class="nwt-datatable__cell nwt-width-xs-10"><span>${(f.preguntas || []).length}</span></td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-20"><div class="ish-cel"><span>${esc(fecha(f.modificado || f.creado))}</span><small class="ish-sub">${esc(f.modificadoPor || 'Danna Arrieta')}</small></div></td>` +
-      `<td class="nwt-datatable__cell nwt-width-xs-15 ish-c"><div class="ish-cel"><span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${eth}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${et}</div></div></span>${act && !vinculado(f.id) ? '<small class="ish-sub">Sin operador externo</small>' : ''}</div></td>` +
+      `<td class="nwt-datatable__cell nwt-width-xs-15 ish-c"><div class="ish-cel"><span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${eth}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${et}</div></div></span></div></td>` +
+      `<td class="nwt-datatable__cell nwt-width-xs-15">${act && !vinculado(f.id) ? '<span class="ish-sinop"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Sin asignar</span>' : ''}</td>` +
       `<td class="nwt-datatable__cell nwt-datatable__cell--actions nwt-align-right ish-acc"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" aria-label="Acciones de ${esc(f.nombre)}" aria-haspopup="menu" aria-expanded="${ab}" data-menu="${esc(f.id)}" data-key="m-${esc(f.id)}"><div class="nwt-icon"><i class="naotech-icon-overflow-menu-vertical"></i></div></button></span>` +
       (ab ? `<div class="ish-menu" role="menu"><button type="button" role="menuitem" data-editar="${esc(f.id)}" data-key="ed-${esc(f.id)}">${ICO.editar}<span>Editar</span></button>` +
         `<button type="button" role="menuitem" data-duplicar="${esc(f.id)}">${ICO_COPIA}<span>Duplicar</span></button>` +
@@ -93,7 +94,7 @@
     const TAM = UI().TAM, todos = filtrados(), pags = Math.max(1, Math.ceil(todos.length / TAM)); if (S.pag > pags) S.pag = pags;
     const l = todos.slice((S.pag - 1) * TAM, S.pag * TAM);
     const cuerpo = l.length
-      ? `<div class="nwt-datatable"><div class="nwt-datatable__table"><table><thead class="nwt-datatable__head"><tr class="nwt-datatable__header"><th class="nwt-datatable__title nwt-width-xs-35">Nombre del formulario</th><th class="nwt-datatable__title nwt-width-xs-15">Preguntas</th><th class="nwt-datatable__title nwt-width-xs-20">Última modificación</th><th class="nwt-datatable__title nwt-width-xs-15 ish-c">Estado</th><th class="nwt-datatable__title nwt-width-xs-15"></th></tr></thead>` +
+      ? `<div class="nwt-datatable"><div class="nwt-datatable__table"><table><thead class="nwt-datatable__head"><tr class="nwt-datatable__header"><th class="nwt-datatable__title nwt-width-xs-30">Nombre del formulario</th><th class="nwt-datatable__title nwt-width-xs-10">Preguntas</th><th class="nwt-datatable__title nwt-width-xs-20">Última modificación</th><th class="nwt-datatable__title nwt-width-xs-15 ish-c">Estado</th><th class="nwt-datatable__title nwt-width-xs-15" aria-label="Operador"></th><th class="nwt-datatable__title nwt-width-xs-10"></th></tr></thead>` +
         `<tbody class="nwt-datatable__body">${l.map(filaHTML).join('')}</tbody></table></div></div>${UI().paginador(S.pag, pags)}`
       : UI().vacioHTML(!!(S.q || S.estado !== 'todos'), 'Aún no hay formularios. Crea el primero.', 'Ningún formulario coincide con la búsqueda.');
     cont.innerHTML =
@@ -258,7 +259,7 @@
   const guardarEditor = () => {
     const m = S.modal, f = m.f, edita = m.modo === 'editar', nombre = f.nombre.trim();
     const l = lista(), datos = { nombre, descripcion: (f.descripcion || '').trim(), preguntas: f.preguntas.map((q) => ({ ...q, texto: q.texto.trim(), opciones: q.opciones.map((o) => o.trim()).filter(Boolean), mb: Math.max(1, +q.mb || 5) })), modificado: hoy(), modificadoPor: persona() };
-    if (edita) Object.assign(l.find((x) => x.id === m.id), datos); else l.push({ id: 'f' + Date.now(), activo: true, publicado: false, creado: hoy(), ...datos });
+    if (edita) Object.assign(l.find((x) => x.id === m.id), datos); else l.push({ id: 'f' + Date.now(), activo: true, publicado: true, creado: hoy(), ...datos }); // nace en borrador porque no tiene operador; pasa a publicado solo al asignarse a uno
     if (!guardaLista(l)) return toast(false, 'No se pudo guardar', 'El formulario no se guardó. Inténtalo de nuevo.');
     volver(); toast(true, edita ? 'Cambios guardados' : 'Formulario creado', edita ? `«${nombre}» se actualizó.` : `«${nombre}» queda en borrador: asígnalo a un operador externo y publícalo.`);
   };

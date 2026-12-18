@@ -130,7 +130,7 @@
       "para": "que cada operador externo registre a su gente con las preguntas y los documentos que le corresponden a cada tipo",
       "criterios": [
         "El catálogo muestra el número de preguntas, la última modificación (con quién) y el estado: Borrador, Publicado o Inactivo. Los que no están inactivos se ofrecen al crear un operador externo (el borrador lo dice).",
-        "Al crearlo queda en borrador. Para publicarlo debe estar asignado a un operador externo que reciba sus registros; si no lo está, una alerta lo avisa y sigue en borrador. Si pierde a su operador, vuelve a borrador.",
+        "Al crearlo se guarda como borrador y sigue así hasta que se asigna a un operador externo que reciba sus registros; en ese momento se publica solo y recibe su enlace. Si se intenta publicar sin operador, una alerta lo avisa y sigue en borrador. Si pierde a su operador, vuelve a borrador.",
         "«Nuevo formulario» abre una vista de página: constructor a la izquierda y vista previa en vivo a la derecha.",
         "Hay tres tipos de pregunta: respuesta abierta, selector y archivo; cada una obligatoria u opcional, con subtítulo, reordenable y colapsable.",
         "Un archivo puede ser libre o un documento preestablecido (foto tipo documento, documento de identidad, certificado médico, carta o aval).",
@@ -189,7 +189,8 @@
         "Arriba va quién es: rol, tipo de acreditado, estado, evento, vigencia y correo.",
         "«Perfil» junta datos, acceso y permisos; un solo «Editar» los vuelve campos y casillas, y cancelar no guarda nada.",
         "Un operador externo muestra además sus «Registros» con conteos y filtros, y el detalle de documentos.",
-        "El perfil de un operador externo muestra sus «Enlaces de registro», uno por formulario publicado, para copiarlos; el formulario que está en borrador, inactivo o con el cupo lleno dice por qué no da enlace.",
+        "El perfil de un operador externo muestra sus «Enlaces de registro»: una fila por formulario con su tipo, su estado y el enlace con «Copiar» dentro del campo; el formulario en borrador, inactivo o con el cupo lleno deja el campo gris y dice por qué no da enlace.",
+        "Al editar, solo el gestor puede cambiar el cupo de cada tipo, agregar otro tipo con su formulario (sin repetir tipo ni formulario) y quitar un tipo únicamente si aún no tiene registros; el tipo y el formulario de las filas existentes no se editan. Al guardar, el tipo nuevo recibe su enlace si su formulario está publicado.",
         "En «Otras cosas», el historial paginado: qué hizo, cuándo y quién. Se inactiva o activa desde ahí.",
         "Un gestor u operador no tiene pestaña de equipo: solo «Perfil» e «Historial»."
       ],
@@ -578,7 +579,7 @@
       "para": "mandar a acreditar solo a quien tiene todo en regla",
       "criterios": [
         "Si no hay registros, puede registrar a mano o compartir un enlace para que se registren ellos mismos.",
-        "«Enlaces de registro» lista un enlace por formulario, con «Copiar» y «Abrir»; abre ese formulario sin iniciar sesión y vence a las 72 horas. Un formulario en borrador o inactivo no da enlace.",
+        "«Enlaces de registro» lista una fila por formulario con su tipo, su estado y el enlace con «Copiar» dentro del campo; abre ese formulario sin iniciar sesión. La vigencia se define con desarrollo y la demo no muestra fechas de vencimiento. Un formulario en borrador o inactivo no da enlace.",
         "El gestor ve y copia los mismos enlaces en el perfil del operador (Usuarios), por ejemplo para publicarlos en una página web.",
         "El resumen cuenta los registros por revisar, listos para acreditar, rechazados y enviados.",
         "El detalle muestra los documentos con su estado, la previsualización con zoom, aprobar o rechazar y el historial.",

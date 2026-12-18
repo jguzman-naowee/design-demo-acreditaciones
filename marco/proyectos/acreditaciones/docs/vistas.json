@@ -272,7 +272,7 @@
       ],
       "acciones": [
         "Registrar acreditado (con varios tipos, desplegable «Tipo de persona»; doble clic llena un ejemplo)",
-        "Enlaces de registro: uno por formulario, con copiar y abrir; «Generar enlaces nuevos»",
+        "Enlaces de registro: título centrado, una descripción corta y una fila por formulario (tipo, estado y enlace con «Copiar» dentro del campo); «Generar enlaces nuevos»",
         "Eliminar registro (libera el cupo de su tipo)",
         "Abrir el detalle"
       ],
@@ -301,7 +301,7 @@
       "contiene": [
         "Lista de usuarios con rol y estado",
         "Modal de creación en pasos: datos, evento y permisos, acreditación",
-        "Operador externo: card «Tipos que puede registrar», con tipo, cupo y formulario por fila",
+        "Operador externo: card «Tipos que puede registrar», con tipo, cupo y formulario por fila; al editar, «+ Agregar tipo» y ✕ para quitar un tipo sin registros",
         "Punto rojo junto al nombre del gestor si le falta la foto"
       ],
       "acciones": [
@@ -334,7 +334,7 @@
         "Encabezado con nombre, rol, tipo de acreditado y estado",
         "Menú: Perfil, Para acreditarse › Foto, Otras cosas › Historial",
         "Sección «Foto» con el campo de foto",
-        "Operador externo: card «Enlaces de registro», uno por formulario"
+        "Operador externo: card «Enlaces de registro», una fila por formulario con «Copiar» dentro del campo; el tipo nuevo guardado recibe su enlace"
       ],
       "acciones": [
         "Cargar mi foto (solo en mi propio perfil)",
@@ -467,12 +467,12 @@
       "pantalla": "formularios",
       "para": "Arma los formularios que usan los operadores externos para registrar a su gente.",
       "contiene": [
-        "Catálogo con número de preguntas, última modificación y estado: Borrador, Publicado o Inactivo («Sin operador externo» si no tiene uno)",
+        "Catálogo con número de preguntas, última modificación y estado: Borrador, Publicado o Inactivo; una columna sin título muestra «⚠ Sin asignar» si el formulario activo no tiene operador",
         "Filtro por estado",
         "Constructor de preguntas con vista previa en vivo"
       ],
       "acciones": [
-        "Nuevo formulario (nace en borrador)",
+        "Nuevo formulario (se guarda como borrador y se publica solo cuando se asigna a un operador externo)",
         "Agregar pregunta (abierta, selector o archivo)",
         "Validar con IA por documento",
         "Publicar o pasar a borrador",
