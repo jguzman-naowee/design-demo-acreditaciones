@@ -789,6 +789,212 @@
           "HU-AC-19"
         ],
         "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-060",
+        "tipo": "nuevo",
+        "texto": "Vigencia del enlace por formulario: selector «¿El enlace expira?» y, si expira, fecha de activación y de cierre; el enlace dice «Abre el…», «Recibiendo hasta el…» o «Cerrado el…», y la página de registro avisa si aún no abre o ya cerró; ya no se aplica el vencimiento fijo de 72 horas",
+        "ambito": "demo",
+        "donde": "Formularios de registro · Enlaces de registro · registro.html",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-061",
+        "tipo": "ajuste",
+        "texto": "Formularios: se quita «Publicar» / «Pasar a borrador» (se publican solos al asignarse a un operador); se inactivan a mano o al vencer su vigencia; la tabla del catálogo muestra la columna «Vigencia» con las fechas; documentado en md, historias, flujos, datos y vistas",
+        "ambito": "demo",
+        "donde": "Formularios de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-062",
+        "tipo": "nuevo",
+        "texto": "Pregunta predeterminada «Departamento y municipio» en el editor de formularios: trae los 32 departamentos y Bogotá con sus 1.122 municipios (DIVIPOLA); funciona en el enlace público y en «Registrar acreditado»; el listado de Colombia de los formularios de ejemplo también queda completo",
+        "ambito": "demo",
+        "donde": "Formularios de registro · registro.html · Registrar acreditado",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-063",
+        "tipo": "ajuste",
+        "texto": "Tabla de formularios: columnas de ancho fijo con ancho mínimo (en pantallas chicas se desplaza dentro de la tarjeta, sin cortar palabras) y acciones siempre visibles a la derecha",
+        "ambito": "demo",
+        "donde": "Formularios de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-064",
+        "tipo": "ajuste",
+        "texto": "Vigencia del enlace: se configura en el modal de confirmación al guardar el formulario (no en el editor), con avisos si faltan las fechas; documentado en md, historias, flujos, datos y vistas",
+        "ambito": "demo",
+        "donde": "Formularios de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-065",
+        "tipo": "ajuste",
+        "texto": "Modales de confirmación de formularios con componentes del SDK (nwt-confirmation-modal: ícono, título y mensaje) y sin la frase sobre «aún no abre / ya cerró» en la vigencia",
+        "ambito": "demo",
+        "donde": "Formularios de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-066",
+        "tipo": "ajuste",
+        "texto": "«Departamento y municipio» deja de ser una ficha aparte: se elige dentro de la pregunta Selector, en «Lista de opciones» (Opciones que yo defino / Departamento y municipio de Colombia), como el documento en Archivo; documentado",
+        "ambito": "demo",
+        "donde": "Formularios de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-067",
+        "tipo": "ajuste",
+        "texto": "Modales de confirmación de formularios: ícono informativo del SDK (info) y sin parpadeo al elegir en el desplegable de vigencia (solo se redibuja el bloque de vigencia, no todo el modal)",
+        "ambito": "demo",
+        "donde": "Formularios de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-068",
+        "tipo": "ajuste",
+        "texto": "Inactivar un formulario pide confirmación en un pop-up de alerta («¿Seguro que quieres inactivar…?», ícono de precaución del SDK y botón en tema negativo); activar sigue siendo directo",
+        "ambito": "demo",
+        "donde": "Formularios de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-069",
+        "tipo": "ajuste",
+        "texto": "Modal de guardar formulario sin ícono y sin la línea sobre «Vigencia del enlace»",
+        "ambito": "demo",
+        "donde": "Formularios de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-070",
+        "tipo": "ajuste",
+        "texto": "Vista del operador (y su perfil): cada enlace muestra la vigencia del formulario, «Vigencia: del dd/mm/aaaa al dd/mm/aaaa» o «sin vencimiento»",
+        "ambito": "demo",
+        "donde": "Enlaces de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-071",
+        "tipo": "ajuste",
+        "texto": "Registros del operador: la card «Cupos de registro» muestra, bajo la barra de cada tipo, la vigencia de su formulario (además de en «Enlaces de registro»)",
+        "ambito": "demo",
+        "donde": "Registros del operador",
+        "hu": [
+          "HU-AC-29"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-072",
+        "tipo": "ajuste",
+        "texto": "Registros del operador: la columna «Cupos de registro» queda angosta (280–360 px) en la tarjeta de resumen, en lugar de ocupar casi la mitad",
+        "ambito": "demo",
+        "donde": "Registros del operador",
+        "hu": [
+          "HU-AC-29"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-073",
+        "tipo": "ajuste",
+        "texto": "Registros del operador: la tarjeta de resumen es menos alta; los tipos de «Cupos de registro» van lado a lado y la vigencia en una línea corta («01/12/2026 – 31/01/2027»)",
+        "ambito": "demo",
+        "donde": "Registros del operador",
+        "hu": [
+          "HU-AC-29"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-074",
+        "tipo": "ajuste",
+        "texto": "Enlace de registro continuo: si el operador se inactiva el formulario vuelve a borrador y su enlace se ve caído; al asignarlo a otro operador este hereda el MISMO enlace (mismo código). Los registros ya recibidos se quedan con el operador anterior y los nuevos van al nuevo",
+        "ambito": "demo",
+        "donde": "Formularios y Enlaces de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-075",
+        "tipo": "ajuste",
+        "texto": "Tabla de formularios: las etiquetas de estado se ajustan al texto (ya no ocupan todo el ancho de la columna) y el encabezado «Estado» queda alineado con ellas",
+        "ambito": "demo",
+        "donde": "Formularios de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-076",
+        "tipo": "ajuste",
+        "texto": "El operador externo ya no genera enlaces (se quita «Generar enlaces nuevos»): solo copia y comparte. Los enlaces los crea el sistema al asignar el formulario y los mantiene el gestor: al editar y guardar un formulario, su enlace (mismo código) muestra la versión nueva",
+        "ambito": "demo",
+        "donde": "Enlaces de registro y Formularios de registro",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-077",
+        "tipo": "ajuste",
+        "texto": "Pop-ups de confirmación unificados con el patrón del SDK (NwtModal, como «Eliminar registro»): título y X arriba, cuerpo y pie a la derecha con Cancelar y el botón principal, sin ícono ni línea sombreada. Aplica a guardar/crear, duplicar e inactivar formulario y a las confirmaciones de Usuarios",
+        "ambito": "demo",
+        "donde": "Formularios de registro y Usuarios",
+        "hu": [
+          "HU-AC-19"
+        ],
+        "fecha": "2026-12-18"
+      },
+      {
+        "id": "CH-078",
+        "tipo": "ajuste",
+        "texto": "Menú lateral fijo: ya no se va con el scroll de la página. Causa: el body del SDK es position:absolute con alto igual a la ventana; en el marco de la demo el body crece con el contenido",
+        "ambito": "demo",
+        "donde": "Marco de la demo (menú lateral)",
+        "fecha": "2026-12-18"
       }
     ],
     "versiones": [

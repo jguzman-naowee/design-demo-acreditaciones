@@ -49,6 +49,7 @@ h1{margin:0 0 6px;font-size:28px;font-weight:700}
 .f input:disabled,.f select:disabled{background:var(--naotech-app-color-100);color:var(--naotech-app-color-500);border-color:#d9dce8;cursor:not-allowed}
 .f input:focus,.f select:focus{outline:2px solid var(--a);outline-offset:0;border-color:var(--a)}
 .f small{color:var(--t3);font-size:12px}
+.dm{display:flex;flex-direction:column;gap:6px;grid-column:1/-1}.dm__l{font-size:13px;color:var(--t2)}.dm__l i{color:var(--a);font-style:normal}.dm small{color:var(--t3);font-size:12px}.dm__g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.dm__e{color:var(--bad);font-size:12px}
 .f.bad input,.f.bad select{border-color:var(--bad)}.f .e{display:none;color:var(--bad);font-size:12px}.f.bad .e{display:block}
 table{width:100%;border-collapse:separate;border-spacing:0}
 th{background:var(--g);text-align:left;font-size:14px;font-weight:600;color:var(--t2);padding:14px 12px}
@@ -115,7 +116,7 @@ main>*,.fin{animation:dentro .35s ease-out both}
 <header class="top"><img src="assets/logos/naowee.svg" alt="Naowee"><div class="top__m" id="meta"></div></header>
 <div id="app"></div>
 <script>window.__BASE__=location.pathname.replace(/\/registro\.html$/,'').replace(/\/$/,'');</script>
-<script src="assets/colombia.js?v=27a2f06f"></script>
+<script src="assets/colombia.js?v=ab58747c"></script>
 <script>
 (function () {
   var KEY = 'naowee.acreditaciones.externo.v1', app = document.getElementById('app'), meta = document.getElementById('meta');
@@ -149,7 +150,7 @@ main>*,.fin{animation:dentro .35s ease-out both}
   function disponible() {
     var fs = null, us = null; try { fs = JSON.parse(localStorage.getItem('naowee.acreditaciones.formularios') || 'null'); us = (JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null') || {}).usuarios; } catch (er) {}
     var fo = (fs || []).filter(function (x) { return x.id === e.formId; })[0], u = (us || []).filter(function (x) { return x.nombre === e.por; })[0];
-    if (fo && (fo.activo === false || fo.publicado === false)) return false;
+    if (fo && fo.activo === false) return false;
     return !us || (!!u && u.activo !== false && formsDe(u).indexOf(e.formId) >= 0);
   }
   if (!disponible()) return fin(true, 'El formulario no está disponible', 'Este formulario no está recibiendo registros en este momento.');
@@ -167,7 +168,15 @@ main>*,.fin{animation:dentro .35s ease-out both}
   function sinCupos() { try { return estadoTipos().every(function (x) { return x.lleno; }); } catch (er) { return false; } }
   if (sinCupos()) return fin(true, 'El formulario no está disponible', 'El formulario ya no está disponible para más registros.');
   if (e.expira < Date.now()) return fin(true, 'Este enlace ya venció', 'Pídele uno nuevo a quien te lo envió.');
+  // Vigencia del formulario: si expira, solo recibe registros entre la fecha de activación y la de cierre (inclusive).
+  var vig = (function () { var fs = null; try { fs = JSON.parse(localStorage.getItem('naowee.acreditaciones.formularios') || 'null'); } catch (er) {} var fo = (fs || []).filter(function (x) { return x.id === e.formId; })[0]; return fo && fo.vigencia && fo.vigencia.expira ? fo.vigencia : null; })();
+  function dmy(s) { return s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4); }
+  if (vig) { var hoyS = new Date(); hoyS = hoyS.getFullYear() + '-' + p2(hoyS.getMonth() + 1) + '-' + p2(hoyS.getDate());
+    if (hoyS < vig.desde) return fin(true, 'Este formulario aún no abre', 'Podrás registrarte desde el ' + dmy(vig.desde) + '. Vuelve a abrir este enlace ese día.');
+    if (hoyS > vig.hasta) return fin(true, 'Este formulario ya cerró', 'El registro cerró el ' + dmy(vig.hasta) + '. Si necesitas registrarte, escribe a quien te envió el enlace.'); }
   var COL = window.ACRED_COL || {}; var f = null, ps = [], resp = {}, arch = {}, acepta = false, ver = false, tipoSel = null, datos = [], docs = [], subiendo = {};
+  var IC_CAL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>', IC_RELOJ = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  meta.innerHTML = vig ? '<span>' + IC_CAL + ' Disponible hasta ' + dmy(vig.hasta) + '</span>' : '';
   var num = String(Array.prototype.reduce.call(tok || '', function (a, c) { return (a * 31 + c.charCodeAt(0)) % 900; }, 7) + 100);
   // Carga el formulario del enlace y deja los datos en blanco.
   function usar(t) { tipoSel = t; f = t.form; ps = f.preguntas; resp = {}; arch = {}; subiendo = {}; acepta = false; ver = false; datos = ps.filter(function (q) { return q.tipo !== 'archivo'; }); docs = ps.filter(function (q) { return q.tipo === 'archivo'; }); }
@@ -183,8 +192,17 @@ main>*,.fin{animation:dentro .35s ease-out both}
   function sdkSel(id, texto, req, attrs, ph, ops, val, off, err, extra) {
     return '<div class="nwt-dropdown ish-sel' + (err ? ' bad' : '') + (extra || '') + '"><div class="nwt-input-box' + (off ? ' nwt-input-box--disabled' : '') + (err ? ' nwt-input-box--error' : '') + '"><div class="nwt-input-box__content"><label class="nwt-input-box__label" for="' + id + '">' + esc(texto) + (req ? '<span class="nwt-input-box__required">*</span>' : '') + '</label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select id="' + id + '" class="ish-sel__in" ' + attrs + (off ? ' disabled' : '') + '><option value=""' + (val === '' || val == null ? ' selected' : '') + ' disabled>' + esc(ph) + '</option>' + ops.map(function (o) { return '<option value="' + esc(o.v) + '"' + (o.off ? ' disabled' : '') + (String(val) === String(o.v) ? ' selected' : '') + '>' + esc(o.t) + '</option>'; }).join('') + '</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div><span class="e">' + esc(err || '') + '</span></div>';
   }
+  // Pregunta predeterminada «Departamento y municipio»: se guarda como «Departamento · Municipio»; el departamento elegido a medias queda en resp['d' + uid].
+  function campoDM(q, m) {
+    var a = String(resp[q.uid] || '').split(' · '), dep = a[0] || resp['d' + q.uid] || '', mun = a[1] || '', deps = Object.keys(COL), ops = (dep && COL[dep]) || [];
+    function mk(l) { return l.map(function (c) { return { v: c, t: c }; }); }
+    return '<div class="dm"><label class="dm__l">' + esc(q.texto) + (q.req ? ' <i>*</i>' : '') + '</label>' + (q.sub ? '<small>' + esc(q.sub) + '</small>' : '') +
+      '<div class="dm__g">' + sdkSel('q-' + q.uid + '-d', 'Departamento', q.req, 'data-dm="' + q.uid + '|d"', 'Seleccionar', mk(deps), dep, false, m && !dep) +
+      sdkSel('q-' + q.uid + '-m', 'Municipio o ciudad', q.req, 'data-dm="' + q.uid + '|m"', dep ? 'Seleccionar' : 'Primero elige el departamento', mk(ops), mun, !dep, m && !!dep) + '</div>' + (m ? '<span class="dm__e">' + esc(m) + '</span>' : '') + '</div>';
+  }
   function campo(q) {
     var m = ver && err(q), t = q.formato === 'numero' ? 'number' : q.formato === 'fecha' ? 'date' : 'text', v = resp[q.uid] || '';
+    if (q.geo === 'depmun') return campoDM(q, m);
     if (q.geo === 'pais') resp[q.uid] = 'Colombia';
     var dq0 = ps.filter(function (x) { return x.geo === 'depto'; })[0], dep = dq0 && resp[dq0.uid];
     if (q.geo === 'ciudad') return sdkSel('q-' + q.uid, q.texto, q.req, 'data-q="' + q.uid + '"', dep ? 'Seleccionar' : 'Primero elige el departamento', ((dep && COL[dep]) || []).map(function (c) { return { v: c, t: c }; }), v, !dep, m);
@@ -244,7 +262,8 @@ main>*,.fin{animation:dentro .35s ease-out both}
   app.addEventListener('input', function (ev) { var t = ev.target; if (t.matches('input[data-q]')) { resp[t.dataset.q] = t.value; var bb = app.querySelector('[data-enviar]'); if (bb) bb.disabled = !completo(); if (ver) { var m = t.closest('.f'); if (m) { var q = ps.filter(function (x) { return String(x.uid) === t.dataset.q; })[0], e1 = q && err(q); m.classList.toggle('bad', !!e1); var s = m.querySelector('.e'); if (s) s.textContent = e1 || ''; } } } });
   app.addEventListener('change', function (ev) {
     var t = ev.target;
-    if (t.matches('select[data-q]')) { resp[t.dataset.q] = t.value; var dq1 = ps.filter(function (x) { return x.geo === 'depto'; })[0]; if (dq1 && String(dq1.uid) === t.dataset.q) { var cq1 = ps.filter(function (x) { return x.geo === 'ciudad'; })[0]; if (cq1) delete resp[cq1.uid]; } pinta(null, 'dat'); }
+    if (t.matches('select[data-dm]')) { var pp = t.dataset.dm.split('|'), u0 = pp[0]; if (pp[1] === 'd') { resp['d' + u0] = t.value; delete resp[u0]; } else { var dp0 = resp['d' + u0] || String(resp[u0] || '').split(' · ')[0]; resp[u0] = dp0 + ' · ' + t.value; delete resp['d' + u0]; } pinta(null, 'dat'); }
+    else if (t.matches('select[data-q]')) { resp[t.dataset.q] = t.value; var dq1 = ps.filter(function (x) { return x.geo === 'depto'; })[0]; if (dq1 && String(dq1.uid) === t.dataset.q) { var cq1 = ps.filter(function (x) { return x.geo === 'ciudad'; })[0]; if (cq1) delete resp[cq1.uid]; } pinta(null, 'dat'); }
     else if (t.matches('[data-f]')) { var fl = t.files && t.files[0]; if (fl) { var uid = t.dataset.f; subiendo[uid] = fl.name; pinta(null, 'doc'); setTimeout(function () { var fl2 = app.querySelector('.prog .nwt-progress-bar__fill'); if (fl2) fl2.style.width = '100%'; }, 30); setTimeout(function () { if (!subiendo[uid]) return; arch[uid] = subiendo[uid]; delete subiendo[uid]; pinta(null, 'doc'); }, 1100); } }
     else if (t.matches('[data-acepta]')) { acepta = t.checked; pinta(null, 'bar'); }
   });

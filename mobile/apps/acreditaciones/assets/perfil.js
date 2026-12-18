@@ -16,7 +16,7 @@
   const hoy = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
   const fmt = (d) => (d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : '—');
   const leeU = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || { usuarios: [] }; } catch (e) { return { usuarios: [] }; } };
-  const guardaU = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} };
+  const guardaU = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}; try { window.ACRED_EXTERNO && window.ACRED_EXTERNO.traspasar(); } catch (e2) {} };
   const leeR = () => { try { return JSON.parse(localStorage.getItem('naowee.acreditaciones.externo.v1') || 'null') || { registros: [] }; } catch (e) { return { registros: [] }; } };
   const estadoReg = (r) => (r.enviado || !r.docs.length || r.docs.every((d) => d.estado === 'APROBADO') ? 'ENVIADO' : r.docs.some((d) => d.estado === 'RECHAZADO') ? 'RECHAZADO' : 'POR_REVISAR');
   const estadoU = (u) => (!u.activo ? 'Inactivo' : u.hasta && u.hasta < hoy() ? 'Vencido' : 'Activo');
@@ -153,10 +153,10 @@
       // Un enlace por formulario, el mismo que ve el operador: el gestor también lo copia, por ejemplo para publicarlo en una página web.
       const ex = window.ACRED_EXTERNO, ls = ex && ex.enlacesDe ? ex.enlacesDe(u.nombre) : [];
       if (ls.length) ps.push(`<div class="ish-pf-c ish-pf-c--full"><div class="nwt-card ish-reg-card" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content"><div class="ish-reg"><div class="ish-reg-top"><b class="ish-reg-tit">Enlaces de registro</b></div>` +
-        ls.map((x, i) => { const ok = x.e && !x.lleno, nom = x.fo ? x.fo.nombre : nombreTipo(x.tp.code);
-          return `<div class="ish-enl"><div class="ish-enl__cab"><b>${esc(nom)}</b><span class="ish-tipo-pill">${esc(nombreTipo(x.tp.code))}</span><span class="ish-enl__est${ok ? '' : ' off'}">${ok ? 'Recibiendo registros' : esc(x.lleno ? 'Cupo completo' : x.est === 'INACTIVO' ? 'Inactivo' : x.est ? 'En borrador' : 'Sin formulario')}</span></div>` +
+        ls.map((x, i) => { const { ok, txt } = ex.estEnl(x), nom = x.fo ? x.fo.nombre : nombreTipo(x.tp.code);
+          return `<div class="ish-enl"><div class="ish-enl__cab"><b>${esc(nom)}</b><span class="ish-tipo-pill">${esc(nombreTipo(x.tp.code))}</span><span class="ish-enl__est${ok ? '' : ' off'}">${esc(txt)}</span></div>` +
             `<div class="ish-ext-url ish-enl__campo${ok ? '' : ' off'}"><span class="ish-enl__ic" aria-hidden="true">${SVG.enlace}</span><input type="text" readonly value="${ok ? esc(ex.urlEnlace(x.e)) : esc(ex.motivoEnl(x))}" ${ok ? 'data-url ' : 'disabled '}aria-label="Enlace de ${esc(nom)}">` +
-            `<button type="button" class="nwt-button" nwt-variant="quiet" nwt-size="small" aria-label="Copiar enlace de ${esc(nom)}" data-pf-copiar data-key="pfc-${i}"${ok ? '' : ' disabled'}><span class="nwt-button__content"><span class="nwt-icon">${SVG.copiar}</span>Copiar</span></button></div></div>`; }).join('') + `</div></div></div></div></div>`);
+            `<button type="button" class="nwt-button" nwt-variant="quiet" nwt-size="small" aria-label="Copiar enlace de ${esc(nom)}" data-pf-copiar data-key="pfc-${i}"${ok ? '' : ' disabled'}><span class="nwt-button__content"><span class="nwt-icon">${SVG.copiar}</span>Copiar</span></button></div>${ex.vigEnl(x)}</div>`; }).join('') + `</div></div></div></div></div>`);
     }
     if (u.perfil === 'validador') ps.push(campo('Permisos que valida', esc(((u.perm && u.perm.valida) || []).map(nombrePerm).join(', '))));
     if (u.perfil === 'operador') ps.push(campo('Tipos que gestiona', esc(tipos.length ? tipos.join(', ') : 'Todos los tipos')));

@@ -416,7 +416,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "#ish-pantalla[data-id=\"formularios\"] .nwt-datatable",
-        "body": "El catálogo con el número de preguntas, la última modificación (con quién la hizo) y el estado: Borrador, Publicado o Inactivo. Solo uno publicado da enlace, y para publicarlo debe estar asignado a un operador externo; si no, una alerta lo avisa y sigue en borrador."
+        "body": "El catálogo con el número de preguntas, la última modificación (con quién la hizo) y el estado: Borrador, Publicado o Inactivo. Se publica solo al asignarse a un operador externo (no hay botón «Publicar»), y se inactiva a mano o al vencer su vigencia."
       },
       {
         "t": "click",

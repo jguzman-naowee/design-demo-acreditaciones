@@ -90,7 +90,7 @@
           "hu": [
             "HU-AC-19"
           ],
-          "d": "Editor con vista previa en vivo: preguntas abiertas, selectores y archivos; documentos preestablecidos con «Validar con IA» opcional. Cada formulario sirve a un tipo de persona: «Registro de voluntarios» pide los datos básicos y solo la foto del documento; «Registro de médicos» pide además especialidad, registro médico y la certificación laboral (PDF). Al crearlo, el formulario se guarda como borrador y sigue así hasta que se asigna a un operador externo; ahí se publica solo y recibe su enlace."
+          "d": "Editor con vista previa en vivo: preguntas abiertas, selectores y archivos; documentos preestablecidos con «Validar con IA» opcional. Cada formulario sirve a un tipo de persona: «Registro de voluntarios» pide los datos básicos y solo la foto del documento; «Registro de médicos» pide además especialidad, registro médico y la certificación laboral (PDF). Al crearlo, el formulario se guarda como borrador y sigue así hasta que se asigna a un operador externo; ahí se publica solo y recibe su enlace. Al darle «Guardar», el modal de confirmación trae «Vigencia del enlace»: ahí se elige si el enlace expira y, si expira, desde qué fecha recibe registros (activación) y hasta cuál (cierre); pasada la fecha de cierre el formulario se inactiva solo. No hay botón «Publicar»: la publicación es automática al asignarlo."
         },
         {
           "id": "a6",

@@ -6,7 +6,8 @@
   const H = window.ACRED_EU; if (!H) return;
   const { esc, sinTildes, ico, btn, th, td, tabla, buscador, alerta, modalBase, CHK, ahora, quien } = H;
   const KEY = 'naowee.acreditaciones.externo.v1';
-  const HORAS = 72;
+  // El enlace ya no vence por sí solo (10 años): la vigencia la define cada formulario (¿expira?, activación y cierre).
+  const HORAS = 87600;
   const ESTADOS = { POR_REVISAR: ['Por revisar', 'caution'], LISTO: ['Listo para acreditar', 'positive'], RECHAZADO: ['Rechazado', 'negative'], ENVIADO: ['Enviado a acreditar', 'informative'] };
   const DOCS = { PENDIENTE: ['En revisión', 'informative'], APROBADO: ['Aprobado', 'positive'], RECHAZADO: ['Rechazado', 'negative'] };
   const KPIS = [['POR_REVISAR', 'Por revisar'], ['RECHAZADO', 'Rechazados'], ['ENVIADO', 'Enviados a acreditar']];
@@ -69,17 +70,34 @@
   const urlEnlace = (e) => `${location.origin}${base()}/registro.html?t=${e.token}`;
   // Un enlace por formulario (pedido de Danna, PR #4): quien lo abre se registra directo como el tipo de ese formulario, sin elegir.
   // Solo se genera si el formulario está publicado; el gestor lo ve y lo copia desde el perfil del operador.
-  const enlacesDe = (n = dueno(), nuevos) => {
+  // Traspaso: el enlace es del formulario y del tipo, no de la persona. Si su operador se inactivó (o ya no tiene ese formulario) y otro operador
+  // recibe el formulario, hereda el MISMO enlace (mismo código). Los registros que ya entraron se quedan con quien los recibió; los nuevos van al nuevo operador.
+  const formsDeU = (u) => { if (u.nombre === 'Isa Pabon' && (!u.reg || u.demoV !== 3)) return ['f1', 'f4']; const ks = Object.keys(u.reg || {}); return ks.length ? ks.map((k) => u.reg[k].form) : [u.formulario || 'f1']; };
+  const sinOperador = (e) => { let us = null; try { us = (JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null') || {}).usuarios; } catch (x) {} if (!us) return false; const u = us.find((x) => x.nombre === e.por); return !u || u.activo === false || !formsDeU(u).includes(e.formId); };
+  const enlacesDe = (n = dueno()) => {
     const d = lee(); d.enlaces = d.enlaces || []; let cambio = false;
     const l = cupos(n).tipos.map((tp) => {
       const fo = formDe(tp.form), est = fo ? (window.ACRED_FORMS ? window.ACRED_FORMS.estado(fo.id) : 'PUBLICADO') : 'BORRADOR';
-      let e = !nuevos && d.enlaces.slice().reverse().find((x) => x.por === n && x.formId === tp.form && x.expira > Date.now() && (x.tipos || []).length === 1 && x.tipos[0].code === tp.code);
+      let e = d.enlaces.slice().reverse().find((x) => x.por === n && x.formId === tp.form && x.expira > Date.now() && (x.tipos || []).length === 1 && x.tipos[0].code === tp.code);
+      if (!e && fo && est === 'PUBLICADO') { const h = d.enlaces.slice().reverse().find((x) => x.por !== n && x.formId === tp.form && x.expira > Date.now() && (x.tipos || []).length === 1 && x.tipos[0].code === tp.code && sinOperador(x));
+        if (h) { const snap0 = { nombre: fo.nombre, descripcion: fo.descripcion || '', preguntas: fo.preguntas }; h.heredado = (h.heredado || []).concat([{ de: h.por, a: n, el: Date.now() }]); h.por = n; h.form = snap0; h.tipos[0].form = snap0; e = h; cambio = true; } }
       if (!e && fo && est === 'PUBLICADO') { const snap = { nombre: fo.nombre, descripcion: fo.descripcion || '', preguntas: fo.preguntas }; e = { token: Math.random().toString(36).slice(2, 10), creado: Date.now(), expira: Date.now() + HORAS * 3600000, formId: fo.id, form: snap, tipos: [{ code: tp.code, nombre: tp.nombre, formId: fo.id, form: snap }], por: n }; d.enlaces.push(e); cambio = true; }
-      return { tp, fo, est: est === 'PUBLICADO' ? '' : est, e: est === 'PUBLICADO' ? e : null, lleno: tp.lleno };
+      return { tp, fo, est: est === 'PUBLICADO' ? '' : est, e: est === 'PUBLICADO' ? e : null, lleno: tp.lleno, vig: fo && window.ACRED_FORMS && window.ACRED_FORMS.vigencia ? window.ACRED_FORMS.vigencia(fo.id) : null };
     });
     if (cambio) guarda(d); return l;
   };
-  const motivoEnl = (x) => (!x.fo ? 'Aún no tiene formulario asignado.' : x.est === 'INACTIVO' ? 'Inactivo: el gestor lo retiró del catálogo.' : x.est ? 'En borrador: el gestor aún no lo publica.' : 'Cupo lleno: este enlace ya no recibe registros.');
+  const MES3 = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const diaCorto = (d) => `${+d.slice(8, 10)} ${MES3[+d.slice(5, 7) - 1]}`;
+  // Estado de un enlace: si se puede copiar y qué dice la fila. Un enlace que aún no abre se copia (para compartirlo antes); uno cerrado, no.
+  const estEnl = (x) => { const v = x.vig || {}, f = v.fase || 'SIN';
+    const ok = !!x.e && !x.lleno && f !== 'CERRADO';
+    const txt = ok ? (f === 'PENDIENTE' ? 'Abre el ' + diaCorto(v.desde) : f === 'ABIERTO' ? 'Recibiendo hasta el ' + diaCorto(v.hasta) : 'Recibiendo registros') : x.lleno ? 'Cupo completo' : x.fo && f === 'CERRADO' ? 'Cerrado el ' + diaCorto(v.hasta) : x.est === 'INACTIVO' ? 'Inactivo' : x.est ? 'En borrador' : 'Sin formulario';
+    return { ok, txt }; };
+  // Vigencia del formulario tal como la definió el gestor: «Del 20/12/2026 al 31/12/2026» o «Sin vencimiento». Sin formulario asignado no hay línea.
+  const fechaLarga = (d) => `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
+  const vigEnl = (x) => { if (!x.fo) return ''; const v = x.vig || {}; return `<small class="ish-enl__vig"><b>Vigencia:</b> ${v.expira && v.desde && v.hasta ? `del ${fechaLarga(v.desde)} al ${fechaLarga(v.hasta)}` : 'sin vencimiento'}</small>`; };
+  const motivoEnl = (x) => (!x.fo ? 'Aún no tiene formulario asignado.' : x.vig && x.vig.fase === 'CERRADO' ? 'Cerrado: este formulario ya no recibe registros.' : x.est === 'INACTIVO' ? 'Inactivo: el gestor lo retiró del catálogo.' : x.est ? 'En borrador: el gestor aún no lo publica.' : 'Cupo lleno: este enlace ya no recibe registros.');
+  const DM_EJ = ['Antioquia · Medellín', 'Valle del Cauca · Santiago de Cali', 'Atlántico · Barranquilla', 'Santander · Bucaramanga', 'Bogotá D.C. · Bogotá'];
   const crearRegistro = (d, f, via, resp, archivosSub) => {
     const ps = preguntasDe(f), dq = docQ(ps), tq = tipoDocQ(ps);
     d.seq++; const r = { id: 'r' + d.seq, nombre: nombresQ(ps).map((q) => String(resp[q.uid] || '').trim()).filter(Boolean).join(' ') || 'Sin nombre', doc: String((dq && resp[dq.uid]) || '').trim(), tipoDoc: (tq && resp[tq.uid]) || 'CC', via, formId: f.id, creado: ahora(), resp, enviado: false,
@@ -96,7 +114,7 @@
       const resp = {}, pn = n.split(' '), pa = a.split(' ');
       nms.forEach((q) => { const t = q.texto.toLowerCase(); resp[q.uid] = /segundo nombre/.test(t) ? pn[1] || '' : /segundo apellido/.test(t) ? pa[1] || '' : /apellido/.test(t) ? pa[0] : /nombre/.test(t) ? pn[0] : n + ' ' + a; });
       if (dq) resp[dq.uid] = doc;
-      ps.forEach((q) => { if (q.tipo === 'selector' && q.opciones[0]) resp[q.uid] = /tipo de documento/i.test(q.texto) ? 'CC' : q.geo ? (q.geo === 'pais' ? 'Colombia' : q.opciones[0]) : q.opciones[i % q.opciones.length]; else if (q.tipo === 'abierta' && q.req && !resp[q.uid]) resp[q.uid] = q.geo === 'ciudad' ? 'Medellín' : q.formato === 'fecha' ? '2001-0' + (i + 1) + '-15' : q.formato === 'numero' ? String(300 + i) : q.texto; });
+      ps.forEach((q) => { if (q.geo === 'depmun') resp[q.uid] = DM_EJ[i % DM_EJ.length]; else if (q.tipo === 'selector' && q.opciones[0]) resp[q.uid] = /tipo de documento/i.test(q.texto) ? 'CC' : q.geo ? (q.geo === 'pais' ? 'Colombia' : q.opciones[0]) : q.opciones[i % q.opciones.length]; else if (q.tipo === 'abierta' && q.req && !resp[q.uid]) resp[q.uid] = q.geo === 'ciudad' ? 'Medellín' : q.formato === 'fecha' ? '2001-0' + (i + 1) + '-15' : q.formato === 'numero' ? String(300 + i) : q.texto; });
       const sub = {}; ar.forEach((q) => { sub[q.uid] = `${sinTildes(q.texto).replace(/\W+/g, '-')}-${i + 1}.${ext(q)}`; });
       const r = crearRegistro(d, f, via, resp, sub); r.usuario = usuario; if (tipoR !== undefined) r.tipo = tipoR;
       r.traza.forEach((t) => { if (t.quien === quien()) t.quien = via === 'Enlace' ? r.nombre : usuario; });
@@ -131,7 +149,10 @@
     sembrarPara('Camilo Duarte Ibáñez', f3, [['Wilson', 'Barrera Núñez', '1030402201', 'Manual'], ['Yeimy Paola', 'Cortés León', '1030402202', 'Enlace'], ['Edwin', 'Montoya Parra', '1030402203', 'Manual'], ['Karen Julieth', 'Sosa Rey', '1030402204', 'Enlace']], ['E', 'P', 'E', 'R']);
     camilo2();
   };
-  window.ACRED_EXTERNO = { sembrar, sembrarOtros, tiposDemo, nRegistros: (n, code) => { const x = cupos(n).tipos.find((y) => y.code === code); return x ? x.n : 0; }, enlacesDe: (n) => enlacesDe(n), urlEnlace, motivoEnl, abrirDe: (nombre, id) => { window.__EXT_OWNER__ = nombre; window.__EXT_OPEN__ = id || null; history.pushState(null, '', location.pathname + location.search + '#/registros'); window.dispatchEvent(new PopStateEvent('popstate')); } };
+  // El gestor edita un formulario → los enlaces de ese formulario muestran la versión nueva (mismo enlace, mismo código).
+  const actualizarEnlaces = (id) => { const f = formDe(id); if (!f) return; const d = lee(); let c = false; const snap = { nombre: f.nombre, descripcion: f.descripcion || '', preguntas: f.preguntas };
+    (d.enlaces || []).forEach((x) => { if (x.formId === id) { x.form = snap; (x.tipos || []).forEach((t) => { if (t.formId === id) t.form = snap; }); c = true; } }); if (c) guarda(d); };
+  window.ACRED_EXTERNO = { actualizarEnlaces, traspasar: () => { try { (((JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null') || {}).usuarios) || []).filter((u) => u.perfil === 'externo' && u.activo !== false).forEach((u) => enlacesDe(u.nombre)); } catch (x) {} }, sembrar, sembrarOtros, tiposDemo, nRegistros: (n, code) => { const x = cupos(n).tipos.find((y) => y.code === code); return x ? x.n : 0; }, enlacesDe: (n) => enlacesDe(n), urlEnlace, motivoEnl, estEnl, vigEnl, abrirDe: (nombre, id) => { window.__EXT_OWNER__ = nombre; window.__EXT_OPEN__ = id || null; history.pushState(null, '', location.pathname + location.search + '#/registros'); window.dispatchEvent(new PopStateEvent('popstate')); } };
 
   // ── Estado de la vista ─────────────────────────────────────────────────────
   const S = { tab: 'POR_REVISAR', fe: '', pv: true, nt: {}, q: '', pag: 1, sel: {}, det: '', dsel: '', dtab: 'doc', dr: {}, dsl: {}, zoom: 100, aviso: '' };
@@ -167,10 +188,12 @@
   // Cupos por tipo: una barra de progreso del SDK por cada tipo (cuántos lleva registrados y cuántos le quedan).
   const cuposCard = () => {
     const cs = cupos(); if (!cs.tipos.some((x) => x.max)) return '';
+    const ens = enlacesDe(dueno());
+    const vigDeTipo = (x) => { const l = ens.find((y) => y.fo && (x.code ? y.tp.code === x.code : true)); return l ? vigEnl(l).replace('ish-enl__vig', 'ish-cupo__vig').replace(/del (\S+) al (\S+)/, '$1 – $2') : ''; };
     return `<div class="ish-ext-cupos ish-cupos${cs.lleno ? ' lleno' : ''}" role="status" aria-label="Cupos de registro"><span class="ish-cupos__h">Cupos de registro</span><div class="ish-cupos__g">` +
       cs.tipos.map((x) => { const pct = x.max ? Math.min(100, Math.round((x.n / x.max) * 100)) : 0;
         return `<div class="ish-cupo${x.lleno ? ' lleno' : ''}"><div class="ish-cupo__t"><span>${esc(x.code || cs.tipos.length === 1 ? (x.code ? x.nombre : 'Cupos') : x.nombre)}</span><b>${x.max ? `${x.n} de ${x.max}` : `${x.n} · sin límite`}</b></div>` +
-          (x.max ? `<div class="nwt-progress-bar" nwt-size="medium" role="progressbar" aria-valuemin="0" aria-valuemax="${x.max}" aria-valuenow="${x.n}"><div class="nwt-progress-bar__track"><div class="nwt-progress-bar__fill" style="width:${pct}%"></div></div></div>` : '') + '</div>'; }).join('') + '</div></div>';
+          (x.max ? `<div class="nwt-progress-bar" nwt-size="medium" role="progressbar" aria-valuemin="0" aria-valuemax="${x.max}" aria-valuenow="${x.n}"><div class="nwt-progress-bar__track"><div class="nwt-progress-bar__fill" style="width:${pct}%"></div></div></div>` : '') + vigDeTipo(x) + '</div>'; }).join('') + '</div></div>';
   };
   // KPIs y cupos en una sola card: a la izquierda los conteos por estado y a la derecha las barras de cupos.
   const resumen = () => { const cc = cuposCard(); return cc ? `<div class="ish-ext-resumen">${kpis()}${cc}</div>` : kpis(); };
@@ -262,12 +285,20 @@
   const montar = (html, foco) => { const rep = !!modalEl, bd = rep && modalEl.querySelector('.nws-access-permission-modal__body'), sc = bd ? bd.scrollTop : 0; if (modalEl) modalEl.remove(); modalEl = document.createElement('div'); modalEl.id = 'ish-modal-externo'; if (rep) modalEl.className = 'ish-sin-anim'; modalEl.innerHTML = html; document.body.append(modalEl); if (rep) { const b2 = modalEl.querySelector('.nws-access-permission-modal__body'); if (b2) b2.scrollTop = sc; } const e = foco && modalEl.querySelector(`[data-key="${foco}"]`); (e || modalEl.querySelector('input,select,textarea,button')).focus(); };
   const cerrar = () => { if (modalEl) { modalEl.remove(); modalEl = null; } M = null; if (opener && document.contains(opener)) opener.focus(); };
   const exito = (titulo, texto, pie) => montar(modalBase(`<div class="ish-exito"><span class="ish-exito__i">${CHK}</span><h3>${esc(titulo)}</h3><p>${texto}</p></div>`, pie || btn('loud', 'data-cerrar', 'Cerrar', 'large'), ''));
-  const campoQ = (q) => `<div class="ish-ext-c">${campoQ0(q)}</div>`;
+  // Pregunta predeterminada «Departamento y municipio»: se guarda como «Departamento · Municipio»; el departamento elegido a medias queda en M.resp['d' + uid].
+  const dmSplit = (v) => { const a = String(v || '').split(' · '); return [a[0] || '', a[1] || '']; };
+  const campoDM = (q, v, er, req, sub) => {
+    const COL = window.ACRED_COL || {}, [d0, mun] = dmSplit(v), dep = d0 || M.resp['d' + q.uid] || '', ops = (dep && COL[dep]) || [];
+    const sel = (k, rot, ph, os, val, off) => `<div class="naotech-col--1"><div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box${off ? ' nwt-input-box--disabled' : ''}"><div class="nwt-input-box__content"><label class="nwt-input-box__label" for="q-${q.uid}-${k}">${rot}</label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select id="q-${q.uid}-${k}" class="ish-sel__in" data-dm="${q.uid}|${k}" data-key="q-${q.uid}-${k}"${off ? ' disabled' : ''}><option value=""${val ? '' : ' selected'} disabled>${ph}</option>${os.map((o) => `<option${val === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div></div>`;
+    return `<div class="ish-dm"><span class="nwt-text-font-medium">${esc(q.texto)}${req}</span>${sub}<div class="naotech-grid naotech-grid--2">${sel('d', 'Departamento', 'Seleccionar', Object.keys(COL), dep, false)}${sel('m', 'Municipio o ciudad', dep ? 'Seleccionar' : 'Primero elige el departamento', ops, mun, !dep)}</div>${er}</div>`;
+  };
+  const campoQ = (q) => `<div class="ish-ext-c${q.geo === 'depmun' ? ' ish-ext-c--w' : ''}">${campoQ0(q)}</div>`;
   const campoQ0 = (q) => {
     const COL = window.ACRED_COL || {};
     if (q.geo === 'pais') M.resp[q.uid] = 'Colombia';
     const v = M.resp[q.uid] || '', er = M.ver && M.err[q.uid] ? `<p class="ish-err" data-err>${esc(M.err[q.uid])}</p>` : '', req = q.req ? '<span class="nwt-input-box__required">*</span>' : '', sub = q.sub ? `<small class="nwt-smalltext-font-regular ish-cert-sub">${esc(q.sub)}</small>` : '';
     if (q.geo === 'pais') return `<div class="nwt-text-field"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label">${esc(q.texto)}${req}</label><div class="nwt-input-box__control"><input class="nwt-text-field__input" type="text" value="Colombia" disabled aria-disabled="true" data-key="q-${q.uid}"></div></div></div></div>`;
+    if (q.geo === 'depmun') return campoDM(q, v, er, req, sub);
     if (q.geo === 'ciudad') { const dq = preguntasDe(M.f).find((x) => x.geo === 'depto'), dep = dq && M.resp[dq.uid], ops = (dep && COL[dep]) || []; return `<div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box${dep ? '' : ' nwt-input-box--disabled'}"><div class="nwt-input-box__content"><label class="nwt-input-box__label" for="q-${q.uid}">${esc(q.texto)}${req}</label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select id="q-${q.uid}" class="ish-sel__in" data-q="${q.uid}" data-key="q-${q.uid}"${dep ? '' : ' disabled'}><option value=""${v ? '' : ' selected'} disabled>${dep ? 'Seleccionar' : 'Primero elige el departamento'}</option>${ops.map((c) => `<option${v === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div>${er}`; }
     if (q.tipo === 'selector') return `<div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label" for="q-${q.uid}">${esc(q.texto)}${req}</label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select id="q-${q.uid}" class="ish-sel__in" data-q="${q.uid}" data-key="q-${q.uid}"><option value=""${v ? '' : ' selected'} disabled>Seleccionar</option>${q.opciones.map((o) => `<option${v === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div>${er}`;
     if (q.tipo === 'archivo') { const a = M.arch[q.uid]; return `<div class="ish-ext-arch"><div><span class="nwt-text-font-medium">${esc(q.texto)}${req}</span><small class="nwt-smalltext-font-regular ish-cert-sub">${esc((q.tipos || []).map((t) => t.toUpperCase()).join(', '))} · máx. ${q.mb || 5} MB</small></div>${a ? badge({ ok: ['Cargado', 'positive'] }, 'ok') : badge({ x: ['Por cargar', 'neutral'] }, 'x')}<label class="nwt-button ish-ext-subir" nwt-variant="mute" nwt-size="small"><span class="nwt-button__content">${a ? esc(a) : 'Subir archivo'}</span><input type="file" hidden data-file="${q.uid}" data-key="f-${q.uid}"></label></div>${er}`; }
@@ -287,15 +318,15 @@
     exito('Registro creado', `${esc(r.nombre)} quedó registrada${r.docs.length ? ' y sus documentos están <b>por revisar</b>' : ''}.`);
   };
   // Mismo diseño que los enlaces del perfil: una fila por formulario, con «Copiar» dentro del campo.
-  const filaEnl = (x, i) => { const ok = x.e && !x.lleno, nom = x.fo ? x.fo.nombre : x.tp.nombre;
-    return `<div class="ish-enl"><div class="ish-enl__cab"><b>${esc(nom)}</b><span class="ish-tipo-pill">${esc(x.tp.nombre)}</span><span class="ish-enl__est${ok ? '' : ' off'}">${ok ? 'Recibiendo registros' : esc(x.lleno ? 'Cupo completo' : x.est === 'INACTIVO' ? 'Inactivo' : x.est ? 'En borrador' : 'Sin formulario')}</span></div>` +
+  const filaEnl = (x, i) => { const { ok, txt } = estEnl(x), nom = x.fo ? x.fo.nombre : x.tp.nombre;
+    return `<div class="ish-enl"><div class="ish-enl__cab"><b>${esc(nom)}</b><span class="ish-tipo-pill">${esc(x.tp.nombre)}</span><span class="ish-enl__est${ok ? '' : ' off'}">${esc(txt)}</span></div>` +
       `<div class="ish-ext-url ish-enl__campo${ok ? '' : ' off'}"><span class="ish-enl__ic" aria-hidden="true">${SVG_LINK}</span><input type="text" readonly value="${ok ? esc(urlEnlace(x.e)) : esc(motivoEnl(x))}" ${ok ? `data-url data-key="url-${i}" ` : 'disabled '}aria-label="Enlace de ${esc(nom)}">` +
-      `<button type="button" class="nwt-button" nwt-variant="quiet" nwt-size="small" aria-label="Copiar enlace de ${esc(nom)}" data-copiar data-key="copiar-${i}"${ok ? '' : ' disabled'}><span class="nwt-button__content"><span class="nwt-icon">${SVG_COPY}</span><span data-lbl>Copiar</span></span></button></div></div>`; };
-  const abrirEnlace = (btnEl, nuevos) => {
-    opener = btnEl; const ls = enlacesDe(dueno(), nuevos); if (!ls.some((x) => x.fo)) return aviso('El gestor aún no te asignó un formulario.');
-    const vivos = ls.filter((x) => x.e && !x.lleno);
+      `<button type="button" class="nwt-button" nwt-variant="quiet" nwt-size="small" aria-label="Copiar enlace de ${esc(nom)}" data-copiar data-key="copiar-${i}"${ok ? '' : ' disabled'}><span class="nwt-button__content"><span class="nwt-icon">${SVG_COPY}</span><span data-lbl>Copiar</span></span></button></div>${vigEnl(x)}</div>`; };
+  const abrirEnlace = (btnEl) => {
+    opener = btnEl; const ls = enlacesDe(dueno()); if (!ls.some((x) => x.fo)) return aviso('El gestor aún no te asignó un formulario.');
+    const vivos = ls.filter((x) => estEnl(x).ok);
     montar(modalBase(`<div class="ish-ext-enlace"><p class="ish-enl__desc">Estos son los enlaces de tus formularios. Cópialos y compártelos para empezar a recibir registros.</p>${ls.map(filaEnl).join('')}<p class="nwt-smalltext-font-regular ish-ext-copiado" role="status" aria-live="polite"></p></div>`,
-      btn('quiet', 'data-nuevo-enlace data-key="nuevoenl"', 'Generar enlaces nuevos') + btn('loud', 'data-cerrar data-key="cerrarenl"', 'Listo', 'large'), ls.length > 1 ? 'Enlaces de registro' : 'Enlace de registro', true), vivos.length ? 'copiar-' + ls.indexOf(vivos[0]) : 'cerrarenl');
+      btn('loud', 'data-cerrar data-key="cerrarenl"', 'Listo', 'large'), ls.length > 1 ? 'Enlaces de registro' : 'Enlace de registro', true), vivos.length ? 'copiar-' + ls.indexOf(vivos[0]) : 'cerrarenl');
   };
   const mandar = (ids) => {
     const f = ids.map(por).filter(Boolean); if (!f.length) return;
@@ -366,7 +397,6 @@
       if ((b = q('[data-confirma-eliminar]'))) return confirmaEliminar(b);
       if ((b = q('[data-confirma-rev]'))) return confirmaRev(b);
       if ((b = q('[data-copiar]'))) { const u = b.closest('.ish-ext-url').querySelector('[data-url]'); u.select(); try { navigator.clipboard.writeText(u.value); } catch (x) {} b.querySelector('.nwt-icon').innerHTML = CHK; const lb = b.querySelector('[data-lbl]'); if (lb) lb.textContent = 'Copiado'; b.title = '¡Enlace copiado!'; const nt = modalEl.querySelector('.ish-ext-copiado'); if (nt) nt.textContent = '¡Enlace copiado!'; return; }
-      if (q('[data-nuevo-enlace]')) { cerrar(); return abrirEnlace(document.activeElement, true); }
       return;
     }
     if (!activo() || !cont.contains(e.target)) return;
@@ -407,6 +437,7 @@
     ps.forEach((q) => { const t = sinTildes(q.texto || '').toLowerCase();
       if (q.tipo === 'archivo') { arch[q.uid] = `${sinTildes(q.texto).replace(/\W+/g, '-')}.${(q.tipos || [])[0] || 'pdf'}`; return; }
       if (q.geo === 'pais') resp[q.uid] = 'Colombia';
+      else if (q.geo === 'depmun') resp[q.uid] = pick(DM_EJ);
       else if (q.geo === 'depto') resp[q.uid] = dep;
       else if (q.geo === 'ciudad') { const o = (dep && (window.ACRED_COL || {})[dep]) || []; resp[q.uid] = o.includes('Medellín') ? 'Medellín' : o[0] || ''; }
       else if (q.tipo === 'selector') resp[q.uid] = /tipo de documento/.test(t) ? 'CC' : (q.opciones || [])[0] || '';
@@ -432,7 +463,7 @@
   document.addEventListener('change', (e) => {
     const t = e.target;
     if (modalEl && modalEl.contains(t) && t.matches('select[data-tipo-sel]')) { cambiarTipo(t.value); return; }
-    if (modalEl && modalEl.contains(t)) { if (t.matches('select[data-q]')) { M.resp[t.dataset.q] = t.value; const dq = preguntasDe(M.f).find((x) => x.geo === 'depto'); if (dq && String(dq.uid) === t.dataset.q) { const cq = preguntasDe(M.f).find((x) => x.geo === 'ciudad'); if (cq) delete M.resp[cq.uid]; montar(modalNuevo(), t.dataset.key); } } if (t.matches('[data-file]')) { const f = t.files && t.files[0]; if (f) { M.arch[t.dataset.file] = f.name; const k = t.dataset.key; montar(modalNuevo(), k); } } return; }
+    if (modalEl && modalEl.contains(t)) { if (t.matches('select[data-dm]')) { const [u, k] = t.dataset.dm.split('|'); if (k === 'd') { M.resp['d' + u] = t.value; delete M.resp[u]; } else { const dp = M.resp['d' + u] || dmSplit(M.resp[u])[0]; M.resp[u] = dp + ' · ' + t.value; delete M.resp['d' + u]; } montar(modalNuevo(), t.dataset.key); return; } if (t.matches('select[data-q]')) { M.resp[t.dataset.q] = t.value; const dq = preguntasDe(M.f).find((x) => x.geo === 'depto'); if (dq && String(dq.uid) === t.dataset.q) { const cq = preguntasDe(M.f).find((x) => x.geo === 'ciudad'); if (cq) delete M.resp[cq.uid]; montar(modalNuevo(), t.dataset.key); } } if (t.matches('[data-file]')) { const f = t.files && t.files[0]; if (f) { M.arch[t.dataset.file] = f.name; const k = t.dataset.key; montar(modalNuevo(), k); } } return; }
     if (activo() && cont.contains(t) && t.matches('[data-fe]')) { S.fe = t.value; S.pag = 1; S.sel = {}; return dibujarL(); }
   });
   document.addEventListener('keydown', (e) => {

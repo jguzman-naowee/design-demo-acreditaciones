@@ -128,7 +128,7 @@
           "hu": [
             "HU-AC-29"
           ],
-          "d": "Un enlace por formulario, que copia y comparte; el gestor ve los mismos en su perfil. Aprueba o rechaza cada documento (nota obligatoria al rechazar) con vista previa y zoom. La vigencia del enlace se define con desarrollo (la meta es que no venza y se actualice solo); la demo no muestra fechas de vencimiento en «Enlaces de registro»."
+          "d": "Un enlace por formulario, que solo copia y comparte (el operador externo no genera enlaces: los crea el sistema al asignarle el formulario y los mantiene el gestor); el gestor ve los mismos en su perfil. Aprueba o rechaza cada documento (nota obligatoria al rechazar) con vista previa y zoom. La vigencia la define el formulario: si expira, el enlace solo recibe registros entre la fecha de activación y la de cierre; antes dice «aún no abre» y después «ya cerró»."
         },
         {
           "id": "x3",

@@ -76,7 +76,7 @@
 
   let D = {};
   const leer = () => { try { D = JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { D = {}; } };
-  const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+  const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {}; try { window.ACRED_EXTERNO && window.ACRED_EXTERNO.traspasar(); } catch (e2) {} };
   const lista = () => (D.usuarios = D.usuarios || []);
   // Cada tipo que registra un operador externo lleva SU cupo (opcional) y SU formulario. Los usuarios guardados antes traían un solo
   // cupo y un solo formulario para todos: se leen como el mismo valor en cada tipo, sin migrar lo guardado.
@@ -444,9 +444,10 @@
     if (modalEl) modalEl.remove();
     const ok = tipo === 'ok';
     modalEl = document.createElement('div'); modalEl.id = 'ish-modal-usuario';
-    modalEl.innerHTML = `<div class="nwt-modal nwt-modal--visible ish-modal" role="alertdialog" aria-modal="true" aria-label="${esc(titulo)}"><div class="nwt-modal__content ish-conf"><div class="ish-conf__ico ${ok ? 'ok' : 'warn'}" aria-hidden="true">${ok ? '✓' : '!'}</div>` +
-      `<h2 class="nwt-subtitle-font-bold">${esc(titulo)}</h2>${texto ? `<p class="ish-conf__t">${texto}</p>` : ''}<ul class="ish-conf__l">${(items || []).map((t) => `<li>${t}</li>`).join('')}</ul>` +
-      `<div class="ish-conf__a">${ok ? boton('Aceptar', 'loud', 'data-cerrar data-key="aceptar"') : boton('Cancelar', 'quiet', 'data-cerrar') + boton(accion, 'loud', 'data-confirmar data-key="confirmar"')}</div></div><div class="nwt-modal__backdrop" data-cerrar></div></div>`;
+    // Mismo marco que el resto de pop-ups (NwtModal: título y X arriba, cuerpo y pie a la derecha).
+    const cuerpo = `<div class="ish-conf-w">${texto ? `<p class="ish-conf">${texto}</p>` : ''}<ul class="ish-conf__l">${(items || []).map((t) => `<li>${t}</li>`).join('')}</ul></div>`;
+    const pie = ok ? boton('Aceptar', 'loud', 'data-cerrar data-key="aceptar"') : boton('Cancelar', 'quiet', 'data-cerrar') + boton(accion, 'loud', 'data-confirmar data-key="confirmar"');
+    modalEl.innerHTML = `<div class="nwt-modal nwt-modal--visible nws-accreditations-module nws-access-permission-modal ish-modal" role="alertdialog" aria-modal="true" aria-label="${esc(titulo)}"><div class="nwt-modal__content"><div class="nwt-modal__header"><div class="nwt-modal__header__description"><span class="ish-modal__t">${esc(titulo)}</span></div><span class="nwt-modal__close" role="button" tabindex="0" aria-label="Cerrar" data-cerrar><div class="nwt-icon"><i class="naotech-icon-close"></i></div></span></div><div class="nwt-modal__component"><div class="nws-access-permission-modal__body">${cuerpo}</div><footer class="nws-access-permission-modal__footer ish-modal__footer">${pie}</footer></div></div><div class="nwt-modal__backdrop" data-cerrar></div></div>`;
     document.body.append(modalEl); M = Object.assign(M || {}, { conf: true, tipo }); (modalEl.querySelector('[data-key="aceptar"],[data-key="confirmar"]') || modalEl).focus();
   };
   const cambiarEstado = (u, activar) => {

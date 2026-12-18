@@ -289,7 +289,7 @@
           "nombre": "Estado",
           "tipo": "Borrador / Publicado / Inactivo",
           "obligatorio": "auto",
-          "reglas": "Nace en borrador; se publica solo si un operador externo activo lo tiene asignado y vuelve a borrador si lo pierde. Solo uno publicado da enlace."
+          "reglas": "Nace en borrador; se publica solo cuando un operador externo activo lo tiene asignado y vuelve a borrador si lo pierde. Se inactiva a mano o al vencer su vigencia. Solo uno publicado da enlace."
         }
       ],
       "relaciones": [
@@ -463,17 +463,37 @@
           "desc": "PDF, JPG o PNG, con tamaño máximo."
         },
         {
+          "nombre": "Departamento y municipio",
+          "tipo": "pregunta",
+          "obligatorio": "opc",
+          "reglas": "Variante del selector (Lista de opciones → «Departamento y municipio de Colombia»): no se arman opciones. Trae los 32 departamentos y Bogotá D.C. con sus 1.122 municipios (DIVIPOLA, DANE); el municipio depende del departamento elegido.",
+          "desc": "Dos listas encadenadas; la respuesta se guarda como «Departamento · Municipio»."
+        },
+        {
           "nombre": "Estado",
           "tipo": "estado",
           "obligatorio": "auto",
           "desc": "Borrador, Publicado o Inactivo.",
-          "reglas": "Nace en borrador. Solo se publica si un operador externo activo lo tiene asignado; si lo pierde, vuelve a borrador. Inactivo sale del catálogo y no da enlace."
+          "reglas": "Nace en borrador y se publica solo cuando un operador externo activo lo tiene asignado (no hay botón «Publicar»); si lo pierde, vuelve a borrador. Inactivo —a mano o por vigencia vencida— no se ofrece al crear operadores y no da enlace."
+        },
+        {
+          "nombre": "¿El enlace expira?",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "desc": "«No expira» (por defecto) o «Sí, con fechas». Se elige en el modal de confirmación al guardar el formulario, en «Vigencia del enlace»."
+        },
+        {
+          "nombre": "Fecha de activación y fecha de cierre",
+          "tipo": "fecha",
+          "obligatorio": "cond",
+          "reglas": "Solo si el enlace expira, y las dos son obligatorias. El cierre no puede ser antes de la activación. El formulario recibe registros desde la activación hasta el día de cierre, incluido.",
+          "desc": "Antes de la activación, quien abre el enlace ve «Este formulario aún no abre»; después del cierre, «Este formulario ya cerró»."
         }
       ],
       "relaciones": [
         "Formulario → operadores externos que lo usan.",
         "Respuesta de tipo archivo → documento por revisar.",
-        "Formulario publicado → un enlace de registro por cada operador que lo usa."
+        "Formulario publicado → un enlace de registro por cada operador que lo usa. El enlace lo crea el sistema al asignar el formulario (el operador externo no lo genera ni lo regenera); si el operador se pierde, el siguiente hereda el mismo; y cuando el gestor edita el formulario, el enlace muestra la versión nueva con el mismo código."
       ],
       "hu": [
         "HU-AC-19",
@@ -647,7 +667,7 @@
           "nombre": "Operador externo",
           "tipo": "sí / no",
           "obligatorio": "opc",
-          "desc": "Registrar, revisar documentación, aprobar o rechazar, mandar a acreditar y crear el enlace."
+          "desc": "Registrar, revisar documentación, aprobar o rechazar, mandar a acreditar y compartir su enlace (no lo genera: lo mantiene el gestor)."
         }
       ],
       "relaciones": [
@@ -769,16 +789,17 @@
           "desc": "El que lleva ese formulario en el operador: la persona no lo elige."
         },
         {
-          "nombre": "Vence",
-          "tipo": "fecha",
+          "nombre": "Vigencia",
+          "tipo": "regla",
           "obligatorio": "auto",
-          "desc": "Hoy 72 horas después de generarlo (a definir con desarrollo: la meta es que no venza); «Generar enlaces nuevos» crea otros. La demo no la muestra."
+          "desc": "Un enlace que aún no abre se puede copiar (para compartirlo antes); uno cerrado queda gris con el motivo.",
+          "reglas": "La define el formulario: «No expira» o fechas de activación y cierre. El enlace en sí no vence por tiempo."
         },
         {
           "nombre": "Disponible",
           "tipo": "regla",
           "obligatorio": "auto",
-          "reglas": "Solo con el formulario publicado, el operador activo y cupo libre en su tipo. Si no, la página dice que el formulario no está disponible.",
+          "reglas": "Solo con el formulario publicado, el operador activo, cupo libre en su tipo y dentro de la vigencia del formulario (si expira). Si no, la página dice que el formulario no está disponible, que aún no abre o que ya cerró.",
           "desc": "Lo copian el operador y el gestor, desde el perfil del operador."
         }
       ],
