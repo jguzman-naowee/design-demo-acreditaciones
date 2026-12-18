@@ -111,13 +111,8 @@
 .ish-vp small{font:400 12px var(--ish-font);color:var(--ish-text2)}
 .ish-m-val .ish-ayuda{padding:0 14px}
 .ish-conf{width:min(500px,calc(100vw - 32px));padding:32px 32px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.ish-conf__ico{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 40px var(--ish-font);color:#fff}
-.ish-conf__ico.ok{background:#1f8a2c}.ish-conf__ico.warn{background:#d9400b}
-.ish-conf h2{margin:0}.ish-conf__t{margin:0;font:400 14px/1.5 var(--ish-font);color:var(--ish-text2)}
 .ish-conf__l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;text-align:left;font:400 14px/1.4 var(--ish-font);color:var(--ish-text2)}
 .ish-conf__l li{display:flex;gap:10px}.ish-conf__l li::before{content:"✓";flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:#1f8a2c;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center}
-.ish-conf__a{display:flex;justify-content:space-between;align-self:stretch;margin-top:8px;border-top:1px solid var(--ish-border);padding-top:16px}
-.ish-conf__a:has(> :only-child){justify-content:flex-end}
 .nwt-modal.ish-modal--ancho .nwt-modal__content{width:min(820px,calc(100vw - 32px))!important;max-width:none}
 .ish-perms .nws-access-permissions__actions{display:flex;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
 .ish-matriz{table-layout:auto}
@@ -303,9 +298,6 @@ html.con-shell .ish-perms .nwt-card__content > .nwt-datatable{margin-top:0}
 [data-anim="abrir"] .ish-m-fila:nth-of-type(3){animation-delay:.08s}
 .ish-ms__ctl,.ish-todo,.ish-m-colapsa,.ish-ficha__x{transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease}
 @media (prefers-reduced-motion:reduce){.ish-ms__list,.ish-ms__ctl .nwt-dropdown__chevron,.ish-m-colapsa svg,.ish-m-fila{animation:none!important}.ish-ms__ctl,.ish-todo,.ish-m-colapsa,.ish-ficha__x{transition:none!important}}
-/* Confirmaciones (éxito / inactivar): conservan su propio relleno; la regla de alineación de los formularios las dejaba sin margen */
-.ish-modal .nwt-modal__content.ish-conf{padding:32px 32px 24px;box-sizing:border-box}
-.ish-conf__a{margin-top:12px;padding-top:16px}
 
 /* «Crear …» en el multiselector */
 .ish-ms__mas{font:600 15px/1 var(--ish-font);color:var(--ish-accent);border-color:var(--ish-accent)!important;background:#fff!important}
@@ -1876,7 +1868,6 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 .ish-modal:has(.ish-conf-ico) .nwt-modal__header__description{flex-direction:column;align-items:center;gap:0}
 .ish-conf-ico{flex:none;margin:8px 0 20px!important}
 .ish-conf-ico--positive{background-color:var(--naotech-positive-color-700)!important}
-.ish-conf-ico--informative{background-color:var(--naotech-informative-color-700)!important}
 .ish-conf-ico--negative{background-color:var(--naotech-negative-color-700)!important}
 /* Registrar desactivado deja pasar el clic al pie para que el doble clic (autorrelleno de demo) llegue. */
 .ish-modal [data-crear]:disabled{pointer-events:none}
@@ -2013,9 +2004,8 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 .ish-tbl-fijo .nwt-datatable__header>*,.ish-tbl-fijo .nwt-datatable__record>*{flex:0 0 auto;box-sizing:border-box;min-width:0;padding-right:8px}
 .ish-tbl-fijo .nwt-datatable__header>*{white-space:nowrap}
 .ish-tbl-fijo .nwt-datatable__record>:nth-child(1){overflow-wrap:anywhere}
-.ish-sinop{white-space:nowrap}
 .ish-tbl-fijo .nwt-datatable__record>:last-child,.ish-tbl-fijo .nwt-datatable__header>:last-child{position:sticky;right:0;z-index:1}
-.ish-tbl-fijo .nwt-datatable__record>:last-child{background:#fff}
+.ish-tbl-fijo .nwt-datatable__record>:last-child{background:var(--naotech-color-white-alpha-100)}
 .ish-tbl-fijo .nwt-datatable__record:hover>:last-child{background:var(--naotech-app-color-050)}
 .ish-tbl-fijo .nwt-datatable__record>:last-child:has(.ish-menu){z-index:10}
 .ish-tbl-fijo .nwt-datatable__header>:last-child{background:var(--naotech-app-color-100)}
@@ -2037,9 +2027,8 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 /* Vigencia del formulario en cada enlace del operador */
 .ish-enl__vig{font:400 13px var(--ish-font);color:var(--naotech-app-color-700)}
 .ish-enl__vig b{font-weight:600;color:var(--ish-text)}
-.ish-cupo__vig{display:block;margin-top:6px;font:400 13px var(--ish-font);color:var(--naotech-app-color-700)}
+.ish-cupo__vig{display:block;margin-top:4px;font:400 12px var(--ish-font);color:var(--naotech-app-color-700)}
 .ish-cupo__vig b{font-weight:600;color:var(--ish-text)}
-.ish-cupo__vig{margin-top:4px;font-size:12px}
 /* Etiquetas de estado del catálogo: se ajustan al texto (no al ancho de la columna) */
 .ish-tbl-fijo .ish-c .ish-cel{align-items:flex-start}
 .ish-tbl-fijo .ish-c .nwt-badge{align-self:flex-start;width:fit-content;max-width:100%}

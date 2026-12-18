@@ -175,7 +175,7 @@ main>*,.fin{animation:dentro .35s ease-out both}
     if (hoyS < vig.desde) return fin(true, 'Este formulario aún no abre', 'Podrás registrarte desde el ' + dmy(vig.desde) + '. Vuelve a abrir este enlace ese día.');
     if (hoyS > vig.hasta) return fin(true, 'Este formulario ya cerró', 'El registro cerró el ' + dmy(vig.hasta) + '. Si necesitas registrarte, escribe a quien te envió el enlace.'); }
   var COL = window.ACRED_COL || {}; var f = null, ps = [], resp = {}, arch = {}, acepta = false, ver = false, tipoSel = null, datos = [], docs = [], subiendo = {};
-  var IC_CAL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>', IC_RELOJ = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var IC_CAL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>';
   meta.innerHTML = vig ? '<span>' + IC_CAL + ' Disponible hasta ' + dmy(vig.hasta) + '</span>' : '';
   var num = String(Array.prototype.reduce.call(tok || '', function (a, c) { return (a * 31 + c.charCodeAt(0)) % 900; }, 7) + 100);
   // Carga el formulario del enlace y deja los datos en blanco.
@@ -277,5 +277,5 @@ main>*,.fin{animation:dentro .35s ease-out both}
   app.addEventListener('focusout', function (e) { var b = e.target.closest && e.target.closest('.ish-sel .nwt-input-box'); if (b) b.classList.remove('nwt-input-box--focused'); });
 })();
 </script>
-<script src="casos.js?v=aec146cd"></script><script src="assets/casos/web-casos.js?v=4fb620aa"></script>
+<script src="casos.js?v=9556e05c"></script><script src="assets/casos/web-casos.js?v=4fb620aa"></script>
 </body></html>

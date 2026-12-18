@@ -18,7 +18,7 @@
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const fecha = (d) => (d ? `${+d.slice(8, 10)} ${MESES[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : '—');
   let uidN = 0;
-  const nuevaQ = (tipo) => { const q = { uid: ++uidN, col: false, tipo, texto: '', sub: '', req: false, formato: 'texto', multi: false, opciones: tipo === 'selector' ? ['', ''] : [], tipos: [], mb: 5, doc: '', ia: false }; return q; };
+  const nuevaQ = (tipo) => ({ uid: ++uidN, col: false, tipo, texto: '', sub: '', req: false, formato: 'texto', multi: false, opciones: tipo === 'selector' ? ['', ''] : [], tipos: [], mb: 5, doc: '', ia: false });
 
   // ── Catálogo (localStorage) ────────────────────────────────────────────────
   const preguntasVoluntarios = () => [

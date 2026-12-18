@@ -476,7 +476,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": ".ish-prev",
-        "body": "Al guardarlo queda en borrador. Ya publicado, cada formulario tiene su propio enlace: quien lo abre entra directo a ese formulario y queda con su tipo, sin elegir, así no se inscribe en el que no es. Los registros de todos los tipos llegan juntos a la lista de revisión, cada uno con su tipo."
+        "body": "Al guardar, el pop-up de confirmación pide la vigencia del enlace (no expira, o fechas de activación y cierre) y el formulario queda en borrador. Ya publicado, cada formulario tiene su propio enlace: quien lo abre entra directo a ese formulario y queda con su tipo, sin elegir, así no se inscribe en el que no es. Los registros de todos los tipos llegan juntos a la lista de revisión, cada uno con su tipo."
       }
     ],
     "falta": "No guarda el formulario."
@@ -916,7 +916,7 @@ window.CASOS = [
       {
         "t": "click",
         "sel": "[data-enlace]",
-        "body": "Generamos el enlace de registro."
+        "body": "Abrimos «Enlaces de registro»: el operador no genera enlaces, solo los copia."
       },
       {
         "t": "note",
