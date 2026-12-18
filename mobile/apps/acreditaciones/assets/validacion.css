@@ -770,11 +770,6 @@ html.con-shell .ish-perms .nwt-card__content > .nwt-datatable{margin-top:0}
 .ish-ext-c{min-width:0}
 .ish-ext-copiado{margin:-4px 0 0;color:#1f8923;min-height:16px}
 .ish-ext-url .nwt-icon-button{flex:none}
-/* Un enlace por formulario: nombre y tipo arriba, la URL debajo; en el modal del operador y en su perfil. */
-.ish-ext-enl{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid var(--naotech-app-color-200);text-align:left}
-.ish-ext-enl__cab{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
-.ish-ext-enl__cab small{color:var(--naotech-app-color-700);font-size:13px}
-.ish-reg .ish-ext-enl{padding:12px 0 0}
 @media (max-width:700px){.ish-ext-campos{grid-template-columns:minmax(0,1fr)}}
 
 /* Encabezado de detalle: ruta, título y «Volver a la lista» a la derecha */
@@ -810,7 +805,7 @@ html.con-shell .ish-perms .nwt-card__content > .nwt-datatable{margin-top:0}
 .ish-entrega .ish-cert-est .nwt-icon-button__content{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;transition:background .15s}
 .ish-entrega .ish-cert-est .nwt-icon-button__content:hover{background:#fde9cf}
 /* Enlace de registro: título con más aire arriba, cerrar arriba y la nota pegada al campo */
-.ish-modal:has(.ish-ext-enlace) .nwt-modal__header{padding-top:40px;position:relative}
+.ish-modal:has(.ish-ext-enlace) .nwt-modal__header{padding-top:56px;position:relative}
 .ish-modal:has(.ish-ext-enlace) .nwt-modal__close{position:absolute;top:16px;right:20px}
 .ish-ext-enlace{gap:8px}
 .ish-ext-copiado{margin:0;min-height:0}.ish-ext-copiado:empty{display:none}
@@ -1989,7 +1984,7 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 .ish-enl__cab b{font:700 16px var(--ish-font);color:var(--ish-text)}
 .ish-enl__est{margin-left:auto;font:400 13px var(--ish-font);color:var(--naotech-app-color-700)}
 .ish-enl__est.off{color:var(--ish-error,#b3261e);font-weight:700}
-.ish-enl__campo{display:flex;align-items:center;gap:8px;height:48px;box-sizing:border-box;padding:0 6px 0 14px;border:1px solid #8788ab;border-radius:14px;background:#fff}
+.ish-enl__campo{display:flex;align-items:center;gap:8px;height:48px;box-sizing:border-box;padding:0 6px 0 14px;border:1px solid var(--naotech-app-color-600);border-radius:14px;background:var(--naotech-color-white-alpha-100)}
 .ish-enl__campo.off{background:var(--naotech-app-color-100,#f4f4f9)}
 .ish-enl__campo input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;padding:0;font:400 14px var(--ish-font);color:var(--ish-text);text-overflow:ellipsis}
 .ish-enl__campo input:disabled{color:var(--naotech-app-color-600,#6b6a8a)}
@@ -1998,18 +1993,14 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 .ish-enl__campo .nwt-button__content{display:inline-flex;align-items:center;gap:6px}
 .ish-enl__campo .nwt-button .nwt-icon svg{width:16px;height:16px}
 
-/* Modal «Enlaces de registro»: título centrado */
+/* Modal «Enlaces de registro»: título centrado, poco aire bajo el título y filas sin divisor */
 .ish-modal:has(.ish-ext-enlace) .nwt-modal__header__description{flex:1;justify-content:center;text-align:center}
-.ish-modal:has(.ish-ext-enlace) .nwt-modal__header{position:relative}
-.ish-ext-enlace .ish-enl:first-of-type{border-top:0;padding-top:4px}
-.ish-enl__desc{margin:0;text-align:center;font:400 14px/1.45 var(--ish-font);color:var(--naotech-app-color-700)}
-.ish-ext-enlace .ish-enl__desc{margin:0 0 14px}
-.ish-ext-enlace .ish-enl:first-of-type{padding-top:12px}
+.ish-modal:has(.ish-ext-enlace) .nwt-modal__content{row-gap:var(--naotech-sizing-8)}
 .ish-modal:has(.ish-ext-enlace) .nws-access-permission-modal__body{padding-top:0}
-/* Pop-up de enlaces: más aire arriba del título, subtítulo pegado al título y sin divisor entre filas */
-.ish-modal:has(.ish-ext-enlace) .nwt-modal__header{padding-top:56px;margin-bottom:-16px}
+.ish-enl__desc{margin:0;text-align:center;font:400 14px/1.45 var(--ish-font);color:var(--naotech-app-color-700)}
+.ish-ext-enlace .ish-enl__desc{margin:0 0 20px}
 .ish-ext-enlace .ish-enl{border-top:0}
-.ish-ext-enlace .ish-enl__desc{margin-bottom:20px}
+.ish-ext-enlace .ish-enl:first-of-type{padding-top:12px}
 
 /* Catálogo de formularios: aviso «Sin asignar» (columna sin título) */
-.ish-sinop{display:inline-flex;align-items:center;gap:6px;font:700 14px var(--ish-font);color:#a15c00;white-space:nowrap}
+.ish-sinop{display:inline-flex;align-items:center;gap:6px;font:700 14px var(--ish-font);color:var(--naotech-caution-color-800);white-space:nowrap}

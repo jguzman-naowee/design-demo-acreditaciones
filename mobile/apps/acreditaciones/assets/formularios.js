@@ -261,7 +261,7 @@
     const l = lista(), datos = { nombre, descripcion: (f.descripcion || '').trim(), preguntas: f.preguntas.map((q) => ({ ...q, texto: q.texto.trim(), opciones: q.opciones.map((o) => o.trim()).filter(Boolean), mb: Math.max(1, +q.mb || 5) })), modificado: hoy(), modificadoPor: persona() };
     if (edita) Object.assign(l.find((x) => x.id === m.id), datos); else l.push({ id: 'f' + Date.now(), activo: true, publicado: true, creado: hoy(), ...datos }); // nace en borrador porque no tiene operador; pasa a publicado solo al asignarse a uno
     if (!guardaLista(l)) return toast(false, 'No se pudo guardar', 'El formulario no se guardó. Inténtalo de nuevo.');
-    volver(); toast(true, edita ? 'Cambios guardados' : 'Formulario creado', edita ? `«${nombre}» se actualizó.` : `«${nombre}» queda en borrador: asígnalo a un operador externo y publícalo.`);
+    volver(); toast(true, edita ? 'Cambios guardados' : 'Formulario creado', edita ? `«${nombre}» se actualizó.` : `«${nombre}» queda en borrador hasta que lo asignes a un operador externo.`);
   };
 
   // ── Eventos ────────────────────────────────────────────────────────────────

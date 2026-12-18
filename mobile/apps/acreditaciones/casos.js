@@ -226,7 +226,6 @@
       falta: "El enlace se abre aparte, sin sesión; los archivos son de ejemplo y el correo de confirmación no se envía.",
       steps: [{ ent: true, t: "goto", url: "/?reset=1", body: "Partimos con datos limpios." },
         { t: "goto", url: "/registro.html?t=demo&demo=1", body: "La persona invitada recibe el enlace del operador externo y entra sin iniciar sesión." },
-        NOTA("#meta", "Arriba se ve hasta cuándo es válido el enlace; vencido, avisa que pida uno nuevo."),
         NOTA(".sub", "El formulario es el que el gestor le asignó al operador: aquí, «Registro de voluntarios»."),
         ESC(".campos > :nth-child(1) input", "Valentina", "Primer nombre."),
         ESC(".campos > :nth-child(3) input", "Mora", "Primer apellido. Los segundos nombres y apellidos son opcionales."),

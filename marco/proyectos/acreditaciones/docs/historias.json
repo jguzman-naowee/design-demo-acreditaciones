@@ -602,7 +602,7 @@
       "quiero": "llenar mi registro desde el enlace que me enviaron, sin iniciar sesión",
       "para": "quedar registrada para acreditarme",
       "criterios": [
-        "Arriba se ve hasta cuándo es válido el enlace; vencido, avisa que pida uno nuevo.",
+        "La página no muestra fecha de vencimiento (la vigencia se define con desarrollo); si el enlace venció, avisa que pida uno nuevo.",
         "Si el formulario no está publicado, su operador ya no lo tiene o su tipo llenó el cupo, la página dice que el formulario no está disponible; un enlace viejo con varios tipos pide el nuevo.",
         "El enlace es de un formulario: entro directo a él, sin elegir tipo (por ejemplo, el de Voluntario pide solo la foto y el de Personal médico pide la foto y la certificación laboral).",
         "El formulario es el que el gestor le asignó al operador para ese tipo.",

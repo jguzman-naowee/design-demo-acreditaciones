@@ -166,11 +166,8 @@ main>*,.fin{animation:dentro .35s ease-out both}
   }
   function sinCupos() { try { return estadoTipos().every(function (x) { return x.lleno; }); } catch (er) { return false; } }
   if (sinCupos()) return fin(true, 'El formulario no está disponible', 'El formulario ya no está disponible para más registros.');
-  if (e.expira < Date.now()) return fin(true, 'Este enlace ya venció', 'Los enlaces de registro duran 72 horas. Pídele uno nuevo a quien te lo envió.');
-  var COL = window.ACRED_COL || {}; var hrs = Math.max(1, Math.round((e.expira - Date.now()) / 3600000)), f = null, ps = [], resp = {}, arch = {}, acepta = false, ver = false, tipoSel = null, datos = [], docs = [], subiendo = {};
-  var fv = new Date(e.expira), valido = p2(fv.getDate()) + '/' + p2(fv.getMonth() + 1) + '/' + fv.getFullYear();
-  var IC_CAL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>', IC_RELOJ = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-  meta.innerHTML = '<span>' + IC_CAL + ' Válido hasta ' + valido + '</span>';
+  if (e.expira < Date.now()) return fin(true, 'Este enlace ya venció', 'Pídele uno nuevo a quien te lo envió.');
+  var COL = window.ACRED_COL || {}; var f = null, ps = [], resp = {}, arch = {}, acepta = false, ver = false, tipoSel = null, datos = [], docs = [], subiendo = {};
   var num = String(Array.prototype.reduce.call(tok || '', function (a, c) { return (a * 31 + c.charCodeAt(0)) % 900; }, 7) + 100);
   // Carga el formulario del enlace y deja los datos en blanco.
   function usar(t) { tipoSel = t; f = t.form; ps = f.preguntas; resp = {}; arch = {}; subiendo = {}; acepta = false; ver = false; datos = ps.filter(function (q) { return q.tipo !== 'archivo'; }); docs = ps.filter(function (q) { return q.tipo === 'archivo'; }); }
@@ -261,5 +258,5 @@ main>*,.fin{animation:dentro .35s ease-out both}
   app.addEventListener('focusout', function (e) { var b = e.target.closest && e.target.closest('.ish-sel .nwt-input-box'); if (b) b.classList.remove('nwt-input-box--focused'); });
 })();
 </script>
-<script src="casos.js?v=098e49d1"></script><script src="assets/casos/web-casos.js?v=4fb620aa"></script>
+<script src="casos.js?v=aec146cd"></script><script src="assets/casos/web-casos.js?v=4fb620aa"></script>
 </body></html>

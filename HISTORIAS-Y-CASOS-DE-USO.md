@@ -170,7 +170,7 @@ El tope es **por tipo**. Al llenar uno, ese tipo ya no se puede registrar (sale 
 La campana avisa que ya puede registrar, que alguien cargó un documento, que completó sus cupos… «Mi perfil» tiene el mismo formato que los demás; su puntito rojo avisa que le falta la foto.
 
 **CU-X6 · Registrarme desde el enlace** · `HU-AC-30` (persona invitada, sin inicio de sesión)
-Ve hasta cuándo vale el enlace. El enlace es de **un formulario**: entra directo a él, sin elegir tipo, y queda registrada con el tipo de ese formulario. Si el formulario ya no está publicado, el operador ya no lo tiene o su tipo llenó el cupo, ve que el formulario no está disponible. País fijo Colombia; «Enviar documentos» se habilita con todo lo obligatorio y la política de datos aceptada. El registro le llega al operador como «Por revisar», vía «Enlace».
+El enlace es de **un formulario**: entra directo a él, sin elegir tipo, y queda registrada con el tipo de ese formulario. Si el formulario ya no está publicado, el operador ya no lo tiene o su tipo llenó el cupo, ve que el formulario no está disponible. País fijo Colombia; «Enviar documentos» se habilita con todo lo obligatorio y la política de datos aceptada. El registro le llega al operador como «Por revisar», vía «Enlace».
 
 ### Caso: operador externo con varios tipos de acreditado (formulario distinto por tipo)
 

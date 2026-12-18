@@ -921,7 +921,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": ".ish-ext-url",
-        "body": "Un enlace por formulario, con «Copiar» dentro del campo: abre ese formulario sin iniciar sesión y la persona queda con su tipo, sin elegir. Llena sus datos, sube sus documentos y acepta la política de datos. Vencen a las 72 horas; HU-AC-30 muestra lo que ve ella."
+        "body": "Un enlace por formulario, con «Copiar» dentro del campo: abre ese formulario sin iniciar sesión y la persona queda con su tipo, sin elegir. Llena sus datos, sube sus documentos y acepta la política de datos; HU-AC-30 muestra lo que ve ella."
       },
       {
         "t": "click",
@@ -941,11 +941,6 @@ window.CASOS = [
         "t": "goto",
         "url": "../../../mobile/apps/acreditaciones/registro.html?t=demo&demo=1",
         "body": "El enlace público se abre sin iniciar sesión."
-      },
-      {
-        "t": "note",
-        "sel": "#meta",
-        "body": "Arriba se ve hasta cuándo es válido el enlace; vencido, avisa que pida uno nuevo."
       },
       {
         "t": "note",

@@ -6,6 +6,7 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
+- `CH-059` **Ajuste**: El enlace público ya no muestra hasta cuándo es válido, igual que «Enlaces de registro»; al crear un formulario, el aviso dice que queda en borrador hasta asignarlo a un operador externo, y «Sin asignar» usa el color de advertencia del SDK · **Dónde:** Enlace de registro · Parametrización › Formularios de registro · **Documentado en:** HU-AC-30, HU-AC-19 · 2026-12-18
 - `CH-058` **Ajuste**: Formularios: al crearlos quedan en borrador y se publican solos cuando se asignan a un operador externo; documentado en el md, historias, flujos y vistas · **Dónde:** Formularios de registro · Usuarios · **Documentado en:** HU-AC-19 · 2026-12-18
 - `CH-057` **Ajuste**: Enlaces de registro con diseño de lista y «Copiar» dentro del campo (pop-up y perfil), sin fechas de vigencia en la demo; el perfil permite agregar tipos y quitar los que no tienen registros; catálogo de formularios con columna «Sin asignar»; documentado en el md, historias, flujos, datos y vistas · **Dónde:** Registros › Enlaces de registro · Usuarios › Perfil · Formularios de registro · **Documentado en:** HU-AC-19 · 2026-12-18
 - `CH-055` **Ajuste**: Enlace de registro: los desplegables del formulario toman del SDK la etiqueta, el foco, el error y el asterisco de obligatorio · **Dónde:** Enlace de registro · **Documentado en:** HU-AC-30 · 2026-12-17

@@ -785,6 +785,18 @@ window.PROYECTOS = [
             "HU-AC-19"
           ],
           "fecha": "2026-12-18"
+        },
+        {
+          "id": "CH-059",
+          "tipo": "ajuste",
+          "texto": "El enlace público ya no muestra hasta cuándo es válido, igual que «Enlaces de registro»; al crear un formulario, el aviso dice que queda en borrador hasta asignarlo a un operador externo, y «Sin asignar» usa el color de advertencia del SDK",
+          "ambito": "demo",
+          "donde": "Enlace de registro · Parametrización › Formularios de registro",
+          "hu": [
+            "HU-AC-30",
+            "HU-AC-19"
+          ],
+          "fecha": "2026-12-18"
         }
       ],
       "versiones": [
