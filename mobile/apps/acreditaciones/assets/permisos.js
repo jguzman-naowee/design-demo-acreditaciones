@@ -76,8 +76,8 @@
   };
   // Encabezado de tablas (como la referencia): buscador en píldora + filtro «Estado: …» y, abajo, el paginado.
   const TAM = 10;
-  const filtroEstado = (v) => `<div class="nwt-dropdown ish-sel"><div class="nwt-input-box"><div class="nwt-input-box__content"><div class="nwt-input-box__control"><div class="nwt-dropdown__content">` +
-    `<select class="ish-sel__in" data-fest data-key="fest" aria-label="Filtrar por estado">${[['todos', 'Todos'], ['activo', 'Activo'], ['inactivo', 'Inactivo']].map(([k, t]) => `<option value="${k}"${v === k ? ' selected' : ''}>Estado: ${t}</option>`).join('')}</select>` +
+  const filtroEstado = (v, ops = [['todos', 'Todos'], ['activo', 'Activo'], ['inactivo', 'Inactivo']]) => `<div class="nwt-dropdown ish-sel"><div class="nwt-input-box"><div class="nwt-input-box__content"><div class="nwt-input-box__control"><div class="nwt-dropdown__content">` +
+    `<select class="ish-sel__in" data-fest data-key="fest" aria-label="Filtrar por estado">${ops.map(([k, t]) => `<option value="${k}"${v === k ? ' selected' : ''}>Estado: ${t}</option>`).join('')}</select>` +
     `<div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div>`;
   const paginador = (pag, pags) => {
     const btn = (dir, ico, dis, rot) => `<span class="nwt-icon-button${dis ? ' nwt-icon-button--disabled' : ''} nwt-pagination__button" nwt-variant="mute" nwt-size="large"><button type="button" class="nwt-icon-button__content" aria-label="${rot}" ${dis ? 'disabled' : `data-pag="${dir}"`}><div class="nwt-icon"><i class="naotech-icon-${ico}"></i></div></button></span>`;

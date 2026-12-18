@@ -145,7 +145,7 @@ window.PROYECTOS = [
       },
       {
         "id": "crear-externos",
-        "etiqueta": "Crear operadores externos con cupos y formulario",
+        "etiqueta": "Crear operadores externos con un cupo y un formulario por tipo",
         "grupo": "Usuarios",
         "origen": "Aclaración del 25-nov con Danna"
       },
@@ -183,7 +183,7 @@ window.PROYECTOS = [
       },
       {
         "id": "enlace",
-        "etiqueta": "Compartir el enlace del formulario para registros masivos",
+        "etiqueta": "Compartir el enlace de cada formulario para registros masivos",
         "grupo": "Registro",
         "origen": "HU-AC-09"
       },
@@ -489,22 +489,22 @@ window.PROYECTOS = [
       "fases": [
         {
           "id": "f1",
-          "nombre": "Fase 1",
+          "nombre": "Parte 1",
           "actual": true,
-          "titulo": "Resumen de avance (PROD-97)",
+          "titulo": "Parametrización",
           "pestanas": [
             {
               "id": "para",
               "etiqueta": "Para qué existe",
               "seccion": "para",
-              "fuente": "docs/trabajos.json"
+              "fuente": "docs/trabajos-modulo.json"
             },
             {
               "id": "historias",
               "etiqueta": "Historias",
               "seccion": "historias",
               "grupos": [
-                "resumen"
+                "parametrizacion"
               ],
               "junta": [
                 {
@@ -517,14 +517,15 @@ window.PROYECTOS = [
               "etiqueta": "Superficie",
               "seccion": "superficie",
               "grupos": [
-                "resumen"
+                "parametrizacion",
+                "perfil"
               ]
             },
             {
-              "id": "flujos-avance",
+              "id": "flujos",
               "etiqueta": "Flujos",
               "seccion": "flujos",
-              "fuente": "docs/flujos-resumen.json"
+              "fuente": "docs/flujos-parte-1.json"
             },
             {
               "id": "datos",
@@ -532,7 +533,8 @@ window.PROYECTOS = [
               "seccion": "datos",
               "fuente": "docs/datos.json",
               "grupos": [
-                "resumen"
+                "parametrizacion",
+                "perfil"
               ]
             },
             {
@@ -553,25 +555,19 @@ window.PROYECTOS = [
         },
         {
           "id": "f2",
-          "nombre": "Fase 2",
-          "titulo": "Módulo de acreditaciones",
+          "nombre": "Parte 2",
+          "titulo": "Entrega y validación",
           "pestanas": [
-            {
-              "id": "para",
-              "etiqueta": "Para qué existe",
-              "seccion": "para",
-              "fuente": "docs/trabajos-modulo.json"
-            },
             {
               "id": "historias",
               "etiqueta": "Historias",
               "seccion": "historias",
               "grupos": [
-                "parametrizacion",
                 "entrega",
                 "validacion",
+                "externo",
                 "auditoria",
-                "externo"
+                "resumen"
               ],
               "junta": [
                 {
@@ -584,19 +580,18 @@ window.PROYECTOS = [
               "etiqueta": "Superficie",
               "seccion": "superficie",
               "grupos": [
-                "parametrizacion",
                 "entrega",
                 "validacion",
                 "externo",
-                "perfil",
-                "auditoria"
+                "auditoria",
+                "resumen"
               ]
             },
             {
               "id": "flujos",
               "etiqueta": "Flujos",
               "seccion": "flujos",
-              "fuente": "docs/flujos-modulo.json"
+              "fuente": "docs/flujos-parte-2.json"
             },
             {
               "id": "datos",
@@ -604,13 +599,19 @@ window.PROYECTOS = [
               "seccion": "datos",
               "fuente": "docs/datos.json",
               "grupos": [
-                "parametrizacion",
-                "perfil",
                 "externo",
                 "gestion",
                 "validacion",
-                "auditoria"
+                "auditoria",
+                "resumen"
               ]
+            },
+            {
+              "id": "tecnica",
+              "etiqueta": "Base técnica",
+              "seccion": "tecnica",
+              "fuente": "docs/tecnica.json",
+              "final": true
             },
             {
               "id": "sdk-app",
@@ -654,6 +655,220 @@ window.PROYECTOS = [
           "commits": [
             "f398a16"
           ]
+        },
+        {
+          "id": "CH-041",
+          "tipo": "ajuste",
+          "texto": "La documentación se divide en Parte 1 (Parametrización) y Parte 2 (Entrega y validación); el Resumen de avance cierra la Parte 2",
+          "ambito": "documentacion",
+          "detalle": "Los flujos se rehacen completos en dos archivos, con todas las historias y sus casos, y las historias sin rol pasan a tener uno",
+          "donde": "Documentación › Parte 1 · Parte 2",
+          "fecha": "2026-12-11"
+        },
+        {
+          "id": "CH-044",
+          "tipo": "ajuste",
+          "texto": "Al crear un usuario, doble clic sobre «Siguiente» rellena el paso con datos de prueba",
+          "ambito": "demo",
+          "donde": "Usuarios › Nuevo usuario",
+          "hu": [
+            "HU-AC-20"
+          ],
+          "fecha": "2026-12-16"
+        },
+        {
+          "id": "CH-047",
+          "tipo": "ajuste",
+          "texto": "Historias: la HU-AC-12 (foto desde Mi perfil) ya no sale a la persona invitada; cada historia puede servir a varios roles",
+          "ambito": "documentacion",
+          "hu": [
+            "HU-AC-12"
+          ],
+          "fecha": "2026-12-17"
+        },
+        {
+          "id": "CH-051",
+          "tipo": "ajuste",
+          "texto": "Las 100 personas de ejemplo (Voluntario) muestran en su carné y en el validador las zonas de su tipo: alimentación y campo de entrenamiento, y transporte",
+          "ambito": "demo",
+          "donde": "Entrega · Lotes y carnés",
+          "hu": [
+            "HU-AC-22"
+          ],
+          "fecha": "2026-12-17"
+        },
+        {
+          "id": "CH-052",
+          "tipo": "nuevo",
+          "texto": "El operador externo registra varios tipos, cada uno con su cupo y su formulario: Voluntario (solo foto) y Personal médico (foto y certificación laboral)",
+          "ambito": "demo",
+          "detalle": "Antes tenía un solo cupo y un solo formulario para todos sus tipos. A mano elige el tipo en «Registrar acreditado»; la revisión trae la columna «Tipo» y una barra de cupo por tipo. Voluntario es el mismo tipo de las 100 personas de ejemplo (MINDEP) y los dos llevan permisos de zona.",
+          "donde": "Usuarios › Rol y permisos · Registros",
+          "hu": [
+            "HU-AC-20",
+            "HU-AC-09",
+            "HU-AC-31"
+          ],
+          "fecha": "2026-12-17"
+        },
+        {
+          "id": "CH-053",
+          "tipo": "nuevo",
+          "texto": "Enlace de registro por formulario: cada formulario publicado tiene su propio enlace, que abre directo ese formulario sin elegir tipo; lo copian el operador externo y el gestor, desde el perfil del operador",
+          "ambito": "demo",
+          "detalle": "Pedido de Danna: elegir el tipo en el enlace producía inscripciones erradas, y el enlace también se publica en páginas web. Cuando un tipo llena su cupo se cierra el enlace de su formulario y los demás siguen abiertos.",
+          "donde": "Registros › Enlaces de registro · Usuarios › Perfil · Enlace de registro",
+          "hu": [
+            "HU-AC-29",
+            "HU-AC-30",
+            "HU-AC-21"
+          ],
+          "fecha": "2026-12-17"
+        },
+        {
+          "id": "CH-055",
+          "tipo": "ajuste",
+          "texto": "Enlace de registro: los desplegables del formulario toman del SDK la etiqueta, el foco, el error y el asterisco de obligatorio",
+          "ambito": "demo",
+          "donde": "Enlace de registro",
+          "hu": [
+            "HU-AC-30"
+          ],
+          "fecha": "2026-12-17"
+        },
+        {
+          "id": "CH-056",
+          "tipo": "ajuste",
+          "texto": "Historias, vistas, modelo de datos y resúmenes de roles explican el enlace por formulario, los estados del formulario y el caso de varios tipos; el enlace de registro es una entidad del modelo de datos",
+          "ambito": "documentacion",
+          "hu": [
+            "HU-AC-19",
+            "HU-AC-20",
+            "HU-AC-21",
+            "HU-AC-29",
+            "HU-AC-30",
+            "HU-AC-31"
+          ],
+          "fecha": "2026-12-17"
+        },
+        {
+          "id": "CH-074",
+          "tipo": "ajuste",
+          "texto": "Enlace de registro continuo: si el operador se inactiva el formulario vuelve a borrador y su enlace se ve caído; al asignarlo a otro operador este hereda el MISMO enlace (mismo código). Los registros ya recibidos se quedan con el operador anterior y los nuevos van al nuevo",
+          "ambito": "demo",
+          "donde": "Formularios y Enlaces de registro",
+          "hu": [
+            "HU-AC-19"
+          ],
+          "fecha": "2026-12-18"
+        },
+        {
+          "id": "CH-076",
+          "tipo": "ajuste",
+          "texto": "El operador externo ya no genera enlaces (se quita «Generar enlaces nuevos»): solo copia y comparte. Los enlaces los crea el sistema al asignar el formulario y los mantiene el gestor: al editar y guardar un formulario, su enlace (mismo código) muestra la versión nueva",
+          "ambito": "demo",
+          "donde": "Enlaces de registro y Formularios de registro",
+          "hu": [
+            "HU-AC-19"
+          ],
+          "fecha": "2026-12-18"
+        },
+        {
+          "id": "CH-077",
+          "tipo": "ajuste",
+          "texto": "Pop-ups de confirmación unificados con el patrón del SDK (NwtModal, como «Eliminar registro»): título y X arriba, cuerpo y pie a la derecha con Cancelar y el botón principal, sin ícono ni línea sombreada. Aplica a guardar/crear, duplicar e inactivar formulario y a las confirmaciones de Usuarios",
+          "ambito": "demo",
+          "donde": "Formularios de registro y Usuarios",
+          "hu": [
+            "HU-AC-19"
+          ],
+          "fecha": "2026-12-18"
+        },
+        {
+          "id": "CH-078",
+          "tipo": "ajuste",
+          "texto": "Menú lateral fijo: ya no se va con el scroll de la página. Causa: el body del SDK es position:absolute con alto igual a la ventana; en el marco de la demo el body crece con el contenido",
+          "ambito": "demo",
+          "donde": "Marco de la demo (menú lateral)",
+          "fecha": "2026-12-18"
+        },
+        {
+          "id": "CH-079",
+          "tipo": "nuevo",
+          "texto": "Formularios de registro con estado Borrador, Publicado o Inactivo: nacen en borrador, se publican solos al asignarse a un operador externo y vuelven a borrador si lo pierden; se inactivan a mano, con confirmación, o al vencer su vigencia",
+          "detalle": "No hay botón «Publicar»: al crear el formulario, el aviso dice que queda en borrador hasta asignarlo. Uno vencido no se activa desde el menú: se edita su vigencia. Un operador no puede usar el mismo formulario para dos tipos, porque el enlace del formulario es el que dice el tipo.",
+          "donde": "Parametrización › Formularios de registro · Usuarios",
+          "hu": [
+            "HU-AC-19",
+            "HU-AC-20"
+          ],
+          "fecha": "2026-12-18"
+        },
+        {
+          "id": "CH-080",
+          "tipo": "nuevo",
+          "texto": "Vigencia del enlace por formulario: al guardar, el pop-up de confirmación pregunta «¿El enlace expira?» y, si expira, la fecha de activación y la de cierre; el enlace dice «Abre el…», «Recibiendo hasta el…» o «Cerrado el…», y la página de registro muestra «Disponible hasta…» y avisa si aún no abre o ya cerró",
+          "detalle": "Reemplaza el vencimiento fijo de 72 horas. Las dos fechas son obligatorias si expira, y el día de cierre cuenta como abierto.",
+          "donde": "Formularios de registro · Enlaces de registro · Enlace de registro",
+          "hu": [
+            "HU-AC-19",
+            "HU-AC-29",
+            "HU-AC-30"
+          ],
+          "fecha": "2026-12-18"
+        },
+        {
+          "id": "CH-081",
+          "tipo": "nuevo",
+          "texto": "«Departamento y municipio de Colombia» como lista predeterminada del Selector: trae los 32 departamentos y Bogotá con sus 1.122 municipios (DIVIPOLA); quien se registra elige el departamento y luego su municipio o ciudad",
+          "detalle": "Se elige en «Lista de opciones» del Selector, no es un tipo de pregunta aparte. Funciona en el enlace público y en «Registrar acreditado»; los formularios de ejemplo también traen la lista completa.",
+          "donde": "Formularios de registro · Enlace de registro · Registrar acreditado",
+          "hu": [
+            "HU-AC-19",
+            "HU-AC-30"
+          ],
+          "fecha": "2026-12-18"
+        },
+        {
+          "id": "CH-082",
+          "tipo": "ajuste",
+          "texto": "Enlaces de registro con diseño de lista: una fila por formulario con su tipo, su estado, «Copiar» dentro del campo y la vigencia del formulario, en el pop-up del operador externo y en su perfil",
+          "donde": "Registros › Enlaces de registro · Usuarios › Perfil",
+          "hu": [
+            "HU-AC-29",
+            "HU-AC-21"
+          ],
+          "fecha": "2026-12-18"
+        },
+        {
+          "id": "CH-083",
+          "tipo": "ajuste",
+          "texto": "El perfil del operador externo permite agregar tipos y quitar los que no tienen registros",
+          "donde": "Usuarios › Perfil",
+          "hu": [
+            "HU-AC-21"
+          ],
+          "fecha": "2026-12-18"
+        },
+        {
+          "id": "CH-084",
+          "tipo": "ajuste",
+          "texto": "Catálogo de formularios: columna «Vigencia», aviso «Sin asignar» con el color de advertencia del SDK, columnas de ancho fijo (en pantallas chicas la tabla se desplaza dentro de la tarjeta), acciones siempre visibles y etiquetas de estado ajustadas al texto",
+          "donde": "Parametrización › Formularios de registro",
+          "hu": [
+            "HU-AC-19"
+          ],
+          "fecha": "2026-12-18"
+        },
+        {
+          "id": "CH-085",
+          "tipo": "ajuste",
+          "texto": "Registros del operador: «Cupos de registro» muestra bajo cada barra la vigencia del formulario de ese tipo; la tarjeta de resumen es menos alta y los tipos van lado a lado",
+          "donde": "Registros del operador",
+          "hu": [
+            "HU-AC-29"
+          ],
+          "fecha": "2026-12-18"
         }
       ],
       "versiones": [

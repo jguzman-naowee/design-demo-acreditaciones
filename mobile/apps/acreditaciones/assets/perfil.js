@@ -16,7 +16,7 @@
   const hoy = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
   const fmt = (d) => (d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : '—');
   const leeU = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || { usuarios: [] }; } catch (e) { return { usuarios: [] }; } };
-  const guardaU = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} };
+  const guardaU = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}; try { window.ACRED_EXTERNO && window.ACRED_EXTERNO.traspasar(); } catch (e2) {} };
   const leeR = () => { try { return JSON.parse(localStorage.getItem('naowee.acreditaciones.externo.v1') || 'null') || { registros: [] }; } catch (e) { return { registros: [] }; } };
   const estadoReg = (r) => (r.enviado || !r.docs.length || r.docs.every((d) => d.estado === 'APROBADO') ? 'ENVIADO' : r.docs.some((d) => d.estado === 'RECHAZADO') ? 'RECHAZADO' : 'POR_REVISAR');
   const estadoU = (u) => (!u.activo ? 'Inactivo' : u.hasta && u.hasta < hoy() ? 'Vencido' : 'Activo');
@@ -26,7 +26,9 @@
   const nombrePerm = (id) => { const p = (est().accessPermissions || []).find((x) => x.id === id); return p ? p.name : '—'; };
   const evNombre = () => { try { return (JSON.parse(localStorage.getItem('naowee.acreditaciones.active-event') || 'null') || {}).name || 'Juegos Intercolegiados'; } catch (e) { return 'Juegos Intercolegiados'; } };
   const iniciales = (n) => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
-  const formDe = (u) => ((window.ACRED_FORMS && window.ACRED_FORMS.lista().find((f) => f.id === u.formulario)) || {}).nombre || '—';
+  const formNombre = (id) => ((window.ACRED_FORMS && window.ACRED_FORMS.lista().find((f) => f.id === id)) || {}).nombre || '—';
+  // Cada tipo que registra el operador externo lleva su cupo y su formulario; lo guardado antes con uno solo se lee igual para todos los tipos.
+  const regDe = (u) => Object.fromEntries(Object.values((u && u.eventos) || {}).flat().map((c) => { const r = (u.reg || {})[c]; return [c, { cupo: r ? (r.cupo ? String(r.cupo) : '') : (u.cupos ? String(u.cupos) : ''), form: r ? (r.form || '') : (u.formulario || '') }]; }));
   const badge = (t, th2) => `<span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${th2}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${esc(t)}</div></div></span>`;
   const SVG = {
     editar: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
@@ -35,6 +37,8 @@
     flecha: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
     atras: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
     descarga: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>',
+    enlace: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+    copiar: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>',
     ojo: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'
   };
 
@@ -118,13 +122,41 @@
   const inp = (t, k, tipo, req) => `<div class="ish-pf-c"><div class="nwt-text-field"><div class="nwt-input-box${S.err[k] ? ' nwt-input-box--error' : ''}"><div class="nwt-input-box__content"><label class="nwt-input-box__label" for="pf-${k}">${esc(t)}${req ? '<span class="nwt-input-box__required">*</span>' : ''}</label><div class="nwt-input-box__control"><input id="pf-${k}" class="nwt-text-field__input" type="${tipo}" value="${esc(S.f[k])}" data-f="${k}" data-key="pf-${k}" autocomplete="off"></div></div></div></div>${S.err[k] ? `<p class="ish-err">${esc(S.err[k])}</p>` : ''}</div>`;
   const TD = [['CC', 'Cédula de ciudadanía'], ['CE', 'Cédula de extranjería'], ['TI', 'Tarjeta de identidad'], ['PA', 'Pasaporte'], ['PEP', 'Permiso especial (PEP)']];
   const selDoc = () => `<div class="ish-pf-c"><div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label" for="pf-tipoDoc">Tipo de documento</label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select id="pf-tipoDoc" class="ish-sel__in" data-f="tipoDoc" data-key="pf-tipoDoc">${TD.map(([k, t]) => `<option value="${k}"${(S.f.tipoDoc || 'CC') === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div></div>`;
+  const selP = (rot, attrs, ops, val, ph) => `<div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label ish-lbl-sr">${esc(rot)}</label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select class="ish-sel__in" aria-label="${esc(rot)}" ${attrs}><option value=""${val ? '' : ' selected'} disabled>${esc(ph)}</option>${ops.map(([v, n]) => `<option value="${esc(v)}"${val === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div>`;
   const datos = (u) => {
     const tipos = Object.values(u.eventos || {}).flat().map(nombreTipo), propio = Object.values(u.propios || {}).map(nombreTipo), ed = S.edit, forms = (window.ACRED_FORMS ? window.ACRED_FORMS.activos() : []);
     const ps = ed ? [inp('Nombre', 'nombre', 'text', true), inp('Correo', 'correo', 'email', true), campo('Rol', esc(ROLES[u.perfil][0])), selDoc(), inp('Número de documento', 'doc', 'text', true), inp('Inicio del acceso', 'desde', 'date'), inp('Cierre del acceso', 'hasta', 'date'), campo('Evento', esc(u.eventos ? evNombre() : 'Todos los eventos'))]
       : [campo('Nombre', esc(u.nombre)), campo('Correo', esc(u.correo)), campo('Rol', esc(ROLES[u.perfil][0])), campo('Documento', u.doc ? esc(`${u.tipoDoc || 'CC'} ${u.doc}`) : ''), campo('Inicio del acceso', fmt(u.desde)), campo('Cierre del acceso', u.hasta ? fmt(u.hasta) : 'Sin vencimiento'), campo('Evento', esc(u.eventos ? evNombre() : 'Todos los eventos'))];
     if (u.perfil === 'externo') {
-      ps.push(ed ? `<div class="ish-pf-c"><div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label" for="pf-formulario">Formulario de registro</label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select id="pf-formulario" class="ish-sel__in" data-f="formulario" data-key="pf-formulario">${forms.map((f) => `<option value="${esc(f.id)}"${S.f.formulario === f.id ? ' selected' : ''}>${esc(f.nombre)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div></div>` : campo('Formulario de registro', esc(formDe(u))), campo('Tipo de acreditado propio', esc(propio.join(', '))), campo('Puede registrar', esc(tipos.join(', '))));
-      if (ed) ps.push(campo('Tipo de acreditado propio', esc(propio.join(', '))), campo('Puede registrar', esc(tipos.join(', '))));
+      // Cada tipo que registra: tipo, cupo y formulario, uno al lado del otro. El tipo y el formulario no se editan, porque los registros ya
+      // hechos quedan atados a ellos; el cupo sí se puede ampliar. Para cambiar el tipo o el formulario se inactiva este usuario y se crea otro.
+      const rg = regDe(u), cs = Object.keys(rg);
+      const ro = (v) => `<div class="ish-reg-ro">${esc(v)}</div>`;
+      ps.push(campo('Tipo de acreditado propio', esc(propio.join(', '))));
+      const gest = ed && miRol() === 'gestor';
+      if (gest) {
+        // Al editar: el cupo se cambia; se puede agregar otro tipo con su formulario y quitar uno solo si aún no tiene registros.
+        const rows = S.rows || [], usT = rows.map((x) => x.code).filter(Boolean), er = (k) => (S.err[k] ? `<small class="ish-err" role="alert">${esc(S.err[k])}</small>` : '');
+        const tiposEv = (est().roles || []).filter((r) => Number(r.event_id) === 7 && r.is_active !== false).map((r) => [r.code, nombreTipo(r.code)]);
+        const fila = (r, i) => { const usF = rows.filter((x, k) => k !== i).map((x) => x.form), opF = forms.filter((x) => x.id === r.form || !usF.includes(x.id)).map((x) => [x.id, x.estado === 'BORRADOR' ? x.nombre + ' (borrador)' : x.nombre]), opT = tiposEv.filter(([c]) => c === r.code || !usT.includes(c)), quita = r.nuevo || !r.n, dis = !quita || rows.length === 1;
+          return `<div class="ish-reg-fila"><div class="ish-reg-c ish-reg-c--t">${r.nuevo ? selP('Tipo de acreditado', `data-pr-tipo="${i}" data-key="prt-${i}"`, opT, r.code, 'Selecciona un tipo') + er('pr' + i + 't') : ro(nombreTipo(r.code))}</div>` +
+            `<div class="ish-reg-c ish-reg-c--c"><div class="nwt-text-field"><div class="nwt-input-box${S.err['pr' + i + 'c'] ? ' nwt-input-box--error' : ''}"><div class="nwt-input-box__content"><label class="nwt-input-box__label ish-lbl-sr" for="pf-prc-${i}">Cupo</label><div class="nwt-input-box__control"><input id="pf-prc-${i}" class="nwt-text-field__input" type="number" value="${esc(r.cupo || '')}" data-pr-cupo="${i}" data-key="prc-${i}" min="1" step="1" inputmode="numeric" placeholder="Sin límite" aria-label="Cupo de ${esc(r.code ? nombreTipo(r.code) : 'este tipo')}" autocomplete="off"></div></div></div></div>${er('pr' + i + 'c')}</div>` +
+            `<div class="ish-reg-c ish-reg-c--f">${r.nuevo ? selP('Formulario de registro', `data-pr-form="${i}" data-key="prf-${i}"`, opF, r.form, 'Selecciona el formulario') + er('pr' + i + 'f') : ro(formNombre(r.form))}</div>` +
+            `<button type="button" class="ish-reg-x" data-pr-del="${i}" data-key="prx-${i}"${dis ? ' disabled' : ''} aria-label="Quitar ${esc(r.code ? nombreTipo(r.code) : 'esta fila')}" title="${esc(rows.length === 1 ? 'Debe haber al menos un tipo' : !quita ? `Tiene ${r.n} registro${r.n === 1 ? '' : 's'}: no se puede quitar` : 'Quitar este tipo')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`; };
+        ps.push(`<div class="ish-pf-c ish-pf-c--full"><div class="nwt-card ish-reg-card" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content"><div class="ish-reg"><div class="ish-reg-top"><b class="ish-reg-tit">Tipos que puede registrar</b><small class="ish-ayuda">Cada tipo lleva su cupo y su formulario. Puedes agregar otro tipo o quitar uno que aún no tenga registros.</small></div>` +
+          `<div class="ish-reg-h" aria-hidden="true"><span>Tipo</span><span>Cupo</span><span>Formulario</span><span></span></div>${rows.map(fila).join('')}${er('prtodo')}` +
+          `<button type="button" class="nwt-button ish-reg-add" nwt-variant="quiet" nwt-size="small" data-pr-add data-key="pradd"${rows.length < tiposEv.length ? '' : ' disabled'}><span class="nwt-button__content">+ Agregar tipo</span></button></div></div></div></div></div>`);
+      } else if (cs.length) ps.push(`<div class="ish-pf-c ish-pf-c--full"><div class="nwt-card ish-reg-card" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content"><div class="ish-reg"><div class="ish-reg-top"><b class="ish-reg-tit">Tipos que puede registrar</b>` +
+        `<small class="ish-ayuda">Cada tipo lleva su cupo y su formulario.</small></div>` +
+        `<div class="ish-reg-h ish-reg-h--ro" aria-hidden="true"><span>Tipo</span><span>Cupo</span><span>Formulario</span></div>` +
+        cs.map((c) => `<div class="ish-reg-fila ish-reg-fila--ro"><div class="ish-reg-c">${ro(nombreTipo(c))}</div><div class="ish-reg-c">${ro(rg[c].cupo || 'Sin límite')}</div><div class="ish-reg-c">${ro(formNombre(rg[c].form))}</div></div>`).join('') + `</div></div></div></div></div>`);
+      // Un enlace por formulario, el mismo que ve el operador: el gestor también lo copia, por ejemplo para publicarlo en una página web.
+      const ex = window.ACRED_EXTERNO, ls = ex && ex.enlacesDe ? ex.enlacesDe(u.nombre) : [];
+      if (ls.length) ps.push(`<div class="ish-pf-c ish-pf-c--full"><div class="nwt-card ish-reg-card" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content"><div class="ish-reg"><div class="ish-reg-top"><b class="ish-reg-tit">Enlaces de registro</b></div>` +
+        ls.map((x, i) => { const { ok, txt } = ex.estEnl(x), nom = x.fo ? x.fo.nombre : nombreTipo(x.tp.code);
+          return `<div class="ish-enl"><div class="ish-enl__cab"><b>${esc(nom)}</b><span class="ish-tipo-pill">${esc(nombreTipo(x.tp.code))}</span><span class="ish-enl__est${ok ? '' : ' off'}">${esc(txt)}</span></div>` +
+            `<div class="ish-ext-url ish-enl__campo${ok ? '' : ' off'}"><span class="ish-enl__ic" aria-hidden="true">${SVG.enlace}</span><input type="text" readonly value="${ok ? esc(ex.urlEnlace(x.e)) : esc(ex.motivoEnl(x))}" ${ok ? 'data-url ' : 'disabled '}aria-label="Enlace de ${esc(nom)}">` +
+            `<button type="button" class="nwt-button" nwt-variant="quiet" nwt-size="small" aria-label="Copiar enlace de ${esc(nom)}" data-pf-copiar data-key="pfc-${i}"${ok ? '' : ' disabled'}><span class="nwt-button__content"><span class="nwt-icon">${SVG.copiar}</span>Copiar</span></button></div>${ex.vigEnl(x)}</div>`; }).join('') + `</div></div></div></div></div>`);
     }
     if (u.perfil === 'validador') ps.push(campo('Permisos que valida', esc(((u.perm && u.perm.valida) || []).map(nombrePerm).join(', '))));
     if (u.perfil === 'operador') ps.push(campo('Tipos que gestiona', esc(tipos.length ? tipos.join(', ') : 'Todos los tipos')));
@@ -156,7 +188,7 @@
     const MP = window.ACRED_MIPERFIL, verFoto = !!MP && hayEquipo && MP.acreditado(u.nombre), mia = verFoto && u.nombre === MP.yo(), faltaFoto = mia && MP.pendiente();
     if (S.sec === 'foto' && !verFoto) S.sec = 'perfil';
     const grupo = u.perfil === 'externo' ? ['Registros', 'Como operador externo'] : u.perfil === 'validador' ? ['Validaciones', 'Como validador'] : u.perfil === 'operador' ? ['Usuarios', 'Como operador de acreditaciones'] : ['Equipo', 'Como gestor'];
-    const cuerpo = S.sec === 'foto' ? MP.bloque(u.nombre, !mia) : S.sec === 'perfil' ? `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>Datos y acceso</h3>${edita && !S.edit ? btn('mute', 'data-editar data-key="editar"', `<span class="ish-pf-bi">${SVG.editar}Editar</span>`) : ''}</div>${datos(u)}</div><div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>Permisos</h3></div>${permisos(u)}</div>${S.edit ? `<div class="ish-pf-edbar">${btn('quiet', 'data-cancelar-ed data-key="canced"', 'Cancelar', 'large')}${btn('loud', 'data-guardar-ed data-key="guaed"', 'Guardar cambios', 'large')}</div>` : ''}`
+    const cuerpo = S.sec === 'foto' ? MP.bloque(u.nombre, !mia) : S.sec === 'perfil' ? `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>Datos y acceso</h3>${edita && !S.edit ? btn('mute', 'data-editar data-key="editar"', `<span class="ish-pf-bi">${SVG.editar}Editar</span>`) : ''}</div>${datos(u)}</div>${u.perfil === 'externo' ? '' : `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>Permisos</h3></div>${permisos(u)}</div>`}${S.edit ? `<div class="ish-pf-edbar">${btn('quiet', 'data-cancelar-ed data-key="canced"', 'Cancelar', 'large')}${btn('loud', 'data-guardar-ed data-key="guaed"', 'Guardar cambios', 'large')}</div>` : ''}`
       : S.sec === 'gestion' && !hayEquipo ? `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>${u.perfil === 'externo' ? 'Registros' : hayEquipo ? 'Su equipo' : 'Validaciones'}</h3>${u.perfil === 'externo' && regsDe(u).length ? btn('mute', 'data-descargar data-key="descargar"', `<span class="ish-pf-bi">${SVG.descarga}Descargar</span>`) : ''}</div>${hayEquipo ? '<p class="nwt-smalltext-font-regular ish-cert-sub ish-pf-nota">Abre a cada persona para ver su gestión y hacer lo mismo que ella: revisar documentos, aprobar y mandar a acreditar.</p>' : ''}${gestion(u)}</div>`
         : `<div class="ish-pf-bloque"><div class="ish-pf-bloque__h"><h3>Historial</h3></div>${historial(u)}</div>`;
     cont.innerHTML = `<section class="nws-access-permissions ish-perms ish-entrega ish-pf">` +
@@ -180,13 +212,18 @@
     if (!String(f.doc || '').trim()) e.doc = 'Escribe el número de documento.'; else if (!/^[A-Za-z0-9]{4,20}$/.test(String(f.doc).trim())) e.doc = 'Solo letras y números, entre 4 y 20 caracteres.';
     if (!f.correo.trim()) e.correo = 'Escribe el correo.'; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.correo.trim())) e.correo = 'Escribe un correo válido.';
     if (f.desde && f.hasta && f.hasta < f.desde) e.hasta = 'El cierre no puede ser antes del inicio.';
+    if (S.rows && S.rows.length) S.rows.forEach((r, i) => {
+      if (!r.nuevo) { if (String(r.cupo || '').trim() !== '' && !(Math.floor(+r.cupo) >= 1)) e['pr' + i + 'c'] = 'El cupo debe ser 1 o más.'; return; } if (!r.code) e['pr' + i + 't'] = 'Selecciona el tipo.';
+      if (!r.form) e['pr' + i + 'f'] = 'Selecciona el formulario.'; else if (r.nuevo && S.rows.some((x, k) => k !== i && x.form === r.form)) e['pr' + i + 'f'] = 'Este formulario ya lo usa otro tipo: cada tipo lleva el suyo.';
+      if (String(r.cupo || '').trim() !== '' && !(Math.floor(+r.cupo) >= 1)) e['pr' + i + 'c'] = 'El cupo debe ser 1 o más.';
+    });
     S.err = e; return !Object.keys(e).length;
   };
   const guardarEd = () => {
     if (!valida()) { dibujar(); const p = cont.querySelector('.ish-err'); const c = p && p.parentElement.querySelector('input'); if (c) c.focus(); return; }
     const d = leeU(), u = d.usuarios.find((x) => x.id === Number(window.__PERFIL_USR__)); if (!u) return;
     const vencido = u.hasta && u.hasta < hoy();
-    Object.assign(u, { nombre: S.f.nombre.trim(), correo: S.f.correo.trim(), tipoDoc: S.f.tipoDoc || 'CC', doc: String(S.f.doc || '').trim(), desde: S.f.desde, hasta: S.f.hasta }); if (S.f.formulario !== undefined && u.perfil === 'externo') u.formulario = S.f.formulario;
+    Object.assign(u, { nombre: S.f.nombre.trim(), correo: S.f.correo.trim(), tipoDoc: S.f.tipoDoc || 'CC', doc: String(S.f.doc || '').trim(), desde: S.f.desde, hasta: S.f.hasta }); if (u.perfil === 'externo' && S.rows && S.rows.length) { const cs2 = S.rows.map((r) => r.code); u.reg = Object.fromEntries(S.rows.map((r) => [r.code, { cupo: String(r.cupo || '').trim() !== '' ? Math.max(1, Math.floor(+r.cupo) || 1) : null, form: r.form }])); const ks = Object.keys(u.eventos || {}); ks.forEach((k) => { u.eventos[k] = u.eventos[k].filter((c) => cs2.includes(c)); }); if (ks.length) { const ya = Object.values(u.eventos).flat(); u.eventos[ks[0]].push(...cs2.filter((c) => !ya.includes(c))); } u.formulario = ''; u.cupos = null; u.demoV = 3; }
     if (S.f.perm) { u.perm = u.perm || {}; u.perm.filas = u.perm.filas || {}; Object.keys(AREA_ACC).forEach((k) => { if (u.perfil === 'externo') return; u.perm.filas[k] = u.perm.filas[k] || {}; AREA_ACC[k].forEach((a) => { u.perm.filas[k][a] = !!(S.f.perm.filas[k] && S.f.perm.filas[k][a]); }); }); if (u.perfil === 'externo') { u.perm.ext = u.perm.ext || {}; Object.keys(EXT).forEach((k) => { u.perm.ext[k] = !!S.f.perm.ext[k]; }); } }
     if (vencido && (!u.hasta || u.hasta >= hoy())) u.activo = true;
     guardaU(d); window.dispatchEvent(new CustomEvent('acred-permisos')); S.edit = false; S.err = {}; dibujar(); aviso('Cambios guardados.');
@@ -200,6 +237,7 @@
       return;
     }
     if (!activo() || !cont.contains(e.target)) return;
+    if ((b = q('[data-pf-copiar]'))) { const inp2 = b.closest('.ish-ext-url').querySelector('[data-url]'); inp2.select(); try { navigator.clipboard.writeText(inp2.value); } catch (x) {} return aviso('¡Enlace copiado!'); }
     if (q('[data-raiz]')) { e.preventDefault(); S.edit = false; S.pila = []; return irA('usuarios'); }
     if (q('[data-lista]')) { e.preventDefault(); S.edit = false; const p = S.pila.pop(); if (p) return window.ACRED_PERFIL.abrir(p.id, p.sec, null, true); return irA('usuarios'); }
     if ((b = q('[data-ir]'))) { const u = usuario(); return window.ACRED_PERFIL.abrir(Number(b.dataset.ir), 'gestion', { id: u.id, nombre: u.nombre, sec: S.sec }); }
@@ -210,7 +248,7 @@
     if ((b = q('[data-kpi]'))) { S.fe = S.fe === b.dataset.kpi ? '' : b.dataset.kpi; return dibujar(); }
     if (q('[data-limpiar-f]')) { e.preventDefault(); S.fq = ''; S.fe = ''; S.fv = ''; return dibujar(); }
     if ((b = q('[data-sec]'))) { S.sec = b.dataset.sec; S.ph = 1; return dibujar(); }
-    if (q('[data-editar]')) { const u = usuario(); S.edit = true; S.sec = 'perfil'; S.err = {}; S.f = { nombre: u.nombre, correo: u.correo, tipoDoc: u.tipoDoc || 'CC', doc: u.doc || '', desde: u.desde || '', hasta: u.hasta || '', formulario: u.formulario, perm: { filas: JSON.parse(JSON.stringify((u.perm && u.perm.filas) || {})), ext: JSON.parse(JSON.stringify((u.perm && u.perm.ext) || {})) } }; dibujar(); const c = cont.querySelector('[data-f="nombre"]'); if (c) c.focus(); return; }
+    if (q('[data-editar]')) { const u = usuario(); S.edit = true; S.sec = 'perfil'; S.err = {}; { const ex0 = window.ACRED_EXTERNO; S.rows = u.perfil === 'externo' ? Object.entries(regDe(u)).map(([c, r]) => ({ code: c, cupo: r.cupo, form: r.form, nuevo: false, n: ex0 && ex0.nRegistros ? ex0.nRegistros(u.nombre, c) : 0 })) : null; } S.f = { nombre: u.nombre, correo: u.correo, tipoDoc: u.tipoDoc || 'CC', doc: u.doc || '', desde: u.desde || '', hasta: u.hasta || '', ...Object.fromEntries(Object.entries(regDe(u)).flatMap(([c, r]) => [['rf_' + c, r.form], ['rc_' + c, r.cupo]])), perm: { filas: JSON.parse(JSON.stringify((u.perm && u.perm.filas) || {})), ext: JSON.parse(JSON.stringify((u.perm && u.perm.ext) || {})) } }; dibujar(); const c = cont.querySelector('[data-f="nombre"]'); if (c) c.focus(); return; }
     if (q('[data-cancelar-ed]')) { S.edit = false; S.err = {}; return dibujar(); }
     if (q('[data-guardar-ed]')) return guardarEd();
     if (q('[data-estado]')) return confirmarEstado();
@@ -220,6 +258,18 @@
   document.addEventListener('input', (e) => { const t = e.target; if (activo() && S.edit && t.matches && t.matches('input[data-f]')) { S.f[t.dataset.f] = t.value; if (S.err[t.dataset.f]) { delete S.err[t.dataset.f]; const p = t.closest('.ish-pf-c'), m = p && p.querySelector('.ish-err'); if (m) m.remove(); const ib = t.closest('.nwt-input-box'); if (ib) ib.classList.remove('nwt-input-box--error'); } } });
   document.addEventListener('change', (e) => { const t = e.target; if (!activo() || !t.matches) return; if (S.edit && S.f && S.f.perm && t.matches('input[data-pp]')) { const [k, a] = t.dataset.pp.split(':'); S.f.perm.filas[k] = S.f.perm.filas[k] || {}; S.f.perm.filas[k][a] = t.checked; } if (S.edit && S.f && S.f.perm && t.matches('input[data-pe]')) S.f.perm.ext[t.dataset.pe] = t.checked; if (S.edit && t.matches('select[data-f]')) S.f[t.dataset.f] = t.value; if (t.matches('[data-fest]')) { S.fe = t.value; dibujar(); } if (t.matches('[data-fvia]')) { S.fv = t.value; dibujar(); } });
   document.addEventListener('input', (e) => { const t = e.target; if (activo() && t.matches && t.matches('input[data-fq]')) { S.fq = t.value; const p = t.selectionStart; dibujar(); const n = cont.querySelector('[data-fq]'); if (n) { n.focus(); n.setSelectionRange(p, p); } } });
+  // Tipos que puede registrar (al editar): agregar, quitar y elegir tipo/formulario de las filas nuevas.
+  document.addEventListener('click', (e) => {
+    if (!activo() || !S.edit || !S.rows) return; const b = e.target.closest && e.target.closest('[data-pr-add],[data-pr-del]'); if (!b || b.disabled) return;
+    if (b.matches('[data-pr-add]')) { S.rows.push({ code: '', cupo: '', form: '', nuevo: true, n: 0 }); dibujar(); const s = cont.querySelector('[data-pr-tipo="' + (S.rows.length - 1) + '"]'); if (s) s.focus(); return; }
+    const i = Number(b.dataset.prDel), r = S.rows[i]; if (!r || (!r.nuevo && r.n) || S.rows.length === 1) return; S.rows.splice(i, 1); Object.keys(S.err).forEach((k) => { if (/^pr\d/.test(k)) delete S.err[k]; }); dibujar();
+  });
+  document.addEventListener('change', (e) => {
+    const t = e.target; if (!activo() || !S.edit || !S.rows || !t.matches) return;
+    if (t.matches('select[data-pr-tipo]')) { const i = Number(t.dataset.prTipo); S.rows[i].code = t.value; delete S.err['pr' + i + 't']; dibujar(); const s = cont.querySelector('[data-pr-form="' + i + '"]'); if (s) s.focus(); }
+    else if (t.matches('select[data-pr-form]')) { const i = Number(t.dataset.prForm); S.rows[i].form = t.value; delete S.err['pr' + i + 'f']; dibujar(); }
+  });
+  document.addEventListener('input', (e) => { const t = e.target; if (activo() && S.edit && S.rows && t.matches && t.matches('input[data-pr-cupo]')) { const i = Number(t.dataset.prCupo); S.rows[i].cupo = t.value; if (S.err['pr' + i + 'c']) { delete S.err['pr' + i + 'c']; const m = t.closest('.ish-reg-c').querySelector('.ish-err'); if (m) m.remove(); } } });
   document.addEventListener('keydown', (e) => { if (modalEl && e.key === 'Escape') { e.stopPropagation(); cerrarM(); } });
 
   window.ACRED_PERFIL = { abrir: (id, sec, desde, atras) => { if (desde) S.pila.push(desde); else if (!atras) S.pila = []; window.__PERFIL_USR__ = id; S.sec = sec || 'perfil'; S.edit = false; S.err = {}; S.fq = ''; S.fe = ''; S.fv = ''; S.ph = 1; if (activo()) { window.scrollTo(0, 0); dibujar(); } else irA('perfilusuario'); } };

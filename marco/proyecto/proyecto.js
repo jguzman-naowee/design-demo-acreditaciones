@@ -147,7 +147,8 @@
     else if (typeof a.casos === "string") {
       pr = cola = cola.then(() => new Promise((ok) => {
         const s = document.createElement("script");
-        try { s.src = new URL(a.casos, base).href; } catch (e) { return ok([]); }
+        // Sin caché: los recorridos cambian con la demo y no con el motor, y uno viejo corre contra pantallas nuevas.
+        try { const u = new URL(a.casos, base); u.searchParams.set("v", Date.now()); s.src = u.href; } catch (e) { return ok([]); }
         const fin = (bien) => { const r = bien ? marca(window.CASOS) : []; delete window.CASOS; s.remove(); ok(r); };
         s.onload = () => fin(true);
         s.onerror = () => fin(false);
@@ -415,7 +416,9 @@
   }
   const hayHist = () => !!(P.docs && P.docs.historias);
   const sinTitulo = (id, cuerpo) => '<section class="g" id="p-' + id + '">' + cuerpo + "</section>";
-  const histRol = () => ((hist && hist.historias) || []).filter((h) => !S.rol || !h.rol || h.rol === S.rol);
+  // «rol» de una historia: un id o una lista (la que sirve a varios roles). Sin rol, sirve a todos.
+  const rolesHU = (h) => [].concat(h.rol || []);
+  const histRol = () => ((hist && hist.historias) || []).filter((h) => !S.rol || !h.rol || rolesHU(h).includes(S.rol));
 
   function seccTabs() {
     const np = pantallasDe(appActual()).length, nh = hayHist() ? (hist && !hist.cargando && !hist.error ? histRol().length : "") : null;
@@ -847,7 +850,7 @@
   /* ── Vista Casos ── */
   /* Agrupa por rol (o por app), filtra, enlaza a su HU y su flujo, y al correr pone el rol del caso. */
   let sel = 0;
-  const TIPO_PASO = { goto: "Abre", click: "Pulsa", note: "Mira" };
+  const TIPO_PASO = { goto: "Abre", click: "Pulsa", note: "Mira", select: "Elige" };
   /* Pone el rol del caso en «Ver como» si la app lo tiene; si no, queda el actual. */
   function correrCaso(c) {
     if (c.app !== S.app) { S.app = c.app; ajustarApp(false); }
@@ -894,14 +897,14 @@
         return '<li><button type="button" class="caso-it' + (i === sel ? " sel" : "") + '" data-i="' + i + '" aria-pressed="' + (i === sel) + '">' +
           '<span class="caso-it__cab">' + M.insignia(esc(c.id), "neutral", { variante: "quiet", clase: "num" }) + "<b>" + esc(c.titulo) + "</b></span>" +
           (c.resumen ? '<span class="caso-it__res">' + esc(c.resumen) + "</span>" : "") +
-          '<span class="caso-it__meta">' + esc(nomApp(c.app)) + " · " + n + (n === 1 ? " paso" : " pasos") + (plats(c) || "") + (c.falta ? M.insignia("Con pendiente", "warning", { variante: "quiet" }) : "") + "</span></button></li>"; };
+          '<span class="caso-it__meta">' + esc(nomApp(c.app)) + " · " + n + (n === 1 ? " paso" : " pasos") + (plats(c) || "") + "</span></button></li>"; };
       const bloques = claves.map(([k, et]) => { const xs = vis.filter((c) => (porRol ? rolDe(c) : c.app) === k); if (!xs.length) return "";
         return M.tarjeta('<ul class="caso-lista">' + xs.map(item).join("") + "</ul>", { tag: "section", cabeza: "<h2>" + esc(et) + ' <span class="mu">· ' + xs.length + "</span></h2>" }); }).join("") || M.vacio("Sin casos con estos filtros");
       const filtros = (rsC.length > 1 ? M.segmento("Rol", [["", "Todos"]].concat(rsC.map((r) => [r.id, esc(r.etiqueta)])), S.cRol || "", (x) => ({ "data-crol": x[0] })) : "") +
         (appsC.length > 1 ? M.segmento("App", [["", "Todas"]].concat(appsC.map((a) => [a, esc(nomApp(a))])), S.cApp || "", (x) => ({ "data-capp": x[0] })) : "");
       dst.innerHTML = '<div class="wrap sec-doc"><div class="sec-cab"><h1 class="titulo">Casos</h1><p class="mu">' + todos.length + (todos.length === 1 ? " recorrido guiado" : " recorridos guiados") +
         ": cada uno corre paso a paso en la demo con su rol.</p>" + (filtros ? '<div class="caso-filtros">' + filtros + "</div>" : "") + "</div>" +
-        '<div class="split"><div class="main">' + bloques + "</div>" + (vis.length ? M.tarjeta("", { tag: "aside", attrs: { id: "detalle", class: "caso-det" }, attrsContenido: { id: "detalleIn", "aria-live": "polite" } }) : "") + "</div></div>";
+        '<div class="split"><div class="main">' + bloques + "</div>" + (vis.length ? M.tarjeta("", { tag: "aside", clase: "caso-det", attrs: { id: "detalle" }, attrsContenido: { id: "detalleIn", "aria-live": "polite" } }) : "") + "</div></div>";
       M.indicadores(dst);
       const detalle = () => {
         const c = vis[sel]; if (!c) return;
@@ -910,8 +913,8 @@
         $("#detalleIn").innerHTML = '<div class="caso-det__cab">' + M.insignia(esc(c.id), "neutral", { variante: "quiet", clase: "num" }) + "<h3>" + esc(c.titulo) + "</h3></div>" +
           (c.resumen ? "<p>" + esc(c.resumen) + "</p>" : "") +
           '<p class="caso-det__meta">' + (r ? "<span><b>Rol</b> " + esc(nomRol(r)) + "</span>" : "") + "<span><b>App</b> " + esc(nomApp(c.app)) + "</span>" + (plats(c) || "") + "</p>" +
-          "<h4>Qué recorre · " + ps.length + (ps.length === 1 ? " paso" : " pasos") + '</h4><ol class="pasos caso-pasos">' + ps.map((s) => '<li><span class="caso-paso__t">' + esc(TIPO_PASO[s.t] || "Paso") + "</span> " + esc(s.body) + "</li>").join("") + "</ol>" +
-          (c.falta ? M.pendiente(c.falta) : "") +
+          "<h4>Qué recorre · " + ps.length + (ps.length === 1 ? " paso" : " pasos") + '</h4><ol class="pasos caso-pasos">' + ps.map((s) => '<li><span class="caso-paso__t">' + esc(TIPO_PASO[s.t] || "Paso") + "</span><span class=\"caso-paso__b\">" + esc(s.body) + "</span></li>").join("") + "</ol>" +
+          (c.falta ? M.pendiente(c.falta, "Lo que la demo no muestra") : "") +
           (hus || c.flujo ? '<div class="caso-det__rel">' + (hus ? "<span><b>Historias</b>" + hus + "</span>" : "") + (c.flujo ? "<span><b>Flujo</b>" + M.boton("Ver el flujo", { variante: "quiet", attrs: { "data-flujo": c.flujo, "nwt-size": "small" } }) + "</span>" : "") + "</div>" : "") +
           '<div class="acts">' + M.boton("▶ Correr en la demo" + (r ? " como " + esc(nomRol(r)) : ""), { attrs: { id: "correr" } }) + "</div>";
       };
@@ -939,14 +942,21 @@
   function pintarRoles(destino) {
     let h = '<div class="wrap">';
     if (roles.length) {
-      let ids = [];
+      /* También las capacidades que ningún rol tiene: un «No» o un «No aplica» documenta tanto como un «Sí». */
+      let ids = caps.map((c) => c.id);
       roles.forEach((r) => (r.puede || []).forEach((c) => { if (!ids.includes(c)) ids.push(c); }));
       const cap = (id) => caps.find((c) => c.id === id) || {};
       /* Las filas siguen el orden de capacidades[] para que cada grupo quede junto. */
       if (caps.some((c) => c.grupo)) ids.sort((a, b) => caps.indexOf(cap(a)) - caps.indexOf(cap(b)));
       const et = (id) => cap(id).etiqueta || id;
+      const celda = (r, id) => {
+        const a = cap(id).aplica, si = (r.puede || []).includes(id);
+        const [cls, ic, txt] = si ? ["si", "check", "Sí"] : a && !a.includes(r.id) ? ["na", "guion", "No aplica"] : ["no", "x", "No"];
+        return '<td class="cap-c cap-c--' + cls + '"><span class="cap-ic" title="' + txt + '">' + M.ICON[ic] + '<span class="sr">' + txt + "</span></span></td>";
+      };
+      let par = 0; /* cebra por grupo: cada grupo arranca en claro */
       h += M.tarjeta('<div class="tw"><table><thead><tr><th scope="col">Capacidad</th>' + roles.map((r) => '<th scope="col"><span class="cap-rol"><span class="nwt-avatar rol-av" nwt-size="small"><span class="nwt-avatar__content">' + IC_PERSONA + "</span></span>" + esc(r.etiqueta) + "</span></th>").join("") + "</tr></thead><tbody>" +
-        (ids.length ? ids.map((id, i) => (cap(id).grupo && cap(id).grupo !== (cap(ids[i - 1]) || {}).grupo ? '<tr class="sub"><th scope="rowgroup" colspan="' + (roles.length + 1) + '">' + esc(cap(id).grupo) + "</th></tr>" : "") + '<tr><th scope="row">' + esc(et(id)) + "</th>" + roles.map((r) => ((r.puede || []).includes(id) ? "<td><b>Sí</b></td>" : '<td class="mu">No</td>')).join("") + "</tr>").join("") : '<tr><td colspan="' + (roles.length + 1) + '" class="mu">Sin capacidades</td></tr>') +
+        (ids.length ? ids.map((id, i) => (cap(id).grupo && cap(id).grupo !== (cap(ids[i - 1]) || {}).grupo ? (par = 0, '<tr class="sub"><th scope="rowgroup" colspan="' + (roles.length + 1) + '">' + esc(cap(id).grupo) + "</th></tr>") : "") + '<tr class="cap-f' + (par++ % 2 ? " cap-f--par" : "") + '"><th scope="row">' + esc(et(id)) + "</th>" + roles.map((r) => celda(r, id)).join("") + "</tr>").join("") : '<tr><td colspan="' + (roles.length + 1) + '" class="mu">Sin capacidades</td></tr>') +
         "</tbody></table></div>", { tag: "section", cabeza: "<h2>Capacidades</h2>" });
     }
     /* Sin roles todo se ve como Público: su alcance sale del catálogo de vistas (o de apps[].pantallas). */
@@ -1132,50 +1142,53 @@
     return '<div class="hu-rec"><div class="hu-rec__cab"><span class="hu-rec__t"><b>Recorrido</b> ' + esc(c.titulo) + '</span><span class="mu">' + esc(a ? a.nombre || a.id : c.app) + " · " + pasos.length + (pasos.length === 1 ? " paso" : " pasos") + "</span>" +
       (M.badges(ks.length ? ks : ps) || "") + M.boton("▶ Correr en la demo", { variante: "quiet", attrs: { "data-correr": c.app + "|" + c.id, "nwt-size": "small" } }) + "</div>" +
       (pasos.length ? "<details><summary>Ver los pasos</summary><ol class=\"pasos\">" + pasos.map((s) => "<li>" + esc(s.body) + "</li>").join("") + "</ol></details>" : "") +
-      (c.falta ? M.pendiente(c.falta) : "") + "</div>";
+      (c.falta ? M.pendiente(c.falta, "Lo que la demo no muestra") : "") + "</div>";
   }
   function secHistorias(d, dst, cat, t, cs) {
     const hs = d.historias || [], gs = d.grupos || [], vs = (cat && cat.vistas) || {};
     if (!hs.length) { dst.innerHTML = M.vacio("Sin historias"); return; }
-    const rs = roles.filter((r) => hs.some((h) => h.rol === r.id));
+    const rs = roles.filter((r) => hs.some((h) => rolesHU(h).includes(r.id)));
     if (S.hRol && !rs.some((r) => r.id === S.hRol)) S.hRol = "";
     if (S.irHU) S.hRol = ""; /* llegar a una HU desde Casos: sin filtro que la esconda */
-    const vis = hs.filter((h) => !S.hRol || !h.rol || h.rol === S.hRol);
     const gT = t && t.grupos && t.grupos.length ? t.grupos : null;
     const casos = cs ? cs.filter((c) => !gT || !c.grupo || gT.includes(c.grupo)) : [];
     const casosDe = (h) => casos.filter((c) => c.id === h.id || (c.hu || []).includes(h.id));
     const deRol = (c) => !S.hRol || rolesApp(apps.find((a) => a.id === c.app)).some((r) => r.id === S.hRol);
-    const sueltos = casos.filter((c) => !hs.some((h) => casosDe(h).includes(c)) && deRol(c));
     const crit = (c) => "<li>" + esc(Array.isArray(c) ? "Dado " + c[0] + ", cuando " + c[1] + ", entonces " + c[2] : c) + "</li>";
     const jira = (k) => (M.DEMO.jira ? '<a class="nwt-textlink" href="' + esc(M.DEMO.jira.replace(/\/?$/, "/") + k) + '" target="_blank" rel="noopener">' + esc(k) + " ↗</a>" : "<code>" + esc(k) + "</code>");
     const ir = (h) => (h.vistas || []).filter((id) => vs[id]).map((id) => M.boton(esc(vs[id].titulo || id), { variante: "quiet", attrs: { "data-vista": id, "nwt-size": "small" } })).concat((h.pantallas || []).map((id) => {
       const [ap, ps] = id.includes(":") ? id.split(":") : [(apps.find((a) => (a.pantallas || []).some((x) => x.id === id)) || {}).id, id];
       const a = apps.find((x) => x.id === ap), p = a && (a.pantallas || []).find((x) => x.id === ps);
-      return p ? M.boton(esc((p.codigo ? p.codigo + " · " : "") + p.titulo), { variante: "quiet", attrs: { "data-ir": ap + ":" + ps + ":" + (h.rol || ""), "nwt-size": "small" } }) : "";
+      return p ? M.boton(esc((p.codigo ? p.codigo + " · " : "") + p.titulo), { variante: "quiet", attrs: { "data-ir": ap + ":" + ps + ":" + (rolesHU(h)[0] || ""), "nwt-size": "small" } }) : "";
     })).join("");
     const art = (h) => '<article class="hu-doc" id="hu-' + esc(h.id) + '"><header>' + M.insignia(esc(h.id), "primary", { variante: "quiet", clase: "num" }) + "<h3>" + esc(h.titulo) + "</h3>" +
-      (h.rol ? '<span class="mu">' + esc(nomRol(h.rol)) + "</span>" : "") + "</header>" +
+      (h.rol ? '<span class="mu">' + esc(rolesHU(h).map(nomRol).join(" · ")) + "</span>" : "") + "</header>" +
       (h.como || h.quiero || h.para ? "<p>" + esc([h.como && "Como " + h.como, h.quiero && "quiero " + h.quiero, h.para && "para " + h.para].filter(Boolean).join(", ")) + ".</p>" : h.texto ? "<p>" + esc(h.texto) + "</p>" : "") +
       ((h.criterios || []).length ? '<h4>Criterios de aceptación</h4><ul>' + h.criterios.map(crit).join("") + "</ul>" : "") +
       ((h.adjuntos || []).length ? '<p class="mu">Adjuntos: ' + h.adjuntos.map(esc).join(" · ") + "</p>" : "") +
       (h.jira || ir(h) ? '<div class="acts">' + (h.jira ? jira(h.jira) : "") + ir(h) + "</div>" : "") + casosDe(h).map(recorridoCaso).join("") + "</article>";
-    const orden = gs.map((g) => g.id).concat([...new Set(vis.map((h) => h.grupo || ""))].filter((g) => !gs.some((x) => x.id === g)));
-    const bloques = orden.map((g) => { const xs = vis.filter((h) => (h.grupo || "") === g); if (!xs.length) return "";
+    // Al cambiar de rol se repinta solo esta lista: el segmento se queda y su píldora se desliza.
+    const cuerpo = () => {
+      const vis = hs.filter((h) => !S.hRol || !h.rol || rolesHU(h).includes(S.hRol));
+      const sueltos = casos.filter((c) => !hs.some((h) => casosDe(h).includes(c)) && deRol(c));
+      const orden = gs.map((g) => g.id).concat([...new Set(vis.map((h) => h.grupo || ""))].filter((g) => !gs.some((x) => x.id === g)));
+      return orden.map((g) => { const xs = vis.filter((h) => (h.grupo || "") === g); if (!xs.length) return "";
       const tit = (gs.find((x) => x.id === g) || {}).titulo || (g ? g : "Sin grupo");
       return M.tarjeta(xs.map(art).join(""), { tag: "section", cabeza: "<h2>" + esc(tit) + ' <span class="mu">· ' + xs.length + "</span></h2>" }); }).join("") +
       (sueltos.length ? M.tarjeta(sueltos.map((c) => '<article class="hu-doc"><header>' + M.insignia(esc(c.id), "neutral", { variante: "quiet", clase: "num" }) + "<h3>" + esc(c.titulo) + "</h3></header>" + recorridoCaso(c) + "</article>").join(""),
         { tag: "section", cabeza: '<h2>Otros recorridos <span class="mu">· ' + sueltos.length + '</span></h2><p class="mu">Casos de la demo que no cuelgan de una historia.</p>' }) : "");
+    };
     const o = d.origen || {}, nr = casos.length;
     dst.innerHTML = '<div class="wrap sec-doc"><div class="sec-cab"><h1 class="titulo">Historias de usuario</h1>' +
       (o.detalle || o.sincronizado || nr ? '<p class="mu">' + esc(o.detalle || "") + (o.sincronizado ? " · Al " + esc(o.sincronizado) : "") + (nr ? (o.detalle || o.sincronizado ? " · " : "") + nr + (nr === 1 ? " recorrido" : " recorridos") + " para correr en la demo" : "") + "</p>" : "") +
       (rs.length > 1 ? '<div class="ancho">' + M.segmento("Rol", [["", "Todos"]].concat(rs.map((r) => [r.id, esc(r.etiqueta)])), S.hRol || "", (x) => ({ "data-hrol": x[0] })) + "</div>" : "") +
-      "</div>" + bloques + "</div>";
+      '</div><div class="hu-cuerpo">' + cuerpo() + "</div></div>";
     M.indicadores(dst);
     if (S.irHU) { const el = document.getElementById("hu-" + S.irHU); S.irHU = ""; if (el) { el.setAttribute("tabindex", "-1"); el.scrollIntoView({ block: "start" }); el.focus({ preventScroll: true }); } }
     dst.onclick = (e) => {
       const b = e.target.closest("button");
       if (!b) return;
-      if (b.dataset.hrol != null) { S.hRol = b.dataset.hrol; secHistorias(d, dst, cat, t, cs); }
+      if (b.dataset.hrol != null) { S.hRol = b.dataset.hrol; M.activarSegmento(b.closest(".nwt-tag-group"), (x) => x.dataset.hrol === S.hRol); $(".hu-cuerpo", dst).innerHTML = cuerpo(); M.indicadores(dst); }
       else if (b.dataset.correr) { const [ap, id] = b.dataset.correr.split("|"); const c = casos.find((x) => x.app === ap && x.id === id) || { app: ap, id }; correrCaso(c); }
       else if (b.dataset.vista) abrirEnDemo(vs[b.dataset.vista]);
       else if (b.dataset.ir) { const [ap, ps, r] = b.dataset.ir.split(":"); abrirEnDemo({ app: ap, pantalla: ps, rol: r }); }
@@ -1514,7 +1527,7 @@
   function secPara(d, dst, cat, t) {
     const vs = (cat && cat.vistas) || {}, f = d.fondo, ts = d.trabajos || [];
     if (!f && !ts.length && !d.mapa) { dst.innerHTML = M.vacio("Sin trabajos"); return; }
-    dst.innerHTML = '<div class="wrap sec-doc">' + cab(d.titulo || "Para qué existe", d.sub) +
+    dst.innerHTML = '<div class="wrap sec-doc">' + cab(d.titulo || "Para qué existe") +
       (f ? M.tarjeta("<p>" + md(f.texto || "") + "</p>" + (f.fuente ? '<p class="mu">De: ' + esc(f.fuente) + "</p>" : ""), { tag: "section", cabeza: "<h2>" + esc(f.titulo || "El trabajo de fondo") + "</h2>" }) : "") +
       (d.mapa ? '<div class="mapa-w">' + mapaHtml(d.mapa, t) + "</div>" : "") +
       (d.recorrido && d.recorrido.url ? recorridoHtml(d.recorrido, d.mapa, t) : "") +

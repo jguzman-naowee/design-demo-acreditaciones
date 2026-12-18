@@ -71,7 +71,8 @@ Antes de commitear, reemplaza el proxy por el build real (`--desde`) para que la
   steps: [
     { t: "goto", body: "Empezamos en el inicio." },          // sin url: va a «inicio» de app.json
     { t: "note", sel: "h1", body: "Esta es la lista." },     // resalta sin pulsar
-    { t: "click", sel: "a.card", body: "Abrimos la tarjeta." }
+    { t: "click", sel: "a.card", body: "Abrimos la tarjeta." },
+    { t: "select", sel: "select#tipo", opcion: "Médico", body: "Elegimos el tipo." } // por texto visible, o «value»
   ] }
 ```
 

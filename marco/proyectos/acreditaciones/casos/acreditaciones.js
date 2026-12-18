@@ -110,7 +110,9 @@ window.CASOS = [
     steps: [
       { t: "goto", url: "../../../mobile/apps/acreditaciones/index.html?r=/delivery/enabled&rolCaso=externo#/registros", body: "El operador externo registra a las personas de su delegación." },
       { t: "note", sel: "#ish-pantalla[data-id=\"registros\"] [data-nuevo]", body: "«Registrar acreditado» usa el formulario que le asignó el gestor, hasta llenar sus cupos." },
-      { t: "click", sel: "[data-nuevo]", body: "Se abre el formulario. En la demo, un doble clic sobre «Registrar» lo llena con una persona de ejemplo." },
+      { t: "click", sel: "[data-nuevo]", body: "Se abre «Registrar acreditado». Como este operador registra dos tipos, lo primero es elegir el tipo de persona." },
+      { t: "select", sel: "[data-tipo-sel]", opcion: "Personal médico", body: "Elegimos «Personal médico» y aparece su formulario: datos básicos, especialidad, registro médico, foto y certificación laboral. Con «Voluntario» solo pediría la foto. Se puede cambiar de tipo cuando se quiera." },
+      { t: "note", sel: ".ish-ext-form", body: "En la demo, un doble clic sobre «Registrar» llena el formulario con una persona de ejemplo." },
       { t: "note", sel: "[data-crear]", body: "«Registrar» se habilita al completar los campos obligatorios y la foto." }
     ],
     falta: "No llena el formulario: el doble clic de «Registrar» es un atajo de la demo."
@@ -414,7 +416,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "#ish-pantalla[data-id=\"formularios\"] .nwt-datatable",
-        "body": "El catálogo con el número de preguntas, la última modificación (con quién la hizo) y el estado. Solo los formularios activos se ofrecen al crear un operador externo."
+        "body": "El catálogo con el número de preguntas, la última modificación (con quién la hizo) y el estado: Borrador, Publicado o Inactivo. Se publica solo al asignarse a un operador externo (no hay botón «Publicar»), y se inactiva a mano o al vencer su vigencia."
       },
       {
         "t": "click",
@@ -460,6 +462,21 @@ window.CASOS = [
         "t": "note",
         "sel": "[data-q$=\"|doc\"]",
         "body": "Elegimos «Documento de identidad». Los documentos preestablecidos (foto tipo documento, documento de identidad, certificado médico, carta o aval) le dicen al back qué documento llega. «Libre» deja un archivo cualquiera."
+      },
+      {
+        "t": "note",
+        "sel": ".ish-prev",
+        "body": "Un formulario por tipo de persona. «Registro de voluntarios» pide los datos básicos y solo la foto del documento; «Registro de médicos» agrega especialidad, registro médico y la certificación laboral (PDF). Lo que pide cada tipo lo definen sus preguntas de archivo."
+      },
+      {
+        "t": "note",
+        "sel": ".ish-prev",
+        "body": "El formulario se asigna después, tipo por tipo, al crear al operador externo (Usuarios): cada tipo lleva su cupo y su formulario, y un mismo operador puede tener varios."
+      },
+      {
+        "t": "note",
+        "sel": ".ish-prev",
+        "body": "Al guardar, el pop-up de confirmación pide la vigencia del enlace (no expira, o fechas de activación y cierre) y el formulario queda en borrador. Ya publicado, cada formulario tiene su propio enlace: quien lo abre entra directo a ese formulario y queda con su tipo, sin elegir, así no se inscribe en el que no es. Los registros de todos los tipos llegan juntos a la lista de revisión, cada uno con su tipo."
       }
     ],
     "falta": "No guarda el formulario."
@@ -523,6 +540,11 @@ window.CASOS = [
         "t": "note",
         "sel": ".ish-pf-main",
         "body": "«Perfil» junta en una sola pantalla los datos, el acceso y los permisos, como la matriz del formulario de usuarios."
+      },
+      {
+        "t": "note",
+        "sel": ".ish-pf-main .ish-ext-enl",
+        "body": "Como es operadora externa, su perfil lista sus enlaces de registro, uno por formulario, con «Copiar»: el gestor también los comparte, por ejemplo en una página web."
       },
       {
         "t": "note",
@@ -894,12 +916,12 @@ window.CASOS = [
       {
         "t": "click",
         "sel": "[data-enlace]",
-        "body": "Generamos el enlace de registro."
+        "body": "Abrimos «Enlaces de registro»: el operador no genera enlaces, solo los copia."
       },
       {
         "t": "note",
         "sel": ".ish-ext-url",
-        "body": "El enlace abre el formulario del gestor sin iniciar sesión: la persona llena sus datos, sube sus documentos y acepta la política de datos. Vence a las 72 horas. El recorrido 11 muestra lo que ve ella."
+        "body": "Un enlace por formulario, con «Copiar» dentro del campo: abre ese formulario sin iniciar sesión y la persona queda con su tipo, sin elegir. Llena sus datos, sube sus documentos y acepta la política de datos; HU-AC-30 muestra lo que ve ella."
       },
       {
         "t": "click",
@@ -922,52 +944,47 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "#meta",
-        "body": "Arriba se ve hasta cuándo es válido el enlace; vencido, avisa que pida uno nuevo."
-      },
-      {
-        "t": "note",
         "sel": "h1",
         "body": "El formulario es el que el gestor le asignó al operador: aquí, «Registro de voluntarios»."
       },
       {
         "t": "note",
-        "sel": ".campos > .f:nth-of-type(1) input",
+        "sel": ".campos > :nth-child(1) input",
         "body": "Primer nombre."
       },
       {
         "t": "note",
-        "sel": ".campos > .f:nth-of-type(3) input",
+        "sel": ".campos > :nth-child(3) input",
         "body": "Primer apellido. Los segundos nombres y apellidos son opcionales."
       },
       {
         "t": "note",
-        "sel": ".campos > .f:nth-of-type(5) select",
+        "sel": ".campos > :nth-child(5) select",
         "body": "Tipo de documento."
       },
       {
         "t": "note",
-        "sel": ".campos > .f:nth-of-type(6) input",
+        "sel": ".campos > :nth-child(6) input",
         "body": "Número de documento."
       },
       {
         "t": "note",
-        "sel": ".campos > .f:nth-of-type(7) input",
+        "sel": ".campos > :nth-child(7) input",
         "body": "Fecha de nacimiento."
       },
       {
         "t": "note",
-        "sel": ".campos > .f:nth-of-type(8)",
+        "sel": ".campos > :nth-child(8)",
         "body": "El país va fijo: Colombia."
       },
       {
         "t": "note",
-        "sel": ".campos > .f:nth-of-type(9) select",
+        "sel": ".campos > :nth-child(9) select",
         "body": "El departamento."
       },
       {
         "t": "note",
-        "sel": ".campos > .f:nth-of-type(10) select",
+        "sel": ".campos > :nth-child(10) select",
         "body": "Y la ciudad, que sale según el departamento."
       },
       {
@@ -992,7 +1009,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": ".ish-ext-cupos",
-        "body": "Junto a «Registrar acreditado» se ve cuántos cupos lleva usados. Al llegar al tope, el registro a mano se bloquea y el enlace público se cierra; eliminar un registro libera el cupo."
+        "body": "La card «Cupos de registro» muestra una barra por tipo. Un tipo que llega a su tope sale deshabilitado y el enlace de su formulario se cierra; con todos llenos se bloquea el registro a mano. Eliminar un registro libera el cupo de su tipo."
       }
     ],
     "falta": "No llena los cupos: hacerlo exige registrar a una persona con el formulario."

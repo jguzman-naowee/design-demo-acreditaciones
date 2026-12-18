@@ -266,24 +266,29 @@
       "pantalla": "registros",
       "para": "Registrar a las personas de la delegación, revisar su estado y liberar cupos.",
       "contiene": [
-        "Tarjeta de cupos usados",
+        "Tarjeta «Cupos de registro»: una barra por tipo",
         "Pestañas por estado: Por revisar, Listos, Rechazados y Enviados",
-        "Tabla de registros con icono de eliminar"
+        "Tabla de registros con su tipo e icono de eliminar"
       ],
       "acciones": [
-        "Registrar acreditado (formulario asignado; doble clic llena un ejemplo)",
-        "Enlace de registro",
-        "Eliminar registro (libera el cupo)",
+        "Registrar acreditado (con varios tipos, desplegable «Tipo de persona»; doble clic llena un ejemplo)",
+        "Enlaces de registro: título centrado, una descripción corta y una fila por formulario (tipo, estado y enlace con «Copiar» dentro del campo y la vigencia del formulario); el operador solo copia: no hay botón para generar enlaces",
+        "Eliminar registro (libera el cupo de su tipo)",
         "Abrir el detalle"
       ],
       "estados": [
-        "Cupos llenos (se bloquea el registro)",
+        "Un tipo lleno (se bloquea ese tipo y se cierra el enlace de su formulario)",
+        "Todos los cupos llenos (se bloquea el registro)",
+        "Formulario en borrador o inactivo (su enlace no está disponible)",
+        "Enlace con vigencia: «Abre el …» (aún se copia), «Recibiendo hasta el …» o «Cerrado el …» (queda gris)",
         "Eliminar habilitado (aún no se manda a acreditar)",
         "Eliminar deshabilitado (ya enviada: hablar con el coordinador)"
       ],
       "hu": [
         "HU-AC-09",
-        "HU-AC-10"
+        "HU-AC-10",
+        "HU-AC-29",
+        "HU-AC-31"
       ],
       "rol": "externo"
     },
@@ -297,6 +302,7 @@
       "contiene": [
         "Lista de usuarios con rol y estado",
         "Modal de creación en pasos: datos, evento y permisos, acreditación",
+        "Operador externo: card «Tipos que puede registrar», con tipo, cupo y formulario por fila; al editar, «+ Agregar tipo» y ✕ para quitar un tipo sin registros",
         "Punto rojo junto al nombre del gestor si le falta la foto"
       ],
       "acciones": [
@@ -307,11 +313,14 @@
       ],
       "estados": [
         "Sin tipo de acreditado: no se guarda",
-        "Se acredita: muestra la sección «Foto» en su perfil"
+        "Se acredita: muestra la sección «Foto» en su perfil",
+        "Formulario repetido entre tipos: no se guarda",
+        "Formulario en borrador: se marca «(borrador)» en el selector"
       ],
       "hu": [
         "HU-AC-11",
-        "HU-AC-13"
+        "HU-AC-13",
+        "HU-AC-20"
       ],
       "rol": "gestor"
     },
@@ -325,11 +334,13 @@
       "contiene": [
         "Encabezado con nombre, rol, tipo de acreditado y estado",
         "Menú: Perfil, Para acreditarse › Foto, Otras cosas › Historial",
-        "Sección «Foto» con el campo de foto"
+        "Sección «Foto» con el campo de foto",
+        "Operador externo: card «Enlaces de registro», una fila por formulario con «Copiar» dentro del campo; el tipo nuevo guardado recibe su enlace"
       ],
       "acciones": [
         "Cargar mi foto (solo en mi propio perfil)",
         "Ver el estado de la foto de otra persona",
+        "Copiar el enlace de un formulario del operador externo",
         "Editar",
         "Inactivar o activar"
       ],
@@ -338,7 +349,9 @@
         "Foto válida: enviada a acreditar"
       ],
       "hu": [
-        "HU-AC-13"
+        "HU-AC-13",
+        "HU-AC-21",
+        "HU-AC-29"
       ],
       "rol": "gestor"
     },
@@ -455,18 +468,23 @@
       "pantalla": "formularios",
       "para": "Arma los formularios que usan los operadores externos para registrar a su gente.",
       "contiene": [
-        "Catálogo con número de preguntas, última modificación y estado",
+        "Catálogo con número de preguntas, última modificación, vigencia (fechas de activación y cierre, o «Sin vencimiento») y estado: Borrador, Publicado o Inactivo; una columna sin título muestra «⚠ Sin asignar» si el formulario activo no tiene operador",
+        "Filtro por estado",
         "Constructor de preguntas con vista previa en vivo"
       ],
       "acciones": [
-        "Nuevo formulario",
-        "Agregar pregunta (abierta, selector o archivo)",
+        "Nuevo formulario (se guarda como borrador y se publica solo cuando se asigna a un operador externo)",
+        "Modal de confirmación al guardar, con «Vigencia del enlace»: selector «¿El enlace expira?» y, si expira, fecha de activación y fecha de cierre (con avisos si faltan)",
+        "Agregar pregunta (abierta, selector o archivo; el selector permite elegir «Departamento y municipio de Colombia» en «Lista de opciones»)",
         "Validar con IA por documento",
-        "Editar, duplicar o inactivar"
+        "Editar, duplicar, inactivar o activar"
       ],
       "estados": [
         "Sin formularios",
-        "Con formularios"
+        "Borrador",
+        "Publicado",
+        "Inactivo",
+        "Inactivo por vencimiento de la vigencia («Venció la vigencia»; no se activa desde el menú)"
       ],
       "hu": [
         "HU-AC-19"

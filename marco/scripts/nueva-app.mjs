@@ -22,6 +22,6 @@ if (desde) {
   writeFileSync(join(dest, "index.html"), '<!doctype html>\n<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + id + "</title></head>\n<body><h1>" + id + "</h1></body></html>\n");
 }
 writeFileSync(join(dest, "app.json"), JSON.stringify(sf === "web" ? { nombre: val("--nombre") || id, inicio: "index.html", rolParam: "rol", escenarioParam: "hoy", roles: [], escenarios: [] } : { nombre: val("--nombre") || id, inicio: "index.html" }, null, 2) + "\n");
-if (sf === "mobile") writeFileSync(join(dest, "casos.js"), '/* Pasos: goto (sin url va a «inicio»), click (sel), note (sel opcional). Con ?dev=1 el botón «Elegir elemento» te da el selector. */\nwindow.CASOS = [\n  { id: "1.1", titulo: "Primer caso", falta: "",\n    steps: [\n      { t: "goto", body: "Empezamos en el inicio." }\n    ] }\n];\n');
+if (sf === "mobile") writeFileSync(join(dest, "casos.js"), '/* Pasos: goto (sin url va a «inicio»), click (sel), note (sel opcional), select (sel + opcion o value). Con ?dev=1 el botón «Elegir elemento» te da el selector. */\nwindow.CASOS = [\n  { id: "1.1", titulo: "Primer caso", falta: "",\n    steps: [\n      { t: "goto", body: "Empezamos en el inicio." }\n    ] }\n];\n');
 registrar(sf);
 console.log("Listo: " + sf + "/apps/" + id + "\nAbrir: http://localhost:8770/" + sf + "/?app=" + id + (sf === "mobile" ? "&dev=1" : ""));
