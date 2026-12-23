@@ -620,6 +620,58 @@
     "pendiente": [],
     "versiones": [
       {
+        "version": "0.7.0",
+        "fecha": "2026-12-23",
+        "cambios": [
+          {
+            "id": "CH-086",
+            "tipo": "nuevo",
+            "texto": "Cada formulario de registro es de un tipo de acreditado: se elige al crearlo, el catálogo lo muestra y se filtra por tipo",
+            "detalle": "Con registros o ya asignado, el tipo no se cambia; uno anterior sin tipo sale «Sin tipo» y no se asigna hasta completarlo.",
+            "fecha": "2026-12-23",
+            "app": "acreditaciones",
+            "commits": [
+              "e93a758",
+              "ae49ce6"
+            ]
+          },
+          {
+            "id": "CH-087",
+            "tipo": "nuevo",
+            "texto": "Al crear o editar un operador externo, cada fila solo ofrece los formularios de su tipo y no los que ya tiene otro operador activo",
+            "detalle": "Sin tipo elegido el formulario espera; al cambiar el tipo se limpia; si no hay formularios libres, la fila lo dice y ofrece crear uno.",
+            "fecha": "2026-12-23",
+            "app": "acreditaciones",
+            "commits": [
+              "3b231f5",
+              "ae49ce6"
+            ]
+          },
+          {
+            "id": "CH-088",
+            "tipo": "ajuste",
+            "texto": "Un formulario con registros no se puede inactivar",
+            "fecha": "2026-12-23",
+            "app": "acreditaciones",
+            "commits": [
+              "e93a758"
+            ]
+          },
+          {
+            "id": "CH-089",
+            "tipo": "ajuste",
+            "texto": "Datos de ejemplo: «Registro de entrenadores» para Camilo y «Registro de voluntarios de logística» libre, en borrador; «Registro de delegados» ya no incluye entrenadores",
+            "fecha": "2026-12-23",
+            "app": "acreditaciones",
+            "commits": [
+              "e93a758",
+              "3b231f5"
+            ]
+          }
+        ],
+        "hasta": "ae49ce6"
+      },
+      {
         "version": "0.6.0",
         "fecha": "2026-12-21",
         "cambios": [

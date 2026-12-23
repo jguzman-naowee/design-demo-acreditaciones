@@ -2,6 +2,15 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## v0.7.0 · 2026-12-23 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-acreditaciones/compare/fad3376...ae49ce6)
+
+### Demo
+
+- `CH-089` **Ajuste**: Datos de ejemplo: «Registro de entrenadores» para Camilo y «Registro de voluntarios de logística» libre, en borrador; «Registro de delegados» ya no incluye entrenadores _(acreditaciones)_ · 2026-12-23 · código en GitHub: [e93a758](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/e93a758), [3b231f5](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/3b231f5)
+- `CH-088` **Ajuste**: Un formulario con registros no se puede inactivar _(acreditaciones)_ · 2026-12-23 · código en GitHub: [e93a758](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/e93a758)
+- `CH-087` **Nuevo**: Al crear o editar un operador externo, cada fila solo ofrece los formularios de su tipo y no los que ya tiene otro operador activo — Sin tipo elegido el formulario espera; al cambiar el tipo se limpia; si no hay formularios libres, la fila lo dice y ofrece crear uno. _(acreditaciones)_ · 2026-12-23 · código en GitHub: [3b231f5](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/3b231f5), [ae49ce6](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/ae49ce6)
+- `CH-086` **Nuevo**: Cada formulario de registro es de un tipo de acreditado: se elige al crearlo, el catálogo lo muestra y se filtra por tipo — Con registros o ya asignado, el tipo no se cambia; uno anterior sin tipo sale «Sin tipo» y no se asigna hasta completarlo. _(acreditaciones)_ · 2026-12-23 · código en GitHub: [e93a758](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/e93a758), [ae49ce6](https://github.com/jguzman-naowee/design-demo-acreditaciones/commit/ae49ce6)
+
 ## v0.6.0 · 2026-12-21 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-acreditaciones/commits/fad3376)
 
 ### Demo
