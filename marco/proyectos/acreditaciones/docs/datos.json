@@ -437,6 +437,13 @@
           "obligatorio": "req"
         },
         {
+          "nombre": "Tipo de acreditado",
+          "tipo": "lista",
+          "obligatorio": "req",
+          "reglas": "Uno solo, entre los tipos activos del evento. No se cambia si el formulario ya tiene registros o está asignado a un operador externo.",
+          "desc": "Decide para qué tipo se ofrece el formulario al crear el operador externo."
+        },
+        {
           "nombre": "Preguntas",
           "tipo": "lista",
           "obligatorio": "req",
@@ -491,9 +498,10 @@
         }
       ],
       "relaciones": [
-        "Formulario → operadores externos que lo usan.",
+        "Formulario → un tipo de acreditado (solo se asigna a filas de ese tipo).",
+        "Formulario → el operador externo activo que lo usa (uno a la vez).",
         "Respuesta de tipo archivo → documento por revisar.",
-        "Formulario publicado → un enlace de registro por cada operador que lo usa. El enlace lo crea el sistema al asignar el formulario (el operador externo no lo genera ni lo regenera); si el operador se pierde, el siguiente hereda el mismo; y cuando el gestor edita el formulario, el enlace muestra la versión nueva con el mismo código."
+        "Formulario publicado → un enlace de registro, el de su operador (un formulario es de un solo operador activo a la vez). El enlace lo crea el sistema al asignar el formulario (el operador externo no lo genera ni lo regenera); si el operador se pierde, el siguiente hereda el mismo; y cuando el gestor edita el formulario, el enlace muestra la versión nueva con el mismo código."
       ],
       "hu": [
         "HU-AC-19",

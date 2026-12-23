@@ -302,7 +302,7 @@
       "contiene": [
         "Lista de usuarios con rol y estado",
         "Modal de creación en pasos: datos, evento y permisos, acreditación",
-        "Operador externo: card «Tipos que puede registrar», con tipo, cupo y formulario por fila; al editar, «+ Agregar tipo» y ✕ para quitar un tipo sin registros",
+        "Operador externo: card «Tipos que puede registrar», con tipo, cupo y formulario por fila (el formulario se filtra por el tipo de la fila); al editar, «+ Agregar tipo» y ✕ para quitar un tipo sin registros",
         "Punto rojo junto al nombre del gestor si le falta la foto"
       ],
       "acciones": [
@@ -315,7 +315,10 @@
         "Sin tipo de acreditado: no se guarda",
         "Se acredita: muestra la sección «Foto» en su perfil",
         "Formulario repetido entre tipos: no se guarda",
-        "Formulario en borrador: se marca «(borrador)» en el selector"
+        "Formulario en borrador: se marca «(borrador)» en el selector",
+        "Sin tipo en la fila: el formulario dice «Primero elige el tipo»",
+        "Tipo sin formularios: «No hay formularios para este tipo», con acceso para crear uno",
+        "Formulario de otro operador activo: deshabilitado, «asignado a» y su nombre"
       ],
       "hu": [
         "HU-AC-11",
@@ -468,12 +471,13 @@
       "pantalla": "formularios",
       "para": "Arma los formularios que usan los operadores externos para registrar a su gente.",
       "contiene": [
-        "Catálogo con número de preguntas, última modificación, vigencia (fechas de activación y cierre, o «Sin vencimiento») y estado: Borrador, Publicado o Inactivo; una columna sin título muestra «⚠ Sin asignar» si el formulario activo no tiene operador",
-        "Filtro por estado",
+        "Catálogo con el tipo de acreditado (o «⚠ Sin tipo»), número de preguntas, última modificación, vigencia (fechas de activación y cierre, o «Sin vencimiento») y estado: Borrador, Publicado o Inactivo; una columna sin título muestra «⚠ Sin asignar» si el formulario activo no tiene operador",
+        "Filtro por estado y por tipo de acreditado",
         "Constructor de preguntas con vista previa en vivo"
       ],
       "acciones": [
         "Nuevo formulario (se guarda como borrador y se publica solo cuando se asigna a un operador externo)",
+        "Elegir el tipo de acreditado del formulario (obligatorio; bloqueado con el motivo si ya tiene registros o está asignado)",
         "Modal de confirmación al guardar, con «Vigencia del enlace»: selector «¿El enlace expira?» y, si expira, fecha de activación y fecha de cierre (con avisos si faltan)",
         "Agregar pregunta (abierta, selector o archivo; el selector permite elegir «Departamento y municipio de Colombia» en «Lista de opciones»)",
         "Validar con IA por documento",
@@ -484,6 +488,7 @@
         "Borrador",
         "Publicado",
         "Inactivo",
+        "Con registros: no se inactiva a mano («No se puede inactivar»)",
         "Inactivo por vencimiento de la vigencia («Venció la vigencia»; no se activa desde el menú)"
       ],
       "hu": [

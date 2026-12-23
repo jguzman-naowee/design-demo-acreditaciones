@@ -416,7 +416,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "#ish-pantalla[data-id=\"formularios\"] .nwt-datatable",
-        "body": "El catálogo con el número de preguntas, la última modificación (con quién la hizo) y el estado: Borrador, Publicado o Inactivo. Se publica solo al asignarse a un operador externo (no hay botón «Publicar»), y se inactiva a mano o al vencer su vigencia."
+        "body": "El catálogo con el tipo de acreditado de cada formulario (se filtra por tipo y por estado; uno viejo sin tipo sale «Sin tipo» y no se asigna hasta completarlo), el número de preguntas, la última modificación (con quién la hizo) y el estado: Borrador, Publicado o Inactivo. Se publica solo al asignarse a un operador externo (no hay botón «Publicar»), y se inactiva a mano o al vencer su vigencia."
       },
       {
         "t": "click",
@@ -427,6 +427,11 @@ window.CASOS = [
         "t": "note",
         "sel": "[data-f=\"nombre\"]",
         "body": "Ponemos el nombre. La vista previa lo muestra al instante."
+      },
+      {
+        "t": "note",
+        "sel": "[data-f=\"tipo\"]",
+        "body": "Cada formulario es de un solo tipo de acreditado, y es obligatorio. Al crear el operador externo, cada fila solo ofrece los formularios de su tipo. Si el formulario ya tiene registros o está asignado, el tipo no se cambia."
       },
       {
         "t": "click",
@@ -471,7 +476,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": ".ish-prev",
-        "body": "El formulario se asigna después, tipo por tipo, al crear al operador externo (Usuarios): cada tipo lleva su cupo y su formulario, y un mismo operador puede tener varios."
+        "body": "El formulario se asigna después, al crear al operador externo (Usuarios): cada tipo lleva su cupo y uno de sus formularios, y un mismo operador puede tener varios. Un formulario es de un solo operador a la vez."
       },
       {
         "t": "note",
