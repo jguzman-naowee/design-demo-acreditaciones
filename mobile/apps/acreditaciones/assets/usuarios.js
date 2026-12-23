@@ -121,7 +121,9 @@
     nuevo('Camilo Duarte Ibáñez', 'camilo.duarte@demo.co', deleg, [deleg, entre], 'f3');
     // Camilo registra dos tipos con cupos y formularios distintos: delegados (20, con aval) y entrenadores (10, solo datos básicos).
     const cam = l.find((u) => u.nombre === 'Camilo Duarte Ibáñez');
-    if (cam && !cam.reg && deleg && entre && deleg.code !== entre.code) { cam.reg = { [deleg.code]: { cupo: 20, form: 'f3' }, [entre.code]: { cupo: 10, form: 'f1' } }; cam.formulario = ''; cam.cupos = null; }
+    if (cam && !cam.reg && deleg && entre && deleg.code !== entre.code) { cam.reg = { [deleg.code]: { cupo: 20, form: 'f3' }, [entre.code]: { cupo: 10, form: 'f5' } }; cam.formulario = ''; cam.cupos = null; }
+    // Un formulario es de un solo tipo: los entrenadores de Camilo dejan el de voluntarios (f1) por el suyo (f5).
+    if (cam && cam.reg && entre && cam.reg[entre.code] && cam.reg[entre.code].form === 'f1') cam.reg[entre.code].form = 'f5';
     guardar();
   };
   // ── Estado de la vista ─────────────────────────────────────────────────────
@@ -245,7 +247,7 @@
     if (al === 'externo') {
       if (!formularios().length) e.form = 'Primero crea un formulario de registro.';
       // Un formulario, un tipo: el enlace es por formulario y por él sabe qué tipo registra la persona.
-      else filasDe(f, ev).forEach((r, i, l) => { if (!r.code) return; if (!r.form) e['rf:' + i] = 'Selecciona el formulario de este tipo.'; else if (l.findIndex((x) => x.code && x.form === r.form) < i) e['rf:' + i] = 'Este formulario ya lo usa otro tipo: cada tipo lleva el suyo.'; if (String(r.cupo || '').trim() !== '' && !(+r.cupo >= 1)) e['rc:' + i] = 'El cupo debe ser 1 o más.'; });
+      else filasDe(f, ev).forEach((r, i, l) => { if (!r.code) return; if (!r.form) e['rf:' + i] = 'Selecciona el formulario de este tipo.'; else if (l.findIndex((x) => x.code && x.form === r.form) < i) e['rf:' + i] = 'Este formulario ya lo usa otro tipo: cada tipo lleva el suyo.'; else if (!(M && M.modo === 'editar') && (formularios().find((x) => x.id === r.form) || {}).tipo !== r.code) e['rf:' + i] = 'El formulario no es de ese tipo de acreditado.'; else if (!(M && M.modo === 'editar') && duenoForm(r.form)) e['rf:' + i] = `Este formulario ya lo tiene ${duenoForm(r.form)}: elige otro.`; if (String(r.cupo || '').trim() !== '' && !(+r.cupo >= 1)) e['rc:' + i] = 'El cupo debe ser 1 o más.'; });
     }
     if (al === 'permisos' && !f.perm.valida.length) e.valida = 'Selecciona al menos un permiso que valida.';
     return e;
@@ -322,13 +324,20 @@
   // en que se agregan; `f.eventos` y `f.reg` se derivan de ellas, que es lo que se guarda.
   const filasDe = (f, ev) => { if (!f.filas[ev]) { const l = (f.eventos[ev] || []).map((c) => ({ code: c, cupo: (f.reg[c] || {}).cupo || '', form: (f.reg[c] || {}).form || '' })); f.filas[ev] = l.length ? l : [{ code: '', cupo: '', form: '' }]; } return f.filas[ev]; };
   const sincFilas = (f, ev) => { const l = filasDe(f, ev).filter((r) => r.code); f.eventos[ev] = l.map((r) => r.code); f.reg = Object.fromEntries(l.map((r) => [r.code, { cupo: r.cupo, form: r.form }])); };
-  const selT = (rotulo, attrs, opciones, valor, ph, dis) => `<div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label ish-lbl-sr">${rotulo}</label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select class="ish-sel__in" aria-label="${esc(rotulo)}" ${attrs}${dis ? ' disabled' : ''}><option value=""${valor ? '' : ' selected'} disabled>${esc(ph)}</option>${opciones.map(([v, n]) => `<option value="${esc(v)}"${valor === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div>`;
+  const selT = (rotulo, attrs, opciones, valor, ph, dis) => `<div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label ish-lbl-sr">${rotulo}</label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select class="ish-sel__in" aria-label="${esc(rotulo)}" ${attrs}${dis ? ' disabled' : ''}><option value=""${valor ? '' : ' selected'} disabled>${esc(ph)}</option>${opciones.map(([v, n, od]) => `<option value="${esc(v)}"${valor === v ? ' selected' : ''}${od ? ' disabled' : ''}>${esc(n)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div>`;
+  const duenoForm = (id) => (window.ACRED_FORMS && window.ACRED_FORMS.duenoDe ? window.ACRED_FORMS.duenoDe(id, M && M.id) : '');
+  const puedeCrearForm = () => miRol() === 'gestor' || !window.__ACRED_PERMISO__ || window.__ACRED_PERMISO__('formularios', 'crear');
+  // Fila sin formulario elegible: lleva a crear uno, avisando antes que se pierde lo escrito (DEP-1332).
+  const vacioForm = (i, msg) => `<small class="ish-ayuda ish-reg-vacio">${esc(msg)}: crea otro para asignarlo.${puedeCrearForm() ? (M.irForms === i ? ` Saldrás de «Nuevo usuario» y se pierde lo que llevas. <button type="button" class="nwt-textlink" data-ir-forms-ok data-key="irf-ok-${i}">Ir a formularios</button> · <button type="button" class="nwt-textlink" data-ir-forms-no data-key="irf-no-${i}">Seguir aquí</button>` : ` <button type="button" class="nwt-textlink" data-ir-forms="${i}" data-key="irf-${i}">Crear formulario</button>`) : ' Pídele al gestor que cree uno.'}</small>`;
   const regFilas = (code, f) => {
     const bloq = !!(M && M.modo === 'editar'), todos = S.tipos[code] || [], l = filasDe(f, code), fl = formularios().map((x) => [x.id, x.estado === 'BORRADOR' ? x.nombre + ' (borrador)' : x.nombre]), usados = l.map((r) => r.code).filter(Boolean);
     const fila = (r, i) => { const op = todos.filter((x) => x.code === r.code || !usados.includes(x.code)).map((x) => [x.code, x.nombre]);
+      // Solo los formularios del tipo de la fila (DEP-1332); uno que ya tiene otro operador activo sale deshabilitado (DEP-1327).
+      const otros = l.filter((x, k) => k !== i).map((x) => x.form), fs = bloq ? fl : formularios().filter((x) => x.tipo && x.tipo === r.code && !otros.includes(x.id)).map((x) => { const d = duenoForm(x.id); return [x.id, (x.estado === 'BORRADOR' ? x.nombre + ' (borrador)' : x.nombre) + (d ? ' · asignado a ' + d : ''), !!d && r.form !== x.id]; });
+      const vacio = !bloq && r.code && !fs.some((o) => !o[2]), msgV = fs.length ? 'Los formularios de este tipo ya están asignados' : 'No hay formularios para este tipo', phF = bloq ? 'Selecciona el formulario' : !r.code ? 'Primero elige el tipo' : vacio ? msgV : 'Selecciona el formulario';
       return `<div class="ish-reg-fila"><div class="ish-reg-c ish-reg-c--t">${selT('Tipo de acreditado', `data-rtipo="${i}" data-key="rt-${i}"`, op, r.code, 'Selecciona un tipo', bloq)}${er('rt:' + i)}</div>` +
         `<div class="ish-reg-c ish-reg-c--c"><div class="nwt-text-field"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label ish-lbl-sr">Cupo</label><div class="nwt-input-box__control"><input class="nwt-text-field__input" type="number" value="${esc(r.cupo || '')}" data-rcupo="${i}" data-key="rc-${i}" min="1" step="1" inputmode="numeric" placeholder="Sin límite" aria-label="Cupo de ${esc(r.code ? nombreTipo(code, r.code) : 'este tipo')}"></div></div></div></div>${er('rc:' + i)}</div>` +
-        `<div class="ish-reg-c ish-reg-c--f">${selT('Formulario de registro', `data-rform="${i}" data-key="rf-${i}"`, fl, r.form, 'Selecciona el formulario', bloq)}${er('rf:' + i)}</div>` +
+        `<div class="ish-reg-c ish-reg-c--f">${selT('Formulario de registro', `data-rform="${i}" data-key="rf-${i}"`, fs, r.form, phF, bloq || !r.code || vacio)}${er('rf:' + i)}${vacio ? vacioForm(i, msgV) : ''}</div>` +
         `<button type="button" class="ish-reg-x" data-rquitar="${i}" data-key="rx-${i}"${bloq ? ' hidden' : ''} aria-label="Quitar ${esc(r.code ? nombreTipo(code, r.code) : 'esta fila')}"${l.length === 1 ? ' disabled title="Debe haber al menos un tipo"' : ''}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`; };
     return `<div class="nwt-card ish-reg-card" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content"><div class="ish-reg"><div class="ish-reg-top"><b class="ish-reg-tit">Tipos que puede registrar<span class="nwt-input-box__required">*</span></b><small class="ish-ayuda">${bloq ? 'Cada tipo lleva su cupo y su formulario.' : 'Cada tipo lleva su cupo y su formulario. Debe haber al menos uno.'}</small></div>` +
       `<div class="ish-reg-h" aria-hidden="true"><span>Tipo</span><span>Cupo</span><span>Formulario</span><span></span></div>${l.map(fila).join('')}${er('tp:' + code)}` +
@@ -486,6 +495,9 @@
     const f = M.f;
     if (MS.click(e, M, msApi)) return;
     if (M.ms && !q('.ish-ms')) { M.ms = null; M.msq = ''; montar(); }
+    if ((b = q('[data-ir-forms]'))) { M.irForms = +b.dataset.irForms; return montar('irf-ok-' + M.irForms); }
+    if ((b = q('[data-ir-forms-no]'))) { const i = M.irForms; M.irForms = null; return montar('irf-' + i); }
+    if (q('[data-ir-forms-ok]')) { cerrarModal(true); history.pushState(null, '', location.pathname + location.search + '#/formularios'); window.dispatchEvent(new PopStateEvent('popstate')); return; }
     if (q('[data-siguiente]')) return siguiente();
     if (q('[data-atras]')) { M.paso--; M.ver = false; M.ms = null; return montar(); }
     if ((b = q('[data-colapsa]'))) { M.col = M.col || {}; M.col[b.dataset.colapsa] = !M.col[b.dataset.colapsa]; M.anim = M.col[b.dataset.colapsa] ? 'cerrar' : 'abrir'; return montar('col-' + b.dataset.colapsa); }
@@ -507,7 +519,7 @@
     if (t.matches('[data-buscar]')) { S.q = t.value; S.pag = 1; return dibujar(); }
     if (M && !M.conf && t.matches && t.matches('[data-rform]')) { filasDe(M.f, evAct())[+t.dataset.rform].form = t.value; sincFilas(M.f, evAct()); refrescaErr(); return; }
     if (M && !M.conf && t.matches && t.matches('[data-rcupo]')) { filasDe(M.f, evAct())[+t.dataset.rcupo].cupo = t.value; sincFilas(M.f, evAct()); refrescaErr(); return; }
-    if (M && !M.conf && t.matches && t.matches('[data-rtipo]')) { const i = +t.dataset.rtipo; filasDe(M.f, evAct())[i].code = t.value; sincFilas(M.f, evAct()); return montar('rt-' + i); }
+    if (M && !M.conf && t.matches && t.matches('[data-rtipo]')) { const i = +t.dataset.rtipo, fr = filasDe(M.f, evAct())[i]; if (fr.code !== t.value) fr.form = ''; fr.code = t.value; M.irForms = null; sincFilas(M.f, evAct()); return montar('rt-' + i); }
     if (M && !M.conf && t.matches && t.matches('[data-propio]')) { M.f.propios[t.dataset.propio] = t.value; refrescaErr(); return; }
     if (M && !M.conf && t.matches && t.matches('[data-perfil-sel]')) { elegirPerfil(t.value); return montar('pf'); }
     if (M && !M.conf && MS.entrada(e, M, msApi)) return;
@@ -540,8 +552,10 @@
       const pf = f.perfil && perfil(f.perfil), ev = evAct();
       if (pf && pf.alcance === 'externo' && ev && (S.tipos[ev] || []).length) {
         const T = S.tipos[ev], fl = formularios(), fs = filasDe(f, ev); if (!f.propios[ev]) f.propios[ev] = T[0].code;
-        let r = fs.find((x) => !x.code) || fs[0]; if (!r.code) { const libre = T.find((x) => !fs.some((y) => y.code === x.code)); if (libre) r.code = libre.code; }
-        if (!r.form && fl.length) r.form = fl[0].id; if (!r.cupo) r.cupo = '20'; sincFilas(f, ev);
+        // Atajo de demo: elige un tipo que tenga un formulario libre de ese mismo tipo (un formulario, un tipo y un operador).
+        const libreDe = (c) => fl.find((x) => x.tipo === c && !duenoForm(x.id) && !fs.some((y) => y.form === x.id));
+        let r = fs.find((x) => !x.code) || fs[0]; if (!r.code) { const libre = T.find((x) => !fs.some((y) => y.code === x.code) && libreDe(x.code)) || T.find((x) => !fs.some((y) => y.code === x.code)); if (libre) r.code = libre.code; }
+        if (!r.form && r.code && libreDe(r.code)) r.form = libreDe(r.code).id; if (!r.cupo) r.cupo = '20'; sincFilas(f, ev);
       } else if (pf && pf.id === 'validador' && !f.perm.valida.length && S.permisos.length) f.perm.valida = [S.permisos[0].id];
     }
     f.error = ''; M.ver = false; M.ms = null; montar();

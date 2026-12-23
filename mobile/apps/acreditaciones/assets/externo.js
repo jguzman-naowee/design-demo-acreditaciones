@@ -135,10 +135,12 @@
   };
   // Ejemplos de OTROS operadores externos (cada uno con su formulario) para el perfil y la gestión que ven el gestor y el operador de acreditaciones.
   const camilo2 = () => {
-    // Camilo registra dos tipos con formularios distintos: se siembran también registros del segundo (entrenadores, formulario básico).
+    // Camilo registra dos tipos con formularios distintos: se siembran también registros del segundo (entrenadores, con su formulario).
     try {
-      const d2 = lee(), cam = (((JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null') || {}).usuarios) || []).find((x) => x.nombre === 'Camilo Duarte Ibáñez'), c2 = cam && cam.reg && Object.keys(cam.reg).find((c) => cam.reg[c].form === 'f1'), f1 = formDe('f1');
-      if (!d2.otros2 && c2 && f1 && d2.otros) { d2.otros2 = true; guarda(d2); sembrarPara('Camilo Duarte Ibáñez', f1, [['Hernán', 'Gallego Ruiz', '1030402301', 'Manual'], ['Lucía', 'Ospina Mesa', '1030402302', 'Enlace'], ['Tomás', 'Valencia Rey', '1030402303', 'Enlace']], ['P', 'E', 'P'], undefined, c2); }
+      const d2 = lee(), cam = (((JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null') || {}).usuarios) || []).find((x) => x.nombre === 'Camilo Duarte Ibáñez'), c2 = cam && cam.reg && Object.keys(cam.reg).find((c) => cam.reg[c].form === 'f5'), fE = formDe('f5');
+      // Antes los entrenadores usaban f1 (el de voluntarios): se quitan esos registros y se siembran con su formulario, f5.
+      if (d2.otros2 && !d2.otros3 && c2) { d2.registros = d2.registros.filter((r) => !(r.usuario === 'Camilo Duarte Ibáñez' && r.formId === 'f1')); d2.otros2 = false; guarda(d2); }
+      if (!d2.otros2 && c2 && fE && d2.otros) { d2.otros2 = true; d2.otros3 = true; guarda(d2); sembrarPara('Camilo Duarte Ibáñez', fE, [['Hernán', 'Gallego Ruiz', '1030402301', 'Manual'], ['Lucía', 'Ospina Mesa', '1030402302', 'Enlace'], ['Tomás', 'Valencia Rey', '1030402303', 'Enlace']], ['P', 'E', 'P'], undefined, c2); }
     } catch (x) {}
   };
   const sembrarOtros = () => {
