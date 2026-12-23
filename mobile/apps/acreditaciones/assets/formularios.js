@@ -35,8 +35,14 @@
   const preguntasLogistica = () => [
     Object.assign(nuevaQ('abierta'), { texto: 'Primer nombre', req: true }), Object.assign(nuevaQ('abierta'), { texto: 'Primer apellido', req: true }),
     Object.assign(nuevaQ('selector'), { texto: 'Tipo de documento', req: true, opciones: ['CC', 'CE'] }), Object.assign(nuevaQ('abierta'), { texto: 'Número de documento', req: true, formato: 'numero' }),
-    Object.assign(nuevaQ('abierta'), { texto: 'Federación o club', req: true }), Object.assign(nuevaQ('selector'), { texto: 'Cargo', req: true, opciones: ['Delegado', 'Entrenador', 'Jefe de misión'] }),
+    Object.assign(nuevaQ('abierta'), { texto: 'Federación o club', req: true }), Object.assign(nuevaQ('selector'), { texto: 'Cargo', req: true, opciones: ['Delegado', 'Jefe de misión'] }),
     Object.assign(nuevaQ('archivo'), { texto: 'Documento de identidad', req: true, tipos: ['pdf', 'jpg', 'png'], doc: 'cedula' }), Object.assign(nuevaQ('archivo'), { texto: 'Aval de la federación', req: true, tipos: ['pdf'] })];
+  // Entrenadores: datos básicos, club y foto (antes usaban el de voluntarios, que es de otro tipo).
+  const preguntasEntrenadores = () => [
+    Object.assign(nuevaQ('abierta'), { texto: 'Primer nombre', req: true }), Object.assign(nuevaQ('abierta'), { texto: 'Primer apellido', req: true }),
+    Object.assign(nuevaQ('selector'), { texto: 'Tipo de documento', req: true, opciones: ['CC', 'CE', 'PAS'] }), Object.assign(nuevaQ('abierta'), { texto: 'Número de documento', req: true, formato: 'numero' }),
+    Object.assign(nuevaQ('abierta'), { texto: 'Federación o club', req: true }), Object.assign(nuevaQ('abierta'), { texto: 'Disciplina', req: true }),
+    Object.assign(nuevaQ('archivo'), { texto: 'Foto tipo documento, fondo blanco', req: true, tipos: ['jpg', 'png'], doc: 'foto' })];
   // Médicos: los datos básicos, la foto y además la certificación laboral (lo que voluntarios no pide).
   const preguntasMedicos = () => [
     Object.assign(nuevaQ('abierta'), { texto: 'Primer nombre', req: true }), Object.assign(nuevaQ('abierta'), { texto: 'Primer apellido', req: true }),
@@ -46,27 +52,52 @@
   const semilla = () => [
     { id: 'f1', nombre: 'Registro de voluntarios', activo: true, creado: '2026-11-01', modificadoPor: 'Danna Arrieta', preguntas: preguntasVoluntarios() },
     { id: 'f2', nombre: 'Registro de prensa', activo: true, creado: '2026-11-01', modificadoPor: 'Danna Arrieta', preguntas: preguntasPrensa() },
-    { id: 'f3', nombre: 'Registro de delegados y entrenadores', activo: true, creado: '2026-11-02', modificadoPor: 'Danna Arrieta', preguntas: preguntasLogistica() },
-    { id: 'f4', nombre: 'Registro de médicos', activo: true, creado: '2026-11-03', modificadoPor: 'Danna Arrieta', preguntas: preguntasMedicos() }
+    { id: 'f3', nombre: 'Registro de delegados', activo: true, creado: '2026-11-02', modificadoPor: 'Danna Arrieta', preguntas: preguntasLogistica() },
+    { id: 'f4', nombre: 'Registro de médicos', activo: true, creado: '2026-11-03', modificadoPor: 'Danna Arrieta', preguntas: preguntasMedicos() },
+    { id: 'f5', nombre: 'Registro de entrenadores', activo: true, creado: '2026-11-04', modificadoPor: 'Danna Arrieta', preguntas: preguntasEntrenadores() },
+    // Sin operador: muestra el borrador «Sin asignar» y es el que se elige al crear un operador de voluntarios (f1 ya es de Isa).
+    { id: 'f6', nombre: 'Registro de voluntarios de logística', activo: true, creado: '2026-11-05', modificadoPor: 'Danna Arrieta', preguntas: preguntasVoluntarios() }
   ];
   // Formularios guardados antes de acotar los tipos de archivo a PDF, JPG y PNG: «imagen» pasa a JPG y PNG; Word y Excel se descartan.
-  const migra = (l) => { let cambio = false; const f3v = l.find((f) => f.id === 'f3' && (f.preguntas || []).some((q) => q.texto === 'Empresa o proveedor')); if (f3v) { f3v.nombre = 'Registro de delegados y entrenadores'; f3v.preguntas = preguntasLogistica(); cambio = true; } const f2v = l.find((f) => f.id === 'f2' && (f.preguntas || []).some((q) => q.texto === 'Nombre completo')); if (f2v) { f2v.preguntas = preguntasPrensa(); cambio = true; } if (!l.some((f) => f.id === 'f3')) { l.push({ id: 'f3', nombre: 'Registro de delegados y entrenadores', activo: true, creado: '2026-11-02', modificadoPor: 'Danna Arrieta', preguntas: preguntasLogistica() }); cambio = true; } { const f4m = l.find((f) => f.id === 'f4'), rm = f4m && (f4m.preguntas || []).find((q) => q.texto === 'Registro médico' && q.formato === 'numero'); if (rm) { rm.formato = 'texto'; cambio = true; } } if (!l.some((f) => f.id === 'f4')) { l.push({ id: 'f4', nombre: 'Registro de médicos', activo: true, creado: '2026-11-03', modificadoPor: 'Danna Arrieta', preguntas: preguntasMedicos() }); cambio = true; } if (cambio) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (x) {} } const v = l.find((f) => f.id === 'f1' && (f.preguntas || []).some((q) => q.texto === 'Talla de camiseta' || (q.texto === 'Ciudad' && !q.geo))); if (v) { v.preguntas = preguntasVoluntarios(); v.modificadoPor = 'Danna Arrieta'; try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (x) {} } l.forEach((f) => (f.preguntas || []).forEach((q) => { if (q.tipos) q.tipos = [...new Set(q.tipos.flatMap((t) => (t === 'imagen' ? ['jpg', 'png'] : [t])).filter((t) => ARCH.some((a) => a[0] === t)))]; })); return l; };
-  const lista = () => { try { let l = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!l) { l = semilla(); localStorage.setItem(KEY, JSON.stringify(l)); } return migra(l); } catch (x) { return semilla(); } };
+  const migra = (l) => { let cambio = false; const f3v = l.find((f) => f.id === 'f3' && (f.preguntas || []).some((q) => q.texto === 'Empresa o proveedor')); if (f3v) { f3v.nombre = 'Registro de delegados'; f3v.preguntas = preguntasLogistica(); cambio = true; } const f2v = l.find((f) => f.id === 'f2' && (f.preguntas || []).some((q) => q.texto === 'Nombre completo')); if (f2v) { f2v.preguntas = preguntasPrensa(); cambio = true; } if (!l.some((f) => f.id === 'f3')) { l.push({ id: 'f3', nombre: 'Registro de delegados', activo: true, creado: '2026-11-02', modificadoPor: 'Danna Arrieta', preguntas: preguntasLogistica() }); cambio = true; } { const f4m = l.find((f) => f.id === 'f4'), rm = f4m && (f4m.preguntas || []).find((q) => q.texto === 'Registro médico' && q.formato === 'numero'); if (rm) { rm.formato = 'texto'; cambio = true; } } { const f3n = l.find((f) => f.id === 'f3' && f.nombre === 'Registro de delegados y entrenadores'); if (f3n) { f3n.nombre = 'Registro de delegados'; (f3n.preguntas || []).forEach((q) => { if (q.texto === 'Cargo') q.opciones = (q.opciones || []).filter((x) => x !== 'Entrenador'); }); cambio = true; } } if (!l.some((f) => f.id === 'f5')) { l.push({ id: 'f5', nombre: 'Registro de entrenadores', activo: true, creado: '2026-11-04', modificadoPor: 'Danna Arrieta', preguntas: preguntasEntrenadores() }); l.push({ id: 'f6', nombre: 'Registro de voluntarios de logística', activo: true, creado: '2026-11-05', modificadoPor: 'Danna Arrieta', preguntas: preguntasVoluntarios() }); cambio = true; } if (!l.some((f) => f.id === 'f4')) { l.push({ id: 'f4', nombre: 'Registro de médicos', activo: true, creado: '2026-11-03', modificadoPor: 'Danna Arrieta', preguntas: preguntasMedicos() }); cambio = true; } if (cambio) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (x) {} } const v = l.find((f) => f.id === 'f1' && (f.preguntas || []).some((q) => q.texto === 'Talla de camiseta' || (q.texto === 'Ciudad' && !q.geo))); if (v) { v.preguntas = preguntasVoluntarios(); v.modificadoPor = 'Danna Arrieta'; try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (x) {} } l.forEach((f) => (f.preguntas || []).forEach((q) => { if (q.tipos) q.tipos = [...new Set(q.tipos.flatMap((t) => (t === 'imagen' ? ['jpg', 'png'] : [t])).filter((t) => ARCH.some((a) => a[0] === t)))]; })); return l; };
+  const lista = () => { try { let l = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!l) { l = semilla(); localStorage.setItem(KEY, JSON.stringify(l)); } l = migra(l); if (migraTipos(l)) guardaLista(l); camiloF5(); return l; } catch (x) { return semilla(); } };
+  // Tipos activos del evento de la demo (event_id=7), en el orden de Usuarios: los creados por el gestor primero.
+  const tiposEv = () => { try { window.ACRED_EXTERNO && window.ACRED_EXTERNO.tiposDemo(); } catch (x) {} const rs = (((window.__ACRED_ESTADO__ || {}).roles) || []).filter((r) => Number(r.event_id) === 7 && r.is_active !== false).map((r) => ({ code: r.code, nombre: String(r.role_name || '').replace(/\s*\([^)]*\)\s*$/, '') })); return [...rs.filter((x) => /^tipo-/.test(x.code)), ...rs.filter((x) => !/^tipo-/.test(x.code))]; };
+  const nombreTipo = (c) => { const r = (((window.__ACRED_ESTADO__ || {}).roles) || []).find((x) => x.code === c); return r ? String(r.role_name || '').replace(/\s*\([^)]*\)\s*$/, '') : ''; };
+  const usuariosG = () => { try { return (JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null') || {}).usuarios || null; } catch (x) { return null; } };
+  // Cada formulario es de un tipo (DEP-1326). Los de ejemplo llevan el suyo; los demás, el único tipo con que los usan los operadores, o quedan «Sin tipo».
+  const migraTipos = (l) => {
+    if (l.every((f) => 'tipo' in f)) return false; const T = tiposEv(); if (!T.length) return false;
+    const por = (re, i) => (T.find((r) => re.test(r.nombre)) || (i != null ? T[i] || T[0] : null) || {}).code || '', hay = (c) => (T.some((r) => r.code === c) ? c : '');
+    // Mismo criterio (y mismo respaldo por posición) con que usuarios.js elige los tipos de Marcela y Camilo.
+    const MAPA = { f1: hay('9d2f0a2b-0000-4000-8000-0000000000b1') || por(/^voluntari/i), f2: por(/^prensa/i, 1), f3: por(/delegado/i, 1), f4: hay('9d2f0a2b-0000-4000-8000-0000000000b2') || por(/m[eé]dico/i), f5: por(/entrenador|docente/i, 3), f6: hay('9d2f0a2b-0000-4000-8000-0000000000b1') || por(/^voluntari/i) };
+    const usos = {}; (usuariosG() || []).filter((u) => u.perfil === 'externo').forEach((u) => Object.entries(u.reg || {}).forEach(([c, r]) => { if (r && r.form) (usos[r.form] = usos[r.form] || new Set()).add(c); }));
+    l.forEach((f) => { if ('tipo' in f) return; const u = usos[f.id]; f.tipo = f.id in MAPA ? MAPA[f.id] : u && u.size === 1 ? [...u][0] : ''; }); return true;
+  };
+  // Los entrenadores de Camilo pasan del formulario de voluntarios (f1) al suyo (f5), aunque aún no se haya abierto «Usuarios».
+  let camiloOk = false;
+  const camiloF5 = () => { if (camiloOk) return; camiloOk = true; try { const d = JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null'), c = d && (d.usuarios || []).find((u) => u.nombre === 'Camilo Duarte Ibáñez'); const k = c && c.reg && Object.keys(c.reg).find((x) => c.reg[x].form === 'f1'); if (k) { c.reg[k].form = 'f5'; localStorage.setItem('naowee.acreditaciones.usuarios.v4', JSON.stringify(d)); } } catch (x) {} };
+  // Registros que ya entraron con este formulario (a mano o por enlace): con alguno, el formulario no se inactiva.
+  // Los registros de ejemplo se siembran al abrir «Registros» o un perfil: se asegura que existan antes de contar (demo recién reiniciada).
+  const sembrarEjemplos = () => { const X = window.ACRED_EXTERNO, p = window.__EXT_OWNER__; if (!X || !X.sembrar) return; try { window.__EXT_OWNER__ = 'Isa Pabon'; X.sembrar(); X.sembrarOtros(); } catch (x) {} finally { window.__EXT_OWNER__ = p; } };
+  const nRegs = (id) => { sembrarEjemplos(); try { return ((JSON.parse(localStorage.getItem('naowee.acreditaciones.externo.v1') || 'null') || {}).registros || []).filter((r) => r.formId === id).length; } catch (x) { return 0; } };
   const guardaLista = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); return true; } catch (x) { return false; } };
   const persona = () => (window.__ACRED_PERSONA__ ? window.__ACRED_PERSONA__() : 'Danna Arrieta');
   // Recibe registros por enlace solo si está publicado y un operador externo activo lo tiene asignado (pedido de Danna, PR #4).
   // Sin «Usuarios» guardado aún valen los operadores de ejemplo, que tienen asignados los cuatro formularios.
   const formsDe = (u) => { if (u.nombre === 'Isa Pabon' && (!u.reg || u.demoV !== 3)) return ['f1', 'f4']; const ks = Object.keys(u.reg || {}); return ks.length ? ks.map((k) => u.reg[k].form) : [u.formulario || 'f1']; };
-  const vinculado = (id) => { let us = null; try { us = (JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null') || {}).usuarios; } catch (x) {} return us ? us.some((u) => u.perfil === 'externo' && u.activo !== false && formsDe(u).includes(id)) : ['f1', 'f2', 'f3', 'f4'].includes(id); };
+  const vinculado = (id) => { let us = null; try { us = (JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null') || {}).usuarios; } catch (x) {} return us ? us.some((u) => u.perfil === 'externo' && u.activo !== false && formsDe(u).includes(id)) : ['f1', 'f2', 'f3', 'f4', 'f5'].includes(id); };
   // Borrador (sin operador) → Publicado (con operador). Inactivo: lo inactiva el gestor o se vence su vigencia (cierre ya pasado).
   // Vigencia del enlace: el formulario dice si expira y, si expira, desde y hasta qué día recibe registros (inclusive).
   const vigDe = (f) => { const v = (f && f.vigencia) || {}; return { expira: !!v.expira, desde: v.desde || '', hasta: v.hasta || '' }; };
   const faseVig = (f) => { const v = vigDe(f), h = hoy(); return !v.expira ? 'SIN' : h < v.desde ? 'PENDIENTE' : h > v.hasta ? 'CERRADO' : 'ABIERTO'; };
   const estadoDe = (f) => (f.activo === false || faseVig(f) === 'CERRADO' ? 'INACTIVO' : vinculado(f.id) ? 'PUBLICADO' : 'BORRADOR');
   const ESTADO_F = { PUBLICADO: ['Publicado', 'positive'], BORRADOR: ['Borrador', 'informative'], INACTIVO: ['Inactivo', 'neutral'] };
-  window.ACRED_FORMS = { lista, vigencia: (id) => { const f = lista().find((x) => x.id === id); return { ...vigDe(f), fase: faseVig(f) }; }, estado: (id) => { const f = lista().find((x) => x.id === id); return f ? estadoDe(f) : 'BORRADOR'; }, activos: () => lista().filter((f) => estadoDe(f) !== 'INACTIVO').map((f) => ({ id: f.id, nombre: f.nombre, estado: estadoDe(f) })) };
+  window.ACRED_FORMS = { lista, vigencia: (id) => { const f = lista().find((x) => x.id === id); return { ...vigDe(f), fase: faseVig(f) }; }, estado: (id) => { const f = lista().find((x) => x.id === id); return f ? estadoDe(f) : 'BORRADOR'; }, activos: () => lista().filter((f) => estadoDe(f) !== 'INACTIVO').map((f) => ({ id: f.id, nombre: f.nombre, estado: estadoDe(f), tipo: f.tipo || '' })),
+    // Operador externo activo (otro que `excepto`) que ya tiene este formulario: un formulario, un operador a la vez (su enlace es uno solo).
+    duenoDe: (id, excepto) => { const u = (usuariosG() || []).find((x) => x.perfil === 'externo' && x.activo !== false && x.id !== excepto && formsDe(x).includes(id)); return u ? u.nombre : ''; }, nombreTipo };
 
-  const S = { q: '', estado: 'todos', pag: 1, menu: null, modal: null, aviso: '' };
+  const S = { q: '', estado: 'todos', tipo: 'todos', pag: 1, menu: null, modal: null, aviso: '' };
   let cont = null, modalEl = null, opener = null;
   const miRol = () => (window.__ACRED_ROL__ ? window.__ACRED_ROL__() : 'gestor');
   const pu = (a) => miRol() === 'gestor' || !window.__ACRED_PERMISO__ || window.__ACRED_PERMISO__('formularios', a);
@@ -74,16 +105,22 @@
   // ── Listado ────────────────────────────────────────────────────────────────
   const svg = (d) => `<svg class="ish-mi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const ICO_COPIA = svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>');
-  const filtrados = () => { const q = sinTildes(S.q.trim()); return lista().filter((f) => (S.estado === 'todos' || S.estado === estadoDe(f).toLowerCase()) && (!q || sinTildes(f.nombre).includes(q))); };
+  const filtrados = () => { const q = sinTildes(S.q.trim()); return lista().filter((f) => (S.estado === 'todos' || S.estado === estadoDe(f).toLowerCase()) && (S.tipo === 'todos' || (S.tipo === 'sin' ? !nombreTipo(f.tipo) : f.tipo === S.tipo)) && (!q || sinTildes(f.nombre).includes(q))); };
+  const ALERTA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>';
+  // Filtro por tipo, junto al de estado: los tipos que tienen algún formulario y, si hay, «Sin tipo».
+  const filtroTipo = () => { const l = lista(), cs = [...new Set(l.map((f) => f.tipo).filter((c) => nombreTipo(c)))], ops = [['todos', 'Todos'], ...cs.map((c) => [c, nombreTipo(c)]).sort((a, b) => a[1].localeCompare(b[1])), ...(l.some((f) => !nombreTipo(f.tipo)) ? [['sin', 'Sin tipo']] : [])];
+    return `<div class="nwt-dropdown ish-sel"><div class="nwt-input-box"><div class="nwt-input-box__content"><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select class="ish-sel__in" data-ftipo data-key="ftipo" aria-label="Filtrar por tipo de acreditado">${ops.map(([k, t]) => `<option value="${esc(k)}"${S.tipo === k ? ' selected' : ''}>Tipo: ${esc(t)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div>`; };
   const filaHTML = (f) => {
     const est = estadoDe(f), venc = faseVig(f) === 'CERRADO', act = est !== 'INACTIVO', [et, eth] = ESTADO_F[est], ab = S.menu === f.id, ICO = UI().ICO, vg = vigDe(f);
-    return `<tr class="nwt-datatable__record"><td class="nwt-datatable__cell nwt-width-xs-22"><span class="nwt-text-font-medium">${esc(f.nombre)}</span></td>` +
-      `<td class="nwt-datatable__cell nwt-width-xs-10"><span>${(f.preguntas || []).length}</span></td>` +
-      `<td class="nwt-datatable__cell nwt-width-xs-16"><div class="ish-cel"><span>${esc(fecha(f.modificado || f.creado))}</span><small class="ish-sub">${esc(f.modificadoPor || 'Danna Arrieta')}</small></div></td>` +
-      `<td class="nwt-datatable__cell nwt-width-xs-15">${vg.expira ? `<div class="ish-cel"><span>${esc(fecha(vg.desde))}</span><small class="ish-sub">hasta ${esc(fecha(vg.hasta))}</small></div>` : '<span class="ish-sub">Sin vencimiento</span>'}</td>` +
-      `<td class="nwt-datatable__cell nwt-width-xs-15 ish-c"><div class="ish-cel"><span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${eth}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${et}</div></div></span>${venc ? '<small class="ish-sub">Venció la vigencia</small>' : ''}</div></td>` +
-      `<td class="nwt-datatable__cell nwt-width-xs-15">${est === 'BORRADOR' ? '<span class="ish-sinop"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Sin asignar</span>' : ''}</td>` +
-      `<td class="nwt-datatable__cell nwt-datatable__cell--actions nwt-align-right ish-acc"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" aria-label="Acciones de ${esc(f.nombre)}" aria-haspopup="menu" aria-expanded="${ab}" data-menu="${esc(f.id)}" data-key="m-${esc(f.id)}"><div class="nwt-icon"><i class="naotech-icon-overflow-menu-vertical"></i></div></button></span>` +
+    const nt = nombreTipo(f.tipo);
+    return `<tr class="nwt-datatable__record"><td class="nwt-datatable__cell nwt-width-xs-20"><span class="nwt-text-font-medium">${esc(f.nombre)}</span></td>` +
+      `<td class="nwt-datatable__cell nwt-width-xs-15">${nt ? `<span>${esc(nt)}</span>` : `<span class="ish-sinop" title="Edítalo para elegir su tipo; mientras tanto no se puede asignar a un operador externo.">${ALERTA}Sin tipo</span>`}</td>` +
+      `<td class="nwt-datatable__cell nwt-width-xs-7-5"><span>${(f.preguntas || []).length}</span></td>` +
+      `<td class="nwt-datatable__cell nwt-width-xs-15"><div class="ish-cel"><span>${esc(fecha(f.modificado || f.creado))}</span><small class="ish-sub">${esc(f.modificadoPor || 'Danna Arrieta')}</small></div></td>` +
+      `<td class="nwt-datatable__cell nwt-width-xs-12-5">${vg.expira ? `<div class="ish-cel"><span>${esc(fecha(vg.desde))}</span><small class="ish-sub">hasta ${esc(fecha(vg.hasta))}</small></div>` : '<span class="ish-sub">Sin vencimiento</span>'}</td>` +
+      `<td class="nwt-datatable__cell nwt-width-xs-12-5 ish-c"><div class="ish-cel"><span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${eth}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${et}</div></div></span>${venc ? '<small class="ish-sub">Venció la vigencia</small>' : ''}</div></td>` +
+      `<td class="nwt-datatable__cell nwt-width-xs-12-5">${est === 'BORRADOR' ? `<span class="ish-sinop">${ALERTA}Sin asignar</span>` : ''}</td>` +
+      `<td class="nwt-datatable__cell nwt-datatable__cell--actions nwt-align-right ish-acc nwt-width-xs-5"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" aria-label="Acciones de ${esc(f.nombre)}" aria-haspopup="menu" aria-expanded="${ab}" data-menu="${esc(f.id)}" data-key="m-${esc(f.id)}"><div class="nwt-icon"><i class="naotech-icon-overflow-menu-vertical"></i></div></button></span>` +
       (ab ? `<div class="ish-menu" role="menu"><button type="button" role="menuitem" data-editar="${esc(f.id)}" data-key="ed-${esc(f.id)}">${ICO.editar}<span>Editar</span></button>` +
         `<button type="button" role="menuitem" data-duplicar="${esc(f.id)}">${ICO_COPIA}<span>Duplicar</span></button>` +
         `<button type="button" role="menuitem" class="${act ? 'ish-peligro' : ''}" data-estado="${esc(f.id)}">${act ? ICO.inactivar : ICO.activar}<span>${act ? 'Inactivar' : 'Activar'}</span></button></div>` : '') + `</td></tr>`;
@@ -98,16 +135,16 @@
     const TAM = UI().TAM, todos = filtrados(), pags = Math.max(1, Math.ceil(todos.length / TAM)); if (S.pag > pags) S.pag = pags;
     const l = todos.slice((S.pag - 1) * TAM, S.pag * TAM);
     const cuerpo = l.length
-      ? `<div class="nwt-datatable"><div class="nwt-datatable__table"><table class="ish-tbl-fijo"><thead class="nwt-datatable__head"><tr class="nwt-datatable__header"><th class="nwt-datatable__title nwt-width-xs-22">Nombre del formulario</th><th class="nwt-datatable__title nwt-width-xs-10">Preguntas</th><th class="nwt-datatable__title nwt-width-xs-16">Última modificación</th><th class="nwt-datatable__title nwt-width-xs-15">Vigencia</th><th class="nwt-datatable__title nwt-width-xs-15">Estado</th><th class="nwt-datatable__title nwt-width-xs-15" aria-label="Operador"></th><th class="nwt-datatable__title nwt-width-xs-7"></th></tr></thead>` +
+      ? `<div class="nwt-datatable"><div class="nwt-datatable__table"><table class="ish-tbl-fijo ish-tbl-fijo--forms"><thead class="nwt-datatable__head"><tr class="nwt-datatable__header"><th class="nwt-datatable__title nwt-width-xs-20">Nombre del formulario</th><th class="nwt-datatable__title nwt-width-xs-15">Tipo de acreditado</th><th class="nwt-datatable__title nwt-width-xs-7-5">Preguntas</th><th class="nwt-datatable__title nwt-width-xs-15">Última modificación</th><th class="nwt-datatable__title nwt-width-xs-12-5">Vigencia</th><th class="nwt-datatable__title nwt-width-xs-12-5">Estado</th><th class="nwt-datatable__title nwt-width-xs-12-5" aria-label="Operador"></th><th class="nwt-datatable__title nwt-width-xs-5"></th></tr></thead>` +
         `<tbody class="nwt-datatable__body">${l.map(filaHTML).join('')}</tbody></table></div></div>${UI().paginador(S.pag, pags)}`
-      : UI().vacioHTML(!!(S.q || S.estado !== 'todos'), 'Aún no hay formularios. Crea el primero.', 'Ningún formulario coincide con la búsqueda.');
+      : UI().vacioHTML(!!(S.q || S.estado !== 'todos' || S.tipo !== 'todos'), 'Aún no hay formularios. Crea el primero.', 'Ningún formulario coincide con la búsqueda.');
     cont.innerHTML =
       `<section class="nws-access-permissions ish-perms"><div class="nws-access-permissions__header"><div class="nws-access-permissions__description"><span class="nwt-h5-font-bold">Formularios de registro</span>` +
       `<small class="nwt-smalltext-font-regular">Los formularios que usan los operadores externos para registrar acreditados. Se asignan al crear el operador (Usuarios) y se publican; con vigencia, se inactivan al vencer.</small></div>` +
       `<div class="nws-access-permissions__actions"><span class="ish-guardado" role="status" aria-live="polite">${esc(S.aviso)}</span><button type="button" class="nwt-button" nwt-variant="loud" nwt-size="medium" data-nuevo data-key="nuevo"><span class="nwt-button__content"><div class="nwt-icon nwt-button__icon"><i class="naotech-icon-add"></i></div>Nuevo formulario</span></button></div></div>` +
       `<div class="nwt-card nws-access-permissions__catalog" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content">` +
       `<div class="ish-filtros"><div class="ish-busca"><div class="nwt-searchbox"><div class="nwt-input-box"><div class="nwt-input-box__content"><div class="nwt-input-box__control"><div class="nwt-searchbox__container"><div class="nwt-icon"><i class="naotech-icon-search"></i></div>` +
-      `<input class="nwt-searchbox__input" placeholder="Buscar formulario" type="text" value="${esc(S.q)}" data-buscar data-key="buscar" aria-label="Buscar formularios"></div></div></div></div></div></div>${UI().filtroEstado(S.estado, [['todos', 'Todos'], ['publicado', 'Publicado'], ['borrador', 'Borrador'], ['inactivo', 'Inactivo']])}</div>${cuerpo}</div></div></div></section>`;
+      `<input class="nwt-searchbox__input" placeholder="Buscar formulario" type="text" value="${esc(S.q)}" data-buscar data-key="buscar" aria-label="Buscar formularios"></div></div></div></div></div></div>${UI().filtroEstado(S.estado, [['todos', 'Todos'], ['publicado', 'Publicado'], ['borrador', 'Borrador'], ['inactivo', 'Inactivo']])}${filtroTipo()}</div>${cuerpo}</div></div></div></section>`;
     // Lo que el rol no tiene marcado en la matriz se quita.
     if (!pu('crear')) cont.querySelectorAll('[data-nuevo]').forEach((e) => e.remove());
     if (!pu('editar')) cont.querySelectorAll('[data-editar]').forEach((e) => e.remove());
@@ -124,6 +161,7 @@
   const errores = (f) => {
     const e = {};
     if (!f.nombre.trim()) e.nombre = 'Escribe el nombre del formulario.';
+    if (!f.tipo) e.tipo = 'Selecciona el tipo de acreditado.';
     if (!f.preguntas.length) e.preguntas = 'Agrega al menos una pregunta.';
     f.preguntas.forEach((q, i) => {
       if (!q.texto.trim()) e['q' + i + 't'] = 'Escribe la pregunta.';
@@ -135,6 +173,9 @@
   const er = (k) => { const m = S.modal && S.modal.f.ver && errores(S.modal.f)[k]; return m ? `<p class="ish-err" role="alert" data-err="${esc(k)}">${esc(m)}</p>` : ''; };
   const campo = (rotulo, valor, attrs, req, tipo) => `<div class="nwt-text-field"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label">${rotulo}${req ? '<span class="nwt-input-box__required">*</span>' : ''}</label><div class="nwt-input-box__control"><input class="nwt-text-field__input" type="${tipo || 'text'}" value="${esc(valor)}" ${attrs} autocomplete="off"></div></div></div></div>`;
   const selNat = (rotulo, attrs, ops, val) => `<div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label">${rotulo}</label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select class="ish-sel__in" ${attrs}>${ops.map(([k, t]) => `<option value="${k}"${String(val) === String(k) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div>`;
+  // Tipo de acreditado del formulario: uno solo. Bloqueado si ya tiene tipo y está asignado o con registros (DEP-1326).
+  const selTipo = (m) => { const f = m.f, T = tiposEv(), ops = T.some((r) => r.code === f.tipo) || !f.tipo ? T : [{ code: f.tipo, nombre: nombreTipo(f.tipo) || 'Tipo inactivo' }, ...T];
+    return `<div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box${m.tipoBloq ? ' nwt-input-box--disabled' : ''}"><div class="nwt-input-box__content"><label class="nwt-input-box__label" for="ish-form-tipo">Tipo de acreditado<span class="nwt-input-box__required">*</span></label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select id="ish-form-tipo" class="ish-sel__in" data-f="tipo" data-key="tipo"${m.tipoBloq ? ' disabled' : ''}><option value=""${f.tipo ? '' : ' selected'} disabled>Selecciona el tipo</option>${ops.map((r) => `<option value="${esc(r.code)}"${f.tipo === r.code ? ' selected' : ''}>${esc(r.nombre)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div>`; };
   const ib = (icono, etiqueta, attrs, dis) => `<span class="nwt-icon-button${dis ? ' nwt-icon-button--disabled' : ''}" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" aria-label="${etiqueta}" ${attrs} ${dis ? 'disabled' : ''}><div class="nwt-icon"><i class="naotech-icon-${icono}"></i></div></button></span>`;
   const sw = (on, etiqueta, data) => `<label class="ish-sw-fila"><div class="nwt-switch${on ? ' nwt-switch--checked' : ''}" role="switch" tabindex="0" aria-checked="${on}" aria-label="${esc(etiqueta)}" ${data}><div class="nwt-switch__component"><div class="nwt-switch__component__element"></div></div></div><span>${esc(etiqueta)}</span></label>`;
   const preguntaHTML = (q, i, n) => {
@@ -192,7 +233,7 @@
   const previaHTML = (f) => {
     const ancho = (q) => q.geo === 'depmun' || q.tipo === 'archivo' || (q.tipo === 'abierta' && q.formato === 'parrafo') || (q.tipo === 'selector' && q.multi);
     const cuerpo = f.preguntas.length ? f.preguntas.map((q) => `<div class="ish-prev__q${ancho(q) ? ' ish-prev__q--w' : ''}"><label class="ish-prev__l${q.texto.trim() ? '' : ' ish-prev__l--vacio'}">${esc(q.texto.trim() || 'Pregunta sin título')}${q.req ? '<span class="nwt-input-box__required">*</span>' : ''}</label>${q.sub && q.sub.trim() ? `<span class="ish-prev__sub">${esc(q.sub.trim())}</span>` : ''}${campoP(q)}</div>`).join('') : '<p class="ish-vacio">Agrega preguntas y las verás aquí.</p>';
-    return `<div class="ish-prev__card"><div class="ish-prev__head"><span class="ish-prev__ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/></svg></span><div><b class="ish-prev__t">${esc(f.nombre.trim() || 'Nombre del formulario')}</b><small>${esc((f.descripcion || '').trim() || 'Así lo verá quien se registre')}</small></div></div><div class="ish-prev__body" inert>${cuerpo}</div></div>`;
+    return `<div class="ish-prev__card"><div class="ish-prev__head"><span class="ish-prev__ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/></svg></span><div><b class="ish-prev__t">${esc(f.nombre.trim() || 'Nombre del formulario')}</b><small>${esc((f.descripcion || '').trim() || 'Así lo verá quien se registre')}</small>${nombreTipo(f.tipo) ? `<small class="ish-prev__tipo">Para: ${esc(nombreTipo(f.tipo))}</small>` : ''}</div></div><div class="ish-prev__body" inert>${cuerpo}</div></div>`;
   };
   const pintaPrev = () => { const el = cont && cont.querySelector('[data-prev]'); if (el && S.modal) el.innerHTML = previaHTML(S.modal.f); };
   const editorHTML = () => {
@@ -204,6 +245,7 @@
     return `<section class="ish-ed"><div class="ish-ed__grid ish-ed__grid--${m.vista}${m.animaVista ? ' ish-ed__grid--anima' : ''}"><div class="ish-ed__izq"><header class="ish-ed__ttl"><nav class="ish-ed__mig" aria-label="Ruta"><button type="button" class="ish-ed__vol" data-volver data-key="volver">Formularios de registro</button><span aria-hidden="true">›</span><span class="ish-ed__act">${titulo}</span></nav>` +
       `<h2 class="ish-ed__h">${edita ? 'Editar' : 'Crear'} formulario de registro</h2></header>` +
       `<div class="ish-ed__build"><div class="ish-ed__blk">${campo('Nombre del formulario', f.nombre, 'data-f="nombre" data-key="nombre" placeholder="Ej: Registro de voluntarios" maxlength="80"', true)}${er('nombre')}</div>` +
+      `<div class="ish-ed__blk">${selTipo(m)}${er('tipo')}<small class="ish-ayuda">${m.tipoBloq ? esc(m.tipoBloq) : 'Los operadores externos solo podrán usar este formulario para registrar este tipo.'}</small></div>` +
       `<div class="ish-ed__blk">${campo('Descripción (opcional)', f.descripcion || '', 'data-f="descripcion" data-key="descripcion" placeholder="Ej: Datos para acreditar a los voluntarios del evento" maxlength="200"', false)}<small class="ish-ayuda">Aparece bajo el nombre, en la vista previa y para quien se registre.</small></div>` +
       `<div class="ish-ed__blk"><div class="ish-bloque__top"><h4>Preguntas</h4></div>` +
       `<div class="ish-q-lista">${f.preguntas.length ? f.preguntas.map((q, i) => preguntaHTML(q, i, f.preguntas.length)).join('') : '<p class="ish-vacio">Aún no hay preguntas. Agrega una respuesta abierta, un selector o un archivo.</p>'}${er('preguntas')}</div>${m.panel ? tiposPanel() : `<button type="button" class="ish-add" data-abrir-panel data-key="abrir-panel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar pregunta</button>`}</div></div></div>` +
@@ -233,7 +275,8 @@
   const copia = (o) => JSON.parse(JSON.stringify(o));
   const abrir = (modo, fo) => {
     S.menu = null;
-    S.modal = { modo, vista: 'split', panel: false, nuevo: null, id: fo && fo.id, ms: null, msq: '', msadd: '', anim: '', cierre: null, f: fo ? { nombre: fo.nombre, descripcion: fo.descripcion || '', vig: vigDe(fo), preguntas: copia(fo.preguntas || []), ver: false } : { nombre: '', descripcion: '', vig: { expira: false, desde: '', hasta: '' }, preguntas: [], ver: false } };
+    const bloq = fo && fo.tipo && nombreTipo(fo.tipo) ? (nRegs(fo.id) ? 'No se puede cambiar: el formulario ya tiene registros.' : vinculado(fo.id) ? 'No se puede cambiar: el formulario ya está asignado a un operador externo.' : '') : '';
+    S.modal = { modo, tipoBloq: bloq, vista: 'split', panel: false, nuevo: null, id: fo && fo.id, ms: null, msq: '', msadd: '', anim: '', cierre: null, f: fo ? { nombre: fo.nombre, descripcion: fo.descripcion || '', tipo: fo.tipo || '', vig: vigDe(fo), preguntas: copia(fo.preguntas || []), ver: false } : { nombre: '', descripcion: '', tipo: '', vig: { expira: false, desde: '', hasta: '' }, preguntas: [], ver: false } };
     window.scrollTo(0, 0); dibujar('nombre');
   };
   const volver = (aviso) => { S.modal = null; dibujarLista(); window.scrollTo(0, 0); const b = cont.querySelector('[data-nuevo]'); if (b) b.focus(); };
@@ -265,7 +308,7 @@
   let confVer = false;
   const confHTML = () => {
     const m = S.modal, f = m.f, edita = m.modo === 'editar', v = f.vig, ev = confVer ? errVig(v) : {};
-    const titulo = edita ? 'Guardar cambios' : 'Crear formulario', texto = edita ? `¿Quieres guardar los cambios de «${f.nombre.trim()}»?` : `¿Quieres crear «${f.nombre.trim()}»? Quedará disponible para asignarlo a los operadores externos.`;
+    const titulo = edita ? 'Guardar cambios' : 'Crear formulario', texto = edita ? `¿Quieres guardar los cambios de «${f.nombre.trim()}»?` : `¿Quieres crear «${f.nombre.trim()}»? Quedará disponible para asignarlo a los operadores externos que registren «${nombreTipo(f.tipo)}».`;
     const er1 = (k) => (ev[k] ? `<p class="ish-err" role="alert" data-verr="${k}">${esc(ev[k])}</p>` : '');
     const vig = `<div class="ish-conf__vig" id="ish-conf-vig"><h4 class="ish-conf__vt">Vigencia del enlace</h4>${selNat('¿El enlace expira?', 'data-vig="expira" data-key="vig-expira"', [['no', 'No expira'], ['si', 'Sí, con fechas']], v.expira ? 'si' : 'no')}` +
       (v.expira ? `<div class="ish-conf__fechas"><div>${campo('Fecha de activación', v.desde, 'data-vig="desde" data-key="vig-desde"', true, 'date')}${er1('vdesde')}</div><div>${campo('Fecha de cierre', v.hasta, 'data-vig="hasta" data-key="vig-hasta"' + (v.desde ? ` min="${esc(v.desde)}"` : ''), true, 'date')}${er1('vhasta')}</div></div><small class="ish-ayuda">Solo recibe registros entre estas dos fechas (el día de cierre incluido).</small>` : `<small class="ish-ayuda">Recibe registros mientras el formulario esté publicado y el cupo del tipo no se llene.</small>`) + `</div>`;
@@ -288,11 +331,11 @@
   };
   const guardarEditor = () => {
     const m = S.modal, f = m.f, edita = m.modo === 'editar', nombre = f.nombre.trim();
-    const l = lista(), datos = { nombre, descripcion: (f.descripcion || '').trim(), vigencia: f.vig.expira ? { expira: true, desde: f.vig.desde, hasta: f.vig.hasta } : { expira: false }, preguntas: f.preguntas.map((q) => ({ ...q, texto: q.texto.trim(), opciones: q.opciones.map((o) => o.trim()).filter(Boolean), mb: Math.max(1, +q.mb || 5) })), modificado: hoy(), modificadoPor: persona() };
+    const l = lista(), datos = { nombre, descripcion: (f.descripcion || '').trim(), tipo: f.tipo, vigencia: f.vig.expira ? { expira: true, desde: f.vig.desde, hasta: f.vig.hasta } : { expira: false }, preguntas: f.preguntas.map((q) => ({ ...q, texto: q.texto.trim(), opciones: q.opciones.map((o) => o.trim()).filter(Boolean), mb: Math.max(1, +q.mb || 5) })), modificado: hoy(), modificadoPor: persona() };
     if (edita) Object.assign(l.find((x) => x.id === m.id), datos); else l.push({ id: 'f' + Date.now(), activo: true, creado: hoy(), ...datos }); // nace en borrador (sin operador); se publica solo al asignarse a uno
     if (!guardaLista(l)) return toast(false, 'No se pudo guardar', 'El formulario no se guardó. Inténtalo de nuevo.');
     if (edita) { try { window.ACRED_EXTERNO && window.ACRED_EXTERNO.actualizarEnlaces(m.id); } catch (e2) {} } // los enlaces de este formulario muestran la versión nueva, con el mismo código
-    volver(); toast(true, edita ? 'Cambios guardados' : 'Formulario creado', edita ? `«${nombre}» se actualizó.` : `«${nombre}» queda en borrador hasta que lo asignes a un operador externo.`);
+    volver(); toast(true, edita ? 'Cambios guardados' : 'Formulario creado', edita ? `«${nombre}» se actualizó.` : `«${nombre}» queda en borrador hasta que lo asignes a un operador externo que registre «${nombreTipo(f.tipo)}».`);
   };
 
   // ── Eventos ────────────────────────────────────────────────────────────────
@@ -321,13 +364,14 @@
       return;
     }
     if ((b = q('[data-pag]'))) { S.pag += b.dataset.pag === 'next' ? 1 : -1; return dibujar(); }
-    if (q('[data-limpiar]')) { S.q = ''; S.estado = 'todos'; S.pag = 1; return dibujar(); }
+    if (q('[data-limpiar]')) { S.q = ''; S.estado = 'todos'; S.tipo = 'todos'; S.pag = 1; return dibujar(); }
     if (q('[data-nuevo]')) return abrir('crear');
     if ((b = q('[data-menu]'))) { const id = b.dataset.menu, cerrando = S.menu === id; S.menu = cerrando ? null : id; dibujar(); return; }
     if ((b = q('[data-editar]'))) return abrir('editar', lista().find((x) => x.id === b.dataset.editar));
     if ((b = q('[data-duplicar]'))) { const o = lista().find((x) => x.id === b.dataset.duplicar); S.menu = null; dibujar(); return confirmaAccion('Duplicar formulario', `¿Quieres duplicar «${o.nombre}»? Se crea una copia en borrador que puedes editar.`, 'Duplicar', () => { const l = lista(); l.push({ ...copia(o), id: 'f' + Date.now(), nombre: 'Copia de ' + o.nombre, activo: true, vigencia: { expira: false }, creado: hoy(), modificado: hoy(), modificadoPor: persona() }); guardaLista(l); dibujar(); toast(true, 'Formulario duplicado', `«Copia de ${o.nombre}» ya está en el catálogo.`); }); }
     if ((b = q('[data-estado]'))) { const l = lista(), o = l.find((x) => x.id === b.dataset.estado); if (faseVig(o) === 'CERRADO') { S.menu = null; dibujar(); return toast(false, 'La vigencia ya venció', `«${o.nombre}» cerró el ${fecha(vigDe(o).hasta)}. Edita la vigencia para volver a activarlo.`); }
       const cambia = () => { const l2 = lista(), o2 = l2.find((x) => x.id === o.id); o2.activo = o2.activo === false; o2.modificado = hoy(); o2.modificadoPor = persona(); guardaLista(l2); S.menu = null; dibujar(); toast(true, o2.activo ? 'Formulario activo' : 'Formulario inactivo', `«${o2.nombre}» ${o2.activo ? 'ya se ofrece al crear operadores externos.' : 'dejó de ofrecerse al crear operadores externos.'}`); };
+      const nr = o.activo !== false ? nRegs(o.id) : 0; if (nr) { S.menu = null; dibujar(); return toast(false, 'No se puede inactivar', `«${o.nombre}» tiene ${nr} registro${nr === 1 ? '' : 's'}: un formulario con registros no se inactiva.`); }
       if (o.activo !== false) { S.menu = null; dibujar(); return confirmaAccion('Inactivar formulario', `¿Seguro que quieres inactivar «${o.nombre}»? Dejará de ofrecerse al crear operadores externos y sus enlaces dejarán de recibir registros.`, 'Inactivar', cambia); }
       return cambia(); }
     if (S.menu != null && !q('.ish-menu')) { S.menu = null; dibujar(); }
@@ -340,6 +384,7 @@
     if (MS.entrada(e, S.modal, msApi)) return;
     const f = S.modal.f;
     if (t.matches('[data-f="nombre"]')) f.nombre = t.value;
+    else if (t.matches('[data-f="tipo"]')) f.tipo = t.value;
     else if (t.matches('[data-f="descripcion"]')) f.descripcion = t.value;
     else if (t.dataset.q) { const [i, c] = t.dataset.q.split('|'), q = f.preguntas[+i]; if (c === 'doc') { const ant = q.doc; q.doc = t.value; aplicaDoc(q, ant); refrescaErr(); return dibujar(`q-${+i}-d`); } if (c === 'geo') { if (t.value === 'depmun') { q.geo = 'depmun'; q.multi = false; q.req = true; if (!q.texto.trim()) q.texto = 'Departamento y municipio'; } else { delete q.geo; if (q.opciones.filter((o) => o.trim()).length < 2) q.opciones = ['', '']; } refrescaErr(); return dibujar(`q-${+i}-g`); } q[c] = c === 'multi' ? t.value === '1' : t.value; }
     else if (t.dataset.o) { const [i, j] = t.dataset.o.split('|').map(Number); f.preguntas[i].opciones[j] = t.value; }
@@ -363,10 +408,12 @@
       if (!cont.__ligadoF) {
         const mia = (f) => (e) => { if (cont && cont.dataset.id === 'formularios') f(e); };
         cont.addEventListener('click', mia(onClick)); cont.addEventListener('input', mia(onInput)); cont.addEventListener('keydown', mia(onKey));
-        cont.addEventListener('change', mia((e) => { if (e.target.matches('[data-fest]')) { S.estado = e.target.value; S.pag = 1; dibujar(); } }));
+        cont.addEventListener('change', mia((e) => { if (e.target.matches('[data-fest]')) { S.estado = e.target.value; S.pag = 1; dibujar(); } else if (e.target.matches('[data-ftipo]')) { S.tipo = e.target.value; S.pag = 1; dibujar(); } }));
         cont.__ligadoF = true;
       }
       dibujar();
+      // Los tipos (y con ellos la migración de los formularios viejos) llegan con el estado de la demo.
+      if (UI() && UI().listo) UI().listo().then(() => { if (cont && cont.dataset.id === 'formularios' && !S.modal) dibujar(); });
     }
   };
 })();

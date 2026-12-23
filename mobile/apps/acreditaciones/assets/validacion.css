@@ -2036,3 +2036,8 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 /* Pop-ups de confirmación unificados (patrón NwtModal): el bloque de vigencia respira bajo el texto; la lista de Usuarios alineada a la izquierda */
 .ish-conf-w .ish-conf__vig{margin-top:20px}
 .ish-conf-w .ish-conf__l{margin-top:12px}
+/* Formulario por tipo (DEP-1331/1332): enlace del SDK sobre <button>, estado vacío de la fila y tipo en la vista previa. */
+button.nwt-textlink{background:none;border:0;padding:0}
+.ish-reg-vacio{display:block;padding:4px 0 0}
+.ish-prev__head small.ish-prev__tipo{display:block;margin-top:2px;font-weight:600;color:var(--ish-text)}
+.nwt-datatable.nwt-datatable:not(.nwt-datatable--native) .nwt-datatable__table>table.ish-tbl-fijo.ish-tbl-fijo--forms{min-width:980px}
